@@ -1,0 +1,329 @@
+/* Home page */
+
+.bb-wrap {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+
+:root[data-theme] [data-has-hero] .main-pane {
+  padding-top: 0;
+}
+
+[data-has-hero] .main-frame {
+  padding-top: var(--sl-nav-height);
+}
+
+/* The front door (site-ia S1): one title, one sentence, a small first-win link, the question,
+   the path cards and a small picker link. Nothing else above the fold. */
+.bb-front {
+  position: relative;
+  padding-block: clamp(0.5rem, 1.4vw, 0.9rem) 0.2rem;
+  background-image:
+    linear-gradient(var(--bb-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bb-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* #_top also matches a site-wide title rule, so the home title needs .bb-front #_top to win. */
+.bb-front #_top {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.bb-front-lead {
+  max-width: 56rem;
+  margin: 0;
+  font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+  line-height: 1.5;
+  color: var(--sl-color-gray-2);
+}
+
+.bb-journeys-home {
+  padding-block: 0.25rem clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.bb-journeys-home a:not(.bb-button) {
+  color: var(--sl-color-text-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+/* More specific than .bb-wrap > h2, so the question stays a calm size above the cards. */
+.bb-wrap.bb-journeys-home > h2 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.45rem, 2.6vw, 1.8rem);
+}
+
+.bb-wrap.bb-journeys-home > h2::after {
+  display: none;
+}
+
+.bb-journeys-try,
+.bb-journeys-pick {
+  margin: 0;
+  font-weight: 700;
+}
+
+.bb-journeys-try a,
+.bb-journeys-pick a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+.bb-journeys-pick {
+  margin-top: 0.6rem;
+}
+
+.bb-front-trust {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  color: var(--sl-color-gray-2);
+}
+.bb-home-access {
+  padding-block: clamp(2rem, 5vw, 3rem) 0;
+}
+
+.bb-home-solution {
+  padding-block: clamp(1.5rem, 4vw, 2.5rem) 0;
+}
+
+.bb-home-access > * + * {
+  margin-top: 1rem;
+}
+/* Sections */
+.bb-wrap > h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0 0 0.6rem;
+}
+
+.bb-ladder-section,
+.bb-fc-section,
+.bb-principles {
+  padding-block: clamp(2.5rem, 6vw, 4rem) 0;
+}
+
+
+
+/* The ladder: rungs climb to the right */
+.bb-thread {
+  max-width: 64rem;
+  padding: 0.9rem 1.1rem;
+  border: 2px solid var(--bb-line);
+  border-inline-start: 6px solid var(--bb-yellow);
+  border-radius: var(--bb-radius-sm);
+  background: var(--bb-card);
+}
+.bb-thread > * { margin: 0 !important; }
+.bb-thread > * + * { margin-top: 0.6rem !important; }
+.bb-thread-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0;
+  counter-reset: call;
+}
+.bb-thread-list > li { margin: 0 !important; counter-increment: call; }
+.bb-thread-list li::before { content: counter(call) '. '; font-weight: 800; }
+.bb-thread-list li + li::before { content: '\2192\00a0' counter(call) '. '; content: '\2192\00a0' counter(call) '. ' / counter(call) '. '; padding-inline-start: 0.6rem; }
+.bb-thread-list a { display: inline-flex; align-items: center; min-height: 24px; font-weight: 700; }
+@media (max-width: 40rem) {
+  .bb-thread-list { display: block; }
+  .bb-thread-list > li + li { margin-top: 0.35rem !important; }
+  .bb-thread-list li + li::before { content: counter(call) '. '; padding-inline-start: 0; }
+}
+
+.bb-ladder {
+  list-style: none;
+  padding: 0;
+  margin: 3rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+  align-items: stretch;
+  counter-reset: none;
+}
+
+.bb-rung {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.4rem 1.2rem 1.2rem;
+  background: var(--bb-card);
+  border: 2px solid var(--bb-ink);
+  border-radius: var(--bb-radius);
+  box-shadow: 5px 5px 0 var(--bb-yellow-deep);
+}
+
+:root[data-theme='dark'] .bb-rung {
+  border-color: var(--bb-line);
+  box-shadow: 5px 5px 0 var(--bb-yellow);
+}
+
+.bb-rung-50 { margin-top: 9rem; }
+.bb-rung-100 { margin-top: 6rem; }
+.bb-rung-200 { margin-top: 3rem; }
+.bb-rung-300 { margin-top: 0; }
+
+.bb-rung .bb-bib {
+  --bib: 4.4rem;
+  align-self: flex-start;
+  margin-top: -2.8rem;
+  margin-bottom: 0.2rem;
+}
+
+.bb-rung h3 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.bb-rung p,
+.bb-rung dl {
+  margin: 0;
+}
+
+.bb-rung-who {
+  font-size: 0.95rem;
+  color: var(--sl-color-gray-2);
+}
+
+.bb-rung dt {
+  font-family: var(--bb-font-display);
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bb-accent-text);
+  margin-top: 0.7rem;
+}
+
+.bb-rung dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.bb-rung-foot {
+  margin-top: auto !important;
+  padding-top: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.bb-rung-foot .bb-badge { margin: 0; }
+
+@media (max-width: 70rem) {
+  .bb-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .bb-rung-50, .bb-rung-100, .bb-rung-200, .bb-rung-300 { margin-top: 2.2rem; }
+}
+
+@media (max-width: 40rem) {
+  .bb-ladder { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Floor and ceiling */
+.bb-fc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.bb-fc-card {
+  border-radius: var(--bb-radius);
+  padding: 1.5rem 1.6rem;
+  border: 2px solid var(--bb-line);
+  background: var(--bb-card);
+}
+
+.bb-fc-floor {
+  border-color: var(--bb-teal);
+  border-bottom-width: 10px;
+}
+
+.bb-fc-ceiling {
+  border-style: dashed;
+  border-color: var(--bb-orange);
+  margin-top: -1.2rem;
+}
+
+:root[data-theme='dark'] .bb-fc-ceiling { border-color: #ffa36b; }
+:root[data-theme='dark'] .bb-fc-floor { border-color: #5fd0c8; }
+
+.bb-fc-big {
+  font-family: var(--bb-font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 800;
+  margin: 0.3rem 0 0.7rem;
+  line-height: 1.1;
+}
+
+.bb-fc-card ul { margin: 0; padding-inline-start: 1.2rem; }
+.bb-fc-card li + li { margin-top: 0.4rem; }
+.bb-fc-note { margin-top: 1.6rem; font-size: 1.05rem; }
+
+@media (max-width: 40rem) {
+  .bb-fc { grid-template-columns: minmax(0, 1fr); }
+  .bb-fc-ceiling { margin-top: 0; }
+}
+
+/* Principles */
+.bb-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+.bb-tile {
+  padding: 1.4rem 1.5rem;
+  border-radius: var(--bb-radius);
+  background: var(--bb-card);
+  border: 1px solid var(--bb-line);
+  border-top: 6px solid var(--bb-yellow);
+}
+
+.bb-tile h3 { margin: 0 0 0.5rem; font-size: 1.3rem; }
+.bb-tile p { margin: 0 0 0.6rem; }
+
+.bb-footer-wrap { padding-bottom: 3rem; }
+
+[data-has-hero] .bb-footer {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+  margin-top: 4rem;
+  padding-bottom: 3rem;
+}
+
+@media (max-width: 40rem) {
+  .bb-front { padding-block: 0.7rem 0.2rem; }
+  .bb-front #_top { font-size: 1.55rem; margin-bottom: 0.25rem; }
+  .bb-front-lead { font-size: 1rem; }
+  .bb-front-trust { font-size: 0.86rem; }
+  .bb-journeys-home { padding-top: 0.5rem; }
+  .bb-wrap.bb-journeys-home > h2 { font-size: 1.3rem; }
+  .bb-journeys-try a, .bb-journeys-pick a { min-height: 2.4rem; }
+}
+/* The rest of the home page waits behind one button (critic-front-door.md, fix 10). */
+.bb-home-more { margin-block: 2rem 3rem; }
+.bb-home-more > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 1.1rem;
+  border: 2px solid var(--bb-line);
+  border-radius: 999px;
+  background: var(--bb-card);
+  font-weight: 700;
+  cursor: pointer;
+}
+.bb-home-more > summary:focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 2px; }
+.bb-home-more[open] > summary { margin-bottom: 1.5rem; }
+.bb-journeys-agent { max-width: 46rem; margin: 0.25rem 0 1rem; color: var(--sl-color-gray-2); }

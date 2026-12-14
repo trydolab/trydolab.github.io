@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#fffaee"/>
+  <rect x="160" y="90" width="960" height="560" rx="24" fill="#ffffff" stroke="#1b4148" stroke-width="6"/>
+  <text x="220" y="160" fill="#a24d0d" font-family="system-ui, sans-serif" font-size="26">What you should see (example card)</text>
+  <text x="220" y="220" fill="#17373d" font-family="system-ui, sans-serif" font-size="44" font-weight="700">Action items</text>
+  <text x="220" y="300" fill="#17373d" font-family="system-ui, sans-serif" font-size="32">Max: call Priya. Mon 7 Dec</text>
+  <text x="220" y="352" fill="#17373d" font-family="system-ui, sans-serif" font-size="32">Jo: chase order CP-7731. Tue 8 Dec</text>
+  <text x="220" y="404" fill="#17373d" font-family="system-ui, sans-serif" font-size="32">Everyone: till training. Tue 8 Dec</text>
+  <text x="220" y="456" fill="#17373d" font-family="system-ui, sans-serif" font-size="32">Lena: poster draft. Wed 9 Dec</text>
+  <text x="220" y="508" fill="#17373d" font-family="system-ui, sans-serif" font-size="32">Max: holiday hours. Fri 11 Dec</text>
+  <text x="220" y="560" fill="#17373d" font-family="system-ui, sans-serif" font-size="32">No owner: kids bike swap day. No date</text>
+  <text x="170" y="690" fill="#17373d" font-family="system-ui, sans-serif" font-size="22">Example card. This is not a real product screen.</text>
+</svg>

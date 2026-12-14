@@ -1,0 +1,96 @@
+---
+// The frame every signed-out practice shares: clear labels, a way back, a receipt and something to keep.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import PromptBlock from '../lab/PromptBlock.astro';
+import '../../styles/try-one.css';
+import '../../styles/practice.css';
+import { ALL_PRACTICES } from '../../data/practices.mjs';
+
+interface Props {
+  id: string;
+  /** Text the learner can copy and keep. */
+  keep: string;
+  /** What the practice pretends to be, said plainly. */
+  stage: string;
+  /** The words on the fresh-try button. Kept short and specific to the practice. */
+  resetLabel?: string;
+}
+const { id, keep, stage, resetLabel = 'Try again from the top' } = Astro.props;
+const practice = ALL_PRACTICES.find((p) => p.id === id)!;
+const labs = await getCollection('labs');
+const lab = labs.find((l) => l.data.slug === practice.lab)!.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const back = `${base}/labs/${lab.slug}/#exercise-${practice.exercise}`;
+const exercise = lab.exercises[practice.exercise - 1];
+// A path practice names its lab, because several labs share one level.
+const backText = 'journey' in practice
+  ? `Back to ${lab.title}, exercise ${practice.exercise}: ${exercise.verb}`
+  : `Back to Level ${practice.level}, exercise ${practice.exercise}: ${exercise.verb}`;
+// Other labs that send a learner here, such as a setup step for learners who cannot sign in yet.
+const also = ('also' in practice ? practice.also : []).map((a: { lab: string; exercise: number }) => {
+  const other = labs.find((l) => l.data.slug === a.lab)!.data;
+  return { href: `${base}/labs/${other.slug}/#exercise-${a.exercise}`, text: other.title };
+});
+---
+
+<StarlightPage frontmatter={{ title: `Practice: ${practice.title}`, description: `${practice.short} No sign-in. Nothing is sent.` }}>
+  <div class="px-page" data-practice={id} data-receipt-text={practice.receipt} data-reset-label={resetLabel}>
+    <p class="px-kicker"><span class="px-badge">Practice</span> Level {practice.level}. {lab.title}</p>
+    <p class="t1-lead" data-pagefind-weight="5"><strong>Finish line:</strong> {practice.finish}</p>
+    <ul class="t1-facts px-facts" aria-label="Before you start">
+      <li>About {practice.minutes} minutes</li>
+      <li data-pagefind-weight="5">No sign-in</li>
+      <li>Nothing is sent</li>
+      <li>Made-up data</li>
+    </ul>
+    <p class="px-notice" data-practice-notice><strong>This is not the real product screen.</strong> {stage} Nothing is sent. This practice does not tick the lab.</p>
+    <p class="px-back"><a href={back} data-practice-back>{backText}</a></p>
+    <p class="px-before" data-practice-before hidden></p>
+
+    <slot />
+
+    <p class="bb-visually-hidden" role="status" aria-atomic="true" data-practice-status></p>
+    <div class="px-receipt" data-practice-receipt hidden>
+      <p class="px-receipt-head">Practice receipt: {practice.receipt}.</p>
+      <p data-practice-receipt-detail>Saved as practice in this browser only, separate from the full lab. The lab is not ticked.</p>
+    </div>
+    <div class="px-retry" data-practice-retry hidden>
+      <form data-review-check={practice.review.answer} hidden>
+        <p>You fixed it. Want to keep a note? Check one fact.</p>
+        <label>{practice.review.ask} <input data-review-fact size="9" maxlength="20" autocomplete="off" /></label>
+        <button type="submit" class="bb-btn">Keep my correction</button>
+        <p role="status" data-review-hint></p>
+      </form>
+      {/* Checking again and fixing it is the skill. It gets its own note, never a first-pass receipt. */}
+      <div class="px-corrected" data-practice-corrected tabindex="-1" hidden>
+        <p class="px-corrected-head"><strong>Corrected on review:</strong> {practice.corrected}.</p>
+        <p data-practice-corrected-detail>You checked again and fixed it. This note is separate from a first-pass receipt. No points. The lab is not ticked.</p>
+      </div>
+      <p data-practice-peeked hidden>You opened the answer first, so there is no note this time. Keep the note below.</p>
+      <p class="px-retry-again">Optional: test your first look again. <button type="button" class="bb-btn bb-btn-quiet" data-practice-reset>{resetLabel}</button></p>
+    </div>
+    <noscript><p class="px-noscript">Every answer opens when you pick it. The receipt needs JavaScript, so it does not show here.</p></noscript>
+
+    <section class="px-keep" aria-labelledby="px-keep-title" data-after="done">
+      <h2 id="px-keep-title">Something to keep</h2>
+      <slot name="keep-intro" />
+      <div data-practice-keep><PromptBlock text={keep} label="Something to keep" kind="file" /></div>
+    </section>
+
+    <section class="px-end" aria-labelledby="px-end-title" data-pagefind-ignore>
+      <h2 id="px-end-title">What next?</h2>
+      <ul>
+        <li><a href={back}>{backText}</a>. Read the real steps there.</li>
+        {also.map((a: { href: string; text: string }) => <li><a href={a.href}>{a.text}</a>. Check if you can build one yourself.</li>)}
+        <li><a href={`${base}/practice/`}>See all the practices</a>. No sign-in.</li>
+        <li><a href={`${base}/try-one/`}>Try one email</a> if you have not yet.</li>
+      </ul>
+    </section>
+  </div>
+</StarlightPage>
+
+<script>
+  import { startPractice } from '../../scripts/practice';
+  startPractice();
+</script>

@@ -1,0 +1,48 @@
+---
+// Pick your desk: the overview. Plain links. Works without JavaScript. Nothing is saved.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { LENSES, OWNER } from '../../data/lenses/index.mjs';
+import { TRAPS, COMPANY } from '../../lib/lenses.mjs';
+import '../../styles/try-one.css';
+import '../../styles/desks.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const trapsOf = (lens) => [...new Set(lens.items.map((i) => TRAPS[i.trap]))];
+---
+
+<StarlightPage frontmatter={{ title: 'Pick your desk', description: 'Practise the same made-up inbox as a CFO, a COO or a head of sales. Same traps. No sign-in. Nothing is sent.' }}>
+  <div class="dk-page" data-desk-index>
+    <p class="t1-lead" data-pagefind-weight="10"><strong>Finish line:</strong> you pick the job closest to yours and practise from that desk.</p>
+    <p data-pagefind-weight="10">Each desk is a role. Three are executive roles: CFO, COO and head of sales.</p>
+    <p>Every job gets tricky messages. The traps are the same at every desk. Only the words change.</p>
+    <p>All desks use one made-up business, {COMPANY}. It started as a bike shop and grew.</p>
+    <ul class="t1-facts" aria-label="Before you start" data-pagefind-ignore>
+      <li>About 10 minutes a desk</li>
+      <li>No sign-in</li>
+      <li>Nothing is sent</li>
+      <li>Made-up data</li>
+    </ul>
+    <p class="dk-notice"><strong>This is practice, not the real product screen.</strong> Your choices are not saved. A desk never ticks a lab.</p>
+
+    <h2 id="desks">The desks</h2>
+    <div class="dk-card" data-desk-card="owner">
+      <h3>{OWNER.title}</h3>
+      <p>{OWNER.role} This is where the labs start.</p>
+      <p><a href={`${base}/try-one/`}>Try one email at the shop</a></p>
+    </div>
+    {LENSES.map((lens) => (
+      <div class="dk-card" data-desk-card={lens.id}>
+        <h3><span class="dk-num dk-num-wide" aria-hidden="true">{lens.badge}</span>{lens.title}</h3>
+        <p>{lens.role} {lens.monday}</p>
+        <p><strong>Traps on this desk:</strong> {trapsOf(lens).join('; ')}.</p>
+        <p><a href={`${base}/desks/${lens.id}/`}>Sit at the {lens.title} desk</a></p>
+      </div>
+    ))}
+
+    <h2 id="same-traps">The same traps at every desk</h2>
+    <ul>
+      {Object.values(TRAPS).map((label) => <li>{label}</li>)}
+    </ul>
+    <p>Spot these, and any desk gets safer. That is the whole skill.</p>
+  </div>
+</StarlightPage>

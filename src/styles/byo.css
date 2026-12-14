@@ -1,0 +1,95 @@
+/* Bring your own inbox. Scoped to .byo so it never touches the Bright Bikes simulator. */
+.byo { margin-top: 3rem; padding-top: 2rem; border-top: 2px dashed var(--bb-line); }
+.byo h2 { scroll-margin-top: 5rem; }
+.byo > * + *, .byo-app > * + * { margin-top: 1rem; }
+.byo :is(.byo-privacy, .byo-add fieldset, .byo-item, .byo-bar, .byo-coach, .byo-triage, .byo-scan) > * { margin-top: 0; }
+.byo :is(.byo-privacy, .byo-add fieldset, .byo-triage, .byo-coach) > * + * { margin-top: 0.75rem; }
+
+.byo-privacy {
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--bb-teal);
+  border-radius: var(--bb-radius);
+  background: color-mix(in srgb, var(--bb-teal) 10%, var(--bb-card));
+}
+.byo-privacy h3 { font-size: 1.1rem; }
+.byo-privacy ul { padding-left: 1.25rem; }
+.byo-privacy li + li { margin-top: 0.35rem; }
+
+.byo-gate label { display: inline-flex; gap: 0.6rem; align-items: center; font-weight: 600; cursor: pointer; }
+.byo input[type='checkbox'] { width: 1.25rem; height: 1.25rem; accent-color: var(--bb-teal); }
+
+.byo-add fieldset {
+  padding: 1rem 1.25rem 1.25rem;
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius);
+  background: var(--bb-card);
+}
+.byo-add fieldset:disabled { opacity: 0.6; }
+.byo-add legend { padding: 0 0.4rem; font-family: var(--bb-font-display); font-weight: 700; }
+.byo label { display: block; font-weight: 600; }
+.byo :is(input[type='text'], input[type='number'], textarea, select) {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: var(--bb-radius-sm);
+  background: var(--sl-color-bg);
+  color: var(--sl-color-white);
+  font: inherit;
+}
+.byo textarea { resize: vertical; min-height: 9rem; line-height: 1.5; }
+.byo :is(input, textarea, select):focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 1px; }
+.byo-tip { display: block; margin-top: 0.3rem; font-size: 0.9rem; color: var(--sl-color-gray-2); }
+
+.byo-scan:empty { display: none; }
+.byo-scan { padding: 0.65rem 0.85rem; border-radius: var(--bb-radius-sm); background: var(--bb-chip-bg); }
+.byo-scan ul { margin-top: 0.4rem; padding-left: 1.25rem; }
+.byo-scan code { overflow-wrap: anywhere; }
+.byo-warn { font-weight: 700; }
+.byo-ok { color: var(--bb-good); font-weight: 600; }
+
+.byo-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.sl-markdown-content .byo-actions > * { margin: 0; }
+
+.byo-list { list-style: none; padding: 0; display: grid; gap: 1.25rem; }
+.byo-item {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas: 'mail triage' 'coach triage';
+  padding: 1.25rem;
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius);
+  background: var(--bb-card);
+  box-shadow: 0 1px 0 var(--bb-line);
+}
+.byo-item > * { margin-top: 0 !important; }
+.byo-mail { grid-area: mail; }
+.byo-mail h3 { font-size: 1.1rem; overflow-wrap: anywhere; }
+.byo-mail h3:focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 3px; border-radius: 4px; }
+.byo-n {
+  display: inline-block;
+  margin-right: 0.35rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bb-yellow);
+  color: var(--bb-ink);
+  font-size: 0.8rem;
+  vertical-align: 0.15em;
+}
+.byo-body { margin-top: 0.6rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 16rem; overflow: auto; }
+.byo-coach { grid-area: coach; padding: 0.75rem 1rem; border-left: 4px solid var(--bb-orange); border-radius: var(--bb-radius-sm); background: var(--bb-warn-bg); }
+.byo-coach-title { font-weight: 700; }
+.byo-coach ul { padding-left: 1.1rem; }
+.byo-triage { grid-area: triage; border: 0; padding: 0; margin: 0; min-width: 0; }
+.byo-triage legend { font-weight: 700; font-family: var(--bb-font-display); margin-bottom: 0.25rem; }
+
+.byo-bar { padding: 1rem 1.25rem; border-radius: var(--bb-radius); background: var(--bb-chip-bg); }
+.byo-bar > * + * { margin-top: 0.75rem; }
+.byo-sum { font-weight: 700; }
+.byo .byo-wipe { border-color: var(--sl-color-red); color: var(--sl-color-red-high); }
+
+@media (max-width: 50rem) {
+  .byo-item { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'mail' 'coach' 'triage'; }
+}

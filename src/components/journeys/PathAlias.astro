@@ -1,0 +1,37 @@
+---
+// A short address that people say: /paths/ and /paths/<id>/ lead to /journeys/ and /journeys/<id>/ (site-ia E10).
+// A static redirect page: English, not indexed, a canonical address and a plain link. It works with no JavaScript.
+import { SITE_NAME } from '../../data/brand.mjs';
+
+interface Props {
+  /** The site path to go to, such as /journeys/use-copilot/. */
+  to: string;
+  title: string;
+}
+const { to, title } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const target = `${base}${to}`;
+const canonical = Astro.site ? new URL(target, Astro.site).href : target;
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={canonical} />
+    <title>{`${title} - ${SITE_NAME}`}</title>
+    <style>
+      body { margin: 0; padding: 2rem 1.25rem; font: 1.125rem/1.5 system-ui, sans-serif; color: #111; background: #fff; }
+      a { color: #0b4f9c; font-weight: 700; }
+    </style>
+  </head>
+  <body data-redirect-alias={to}>
+    <main>
+      <h1>{title}</h1>
+      <p>This page has moved. <a href={target}>Go to {title}</a>.</p>
+    </main>
+  </body>
+</html>

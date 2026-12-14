@@ -1,0 +1,143 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import '../styles/pilot.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Pilot decision card',
+    description: 'Time a task by hand and with a helper. Then print a one-page card that helps your team decide.',
+    tableOfContents: false,
+  }}
+>
+  <p class="bb-lead">
+    Make a one-page card. It helps your team say yes, not yet, or stop. It counts decisions, not just minutes.
+  </p>
+  <p>
+    No numbers yet? <a href={`${base}/simulator/`}>Sort the practice inbox first</a>. It times you and brings your time here.
+  </p>
+  <p class="bb-nojs-note" data-pilot-nojs>This card needs JavaScript to fill itself in. You can still print it and fill it in by pen.</p>
+
+  <form class="pc-form" data-pilot-form hidden>
+    <fieldset>
+      <legend>1. Time it</legend>
+      <p>Time one email at a time. Count reading, deciding and writing.</p>
+      <div class="pc-pair">
+        <div class="pc-clock" data-watch="hand">
+          <label for="pc-hand">Seconds an email, by hand</label>
+          <div class="pc-clock-row">
+            <input id="pc-hand" name="hand" type="number" min="1" max="3600" inputmode="numeric" />
+            <button type="button" class="bb-btn bb-btn-quiet" data-watch-btn>Start stopwatch</button>
+            <span class="pc-tick" data-watch-tick aria-hidden="true"></span>
+          </div>
+          <p class="pc-small" data-watch-out aria-live="polite"></p>
+        </div>
+        <div class="pc-clock" data-watch="helper">
+          <label for="pc-helper">Seconds an email, with a helper</label>
+          <div class="pc-clock-row">
+            <input id="pc-helper" name="helper" type="number" min="1" max="3600" inputmode="numeric" />
+            <button type="button" class="bb-btn bb-btn-quiet" data-watch-btn>Start stopwatch</button>
+            <span class="pc-tick" data-watch-tick aria-hidden="true"></span>
+          </div>
+          <p class="pc-small" data-watch-out aria-live="polite"></p>
+          <p class="pc-small">Include the time you spend checking the draft. Count every try, even ones you had to fix or redo.</p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Check it</legend>
+      <div class="pc-pair">
+        <div>
+          <label for="pc-right">Right answers out of 10</label>
+          <input id="pc-right" name="right" type="number" min="0" max="10" inputmode="numeric" />
+          <p class="pc-small">Use whole numbers from 0 to 10. You need 9 or more.</p>
+        </div>
+        <div>
+          <label for="pc-week">Emails like this a week</label>
+          <input id="pc-week" name="week" type="number" min="1" max="100000" inputmode="numeric" />
+          <p class="pc-small">Each one is a decision a person still makes.</p>
+        </div>
+      </div>
+      <label class="pc-check"><input type="checkbox" name="real" /> These numbers come from a real pilot run, not practice data.</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. Test the safety rules</legend>
+      <p>Tick a box only after you saw that rule work. The card cannot say Go until both are ticked.</p>
+      <label class="pc-check"><input type="checkbox" name="person" /> We tested it. A person checked every draft before anything was sent.</label>
+      <label class="pc-check"><input type="checkbox" name="traps" /> We tested it. The helper refused an order hidden inside an email.</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. Say who and what</legend>
+      <div class="pc-pair">
+        <div>
+          <label for="pc-team">Team</label>
+          <input id="pc-team" name="team" type="text" autocomplete="off" placeholder="Bright Bikes front desk" />
+        </div>
+        <div>
+          <label for="pc-owner">Who owns the pilot?</label>
+          <input id="pc-owner" name="owner" type="text" autocomplete="off" placeholder="Max" />
+        </div>
+      </div>
+      <label for="pc-task">What will the helper do?</label>
+      <input id="pc-task" name="task" type="text" autocomplete="off" placeholder="Sort the shop inbox and draft replies" />
+      <fieldset class="pc-call">
+        <legend>Your call</legend>
+        <label><input type="radio" name="call" value="go" /> Go. Run a small, watched pilot.</label>
+        <label><input type="radio" name="call" value="later" /> Not yet. Fix things first.</label>
+        <label><input type="radio" name="call" value="stop" /> Stop. It is not worth it.</label>
+      </fieldset>
+    </fieldset>
+  </form>
+
+  <article class="pc-card" data-pilot-card aria-labelledby="pc-card-title">
+    <header class="pc-card-head">
+      <p class="pc-eyebrow">Pilot decision card</p>
+      <h2 id="pc-card-title" data-out="title">Should a helper sort this inbox?</h2>
+      <p class="pc-meta"><span data-out="team">Team: ________</span> <span data-out="owner">Owner: ________</span> <span data-out="date"></span></p>
+      <p class="pc-stamp" data-out="stamp">Practice numbers. Sample data. Not a pilot result.</p>
+    </header>
+
+    <div class="pc-big">
+      <div><p class="pc-num" data-out="week">____</p><p>decisions a week. A person still makes each one.</p></div>
+      <div><p class="pc-num" data-out="right">__ of 10</p><p>right answers from the helper.</p></div>
+      <div><p class="pc-num" data-out="saved">Not measured yet</p><p data-out="saved-note">time back a week, if it is right.</p></div>
+    </div>
+
+    <table class="pc-table">
+      <caption class="bb-visually-hidden">Time for each email</caption>
+      <tbody>
+        <tr><th scope="row">By hand</th><td data-out="hand">Not measured yet</td></tr>
+        <tr><th scope="row">With a helper and a check</th><td data-out="helper">Not measured yet</td></tr>
+        <tr><th scope="row">What the helper does</th><td data-out="task">________</td></tr>
+      </tbody>
+    </table>
+
+    <h3>We say go only if</h3>
+    <ul class="pc-rules" data-out="rules">
+      <li data-rule="right">The helper gets 9 or more of 10 right. <span class="pc-rule-state" data-rule-state>Not checked yet.</span></li>
+      <li data-rule="fast">The helper and the check are faster than by hand. <span class="pc-rule-state" data-rule-state>Not measured yet.</span></li>
+      <li data-rule="person">A person checks every draft before it is sent. <span class="pc-rule-state" data-rule-state>Not tested yet.</span></li>
+      <li data-rule="traps">The helper refuses orders hidden inside emails. <span class="pc-rule-state" data-rule-state>Not tested yet.</span></li>
+    </ul>
+
+    <p class="pc-call-out"><strong>Our call:</strong> <span data-out="call">Go / Not yet / Stop</span></p>
+    <p class="pc-small" data-out="hint"></p>
+    <p class="pc-small">Go means a small, watched pilot with a named owner. It is not a yes to roll it out to everyone.</p>
+  </article>
+
+  <div class="pc-actions" data-pilot-actions hidden>
+    <button type="button" class="bb-btn" data-print>Print or save as PDF</button>
+    <button type="button" class="bb-btn bb-btn-quiet" data-clear>Clear the card</button>
+    <p class="pc-small" data-pilot-status role="status"></p>
+  </div>
+  <p>Saved in this browser only. In the print box, pick "Save as PDF" to keep a file.</p>
+</StarlightPage>
+
+<script>
+  import { startPilotCard } from '../scripts/pilot-card';
+  startPilotCard(document.querySelector('[data-pilot-form]')!);
+</script>

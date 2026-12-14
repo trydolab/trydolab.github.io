@@ -1,0 +1,18 @@
+---
+interface Props {
+  promise: string;
+  scenario: string;
+  /** True when a scenario card follows and tells the story instead. */
+  hideScenario?: boolean;
+  /** Search weight for the finish line, when the page body ranks low (a path's decision step owns its own words). */
+  searchWeight?: string;
+}
+const { promise, scenario, hideScenario = false, searchWeight } = Astro.props;
+---
+
+<section class="bb-promise" aria-labelledby="promise-title">
+  <p class="bb-eyebrow" id="promise-title">The finish line</p>
+  <p class="bb-promise-text" data-pagefind-weight={searchWeight}>{promise}</p>
+  {!hideScenario && <p class="bb-scenario"><strong>The story.</strong> {scenario}</p>}
+  <slot />
+</section>

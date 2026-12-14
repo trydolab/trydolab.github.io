@@ -1,0 +1,65 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import { expand, loadLabels } from '../lib/labels.mjs';
+
+const labels = loadLabels();
+const labs = (await getCollection('labs')).map((l) => l.data).sort((a, b) => a.level - b.level);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const items = labs.flatMap((l) =>
+  l.exercises.flatMap((e, i) => e.stuck.map((s) => ({ problem: expand(s.problem, labels), fix: expand(s.fix, labels), lab: l.title, slug: l.slug, exercise: `${e.verb}: ${e.title}`, n: i + 1 }))),
+);
+---
+
+<StarlightPage frontmatter={{ title: 'Oops finder', description: 'Find the fix for a problem. Every Stuck box from every lab, in one place.' }}>
+  <p>Something went wrong? That is fine. Type a word from your problem to find the fix.</p>
+
+  <div class="bb-oops-search" data-oops-search hidden>
+    <label for="oops-q">Type a word, like "copy" or "chat"</label>
+    <input id="oops-q" type="search" autocomplete="off" />
+    <p role="status" aria-live="polite" data-oops-count></p>
+    <p><button type="button" class="bb-btn bb-btn-quiet" data-oops-clear hidden>Clear the search</button></p>
+  </div>
+
+  <ul class="bb-oops-list">
+    {items.map((i) => (
+      <li data-oops-item data-text={`${i.problem} ${i.fix} ${i.lab} ${i.exercise}`.toLowerCase()}>
+        <p class="bb-oops-problem">{i.problem}</p>
+        <p>{i.fix}</p>
+        <p class="bb-oops-where"><a href={`${base}/labs/${i.slug}/#exercise-${i.n}`}>{i.lab}, exercise {i.n}</a></p>
+      </li>
+    ))}
+  </ul>
+</StarlightPage>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-oops-search]')!;
+  box.hidden = false;
+  const input = box.querySelector<HTMLInputElement>('input')!;
+  const count = box.querySelector<HTMLElement>('[data-oops-count]')!;
+  const clear = box.querySelector<HTMLButtonElement>('[data-oops-clear]')!;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-oops-item]')];
+  input.addEventListener('input', () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const li of items) {
+      const hit = words.every((w) => li.dataset.text!.includes(w));
+      li.hidden = !hit;
+      if (hit) shown++;
+    }
+    count.textContent = shown || !words.length
+      ? `${shown} fix${shown === 1 ? '' : 'es'} found.`
+      : 'No match yet. Try one word like "copy", or clear the search to see every fix.';
+    clear.hidden = !words.length;
+  });
+  clear.addEventListener('click', () => {
+    input.value = '';
+    input.dispatchEvent(new Event('input'));
+    input.focus();
+  });
+  const q = new URLSearchParams(location.search).get('q');
+  if (q) {
+    input.value = q.slice(0, 120);
+    input.dispatchEvent(new Event('input'));
+  }
+</script>

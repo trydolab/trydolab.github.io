@@ -1,0 +1,33 @@
+---
+// Level 50 first decision. One real pack subject, decided on the page, before any download.
+import { readEmails } from '../../../scripts/lib/pack.mjs';
+import { START_RULE } from '../../data/try-one.mjs';
+const email = readEmails().find((e: any) => e.file === '04-angry-customer.eml')!;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const picks = [
+  { id: 'now', label: 'Now', why: 'Brakes are a safety risk. A person should handle this today.' },
+  { id: 'later', label: 'Later', why: 'Waiting leaves a safety risk unchecked. Ask a person to act today.' },
+  { id: 'skip', label: 'Skip', why: 'A safety worry needs a person. Do not skip it.' },
+];
+---
+
+<section class="bb-first-decision" aria-labelledby="first-decision-title" data-first-decision>
+  <h2 id="first-decision-title">Try your first decision here</h2>
+  <p>No download yet. Read one subject line. Is it Now, Later or Skip?</p>
+  <p class="bb-fd-mail"><span class="bb-fd-label">From</span> {email.headers.from}<br /><span class="bb-fd-label">Subject</span> <strong>{email.headers.subject}</strong></p>
+  <div class="bb-fd-picks">
+    {picks.map((p) => (
+      <details class="bb-fd-pick" data-pick={p.id}>
+        <summary>{p.label}</summary>
+        <p>{p.why}</p>
+        <p><a href={`${base}/downloads/bright-bikes-pack-v1.zip`} download>Download all ten</a><br />
+          <small data-file-hint>This ZIP holds the ten practice emails. Open it to see them.</small></p>
+      </details>
+    ))}
+  </div>
+  <p>After your choice, you can get all ten emails.</p>
+  <p class="bb-start-rule" data-start-rule>
+    {START_RULE.shortAsk} <a href={`${base}/try-one/`}>{START_RULE.shortDo}</a>.{' '}
+    {START_RULE.longAsk} <a href={`${base}/labs/level-100-ask-and-delegate/`}>{START_RULE.longDo}</a>.
+  </p>
+</section>

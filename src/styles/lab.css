@@ -1,0 +1,623 @@
+/* Lab page components */
+
+.bb-eyebrow {
+  font-family: var(--bb-font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bb-accent-text);
+  margin: 0 0 0.35rem;
+}
+
+/* Race bib: the level / exercise number */
+.bb-bib {
+  --bib: 4rem;
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--bib);
+  height: calc(var(--bib) * 0.78);
+  padding: 0 0.6rem;
+  background: var(--bb-bib-bg);
+  color: var(--bb-bib-ink);
+  font-family: var(--bb-font-display);
+  font-weight: 800;
+  font-size: calc(var(--bib) * 0.5);
+  line-height: 1;
+  border: 3px solid var(--bb-ink);
+  border-radius: 0.55rem;
+  box-shadow: 3px 3px 0 var(--bb-yellow-deep);
+  transform: rotate(-3deg);
+}
+
+.bb-bib::before,
+.bb-bib::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bb-ink);
+  opacity: 0.55;
+}
+.bb-bib::before { left: 5px; }
+.bb-bib::after { right: 5px; }
+
+.bb-bib-sm {
+  --bib: 2.1rem;
+  border-width: 2px;
+  box-shadow: 2px 2px 0 var(--bb-yellow-deep);
+  padding: 0 0.35rem;
+  vertical-align: middle;
+}
+.bb-bib-sm::before,
+.bb-bib-sm::after { display: none; }
+
+/* Chips and badges */
+.bb-chip,
+.bb-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--bb-chip-bg);
+  border: 1px solid var(--bb-line);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--sl-color-gray-1);
+}
+
+.bb-chip-label {
+  font-family: var(--bb-font-display);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bb-accent-text);
+}
+
+.bb-badge {
+  font-family: var(--bb-font-display);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  margin-inline-start: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.bb-badge-preview {
+  background: var(--bb-orange);
+  border-color: var(--bb-orange);
+  color: #fff;
+}
+
+.bb-badge-placeholder {
+  background: var(--bb-yellow);
+  border-color: var(--bb-ink);
+  color: var(--bb-ink);
+}
+
+.bb-lab-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--bb-font-display);
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+
+.bb-banner {
+  border: 2px dashed var(--bb-warn-line);
+  background: var(--bb-warn-bg);
+  border-radius: var(--bb-radius-sm);
+  padding: 0.9rem 1.1rem;
+  margin: 0 0 1.5rem;
+}
+
+/* Section cards */
+.bb-details,
+.bb-promise,
+.bb-setup,
+.bb-finish,
+.bb-deeper {
+  margin-block: 2rem;
+}
+
+.bb-section-title {
+  margin-top: 0;
+}
+
+.bb-cost-box {
+  margin-block: 1rem;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--bb-orange);
+  border-radius: var(--bb-radius-sm);
+  background: var(--bb-card);
+}
+
+.bb-cost-box h3 {
+  margin-top: 0;
+}
+
+.bb-details table {
+  margin: 0;
+  table-layout: fixed;
+}
+
+.bb-details :is(th, td) {
+  overflow-wrap: anywhere;
+}
+
+.bb-details .bb-first-win-ask {
+  display: block;
+  margin-bottom: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-inline-start: 4px solid var(--bb-accent-text);
+  background: var(--bb-card);
+}
+
+.bb-details .bb-first-win-lab {
+  display: block;
+  font-size: 0.92rem;
+}
+
+.bb-details th[scope='row'] {
+  width: 9rem;
+  font-family: var(--bb-font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--bb-card-strong);
+  color: var(--sl-color-white);
+}
+
+.bb-promise {
+  position: relative;
+  background: var(--bb-yellow);
+  color: var(--bb-ink);
+  border: 3px solid var(--bb-ink);
+  border-radius: var(--bb-radius);
+  padding: 1.4rem 1.6rem 1.5rem;
+  box-shadow: 6px 6px 0 var(--bb-ink);
+}
+
+.bb-promise .bb-eyebrow {
+  color: var(--bb-ink);
+}
+
+/* On a phone the card is tighter, so the finish line, and the autonomous path's two credits lines inside it, come
+   sooner on the first screen (trunk #72). */
+@media (max-width: 49.99rem) {
+  .bb-promise {
+    padding: 0.9rem 1rem 1rem;
+  }
+  .bb-promise .bb-eyebrow {
+    margin: 0 0 0.3rem;
+  }
+}
+
+.bb-promise-text {
+  font-family: var(--bb-font-display);
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 0.8rem;
+}
+
+.bb-scenario {
+  margin: 0;
+}
+
+/* Floor and ceiling lanes */
+.bb-lanes {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  margin-block: 1rem;
+}
+
+.bb-lane {
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius);
+  padding: 1rem 1.2rem;
+  background: var(--bb-card);
+  border-top-width: 8px;
+}
+
+.bb-lane > * { margin-block: 0.5rem 0; }
+.bb-lane ul { padding-inline-start: 1.2rem; }
+.bb-lane-floor { border-top-color: var(--bb-teal); }
+.bb-lane-ceiling { border-top-color: var(--bb-orange); border-style: dashed; border-top-style: solid; }
+
+.bb-lane-tag {
+  font-family: var(--bb-font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Details widgets: all share one friendly look */
+details.bb-details-box,
+details.bb-help,
+details.bb-reveal,
+details.bb-stuck,
+details.bb-quiz-option {
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius-sm);
+  background: var(--bb-card);
+  padding: 0;
+}
+
+details.bb-details-box > summary,
+details.bb-help > summary,
+details.bb-reveal > summary,
+details.bb-stuck > summary,
+details.bb-quiz-option > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.75rem 1rem 0.75rem 2.4rem;
+  font-weight: 700;
+  position: relative;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+}
+
+details > summary::-webkit-details-marker { display: none; }
+
+details.bb-details-box > summary::before,
+details.bb-help > summary::before,
+details.bb-reveal > summary::before,
+details.bb-stuck > summary::before,
+details.bb-quiz-option > summary::before {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 3px solid var(--bb-accent-text);
+  border-bottom: 3px solid var(--bb-accent-text);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+details[open] > summary::before { transform: rotate(45deg); }
+
+details.bb-details-box > :not(summary),
+details.bb-help > :not(summary),
+details.bb-reveal > :not(summary),
+details.bb-stuck > :not(summary),
+details.bb-quiz-option > :not(summary) {
+  margin: 0;
+  padding: 0 1rem 1rem 2.4rem;
+}
+
+details.bb-reveal { border-style: dashed; }
+
+@media (prefers-reduced-motion: reduce) {
+  details > summary::before { transition: none; }
+}
+
+/* Exercises */
+.bb-exercise {
+  margin-block: 3.5rem;
+  padding: 1.5rem 1.4rem 1.6rem;
+  background: var(--bb-card);
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius);
+  box-shadow: var(--bb-shadow);
+}
+
+.bb-exercise > * + * { margin-top: 1.2rem; }
+
+.bb-exercise-head {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.bb-exercise-head > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bb-exercise-head h2 {
+  margin: 0 !important;
+  font-size: clamp(1.35rem, 3vw, 1.75rem) !important;
+}
+
+.bb-exercise-head h2::after { display: none; }
+
+.bb-exercise-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+}
+
+.bb-outcome {
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+.bb-steps {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.bb-steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-inline-start: 3rem;
+  /* Long file lines must scroll inside the card, not widen the page. */
+  min-width: 0;
+}
+
+.bb-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--bb-ink);
+  color: #fff9ec;
+  border: 2px solid var(--bb-yellow-deep);
+  font-family: var(--bb-font-display);
+  font-weight: 800;
+}
+
+:root[data-theme='dark'] .bb-steps > li::before {
+  background: var(--bb-yellow);
+  color: var(--bb-ink);
+  border-color: var(--bb-yellow);
+}
+
+.bb-step-text {
+  margin: 0.1rem 0 0.6rem;
+  font-size: 1.08rem;
+}
+
+.bb-steps > li > * + * { margin-top: 0.7rem; }
+
+/* Prompt block: a repair tag */
+.bb-prompt {
+  position: relative;
+  border: 2px solid var(--bb-ink);
+  border-radius: var(--bb-radius-sm) var(--bb-radius-sm) var(--bb-radius-sm) 2rem;
+  background: #fffdf5;
+  color: var(--bb-ink);
+  overflow: hidden;
+  box-shadow: 4px 4px 0 var(--bb-yellow-deep);
+}
+
+.bb-prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.4rem 0.6rem 0.4rem 1rem;
+  background: var(--bb-yellow);
+  border-bottom: 2px dashed var(--bb-ink);
+}
+
+.bb-prompt-label {
+  font-family: var(--bb-font-display);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.bb-copy {
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  font-family: var(--bb-font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #fff9ec;
+  background: var(--bb-ink);
+  border: 2px solid var(--bb-ink);
+  border-radius: 999px;
+  min-height: 2.5rem;
+  min-width: min(6.5rem, 100%);
+  max-width: 100%;
+  padding: 0.3rem 1rem;
+}
+
+.bb-copy[data-state='done'] {
+  background: #0a6b52;
+  border-color: #0a6b52;
+}
+
+.bb-copy:hover { background: #1f3a4a; }
+
+pre.bb-prompt-body,
+pre.bb-prompt-body-file {
+  margin: 0;
+  padding: 1rem 1.1rem 1.1rem;
+  background: transparent;
+  color: var(--bb-ink);
+  font-family: var(--sl-font-system-mono);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+
+.bb-prompt-body code,
+.bb-prompt-body-file code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; }
+
+/* Screenshots */
+.bb-shot { margin: 0; }
+.bb-shot img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-sm);
+}
+/* A placeholder on a real mission page: a quiet text slot until the live capture lands. */
+.bb-shot-coming {
+  border: 2px dashed var(--bb-line);
+  border-radius: var(--bb-radius-sm);
+  padding: 0.6rem 0.9rem;
+}
+.bb-shot-coming p { margin: 0.2rem 0; }
+
+/* Check, reveal, quiz */
+.bb-check {
+  border-inline-start: 6px solid var(--bb-good);
+  background: color-mix(in srgb, var(--bb-good) 10%, var(--bb-card));
+  border-radius: 0 var(--bb-radius-sm) var(--bb-radius-sm) 0;
+  padding: 0.8rem 1.1rem;
+}
+.bb-check .bb-eyebrow { color: var(--bb-good); }
+.bb-check p { margin: 0; }
+
+.bb-quiz {
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-sm);
+  padding: 1rem 1.1rem 1.1rem;
+}
+.bb-quiz-q { font-weight: 700; margin: 0 0 0.8rem; }
+.bb-quiz-options { display: grid; gap: 0.6rem; }
+.bb-right { color: var(--bb-good); }
+.bb-wrong { color: var(--bb-orange); }
+:root[data-theme='dark'] .bb-wrong { color: #ffa36b; }
+
+.bb-stuck dl { margin: 0; padding: 0 1rem 1rem 2.4rem; }
+.bb-stuck dt { font-weight: 700; margin-top: 0.8rem; }
+.bb-stuck dd { margin: 0.2rem 0 0; }
+
+/* Finish */
+.bb-takeaways li::marker { color: var(--bb-yellow-deep); }
+.bb-stopwatch {
+  margin: 1.2rem 0;
+  padding: 1rem 1.2rem;
+  border: 2px dashed var(--bb-line);
+  border-radius: var(--bb-radius-sm);
+}
+.bb-stopwatch p { margin: 0; }
+
+/* Prev / next */
+.bb-prevnext {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.bb-prevnext a {
+  display: block;
+  padding: 1rem 1.2rem;
+  border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-sm);
+  background: var(--bb-card);
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--sl-color-white);
+}
+.bb-prevnext a:hover { border-color: var(--bb-yellow-deep); }
+.bb-prevnext a span {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bb-accent-text);
+}
+.bb-next { text-align: end; }
+
+/* Lab index */
+.bb-lab-index { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+.bb-lab-index-level {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius);
+  background: var(--bb-card);
+}
+.bb-lab-index-level h2 { margin: 0 !important; font-size: 1.4rem !important; }
+.bb-lab-index-level h2::after { display: none; }
+.bb-lab-index-level p { margin: 0.4rem 0 0; }
+.bb-lab-index-level ul { margin: 0.6rem 0 0; }
+
+@media (max-width: 40rem) {
+  .bb-exercise { padding-inline: 1rem; }
+  .bb-steps > li { padding-inline-start: 2.6rem; }
+  .bb-details th[scope='row'] { width: auto; }
+  .bb-prevnext { grid-template-columns: 1fr; }
+  .bb-exercise-head { align-items: flex-start; }
+}
+
+/* Facts under the lab title: time, level, what the floor path needs, credits, and when it was checked. */
+.bb-lab-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 1rem; padding: 0; list-style: none; }
+.bb-lab-chips li { display: inline-flex; align-items: center; gap: 0.3rem; margin: 0; padding: 0.2rem 0.7rem; border: 1.5px solid var(--bb-line); border-radius: 999px; background: var(--bb-chip-bg); font-size: 0.85rem; font-weight: 700; line-height: 1.4; }
+.bb-lab-chips .bb-icon { flex: none; color: var(--bb-accent-text); }
+
+/* ---------- Journey pages: folds (critic-front-door.md) ---------- */
+/* One "Help" button per step: click-by-click help, "Stuck?", "Did this step help?" and "Suggest an improvement". */
+.bb-step-fold { margin-top: 0.6rem; }
+.bb-step-fold > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.15rem 0.75rem;
+  border: 1.5px dashed var(--bb-line);
+  border-radius: 999px;
+  color: var(--sl-color-gray-2);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bb-step-fold > summary:focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 2px; }
+.bb-step-fold[open] > summary { margin-bottom: 0.5rem; }
+.bb-step-fold-body > * + * { margin-top: 0.5rem; }
+/* "Lab details" folded into one closed box; the heading is its summary, so "On this page" still lands on it. */
+.bb-details-folded details { border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); background: var(--bb-card); }
+.bb-details-folded summary { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.4rem 1rem; cursor: pointer; }
+.bb-details-folded summary h2 { margin: 0; font-size: 1.15rem; }
+.bb-details-folded details > table { margin: 0 1rem 0.75rem; width: calc(100% - 2rem); }
+/* The site's own chevron, like every other fold, in place of Starlight's masked marker (it drew a stray corner here). */
+.sl-markdown-content .bb-details-folded summary:first-of-type::before {
+  content: '';
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 0 0.3rem 0 0.1rem;
+  border-right: 3px solid var(--bb-accent-text);
+  border-bottom: 3px solid var(--bb-accent-text);
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  transform: rotate(-45deg);
+}
+.sl-markdown-content .bb-details-folded details[open] > summary:first-of-type::before { transform: rotate(45deg); }
+/* On a narrow phone each detail stacks: the label, then its value at full width (no squeezed value column). */
+@media (max-width: 36rem) {
+  .bb-details table, .bb-details tbody, .bb-details tr, .bb-details th[scope='row'], .bb-details td { display: block; width: auto; }
+  /* Starlight spaces out sibling blocks in the content; stacked cells keep their own padding instead. */
+  .sl-markdown-content .bb-details table > *, .sl-markdown-content .bb-details :is(tr, th, td) { margin-top: 0; }
+  .bb-details th[scope='row'] { padding-bottom: 0.2rem; }
+  .bb-details td { padding-top: 0.2rem; }
+}

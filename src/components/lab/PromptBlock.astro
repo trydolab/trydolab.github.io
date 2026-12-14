@@ -1,0 +1,61 @@
+---
+interface Props {
+  text: string;
+  label?: string;
+  /** 'file' is practice file text to read or paste, not a prompt. */
+  kind?: 'prompt' | 'file';
+}
+const { text, label = 'Prompt', kind = 'prompt' } = Astro.props;
+// Keep the text exactly as written. It is never re-wrapped.
+const clean = text.replace(/^\n+|\s+$/g, '');
+---
+
+<div class="bb-prompt" data-prompt>
+  <div class="bb-prompt-head">
+    <span class="bb-prompt-label">{label}</span>
+    <button class="bb-copy" type="button" data-copy hidden>
+      <span data-copy-label>Copy</span>
+    </button>
+  </div>
+  <pre class={kind === 'file' ? 'bb-prompt-body-file' : 'bb-prompt-body'} tabindex="0"><code>{clean}</code></pre>
+  <span class="bb-visually-hidden" role="status" aria-live="polite" data-copy-status></span>
+</div>
+
+<script>
+  function selectText(node: Element) {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const sel = window.getSelection();
+    sel?.removeAllRanges();
+    sel?.addRange(range);
+  }
+
+  async function copy(text: string, code: Element) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      selectText(code);
+      return document.execCommand('copy');
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-prompt]').forEach((box) => {
+    const button = box.querySelector<HTMLButtonElement>('[data-copy]');
+    const code = box.querySelector('code');
+    const label = box.querySelector('[data-copy-label]');
+    const status = box.querySelector('[data-copy-status]');
+    if (!button || !code || !label || !status) return;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const ok = await copy(code.textContent ?? '', code);
+      label.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+      status.textContent = ok ? 'Prompt copied' : 'Text selected. Press Ctrl and C to copy.';
+      button.dataset.state = ok ? 'done' : 'fail';
+      setTimeout(() => {
+        label.textContent = 'Copy';
+        delete button.dataset.state;
+      }, 2200);
+    });
+  });
+</script>

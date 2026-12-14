@@ -1,0 +1,348 @@
+/* Mission page template (contract v2, site-ia.md E6). Uses the existing tokens only. */
+
+.bb-scenario-card,
+.bb-mission-meta,
+.bb-why,
+.bb-model,
+.bb-need,
+.bb-verify,
+.bb-traps,
+.bb-cleanup {
+  margin-block: 2rem;
+}
+
+.bb-scenario-card {
+  background: var(--bb-card);
+  border: 2px solid var(--bb-line);
+  border-inline-start: 6px solid var(--bb-teal);
+  border-radius: var(--bb-radius-sm);
+  padding: 1rem 1.2rem;
+}
+
+.bb-scenario-card h2 {
+  margin-top: 0;
+}
+
+/* The card is a short story, not a new chapter: a smaller title and no rule under it. */
+.sl-markdown-content .bb-scenario-card h2 {
+  font-size: 1.45rem;
+  margin-top: 0.15rem;
+}
+
+.sl-markdown-content .bb-scenario-card h2::after {
+  display: none;
+}
+
+.bb-scenario-rows {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.bb-scenario-rows > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  gap: 0.75rem;
+}
+
+.bb-scenario-rows dt {
+  font-weight: 700;
+}
+
+.bb-scenario-rows dd {
+  margin: 0;
+}
+
+.bb-scenario-moment {
+  margin: 0.8rem 0 0;
+}
+
+@media (max-width: 40rem) {
+  .bb-scenario-rows > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.bb-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bb-chip-list > li {
+  margin: 0;
+}
+
+/* Starlight's prose spacing adds a top margin to every list item and definition. Inside the
+   chips and the scenario card, spacing comes from the gap instead. */
+.bb-mission-meta .bb-chip-list > li,
+.bb-scenario-card .bb-scenario-rows > div,
+.bb-scenario-card .bb-scenario-rows dt,
+.bb-scenario-card .bb-scenario-rows dd {
+  margin: 0;
+}
+
+.bb-scenario-card .bb-scenario-rows {
+  margin-top: 0.6rem;
+}
+
+/* One line under the finish line: what you need, and a jump to the steps. */
+.bb-need-strip {
+  margin-block: 0.75rem 0;
+  font-size: 1.05rem;
+}
+
+.bb-chip-stage,
+.bb-chip-harness,
+.bb-chip-path {
+  border-width: 2px;
+}
+
+.bb-harness-choice {
+  margin-top: 0.8rem;
+}
+
+.bb-model-plain {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.bb-model-diagram img {
+  max-width: 100%;
+  height: auto;
+}
+
+.bb-need-table {
+  margin: 0;
+}
+
+/* Parity critic fix 1: a fixed 14rem label column left the answers a 37 px strip on a phone, one letter per line.
+   The label takes at most 40 percent, so the answer always keeps most of the row. */
+.bb-need-table th[scope='row'] {
+  width: min(14rem, 40%);
+}
+
+/* On a narrow phone each row stacks: the thing, then what this step needs from it, at full width. */
+@media (max-width: 36rem) {
+  .bb-need-table, .bb-need-table tbody, .bb-need-table tr, .bb-need-table th[scope='row'], .bb-need-table td { display: block; width: auto; }
+  .sl-markdown-content .bb-need-table > *, .sl-markdown-content .bb-need-table :is(tr, th, td) { margin-top: 0; }
+  .bb-need-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bb-need-table th[scope='row'] { padding-bottom: 0.15rem; }
+  .bb-need-table td { padding-top: 0.15rem; }
+}
+
+.bb-need-table tr[data-need='not-needed'] .bb-need-value {
+  text-decoration: none;
+}
+
+.bb-need-help {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.bb-solution-card {
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  border: 2px dashed var(--bb-line);
+  border-radius: var(--bb-radius-sm);
+  background: var(--bb-card);
+}
+
+.bb-solution-card h3 {
+  margin-top: 0;
+}
+
+.bb-solution-card li[data-current] {
+  border-inline-start: 4px solid var(--bb-accent-text);
+  padding-inline-start: 0.5rem;
+}
+
+.bb-trap-list {
+  padding-inline-start: 1.2rem;
+}
+
+.bb-trap-list > li + li {
+  margin-top: 1rem;
+}
+
+.bb-trap-list p {
+  margin: 0.2rem 0;
+}
+
+.bb-marker {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  padding: 0 0.2em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9em;
+  line-height: 1;
+  vertical-align: 0.05em;
+}
+
+.bb-shot-caption {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+/* The path bar: "Use Copilot every day, step 2 of 4". Two short lines on a desktop and a phone.
+   It is not-content, so the prose spacing of the page does not stretch it. */
+.bb-pathstep {
+  margin: 0 0 1rem;
+  padding: 0.45rem 0.85rem;
+  border: 2px solid var(--bb-line);
+  border-inline-start: 6px solid var(--bb-teal);
+  border-radius: var(--bb-radius-sm);
+  background: var(--bb-card);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.bb-pathstep p,
+.bb-pathstep ul,
+.bb-pathstep ol,
+.bb-pathstep li {
+  margin: 0;
+}
+
+.bb-pathstep a,
+.bb-pathstep summary {
+  color: var(--sl-color-text-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.bb-pathstep-where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+}
+
+.bb-pathstep-path,
+.bb-pathstep-n {
+  font-weight: 700;
+}
+
+.bb-pathstep-n {
+  color: var(--bb-accent-text);
+}
+
+.bb-pathstep-tag {
+  padding: 0 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.bb-pathstep-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 1.2rem;
+  list-style: none;
+  margin-top: 0.15rem !important;
+  padding: 0;
+}
+
+.bb-pathstep-links > li:has(> details[open]) {
+  flex-basis: 100%;
+}
+
+.bb-pathstep-all > summary {
+  cursor: pointer;
+}
+
+.bb-pathstep-all ol {
+  margin-block: 0.3rem 0.15rem !important;
+  padding-inline-start: 1.4rem;
+}
+
+.bb-pathstep-note {
+  color: var(--sl-color-gray-3);
+}
+
+.bb-pathstep-end {
+  margin: 1.5rem 0 0;
+}
+
+/* On a phone the previous and next titles are read aloud but not shown, so the bar stays two lines. */
+@media (max-width: 40rem) {
+  .bb-pathstep-ttl {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* A tall, narrow picture (a phone-width capture) stays phone-sized, so it does not fill three screens. */
+.bb-shot-portrait .bb-shot-link {
+  max-width: 20rem;
+}
+
+
+/* Numbered highlight boxes on a step picture (E12). A 3-pixel outline with a 1-pixel white halo, so it
+   shows on light and dark pictures, and a numbered circle that matches the (n) in the step text. */
+.bb-shot-boxes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The box layer covers the whole link, so the picture must start at its top edge. The dark picture
+   follows the hidden light one, and the sibling spacing rule gave it a top margin in dark mode. */
+.bb-shot-link > .bb-shot-img {
+  margin-block: 0;
+}
+
+.bb-hl {
+  position: absolute;
+  box-sizing: border-box;
+  border: 3px solid var(--bb-orange);
+  box-shadow: 0 0 0 1px #fff, inset 0 0 0 1px #fff;
+  border-radius: 4px;
+}
+
+.bb-hl-num {
+  position: absolute;
+  /* Just outside the top-left corner, so it never hides the words inside the outline (tester U0-U1).
+     It overlaps the 3-pixel border only. A box at the picture's edge keeps it inside (.bb-hl-edge). */
+  right: calc(100% + 1px);
+  bottom: calc(100% + 1px);
+  display: grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 0.2rem;
+  border-radius: 999px;
+  background: var(--bb-orange);
+  color: #fff;
+  box-shadow: 0 0 0 1px #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.bb-hl-edge .bb-hl-num {
+  right: auto;
+  bottom: auto;
+  top: 2px;
+  left: 2px;
+}
+/* Retrieval pages: Agent Builder needs a computer, so phones get one plain line (critic fix 10). */
+.bb-phone-note { margin: 0.4rem 0; }
+@media (min-width: 50rem) { .bb-phone-note { display: none; } }
+/* Lab cards on /labs/: a long title word (for example unmanaged) may break at 200 percent zoom on a phone. */
+.bb-card h3 { hyphens: auto; overflow-wrap: anywhere; }
+

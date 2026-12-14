@@ -1,0 +1,401 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import { inbox, TRAPS } from '../data/inbox';
+import { levels } from '../data/levels';
+import { HOSTS } from '../data/hosts';
+import { isDraft, requiredExerciseIds } from '../lib/lab-schema.mjs';
+import '../styles/trophies.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const inboxSize = inbox().length;
+// A v2 draft (template-only sample, or a v2 placeholder) is not a real lesson yet: no badge, points or rank.
+// It is the same rule as path completion (countsForCompletion in src/lib/lab-schema.mjs).
+const labs = (await getCollection('labs')).map((l) => l.data).filter((l) => !isDraft(l)).sort((a, b) => a.level - b.level);
+const planned = levels.filter(({ level }) => !labs.some((l) => l.level === level && !l.sample && l.status !== 'retired'));
+const skills = [
+  { id: 'inbox', name: 'Inbox sorted', how: `Sort all ${inboxSize} emails by hand.`, href: '/simulator/', where: 'Open the practice inbox' },
+  { id: 'traps', name: 'Trap spotter', how: `Get all ${TRAPS.length} trap cards right.`, href: '/simulator/#traps', where: 'Spot the traps' },
+  { id: 'log', name: 'Log keeper', how: 'Pass the triage log self-check.', href: '/self-check/', where: 'Check your log' },
+  { id: 'pilot', name: 'Decision maker', how: 'Make a pilot decision card.', href: '/pilot-card/', where: 'Make the card' },
+  { id: 'coach', name: 'Prompt writer', how: 'Write a strong, safe prompt in the coach.', href: '/prompt-coach/', where: 'Open the coach' },
+  { id: 'briefing', name: 'Briefing ready', how: 'Copy a prompt from the Daily Briefing Builder.', href: '/briefing-builder/', where: 'Open the builder' },
+  { id: 'starter', name: 'Skill writer', how: 'Save a strong, safe skill file in the Skill Starter.', href: '/skill-starter/', where: 'Open the Skill Starter' },
+];
+const days = [['1', 'Monday'], ['2', 'Tuesday'], ['3', 'Wednesday'], ['4', 'Thursday'], ['5', 'Friday']];
+---
+
+<StarlightPage frontmatter={{ title: 'Trophy shelf', description: 'Your badges and certificates. Saved only in this browser.' }}>
+  <p>Pass a lab quiz to win its quiz badge. Tick every exercise too, and the lab is done. Your badges live only in this browser. Nothing is sent anywhere.</p>
+
+  <section class="tr-points" data-points data-inbox-size={inboxSize} data-traps-right={TRAPS.map((t) => t.right).join(',')} hidden aria-labelledby="receipts-title">
+    <h2 id="receipts-title">What you really did</h2>
+    <ul class="tr-receipts" data-receipts aria-labelledby="receipts-title"></ul>
+    <h3 id="points-title" class="tr-points-title">Your points and shop rank</h3>
+    <div class="tr-points-row">
+      <p class="tr-total"><span class="tr-total-num" data-xp>0</span> <span>points</span></p>
+      <div class="tr-rank-box">
+        <p class="tr-rank">Rank: <strong data-rank>New in the shop</strong></p>
+        <div class="tr-meter" aria-hidden="true"><span data-meter></span></div>
+      </div>
+    </div>
+    <details class="tr-parts">
+      <summary>How you got them</summary>
+      <ul data-parts></ul>
+      <p class="tr-next" data-next></p>
+    </details>
+  </section>
+
+
+  <p class="bb-streak" data-streak hidden></p>
+
+  <h2 id="labs-title">Lab badges</h2>
+  <div class="bb-shelf" role="list" aria-labelledby="labs-title">
+    {labs.map((l) => (
+      <div class="bb-shelf-slot" role="listitem" data-slot={l.slug} data-level={l.level} data-level-name={levels.find((v) => v.level === l.level)?.name} data-host={HOSTS[l.level as keyof typeof HOSTS]} data-exercises={requiredExerciseIds(l).length} data-required={requiredExerciseIds(l).join(' ')}>
+        <button type="button" class="bb-coin" data-coin data-state="locked" data-title={l.title} disabled>
+          <span class="bb-visually-hidden" data-coin-label>{`Level ${l.level} badge for ${l.title}: locked`}</span>
+          <span class="bb-coin-inner" aria-hidden="true">
+            <span class="bb-coin-face"><span class="bb-coin-num">{l.level}</span></span>
+            <span class="bb-coin-face bb-coin-back"><span class="bb-coin-num">BB</span></span>
+          </span>
+        </button>
+        <p class="bb-shelf-name">{l.title}</p>
+        <p class="bb-shelf-status" data-status>Locked. Pass the quiz to win the quiz badge.</p>
+        <button type="button" class="bb-btn bb-btn-quiet" data-cert hidden>Make a quiz certificate</button>
+      </div>
+    ))}
+    {planned.map(({ level, name }) => (
+      <div class="bb-shelf-slot" role="listitem">
+        <p class="bb-shelf-name">Level {level}: {name}</p>
+        <p class="bb-shelf-status">Planned. This badge is not available yet.</p>
+      </div>
+    ))}
+    <div class="bb-shelf-plank" aria-hidden="true"></div>
+  </div>
+
+  <p class="bb-shelf-note" data-nojs-note>Turn on JavaScript to see which badges you have won.</p>
+
+  <h2 id="skills-title">Skill badges</h2>
+  <p>Win these in the practice tools. Each one is a real skill you can use at work.</p>
+  <ul class="tr-skills" aria-labelledby="skills-title">
+    {skills.map((s) => (
+      <li class="tr-skill" data-skill={s.id} data-state="locked">
+        <span class="tr-stamp" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            {s.id === 'inbox' && <path d="M7 27 13 11h22l6 16v10H7zM7 27h10l3 5h8l3-5h10" />}
+            {s.id === 'traps' && <path d="M24 6 39 12v11c0 9-6 16-15 19C15 39 9 32 9 23V12zM24 16v10M24 32v1" />}
+            {s.id === 'log' && <path d="M13 6h16l8 8v28H13zM29 6v8h8M19 22h12M19 28h12M19 34h6" />}
+            {s.id === 'pilot' && <path d="M8 10h32v28H8zM8 18h32M15 28l5 5 12-11" />}
+            {s.id === 'coach' && <path d="M8 10h32v20H22l-8 8v-8H8zM15 18h18M15 23h11" />}
+            {s.id === 'briefing' && <path d="M10 8h28v32H10zM16 16h16M16 22h16M16 28h10M30 30l3 3 6-7" />}
+            {s.id === 'starter' && <path d="M14 6h14l8 8v28H14zM28 6v8h8M19 22h12M19 28h12M19 34h7" />}
+          </svg>
+        </span>
+        <div>
+          <p class="tr-skill-name">{s.name}</p>
+          <p class="tr-skill-how">{s.how} <a href={`${base}${s.href}`}>{s.where}</a></p>
+          <p class="tr-skill-state" data-skill-state>Not yet won.</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <p><button type="button" class="bb-btn bb-btn-quiet" data-inbox-cert hidden>Make an inbox certificate</button></p>
+
+  <section class="bb-cert-form" data-cert-form hidden>
+    <h2>Your certificate</h2>
+    <label for="cert-name">Type your name for the certificate. It stays in this browser.</label>
+    <input id="cert-name" type="text" autocomplete="name" maxlength="60" />
+    <p class="tr-cert-hint">Leave it empty if you like. The certificate then says "A Bright Bikes learner".</p>
+    <label class="tr-check"><input type="checkbox" data-cert-playful /> Use the fun bike-shop wording, "Certificate of cleverness". It is not saved.</label>
+  </section>
+
+  <section class="tr-cert" data-cert-out hidden aria-labelledby="cert-out-title" tabindex="-1">
+    <h2 id="cert-out-title">Your practice certificate</h2>
+    <p>Made in this browser just now. Nothing is uploaded.</p>
+    <p class="tr-cert-says" data-cert-says></p>
+    <img class="tr-cert-img" data-cert-img alt="" width="1600" height="1131" />
+    <p class="tr-actions">
+      <span><a class="bb-btn" data-cert-png download="certificate.png" href="#">Download the picture</a><br /><small data-file-hint>A certificate picture. Open it to view it.</small></span>
+      <span><a class="bb-btn bb-btn-quiet" data-cert-pdf download="certificate.pdf" href="#">Download a PDF</a><br /><small data-file-hint>A printable certificate. Open it to read or print.</small></span>
+      <button type="button" class="bb-btn bb-btn-quiet" data-cert-print>Print it</button>
+    </p>
+    <h3>A card to share</h3>
+    <p>Sized for social posts. It has no name unless you choose to add it.</p>
+    <label class="tr-check"><input type="checkbox" data-cert-share-name /> Put my first name on this card</label>
+    <img class="tr-cert-card" data-cert-card alt="" width="1200" height="630" />
+    <p class="tr-actions">
+      <span><a class="bb-btn" data-cert-card-dl download="share-card.png" href="#">Download the share card</a><br /><small data-file-hint>A picture for sharing. Check its wording first.</small></span>
+    </p>
+    <label for="cert-text">Words to paste with it, for example on LinkedIn</label>
+    <textarea id="cert-text" rows="4" readonly data-cert-text></textarea>
+    <p class="tr-actions">
+      <button type="button" class="bb-btn bb-btn-quiet" data-cert-copy>Copy the words</button>
+      <span role="status" data-cert-status></span>
+    </p>
+  </section>
+
+  <section class="tr-rhythm" data-rhythm hidden aria-labelledby="rhythm-title">
+    <h2 id="rhythm-title">Your weekly rhythm</h2>
+    <p>Learn once a week if you like. Come back for another set whenever it suits you.</p>
+    <ol class="tr-weeks" data-weeks aria-label="The last 8 weeks, oldest first"></ol>
+    <p class="tr-rhythm-line" data-rhythm-line></p>
+    <p class="tr-actions">
+      <button type="button" class="bb-btn bb-btn-quiet" data-break>Take a 2-week break</button>
+      <button type="button" class="bb-btn bb-btn-quiet" data-break-end hidden>End my break</button>
+    </p>
+    <p role="status" data-break-status></p>
+
+    <h3>A gentle reminder</h3>
+    <p>Put one 20-minute slot a week in your own calendar. You get a file. We never see it.</p>
+    <div class="tr-remind">
+      <label for="remind-day">Day
+        <select id="remind-day" data-remind-day>
+          {days.map(([v, n]) => <option value={v} selected={v === '3'}>{n}</option>)}
+        </select>
+      </label>
+      <label for="remind-time">Time
+        <input id="remind-time" type="time" value="09:00" data-remind-time />
+      </label>
+      <span><button type="button" class="bb-btn" data-ics>Download the reminder</button><br /><small data-file-hint>A calendar file. Open it to add the reminder.</small></span>
+    </div>
+    <p role="status" data-ics-status></p>
+
+    <h3>Calm settings</h3>
+    <div class="tr-calm">
+      <label><input type="checkbox" data-calm="quiet" /> Quiet mode. No confetti and no bike ride.</label>
+      <label><input type="checkbox" data-calm="sound" /> Small sounds in the practice inbox. Off unless you turn them on.</label>
+    </div>
+  </section>
+
+  <section class="tr-share" data-share hidden aria-labelledby="share-title">
+    <h2 id="share-title">Share a card</h2>
+    <p>Make a picture of what you did and your badges. It has no name unless you add one. Nothing is uploaded.</p>
+    <label class="tr-check"><input type="checkbox" data-share-name /> Put my first name on the card</label>
+    <p><button type="button" class="bb-btn" data-share-make>Make my share card</button></p>
+    <div class="tr-share-out" data-share-out hidden>
+      <img data-share-img alt="" width="1200" height="630" />
+      <p class="tr-actions">
+        <span><a class="bb-btn" data-share-download download="bright-bikes-labs-card.png" href="#">Download the picture</a><br /><small data-file-hint>A picture of your badges. Open it to check before sharing.</small></span>
+      </p>
+      <label for="share-text">Words to paste with it, for example on LinkedIn</label>
+      <textarea id="share-text" rows="5" readonly data-share-text></textarea>
+      <p class="tr-actions">
+        <button type="button" class="bb-btn bb-btn-quiet" data-share-copy>Copy the words</button>
+        <span role="status" data-share-status></span>
+      </p>
+    </div>
+  </section>
+
+  <p><button type="button" class="bb-btn bb-btn-quiet" data-clear hidden>Clear my progress</button></p>
+
+  <section class="bb-backup" data-backup hidden aria-labelledby="backup-title">
+    <h2 id="backup-title">Save your progress</h2>
+    <p>Some browsers clear saved data after a few days. Save a copy to a file. Load it back any time.</p>
+    <p>
+      <span><button type="button" class="bb-btn" data-export>Save progress to a file</button><br /><small data-file-hint>A private backup. Load it here to restore your progress.</small></span>
+      <input id="import-file" class="bb-visually-hidden" type="file" accept="application/json,.json" data-import />
+      <label class="bb-btn bb-btn-quiet bb-file" for="import-file">Load progress from a file</label>
+    </p>
+    <p role="status" aria-live="polite" data-backup-status></p>
+  </section>
+
+  <div class="bb-certificate" data-certificate aria-hidden="true">
+    <p class="bb-cert-kicker">Bright Bikes Labs</p>
+    <p class="bb-cert-title" data-cert-title>Practice quiz passed</p>
+    <p class="bb-cert-line">This is to say that</p>
+    <p class="bb-cert-name" data-cert-name></p>
+    <p class="bb-cert-line" data-cert-did>passed the quiz for</p>
+    <p class="bb-cert-lab" data-cert-lab></p>
+    <p class="bb-cert-line" data-cert-date></p>
+    <p class="bb-cert-small">A fun badge from a practice course with made-up data. It is not an official Microsoft credential.</p>
+  </div>
+</StarlightPage>
+
+<script>
+  import { displayDay, localDay } from '../lib/dates';
+  import { load, readProgressFile, save, streak } from '../scripts/progress';
+  import { startTrophyExtras } from '../scripts/trophies';
+  import { certWords, type CertKind } from '../lib/cert-words.mjs';
+  import { exerciseTicks } from '../lib/practice-marks.mjs';
+
+  const p = load();
+  const earned = (slug: string) => p.labs[slug]?.quiz?.passed;
+  const nameInput = document.querySelector<HTMLInputElement>('#cert-name')!;
+  const playful = document.querySelector<HTMLInputElement>('[data-cert-playful]')!;
+  document.querySelector('[data-nojs-note]')?.remove();
+  document.querySelector<HTMLElement>('[data-cert-form]')!.hidden = false;
+  nameInput.value = p.name ?? '';
+  nameInput.addEventListener('change', () => {
+    const q = load();
+    q.name = nameInput.value.trim();
+    save(q);
+  });
+
+  const s = streak(p);
+  const streakEl = document.querySelector<HTMLElement>('[data-streak]')!;
+  streakEl.textContent = s > 0 ? `You have learned ${s} day${s === 1 ? '' : 's'} in a row.` : 'Do a lab today to start a streak.';
+  streakEl.hidden = false;
+
+  // Fill the print layout too, so the browser's own Print shows the certificate.
+  const fillCert = (kind: CertKind, what: string, at: string) => {
+    const doc = document.querySelector<HTMLElement>('[data-certificate]')!;
+    const w = certWords({ kind, playful: playful.checked, what });
+    doc.querySelector('[data-cert-title]')!.textContent = w.title;
+    doc.querySelector('[data-cert-name]')!.textContent = nameInput.value.trim() || w.anon;
+    doc.querySelector('[data-cert-did]')!.textContent = w.did;
+    doc.querySelector('[data-cert-lab]')!.textContent = what;
+    doc.querySelector('[data-cert-date]')!.textContent = displayDay(new Date(at), { year: true });
+    document.body.classList.add('bb-print-cert');
+  };
+  const printCert = (kind: CertKind, what: string, at: string) => {
+    fillCert(kind, what, at);
+    window.print();
+  };
+
+  for (const slot of document.querySelectorAll<HTMLElement>('[data-slot]')) {
+    const slug = slot.dataset.slot!;
+    const coin = slot.querySelector<HTMLButtonElement>('[data-coin]')!;
+    const status = slot.querySelector<HTMLElement>('[data-status]')!;
+    const cert = slot.querySelector<HTMLButtonElement>('[data-cert]')!;
+    const title = coin.dataset.title!;
+    if (earned(slug)) {
+      const q = p.labs[slug].quiz!;
+      // Only the exercises that count: an optional stretch never blocks "done".
+      const required = (slot.dataset.required ?? '').split(' ').filter(Boolean);
+      const exercises = required.length;
+      const ticked = exerciseTicks(p.labs[slug].ticks, required);
+      const allDone = exercises > 0 && ticked === exercises;
+      coin.disabled = false;
+      coin.dataset.state = 'earned';
+      coin.setAttribute('aria-pressed', 'false');
+      coin.querySelector('[data-coin-label]')!.textContent = `Flip your badge for ${title}`;
+      status.textContent = allDone
+        ? `Done. Quiz passed, best ${q.best} out of ${q.total}. Every exercise ticked.`
+        : `Quiz passed, best ${q.best} out of ${q.total}. Exercises ticked: ${Math.min(ticked, exercises)} of ${exercises}.`;
+      cert.hidden = false;
+      cert.textContent = allDone ? 'Make a lab certificate' : 'Make a quiz certificate';
+      cert.addEventListener('click', () => openCert(allDone ? 'exercises' : 'quiz', title, q.at, slot));
+    }
+    coin.addEventListener('click', () => {
+      coin.setAttribute('aria-pressed', String(coin.classList.toggle('is-flipped')));
+    });
+  }
+  window.addEventListener('afterprint', () => document.body.classList.remove('bb-print-cert'));
+  window.addEventListener('beforeprint', () => last && fillCert(last[0], last[1], last[2]));
+
+  // The certificate and share card are drawn only when asked. The drawing code loads then too.
+  const out = document.querySelector<HTMLElement>('[data-cert-out]')!;
+  const q$ = <T extends HTMLElement>(s: string) => out.querySelector<T>(s)!;
+  const shareName = q$<HTMLInputElement>('[data-cert-share-name]');
+  const shareDownload = q$<HTMLAnchorElement>('[data-cert-card-dl]');
+  const png = q$<HTMLAnchorElement>('[data-cert-png]');
+  const pdf = q$<HTMLAnchorElement>('[data-cert-pdf]');
+  let last: [CertKind, string, string, HTMLElement | undefined] | null = null;
+  let generation = 0;
+  let pdfUrl = '';
+  async function openCert(kind: CertKind, what: string, at: string, slot?: HTMLElement, focus = true) {
+    const request = ++generation;
+    shareDownload.removeAttribute('href');
+    png.removeAttribute('href');
+    pdf.removeAttribute('href');
+    last = [kind, what, at, slot];
+    fillCert(kind, what, at);
+    const { makeCertificate } = await import('../scripts/certificate');
+    const level = slot ? Number(slot.dataset.level) : undefined;
+    const r = await makeCertificate({ name: nameInput.value, shareName: shareName.checked, kind, playful: playful.checked, what, at, level, levelName: slot?.dataset.levelName, host: slot?.dataset.host, slug: slot?.dataset.slot });
+    if (request !== generation) return;
+    const img = q$<HTMLImageElement>('[data-cert-img]');
+    img.src = r.png;
+    img.alt = r.alt;
+    const card = q$<HTMLImageElement>('[data-cert-card]');
+    card.src = r.card;
+    card.alt = r.cardAlt;
+    png.href = r.png;
+    png.download = `${r.file}-certificate.png`;
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfUrl = URL.createObjectURL(r.pdf);
+    pdf.href = pdfUrl;
+    pdf.download = `${r.file}-certificate.pdf`;
+    shareDownload.href = r.card;
+    shareDownload.download = `${r.file}-share-card.png`;
+    q$<HTMLTextAreaElement>('[data-cert-text]').value = r.text;
+    q$('[data-cert-says]').textContent = r.says;
+    q$('[data-cert-status]').textContent = '';
+    out.hidden = false;
+    if (focus) {
+      out.focus({ preventScroll: true });
+      out.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  }
+  nameInput.addEventListener('change', () => last && openCert(last[0], last[1], last[2], last[3], false));
+  shareName.addEventListener('change', () => last && openCert(last[0], last[1], last[2], last[3], false));
+  playful.addEventListener('change', () => last && openCert(last[0], last[1], last[2], last[3], false));
+  q$('[data-cert-print]').addEventListener('click', () => last && printCert(last[0], last[1], last[2]));
+  q$('[data-cert-copy]').addEventListener('click', async () => {
+    const box = q$<HTMLTextAreaElement>('[data-cert-text]');
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(box.value);
+      ok = true;
+    } catch {
+      box.select();
+    }
+    q$('[data-cert-status]').textContent = ok ? 'Copied. Paste it with your picture.' : 'Select the words and copy them yourself.';
+  });
+
+  startTrophyExtras(p, (kind, what, at) => openCert(kind, what, at));
+
+  const backup = document.querySelector<HTMLElement>('[data-backup]')!;
+  backup.hidden = false;
+  const status = backup.querySelector<HTMLElement>('[data-backup-status]')!;
+  backup.querySelector('[data-export]')!.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(load(), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `copilot-skills-labs-progress-${localDay()}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    status.textContent = 'Saved. Keep the file somewhere safe.';
+  });
+  backup.querySelector<HTMLInputElement>('[data-import]')!.addEventListener('change', async (e) => {
+    const input = e.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    input.value = '';
+    let text: string;
+    try {
+      text = await file.text();
+    } catch {
+      status.textContent = 'Could not read the file. Nothing was changed.';
+      return;
+    }
+    const data = readProgressFile(text);
+    if (!data) {
+      status.textContent = 'That file is not a progress file from this site. Nothing was changed.';
+      return;
+    }
+    if (data.skipped) {
+      const notes = data.skipped === 1 ? 'One correction note has' : `${data.skipped} correction notes have`;
+      if (!confirm(`${notes} an unknown practice or an invalid date. Skip those notes and replace this browser's progress with the rest of the file?`)) {
+        status.textContent = 'Import cancelled. Nothing was changed.';
+        return;
+      }
+    }
+    if (!save(data.progress)) {
+      status.textContent = 'This browser could not save your progress. Nothing was changed.';
+      return;
+    }
+    status.textContent = 'Loaded. Reloading.';
+    setTimeout(() => location.reload(), 600);
+  });
+
+  const clear = document.querySelector<HTMLButtonElement>('[data-clear]')!;
+  clear.hidden = false;
+  clear.addEventListener('click', () => {
+    if (confirm('Clear all badges, progress, saved prompts, saved skills, briefing answers and your last path in this browser?')) {
+      for (const key of ['progress', 'coach', 'briefing', 'skill-starter', 'journey']) localStorage.removeItem(`copilot-skills-labs:${key}:v1`);
+      location.reload();
+    }
+  });
+</script>

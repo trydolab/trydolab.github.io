@@ -1,0 +1,14 @@
+---
+// Below the journey cards: a quick way to see what you can open today. The answer stays in this browser.
+import AccessSwitch from '../AccessSwitch.astro';
+import ChatOnly from '../ChatOnly.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="bb-wrap bb-home-access" aria-labelledby="home-access-title">
+  <h2 id="home-access-title">Not sure what you can open?</h2>
+  <p class="bb-lead">Tell us what your work account has. You get a plain answer. Each path page also lists what you need.</p>
+  <div class="bb-home-chat"><ChatOnly link="#access-home" /></div>
+  <AccessSwitch id="access-home" />
+  <p>No shared mailbox is needed. See <a href={`${base}/who-is-this-for/`}>which activities you can try</a>.</p>
+</section>

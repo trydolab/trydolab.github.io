@@ -1,0 +1,134 @@
+---
+title: Privacy
+description: What this site stores, and where. Short answer, your work stays in your browser.
+---
+
+export const trophies = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/trophies/`;
+export const selfCheck = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/self-check/`;
+
+This site is made to be safe to use. It does not ask who you are.
+
+## What stays in your browser
+
+- Your quiz scores and badges.
+- The boxes you tick.
+- The days you learned, for the streak.
+- A name for a certificate, only if you type one.
+- What you can use today, from the access switch (Chat only, Cowork, Studio credits, dev tools).
+- Your sorting in the practice inbox, your trap answers and your stopwatch time.
+- Your pilot card numbers and the two safety ticks, if you fill them in.
+- Your details for the prompt library (first name, email, team, checker), only if you type them.
+- Your settings: shortcuts, sound, quiet mode, a 2-week break.
+- The date your triage log last passed the self-check. Not the file itself.
+- Your Monday Inbox results: the week, your score and when you finished.
+- Which signed-out practices you finished, with the date. Not the time or your answers. These receipts do not add a streak day.
+- Which signed-out practices you fixed on a second look, with the date. This is a "Corrected on review" note. It is not your reasoning or your answers. It earns no points.
+- Your reading settings: Easy reading and the read-aloud speed.
+- Your choice of light, dark or system theme.
+- The last lab step you read, so you can pick up where you left off.
+- Prompts you save in the Prompt Coach. Up to 10, never ones with a secret in them.
+- Your answers in the Daily Briefing Builder. Answers that look like a secret are not saved.
+- Your Skill Worth Calculator result, if you save it. It holds the task name, your answers, your numbers and the verdict.
+- Skills you save in the Skill Starter. Up to 5, never ones with a secret in them.
+- When you first won a tool badge. Only the date is kept.
+- Your yes or no votes on "Was this helpful?", with the page, the step and the date. Nothing else.
+- On facilitator pages: the checklist boxes you tick and your session length.
+- When you close the "New since you last looked" note. Only the name of the newest change is kept.
+- The last learning path you used. The path bar then stays on it. Only its short name is kept. Practice pages never save it.
+
+This lives in your browser's local storage. We do not upload it. You can clear your progress on the <a href={trophies}>trophy shelf</a>. Clear this site's data in your browser to remove your theme and reading settings too.
+
+## Your progress page and colleague challenge
+
+The progress page only reads what this browser already saved. It stores nothing new.
+
+The colleague challenge is made from your own results too. The names you type stay on the page. They are never saved, and they go when you leave. Printing happens on your device. Nothing is uploaded.
+
+<details>
+<summary>Storage names, for the curious</summary>
+
+These are the exact names this site uses in your browser.
+
+Local storage:
+
+- `copilot-skills-labs:progress:v1`: progress, badges, settings, access choice and pilot card answers. This also holds your Skill Worth result and its practice label. It holds your signed-out practice dates and any "Corrected on review" dates. It holds the "New since you last looked" choice too.
+- `copilot-skills-labs:progress:v1:t`: a quick test that storage works. It is removed at once.
+- `copilot-skills-labs:coach:v1`: prompts you save in the Prompt Coach.
+- `copilot-skills-labs:briefing:v1`: your Daily Briefing Builder answers.
+- `copilot-skills-labs:skill-starter:v1`: skills you save in the Skill Starter.
+- `copilot-skills-labs:reading:v1`: Easy reading and read-aloud speed.
+- `copilot-skills-labs:journey:v1`: the last learning path you used, such as `use-copilot`. It is saved when you start a path from its page. It is also saved when you move along a path from a lab.
+- `csl.feedback.v1`: your "Was this helpful?" votes.
+- `starlight-theme`: light, dark or system theme.
+- Names that start with `bb-fk-`: facilitator checklist boxes and session length.
+
+Session storage, for this tab only:
+
+- `copilot-skills-labs:byo:v1`: your own pasted emails.
+- `copilot-skills-labs:coach:incoming`: one prompt handed from the builder to the coach. It is deleted once read.
+- `sl-sidebar-state`: which side menu groups are open, and where it is scrolled.
+
+Offline copy, in your browser's cache:
+
+- Names made of `bb-labs:`, the site address, `:shell:` or `:runtime:`, and a version. They hold public pages only.
+
+</details>
+
+## Your own emails
+
+The practice inbox lets you paste up to 5 of your own emails. Please remove names and secrets first. The page also looks for them and offers to hide them.
+
+- They stay in this browser tab only (session storage).
+- They are never uploaded and never sent to Copilot by this site.
+- A new tab starts empty. Some browsers can restore closed tabs and their data.
+- The **Wipe my emails now** button clears this tab at once. It does not delete files you downloaded.
+- They are never saved for offline use.
+
+The site menu also keeps its scroll place in this tab's session storage. It holds no answers.
+
+## Read aloud
+
+Read aloud only uses voices installed on your device. It does not read your own emails. If there is no installed voice, the button stays hidden.
+
+## Offline copy
+
+After your first visit, your browser keeps a copy of the lab pages, the practice inbox and the prompts. That copy lets them work offline. It holds only the public pages of this site. It never holds your progress or your own emails. Clearing your browser's site data removes it.
+
+When you press **Check it in the coach**, the briefing builder hands one prompt to the coach. It uses this tab's session storage. The coach reads it once and deletes it straight away.
+
+## Files you make
+
+Some pages make a file for you. Your browser builds it. You choose where to save it.
+
+- **triage-log.csv** from the practice inbox.
+- **A reminder (.ics)** for your own calendar.
+- **A share card (.png)**. It has no name unless you tick the box.
+- **A practice certificate (.png or .pdf)**. It says which quiz you passed or practice you did. A name is optional.
+- **A level share card** or **Monday Inbox card (.png)**. They have no name unless you add it to the card.
+- **triage-log.csv** rows for your own emails, if you practise on them.
+- **SKILL.md** from the Skill Starter. It holds what is in the preview, including any example text or safe lines you kept. The starter can also open a file you pick. It is read in this browser, never uploaded.
+- **A printed Skill Worth result**. Printing happens on your device.
+- **A progress file (.json)** from the trophy shelf. It holds your badges and progress. It also holds your settings and pilot card numbers. It holds your access choice and the last news you saw. It holds your prompt library details and Skill Worth result too. It holds the dates of signed-out practices you finished or corrected on review. Keep it private. It does not hold saved prompts, saved skills or briefing answers.
+
+The <a href={selfCheck}>self-check</a> reads your CSV in this browser. Nothing is uploaded.
+
+## What we do not do
+
+- We do not ask you to sign in.
+- We do not use cookies to track you.
+- We do not load scripts from other companies.
+- We do not collect your email or your answers.
+
+## Report this step
+
+Open **Stuck? Help me** on any step to find **Report this step**. It opens a GitHub form with the lab and step filled in. It does not file a report until you submit the form. Do not include personal details.
+
+## Analytics
+
+There is no analytics today. Any change would need a privacy review first. Decision: TO CONFIRM with Microsoft Privacy.
+
+## Save your progress
+
+Some browsers clear stored data after a few days of not visiting. The <a href={trophies}>trophy shelf</a> can save your progress to a file. It can load it back.
+
+An unknown practice or invalid date can spoil a correction note. You can skip that note and load the rest. You choose before any progress is replaced. Other invalid progress still stops the import.

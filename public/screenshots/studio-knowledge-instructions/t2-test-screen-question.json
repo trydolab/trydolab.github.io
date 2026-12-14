@@ -1,0 +1,14 @@
+{
+  "captured_at": "2026-12-14",
+  "themes": {
+    "light": {
+      "redactions": 5,
+      "boxes": []
+    },
+    "dark": {
+      "redactions": 5,
+      "boxes": []
+    }
+  },
+  "highlight": "none"
+}

@@ -1,0 +1,107 @@
+/* Trophy shelf extras. Page-scoped. Loads before theme.css, so rules use .sl-markdown-content for weight. */
+.sl-markdown-content :is(.tr-points, .tr-points-row, .tr-rank-box, .tr-skills, .tr-skill, .tr-skill > div, .tr-weeks, .tr-weeks li, .tr-remind, .tr-calm, .tr-share-out) > * { margin-top: 0; }
+
+.sl-markdown-content .tr-points {
+  margin-block: 1.5rem; padding: 1.2rem 1.4rem; border: 3px solid var(--bb-ink); border-radius: var(--bb-radius);
+  background: var(--bb-yellow); color: var(--bb-ink); box-shadow: 6px 6px 0 var(--bb-ink);
+}
+/* Reserve the shelf before its local results arrive, without showing invented points. */
+@media screen and (scripting: enabled) {
+  .sl-markdown-content .tr-points[hidden] { display: block !important; visibility: hidden; }
+}
+.sl-markdown-content .tr-points :is(p, li, summary, strong) { color: var(--bb-ink); }
+.sl-markdown-content .tr-points h3 { color: var(--bb-ink); font-size: 1rem; margin: 0.9rem 0 0.3rem; }
+.sl-markdown-content .tr-points h2 { color: var(--bb-ink); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.6rem; }
+.sl-markdown-content .tr-points h2::after { display: none; }
+.tr-points-row { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; align-items: center; }
+.sl-markdown-content .tr-total { margin: 0; font-family: var(--bb-font-display); font-weight: 800; font-size: 1.2rem; line-height: 1; }
+.tr-total-num { font-size: 2.6rem; letter-spacing: -0.03em; display: inline-block; margin-inline-end: 0.2rem; }
+.tr-rank-box { flex: 1 1 16rem; display: grid; gap: 0.45rem; }
+.sl-markdown-content .tr-rank { margin: 0; font-size: 1.15rem; }
+.sl-markdown-content .tr-rank strong { font-family: var(--bb-font-display); font-size: 1.5rem; color: var(--bb-ink); }
+.tr-meter { height: 0.9rem; border: 2px solid var(--bb-ink); border-radius: 999px; background: #fff6d6; overflow: hidden; }
+.tr-meter span { display: block; height: 100%; min-width: 0.4rem; background: repeating-linear-gradient(-45deg, var(--bb-ink) 0 8px, #2b3d49 8px 16px); }
+.sl-markdown-content .tr-next { margin: 0; font-weight: 600; }
+.sl-markdown-content .tr-parts { margin-top: 0.8rem; padding: 0; border: 0; background: none; }
+.sl-markdown-content .tr-parts summary { cursor: pointer; font-weight: 700; min-height: 1.75rem; }
+.sl-markdown-content .tr-parts summary:focus-visible { outline: 3px solid var(--bb-ink); outline-offset: 3px; }
+.sl-markdown-content .tr-parts ul { margin: 0.4rem 0 0; }
+/* Evidence first: what the learner did leads, the score follows. */
+.sl-markdown-content .tr-receipts { margin: 0 0 0.4rem; font-size: 1.1rem; font-weight: 600; }
+.sl-markdown-content .tr-receipts li + li { margin-top: 0.25rem; }
+.sl-markdown-content .tr-points .tr-points-title { margin-top: 1rem; padding-top: 0.8rem; border-top: 2px dashed var(--bb-ink); }
+
+/* Skill badges: a row of shop stickers */
+.sl-markdown-content .tr-skills { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 0.9rem; }
+.sl-markdown-content .tr-skill {
+  margin: 0; display: flex; gap: 0.9rem; align-items: flex-start; padding: 0.9rem 1rem;
+  border: 2px dashed var(--bb-line); border-radius: var(--bb-radius); background: var(--bb-card);
+  flex-wrap: wrap;
+}
+.tr-skill > div { min-width: 0; flex: 1 1 8rem; overflow-wrap: anywhere; }
+.tr-stamp {
+  flex: none; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1.1rem;
+  border: 3px solid currentColor; color: var(--sl-color-gray-3); transform: rotate(-6deg);
+}
+.tr-skill[data-state='earned'] { border-style: solid; border-color: var(--bb-ink); box-shadow: 4px 4px 0 var(--bb-yellow-deep); }
+:root[data-theme='dark'] .tr-skill[data-state='earned'] { border-color: var(--bb-yellow); }
+.tr-skill[data-state='earned'] .tr-stamp { background: var(--bb-yellow); color: var(--bb-ink); border-color: var(--bb-ink); }
+.sl-markdown-content .tr-skill-name { margin: 0; font-family: var(--bb-font-display); font-weight: 800; font-size: 1.1rem; }
+.sl-markdown-content .tr-skill-how { margin: 0.2rem 0 0; font-size: 0.92rem; }
+.sl-markdown-content .tr-skill-state { margin: 0.3rem 0 0; font-size: 0.85rem; font-weight: 700; color: var(--sl-color-gray-3); }
+.tr-skill[data-state='earned'] .tr-skill-state { color: var(--bb-good); }
+
+/* Weekly rhythm: 8 little week tiles */
+.sl-markdown-content .tr-weeks { list-style: none; padding: 0; margin: 1rem 0 0.6rem; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.4rem; max-width: 36rem; }
+.sl-markdown-content .tr-weeks li { margin: 0; display: grid; justify-items: center; gap: 0.3rem; font-size: 0.75rem; color: var(--sl-color-gray-3); }
+.tr-week-date { white-space: pre-line; text-align: center; line-height: 1.2; }
+.tr-week-dot { width: 100%; max-width: 3.2rem; aspect-ratio: 1; border-radius: 0.6rem; border: 2px solid var(--bb-line); background: var(--bb-card); display: grid; place-items: center; }
+.tr-weeks [data-mark='learn'] .tr-week-dot { background: var(--bb-yellow); border-color: var(--bb-ink); }
+.tr-weeks [data-mark='learn'] .tr-week-dot::after { content: ''; width: 45%; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--bb-ink); }
+.tr-weeks [data-mark='rest'] .tr-week-dot { border-style: dashed; border-color: var(--bb-teal); }
+.tr-weeks [data-mark='rest'] .tr-week-dot::after { content: 'zz'; font-weight: 800; color: var(--bb-teal); font-size: 0.85rem; }
+:root[data-theme='dark'] .tr-weeks [data-mark='rest'] .tr-week-dot { border-color: var(--bb-mint); }
+:root[data-theme='dark'] .tr-weeks [data-mark='rest'] .tr-week-dot::after { color: var(--bb-mint); }
+.tr-weeks [data-mark='pause'] .tr-week-dot { background: repeating-linear-gradient(45deg, transparent 0 6px, var(--bb-line) 6px 9px); }
+.tr-weeks [data-mark='now'] .tr-week-dot { border-style: dashed; border-color: var(--bb-yellow-deep); }
+:root[data-theme='dark'] .tr-weeks [data-mark='now'] .tr-week-dot { border-color: var(--bb-yellow); }
+.sl-markdown-content .tr-rhythm-line { font-family: var(--bb-font-display); font-weight: 700; font-size: 1.1rem; }
+.sl-markdown-content .tr-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.tr-remind { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: flex-end; }
+.sl-markdown-content .tr-remind label { display: grid; gap: 0.25rem; font-weight: 700; margin: 0; }
+.tr-remind :is(select, input) {
+  min-height: 2.75rem; padding: 0.4rem 0.7rem; font: inherit; font-weight: 400; border: 2px solid var(--bb-line);
+  border-radius: var(--bb-radius-sm); background: var(--bb-card); color: var(--sl-color-white); color-scheme: inherit;
+}
+:root[data-theme='dark'] .tr-remind :is(select, input) { color-scheme: dark; }
+.tr-calm { display: grid; gap: 0.5rem; }
+.sl-markdown-content :is(.tr-calm, .tr-share) label:has(input[type='checkbox']) { display: flex; gap: 0.6rem; align-items: center; min-height: 2.25rem; margin: 0; }
+:is(.tr-calm, .tr-share) input[type='checkbox'] { width: 1.2rem; height: 1.2rem; flex: none; accent-color: var(--bb-teal); }
+:is(.tr-remind, .tr-calm, .tr-share) :is(input, select, textarea):focus-visible { outline: 3px solid var(--bb-orange); outline-offset: 2px; }
+
+/* Share card */
+.tr-share-out img { display: block; width: 100%; max-width: 40rem; height: auto; border-radius: var(--bb-radius); border: 3px solid var(--bb-ink); box-shadow: 6px 6px 0 var(--bb-yellow-deep); margin-top: 1rem; }
+.sl-markdown-content .tr-share-out label { display: block; font-weight: 700; margin-top: 1rem; }
+.tr-share-out textarea {
+  display: block; width: 100%; max-width: 40rem; margin-top: 0.4rem; padding: 0.6rem 0.8rem; font: inherit; resize: vertical;
+  border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); background: var(--bb-card); color: var(--sl-color-white);
+}
+
+@media print {
+  .tr-points, .tr-skills, .tr-rhythm, .tr-share { display: none !important; }
+}
+
+/* Completion certificate output */
+.sl-markdown-content .tr-cert-hint { margin-top: 0.35rem; font-size: 0.9rem; }
+.sl-markdown-content .tr-cert { margin-top: 2rem; padding: 1.25rem; border: 2px solid var(--bb-line); border-radius: var(--bb-radius); background: var(--bb-card); }
+.sl-markdown-content .tr-cert:focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 3px; }
+.sl-markdown-content .tr-cert > h2 { margin-top: 0; }
+.tr-cert img { display: block; width: 100%; height: auto; margin-top: 1rem; border-radius: var(--bb-radius-sm); border: 3px solid var(--bb-ink); box-shadow: 6px 6px 0 var(--bb-yellow-deep); }
+.tr-cert .tr-cert-card { max-width: 40rem; }
+.sl-markdown-content .tr-cert label { display: block; font-weight: 700; margin-top: 1rem; }
+.tr-cert textarea {
+  display: block; width: 100%; max-width: 40rem; margin-top: 0.4rem; padding: 0.6rem 0.8rem; font: inherit; resize: vertical;
+  border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); background: var(--bb-card-strong); color: var(--sl-color-white);
+}
+.tr-cert textarea:focus-visible { outline: 3px solid var(--bb-orange); outline-offset: 2px; }
+@media print { .tr-cert { display: none !important; } }

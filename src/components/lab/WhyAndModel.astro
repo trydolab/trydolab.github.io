@@ -1,0 +1,61 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { expand, loadLabels } from '../../lib/labels.mjs';
+// "Why it matters" and "In plain words" (site-ia.md E6, steps 4 and 5).
+// The plain line comes first. The architect's view sits in a fold. A diagram always has a text version.
+// A local SVG diagram is drawn inline, so its currentColor follows the light or dark theme (site-ia.md E11).
+interface Props {
+  why?: string;
+  model?: { plain: string; architect?: string; diagram?: { src: string; alt: string; text: string } };
+}
+const { why, model } = Astro.props;
+const labels = loadLabels();
+const x = (t: string) => expand(t, labels);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (s: string) => (s.startsWith('/') ? base + s : s);
+const src = model?.diagram?.src ?? '';
+const svgFile = src.startsWith('/') && src.endsWith('.svg') ? `public${src}` : '';
+const inlineSvg = svgFile && existsSync(svgFile) ? readFileSync(svgFile, 'utf8').replace(/^<\?xml[^>]*>\s*/, '') : '';
+// A blank line in the architect's view splits "the one rule" from "the detail". The rule shows when the
+// fold opens. The detail waits in a second fold, so a long view never lands as one block.
+const [archLead, ...archRest] = (model?.architect ?? '').split(/\n+/).map((p) => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
+const archMore = archRest.join(' ');
+---
+
+{why && (
+  <section class="bb-why" aria-labelledby="why-title" data-mission-why>
+    <h2 id="why-title">Why it matters</h2>
+    <p>{x(why)}</p>
+  </section>
+)}
+{model && (
+  <section class="bb-model" aria-labelledby="model-title" data-mission-model>
+    <h2 id="model-title">In plain words</h2>
+    <p class="bb-model-plain">{x(model.plain)}</p>
+    {model.architect && (
+      <details class="bb-details-box" data-architect>
+        <summary>The architect's view</summary>
+        <p>{x(archLead)}</p>
+        {archMore && (
+          <details class="bb-details-box bb-architect-more" data-architect-more>
+            <summary>More for architects</summary>
+            <p>{x(archMore)}</p>
+          </details>
+        )}
+      </details>
+    )}
+    {model.diagram && (
+      <figure class="bb-model-diagram">
+        {inlineSvg
+          ? <div class="bb-model-svg" role="img" aria-label={model.diagram.alt} data-inline-diagram set:html={inlineSvg} />
+          : <img src={url(model.diagram.src)} alt={model.diagram.alt} loading="lazy" />}
+        <figcaption><strong>The picture in words:</strong> {x(model.diagram.text)}</figcaption>
+      </figure>
+    )}
+  </section>
+)}
+
+<style>
+  .bb-model-svg { color: var(--sl-color-white); }
+  .bb-model-svg :global(svg) { display: block; width: 100%; max-width: 44rem; height: auto; }
+</style>

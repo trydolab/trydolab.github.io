@@ -1,0 +1,70 @@
+/* "Stuck? Help me" under each lab step. */
+.sl-markdown-content .bb-stephelp {
+  margin-top: 0.75rem;
+  border: 1px dashed var(--bb-line);
+  border-radius: var(--bb-radius-sm);
+  background: transparent;
+  padding: 0;
+}
+.sl-markdown-content .bb-stephelp > summary {
+  margin: 0;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.sl-markdown-content .bb-stephelp > summary::-webkit-details-marker { display: none; }
+.sl-markdown-content .bb-stephelp > summary::before {
+  content: '?';
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--bb-yellow);
+  color: var(--bb-ink);
+  font-size: 0.9rem;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.sl-markdown-content .bb-stephelp[open] > summary { border-bottom: 1px dashed var(--bb-line); }
+.sl-markdown-content .bb-stephelp[open] > summary::before { transform: none; }
+.sl-markdown-content .bb-stephelp .bb-stephelp-zoom { display: inline-flex; border: 0; border-radius: 0; overflow: visible; align-items: center; min-height: 1.5rem; }
+.sl-markdown-content .bb-stephelp > summary:focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 2px; }
+.sl-markdown-content .bb-stephelp-body {
+  display: grid;
+  gap: 1rem 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  padding: 0.85rem 1rem 1rem;
+  margin: 0;
+}
+.sl-markdown-content .bb-stephelp-body > *, .sl-markdown-content .bb-stephelp-part > *, .sl-markdown-content .bb-stephelp dl > * { margin-top: 0; }
+.sl-markdown-content .bb-stephelp-part > * + * { margin-top: 0.5rem; }
+.sl-markdown-content .bb-stephelp-h {
+  font-family: var(--bb-font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--bb-accent-text);
+}
+.sl-markdown-content .bb-stephelp dt { font-weight: 700; }
+.sl-markdown-content .bb-stephelp dd { margin: 0.15rem 0 0.6rem; }
+.sl-markdown-content .bb-stephelp-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--bb-line);
+}
+.sl-markdown-content .bb-stephelp-foot a { display: inline-flex; align-items: center; min-height: 1.5rem; }
+.sl-markdown-content .bb-stephelp-read { display: none; }
+:root.bb-can-speak .sl-markdown-content .bb-stephelp-read { display: inline-flex; }

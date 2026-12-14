@@ -1,0 +1,403 @@
+---
+// The tenant-free Solution Explorer (foundations-track D2, F1 to F7, F11, F12; site-ia.md E11).
+// Everything reads without JavaScript. The script only adds two things: the pretend import runs,
+// and the gate runs again after your fixes. Nothing is saved and nothing is sent.
+import JourneyMap from './JourneyMap.astro';
+import { GATE_FIXES, SAMPLES, SAMPLE_EXPORT, SHIP_STEPS, STAYS, TRAVELS } from '../../data/solution-explorer.mjs';
+import { GATE_GROUPS, applyFixes, effectiveValue, runGate } from '../../lib/solution-explorer.mjs';
+
+interface Props {
+  sampleId: string;
+}
+const { sampleId } = Astro.props;
+const s = SAMPLES.find((x) => x.id === sampleId)!;
+const main = SAMPLES.find((x) => !x.variantOf)!;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dev = s.environments.find((e) => e.id === 'dev')!;
+const test = s.environments.find((e) => e.id === 'test')!;
+const withGate = s.id === main.id;
+const gateBefore = runGate(SAMPLE_EXPORT);
+const rightChoices = Object.fromEntries(Object.entries(GATE_FIXES).map(([id, f]) => [id, f.options.findIndex((o) => o.right)]));
+const gateAfter = runGate(applyFixes(SAMPLE_EXPORT, GATE_FIXES, rightChoices));
+const allParts = [
+  ...s.parts.map((p) => ({ kind: p.kind, display: p.display, schema: p.schema, what: p.what })),
+  ...s.references.map((r) => ({ kind: 'Connection reference', display: r.display, schema: r.schema, what: `Says which ${r.connector} key to use.` })),
+  ...s.variables.map((v) => ({ kind: 'Environment variable', display: v.display, schema: v.schema, what: v.means })),
+];
+const prefixed = (name: string | null) => (name ? name.slice(s.publisher.prefix.length + 1) : '');
+const fromWords: Record<string, string> = { current: 'set in this room', default: 'the default', none: 'no value' };
+const kindClass = (k: string) => k.toLowerCase().replace(/\s+/g, '-');
+---
+
+<div class="sx-page" data-explorer data-sample={s.id}>
+  <p class="sx-kicker"><span class="sx-badge">Practice</span> Architect's tour. Tenant-free.</p>
+  <p class="sx-lead" data-pagefind-weight="5"><strong>Finish line:</strong> say what moves in a solution, what stays in each room, and why.</p>
+  <ul class="sx-facts" aria-label="Before you start">
+    <li>About 20 minutes</li>
+    <li>No sign-in</li>
+    <li>Nothing is saved</li>
+    <li>Made-up data</li>
+  </ul>
+  <p class="sx-notice" data-explorer-notice><strong>This is not a product screen.</strong> It is a made-up solution, built from what Microsoft Learn describes. The result lines are practice words, not the product's words.</p>
+
+  <aside class="sx-who" aria-labelledby="sx-who-title" data-who-needs>
+    <h2 id="sx-who-title">Who needs this?</h2>
+    <p>Only the <strong>Task</strong> and <strong>Autonomous</strong> paths in Copilot Studio. A retrieval agent in Agent Builder needs none of it. A Cowork skill needs none of it either.</p>
+    <JourneyMap as="h3" id="sx-map" />
+  </aside>
+
+  <nav class="sx-samples" aria-label="Pick a sample">
+    <p>Pick a sample:</p>
+    <ul>
+      {SAMPLES.map((x) => (
+        <li><a href={`${base}${x.page}`} aria-current={x.id === s.id ? 'page' : undefined} data-sample-link={x.id}>{x.solution.display}</a>{x.variantOf ? ' (the variant)' : ' (the main one)'}</li>
+      ))}
+    </ul>
+  </nav>
+
+  <section class="sx-card" aria-labelledby="sx-scenario-title" data-explorer-scenario>
+    <h2 id="sx-scenario-title">The story: {s.solution.display}</h2>
+    <p><strong>Who:</strong> {s.scenario.who}</p>
+    <p><strong>Today:</strong> {s.scenario.today}</p>
+    <p><strong>The build:</strong> {s.scenario.build}</p>
+  </section>
+
+  <nav class="sx-toc" aria-label="On this page">
+    <ol>
+      <li><a href="#box">Look inside the box</a></li>
+      <li><a href="#travels">What travels, and what stays</a></li>
+      <li><a href="#rooms">One box, three rooms</a></li>
+      <li><a href="#import">Pretend import into test</a></li>
+      <li><a href="#layers">Layers: who wins?</a></li>
+      <li><a href="#gate">Gate practice: fix three failed checks</a></li>
+    </ol>
+  </nav>
+
+  <section class="sx-part" aria-labelledby="box" data-part="box">
+    <h2 id="box">1. Look inside the box</h2>
+    <p>A solution is a labelled moving box. Everything for one helper goes in it, so it moves in one trip.</p>
+    <p>The <strong>publisher</strong> is your name tag. Its <strong>prefix</strong> goes in front of the inside name of each part you make. Then everyone can see the part is yours, and two teams' names never clash.</p>
+    <dl class="sx-meta" data-solution-card>
+      <div><dt>Display name</dt><dd>{s.solution.display}</dd></div>
+      <div><dt>Name (cannot change)</dt><dd><code>{s.solution.name}</code></dd></div>
+      <div><dt>Version</dt><dd><code>{s.solution.version}</code></dd></div>
+      <div><dt>Publisher</dt><dd>{s.publisher.display} (<code>{s.publisher.name}</code>)</dd></div>
+      <div><dt>Prefix</dt><dd><code data-prefix>{s.publisher.prefix}</code></dd></div>
+      <div><dt>Choice value prefix</dt><dd><code>{s.publisher.choiceValuePrefix}</code> <span class="sx-muted">a number made for you. New choice options start with it.</span></dd></div>
+    </dl>
+    <p data-preferred><strong>Make it your preferred solution.</strong> Then new agents land in it. If you skip this, they land in the Default Solution and miss the export. The Task path shows how: <a href={`${base}/labs/foundations-solution/?journey=task-agent`} data-f3-link>Create a solution and make it your preferred one</a>.</p>
+    <div class="bb-table-wrap">
+      <table class="sx-table" data-parts>
+        <caption>The parts in {s.solution.display}</caption>
+        <thead><tr><th scope="col">Kind</th><th scope="col">Display name</th><th scope="col">Inside name</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          {allParts.map((p) => (
+            <tr data-kind={kindClass(p.kind)}>
+              <td>{p.kind}</td>
+              <th scope="row">{p.display}</th>
+              <td>{p.schema ? <code><mark class="sx-prefix">{s.publisher.prefix}_</mark>{prefixed(p.schema)}</code> : <span class="sx-muted">No prefix shown here (TO VERIFY)</span>}</td>
+              <td>{p.what}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="sx-try" data-try="publisher">
+      <p class="sx-try-head"><strong>Try it.</strong> Someone built three parts before they chose a publisher. The parts got these inside names:</p>
+      <ul class="sx-code-list">{s.defaultPublisherNames.map((n) => <li><code>{n}</code></li>)}</ul>
+      <p>Which set meets a release rule that says "your own publisher"?</p>
+      <div class="sx-choices">
+        <details class="sx-choice" name={`pub-${s.id}`} data-right="yes"><summary>The <code>{s.publisher.prefix}_</code> set above</summary><p>Right. Those carry your own prefix. The <code>cr8a1_</code> set came from the default publisher.</p></details>
+        <details class="sx-choice" name={`pub-${s.id}`} data-right="no"><summary>The <code>cr8a1_</code> set</summary><p>Not quite. That prefix came from the default publisher. Inside names never change, so those parts keep it forever.</p></details>
+      </div>
+    </div>
+    <details class="bb-details-box sx-architect"><summary>The architect's view</summary>
+      <p>Choose the publisher before you make any part. A part keeps its first prefix. You can rename a display name. You cannot rename an inside (schema) name. After you make a part, look at its real inside name to check.</p>
+    </details>
+  </section>
+
+  <section class="sx-part" aria-labelledby="travels" data-part="travels">
+    <h2 id="travels">2. What travels, and what stays</h2>
+    <p>The box carries the labels and the sticky notes. The keys stay in each room.</p>
+    <div class="sx-two">
+      <div class="sx-col" data-travels>
+        <h3>In the box</h3>
+        <ul>{TRAVELS.map((t) => <li><strong>{t.thing}.</strong> {t.why}</li>)}</ul>
+      </div>
+      <div class="sx-col" data-stays>
+        <h3>Stays in each room</h3>
+        <ul>{STAYS.map((t) => <li><strong>{t.thing}.</strong> {t.why}</li>)}</ul>
+      </div>
+    </div>
+    <h3 id="sx-refs-title">Connection references: the labels</h3>
+    <p>A connection is a key: a saved sign-in. A connection reference is a label that says "use the key for this service here". The label travels. The key does not.</p>
+    <div class="bb-table-wrap">
+      <table class="sx-table" data-references aria-labelledby="sx-refs-title">
+        <thead><tr><th scope="col">Display name</th><th scope="col">Inside name</th><th scope="col">Service</th><th scope="col">Used by</th></tr></thead>
+        <tbody>{s.references.map((r) => <tr><th scope="row">{r.display}</th><td><code>{r.schema}</code></td><td>{r.connector}</td><td>{r.usedBy}</td></tr>)}</tbody>
+      </table>
+    </div>
+    <h3 id="sx-vars-title">Environment variables: the sticky notes</h3>
+    <p>The note's name and type travel. A default value can travel too. Each room can write its own current value. <strong>The current value wins over the default.</strong></p>
+    <div class="bb-table-wrap">
+      <table class="sx-table" data-variables aria-labelledby="sx-vars-title">
+        <thead><tr><th scope="col">Display name</th><th scope="col">Inside name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it means</th></tr></thead>
+        <tbody>{s.variables.map((v) => <tr><th scope="row">{v.display}</th><td><code>{v.schema}</code></td><td>{v.type}</td><td>{v.default ?? <span class="sx-muted">none</span>}</td><td>{v.means}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sx-part" aria-labelledby="rooms" data-part="rooms">
+    <h2 id="rooms">3. One box, three rooms</h2>
+    <p>An environment is a room. You build in one room and test in another. Real people use the third. The same box sits in all three, with different keys and notes.</p>
+    <div class="bb-table-wrap">
+      <table class="sx-table sx-rooms" data-rooms>
+        <caption>{s.solution.display} in three rooms</caption>
+        <thead><tr><th scope="col">What</th>{s.environments.map((e) => <th scope="col" data-room={e.id}>{e.name}</th>)}</tr></thead>
+        <tbody>
+          <tr><th scope="row">Room type</th>{s.environments.map((e) => <td>{e.type}</td>)}</tr>
+          <tr data-row="state"><th scope="row">The box is</th>{s.environments.map((e) => <td>{e.state}</td>)}</tr>
+          <tr data-row="editable"><th scope="row">May you change the helper here?</th>{s.environments.map((e) => <td>{e.editable ? 'Yes' : 'No'}</td>)}</tr>
+          {s.references.map((r) => (
+            <tr data-row={r.schema}><th scope="row">Key for {r.display}</th>{s.environments.map((e) => <td>{e.bound[r.schema]}</td>)}</tr>
+          ))}
+          {s.variables.map((v) => (
+            <tr data-row={v.schema}>
+              <th scope="row">{v.display}</th>
+              {s.environments.map((e) => {
+                const ef = effectiveValue(v.default, e.values[v.schema]);
+                return <td data-from={ef.from}><strong>{ef.value ?? 'none'}</strong> <span class="sx-muted">({fromWords[ef.from]})</span></td>;
+              })}
+            </tr>
+          ))}
+          <tr><th scope="row">Why this room</th>{s.environments.map((e) => <td>{e.why}</td>)}</tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sx-try" data-try="rooms">
+      <p class="sx-try-head"><strong>Try it.</strong> In which room may you change the helper?</p>
+      <div class="sx-choices">
+        <details class="sx-choice" name={`room-${s.id}`} data-right="yes"><summary>Only in {dev.name}</summary><p>Right. You change it in dev, then ship a new version. Test and production get the sealed box.</p></details>
+        <details class="sx-choice" name={`room-${s.id}`} data-right="no"><summary>In {test.name}, to fix a bug fast</summary><p>Not quite. An edit in test hides the next release. See part 5.</p></details>
+        <details class="sx-choice" name={`room-${s.id}`} data-right="no"><summary>In the Default environment</summary><p>Not quite. Everyone builds there, and you cannot make a manual backup there. It is a poor room for a team's helper.</p></details>
+      </div>
+      <p class="sx-try-head"><strong>Try it.</strong> In test, nobody set {s.variables[0].display}. Which value does the helper use?</p>
+      <div class="sx-choices">
+        <details class="sx-choice" name={`eff-${s.id}`} data-right="yes"><summary>The default: {s.variables[0].default}</summary><p>Right. With no current value, the default is used.</p></details>
+        <details class="sx-choice" name={`eff-${s.id}`} data-right="no"><summary>Dev's value: {dev.values[s.variables[0].schema]}</summary><p>Only if dev's value sneaked into the export. Then the import would overwrite test's. Part 4 shows that trap.</p></details>
+      </div>
+    </div>
+    <aside class="sx-guard" aria-labelledby={`sx-guard-${s.id}`} data-guard-rooms>
+      <h3 id={`sx-guard-${s.id}`}>Guard each room</h3>
+      <ul>
+        <li><strong>People:</strong> link a security group to each room, so only your team gets in.</li>
+        <li><strong>Data:</strong> a data policy in each room says which connectors may work together.</li>
+        <li><strong>Sign-in:</strong> an admin can require sign-in by blocking chat without Microsoft Entra ID sign-in.</li>
+        <li><strong>Roles:</strong> to move an agent, a maker needs at least the System Customizer role.</li>
+      </ul>
+      <p class="sx-muted">Sources: <a href="https://learn.microsoft.com/microsoft-copilot-studio/admin-data-loss-prevention" rel="noopener">Copilot Studio data policies</a> and <a href="https://learn.microsoft.com/microsoft-copilot-studio/authoring-solutions-import-export" rel="noopener">export and import agents</a> on Microsoft Learn.</p>
+    </aside>
+  </section>
+
+  <section class="sx-part" aria-labelledby="import" data-part="import">
+    <h2 id="import">4. Pretend import into test</h2>
+    <p>Export packs the box into a zip file: <code>{s.file}</code>. Import unpacks it in test. Each label picks a key that already lives in test. So you make the test keys first. Then the import lists every note, with its default filled in.</p>
+
+    <form class="sx-form" data-import-form hidden>
+      <fieldset>
+        <legend>Before you import: which key is ready in {test.name}?</legend>
+        {s.references.map((r, i) => (
+          <p class="sx-field">
+            <label for={`bind-${i}`}>{r.connector} key, for {r.display}</label>
+            <select id={`bind-${i}`} name={r.schema} data-bind={r.schema}>
+              <option value="">No key in test yet</option>
+              {test.keys.map((k) => <option value={k}>{k}</option>)}
+            </select>
+          </p>
+        ))}
+      </fieldset>
+      <fieldset>
+        <legend>The import lists every note. Set each value for {test.name}.</legend>
+        {s.variables.map((v, i) => (
+          <p class="sx-field">
+            <label for={`val-${i}`}>{v.display}</label>
+            <span class="sx-hint" id={`val-${i}-hint`}>{v.type === 'Decimal number' ? 'A number. ' : v.type === 'Two options' ? 'Yes or No. ' : ''}{v.default ? 'Default filled in. Keep it, or change it for test.' : 'No default. Type a value for test.'}</span>
+            <input id={`val-${i}`} name={v.schema} data-value={v.schema} value={v.default ?? ''} autocomplete="off" aria-describedby={`val-${i}-hint`} />
+          </p>
+        ))}
+      </fieldset>
+      <p class="sx-field sx-check">
+        <input type="checkbox" id={`carry-${s.id}`} data-carry />
+        <label for={`carry-${s.id}`}>The trap: adding a part with its required parts brought dev's values back</label>
+      </p>
+      <p><button type="submit" class="bb-btn">Run the pretend import</button></p>
+    </form>
+    <div class="sx-result" data-import-result tabindex="-1" hidden>
+      <p class="sx-result-head" data-import-outcome></p>
+      <ul data-import-lines></ul>
+      <div class="bb-table-wrap">
+        <table class="sx-table" data-import-effective>
+          <caption>The values test now uses</caption>
+          <thead><tr><th scope="col">Note</th><th scope="col">Default</th><th scope="col">Current</th><th scope="col">Used</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="bb-visually-hidden" role="status" aria-live="polite" data-import-status></p>
+    <noscript><p class="sx-noscript">The pretend import needs JavaScript. The three outcomes below show the same thing.</p></noscript>
+
+    <h3>Three ways the import can go</h3>
+    <div class="sx-choices">
+      <details class="sx-choice" data-outcome="ok"><summary>Every key is ready in test, and you set the notes</summary>
+        <p>It works. Each label picks its test key and gets a green check. {s.variables[0].display} keeps its default, {s.variables[0].default}, unless you change it.</p>
+      </details>
+      <details class="sx-choice" data-outcome="skip-key"><summary>Test has no key yet for one service</summary>
+        <p>Practice result: <strong>failed</strong>. {s.references[0].display} finds no key in test, so it gets no green check. {s.references[0].usedBy} cannot run. Make the key in test before you import.</p>
+      </details>
+      <details class="sx-choice" data-outcome="dev-values"><summary>Dev's values came back into the export</summary>
+        <p>Practice result: <strong>failed</strong>. The import overwrote test's value with dev's, like {s.variables[0].display} = {dev.values[s.variables[0].schema]}.</p>
+      </details>
+    </div>
+    <div class="sx-mistake" data-import-mistake>
+      <p><strong>A mistake a live run found.</strong> Adding one part "with its required parts" pulled a dev value back into the solution. The import then overwrote the test value.</p>
+      <ul>
+        <li><strong>Before you export:</strong> turn the workflow triggers off. A workflow arrives in the state you exported it in.</li>
+        <li><strong>Before you import:</strong> look inside the zip. A file called <code>environmentvariablevalues.json</code> means a value is riding along.</li>
+        <li><strong>After you import:</strong> read each value back in test. Check whether each workflow is on or off.</li>
+      </ul>
+    </div>
+    <p class="sx-verify" data-live-checked><strong>Checked live on the standard harness.</strong> The import picks keys that already exist in test. It lists every note, with its default filled in. Each workflow keeps the state it was exported in. <strong>TO VERIFY:</strong> the modern workflow route. Does the import ever offer a key picker?</p>
+  </section>
+
+  <section class="sx-part" aria-labelledby="layers" data-part="layers">
+    <h2 id="layers">5. Layers: who wins?</h2>
+    <p>Unmanaged is the box you are still packing. Managed is the sealed box you ship. In test, each part can have layers. <strong>For most parts, the top layer wins.</strong></p>
+    <ol class="sx-stack" aria-label={`Layers of ${s.layers.component} in test, top first`} data-layer-stack>
+      {s.layers.stack.map((l, i) => (
+        <li class={`sx-layer sx-layer-${l.kind.toLowerCase()}`} data-layer={l.kind}>
+          <span class="sx-layer-kind">{i === 0 ? 'Top: ' : ''}{l.kind}</span>
+          <span class="sx-layer-name">{l.name}</span>
+          <span class="sx-layer-note">{l.note} Rule: "{l.says}"</span>
+        </li>
+      ))}
+    </ol>
+    <div class="sx-try" data-try="layers">
+      <p class="sx-try-head"><strong>Try it.</strong> Which rule does a person in test get?</p>
+      <div class="sx-choices">
+        <details class="sx-choice" name={`layer-${s.id}`} data-right="yes"><summary>"{s.layers.stack[0].says}"</summary><p>Right. The unmanaged edit sits on top, so it wins. The release under it is hidden.</p></details>
+        <details class="sx-choice" name={`layer-${s.id}`} data-right="no"><summary>"{s.layers.stack[1].says}"</summary><p>Not while the edit sits on top. Remove that unmanaged layer first.</p></details>
+      </div>
+      <details class="bb-details-box"><summary>A new version arrives. Does its fix show?</summary>
+        <p>No. It lands under the unmanaged layer, so the edit still wins. Fix it like this: remove the unmanaged layer in test. Make the change in dev. Ship a higher version.</p>
+        <p>Recover by rolling forward to a higher version. Never import an older zip to go back. In a live run, the tools accepted one and left a mixed state.</p>
+      </details>
+      <p data-block-unmanaged><strong>Make it a rule, not a wish.</strong> In Managed Environments, an admin can block unmanaged edits in test and production. Then nobody can add that top layer. <a href="https://learn.microsoft.com/power-platform/alm/block-unmanaged-customizations" rel="noopener">Block unmanaged customizations</a>.</p>
+    </div>
+    <p class="sx-verify"><strong>TO VERIFY:</strong> whether the chosen harness lets you edit a managed agent in test at all.</p>
+  </section>
+
+  <section class="sx-part" aria-labelledby="gate" data-part="gate">
+    <h2 id="gate">6. Gate practice: fix three failed checks</h2>
+    {withGate ? (
+      <>
+        <p>Before a person approves a release, a gate runs the solution health checks on the export. Same file, same answer. No AI decides. Any failed check must be fixed.</p>
+        <p class="sx-export">Export: <code>{SAMPLE_EXPORT.file}</code>, version {SAMPLE_EXPORT.solution.version}. Test has {SAMPLE_EXPORT.solution.lastVersionInTest}.</p>
+        <p class="sx-verdict" data-gate-verdict data-ready={gateBefore.ready ? 'yes' : 'no'}><strong>Gate result:</strong> {gateBefore.verdict}</p>
+        <div class="bb-table-wrap" data-gate-failed>
+          <table class="sx-table sx-gate">
+            <caption>Failed now. Fix these first.</caption>
+            <thead><tr><th scope="col">Check</th><th scope="col">What the gate saw</th></tr></thead>
+            <tbody data-gate-failed-rows>
+              {gateBefore.results.filter((r) => r.status === 'failed').map((r) => (
+                <tr data-failed-check={r.id}><th scope="row">{r.id}. {r.title}</th><td>{r.found} <strong>Must be fixed:</strong> {r.fix}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <details class="bb-details-box" data-gate-all>
+          <summary>See all 20 checks</summary>
+        <div data-gate-results>
+          {GATE_GROUPS.map((g) => (
+            <div class="bb-table-wrap">
+              <table class="sx-table sx-gate">
+                <caption>{g}</caption>
+                <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">What the gate saw</th></tr></thead>
+                <tbody>
+                  {gateBefore.results.filter((r) => r.group === g).map((r) => (
+                    <tr data-check={r.id} data-status={r.status}>
+                      <th scope="row">{r.id}. {r.title}</th>
+                      <td><span class={`sx-status sx-${r.status}`} data-status-word>{r.status === 'passed' ? 'Passed' : 'Failed'}</span></td>
+                      <td data-found>{r.found}{r.status === 'failed' && <span class="sx-fix"> Must be fixed: {r.fix}</span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </div>
+        </details>
+
+        <h3 id="sx-fix-title">Fix the three failed checks</h3>
+        <p>Pick one fix for each. Each answer opens when you pick it. Your last pick counts, even after you close it.</p>
+        {Object.entries(GATE_FIXES).map(([id, f]) => (
+          <fieldset class="sx-fixset" data-fix-for={id}>
+            <legend>Check {id}. {f.ask}</legend>
+            <div class="sx-choices">
+              {f.options.map((o, i) => (
+                <details class="sx-choice" name={`fix-${id}`} data-fix-option={i} data-right={o.right ? 'yes' : 'no'}>
+                  <summary>{o.text}</summary>
+                  <p>{o.right ? 'Right. ' : 'Not this one. '}{o.why}</p>
+                </details>
+              ))}
+            </div>
+          </fieldset>
+        ))}
+        <p data-gate-rerun hidden><button type="button" class="bb-btn" data-gate-run>Run the gate again with my fixes</button></p>
+        <p class="bb-visually-hidden" role="status" aria-live="polite" data-gate-status></p>
+        <details class="bb-details-box" data-gate-after><summary>See the gate after the three right fixes</summary>
+          <p><strong>Gate result:</strong> {gateAfter.verdict}</p>
+          <p>Export again as version 1.0.0.4. Then a named person decides.</p>
+        </details>
+
+        <h3 id="sx-ship-title">How real teams ship it</h3>
+        <ol class="sx-ship" aria-labelledby="sx-ship-title">{SHIP_STEPS.map((st) => <li><strong>{st.title}.</strong> {st.text}</li>)}</ol>
+        <p>A pipeline only deploys managed solutions, in stage order. Put test before production, and nobody skips it. The same tested file moves on.</p>
+        <p data-delegated><strong>Delegated deployment is opt-in.</strong> Without it, the pipeline deploys as the maker who asks. With a service principal, makers need no import rights in test or production. A stage-owner delegate cannot deploy OAuth connection references. <a href="https://learn.microsoft.com/power-platform/alm/delegated-deployments-setup" rel="noopener">Set up delegated deployments</a>.</p>
+        <p data-managed-envs><strong>Test and production must be Managed Environments</strong> to use a pipeline. Microsoft Learn says enforcement began rolling out in October 2026. <a href="https://learn.microsoft.com/power-platform/alm/admin-deployment-hub#managed-environments-enforcement-for-pipelines" rel="noopener">Managed Environments enforcement for pipelines</a>.</p>
+        <p class="sx-verify"><strong>TO VERIFY:</strong> the pipeline's own screens and approval words. The live proof run did not use a pipeline.</p>
+      </>
+    ) : (
+      <p>The gate practice uses the Request Desk export. <a href={`${base}${main.page}#gate`}>Go to the gate practice</a>.</p>
+    )}
+  </section>
+
+  <section class="sx-part sx-keep" aria-labelledby="sx-keep-title">
+    <h2 id="sx-keep-title">Something to keep: five sentences</h2>
+    <ol>
+      <li>Build in your own room, not in Default.</li>
+      <li>Choose your own publisher before you make any part.</li>
+      <li>Build inside your own solution from the first click. Make it your preferred solution.</li>
+      <li>Keys and notes stay in each room. The box carries only the labels and the note names.</li>
+      <li>Ship the same tested, managed file forward. Never edit in test or production.</li>
+    </ol>
+    <h3>Where next</h3>
+    <ul>
+      <li><a href={`${base}/labs/foundations-map/`}>The Power Platform world in one picture</a></li>
+      <li><a href={`${base}/labs/foundations-environments/`}>Environments: where to build, and why not Default</a></li>
+      <li><a href={`${base}/labs/foundations-export-import/`}>Export and import: dev to test in plain words</a></li>
+    </ul>
+    <h3>Go deeper on Microsoft Learn</h3>
+    <ul>
+      <li><a href="https://learn.microsoft.com/power-platform/alm/solution-concepts-alm" rel="noopener">Solution concepts</a></li>
+      <li><a href="https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference" rel="noopener">Connection references</a></li>
+      <li><a href="https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables" rel="noopener">Environment variables</a></li>
+      <li><a href="https://learn.microsoft.com/power-platform/alm/solution-layers-alm" rel="noopener">Solution layers</a></li>
+      <li><a href="https://learn.microsoft.com/power-platform/alm/pipelines" rel="noopener">Pipelines</a></li>
+    </ul>
+  </section>
+</div>
+
+<script>
+  import { initExplorer } from '../../scripts/explorer';
+  initExplorer();
+</script>

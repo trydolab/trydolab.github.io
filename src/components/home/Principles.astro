@@ -1,0 +1,23 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="bb-wrap bb-principles" aria-labelledby="principles-title">
+  <p class="bb-eyebrow">How the labs work</p>
+  <h2 id="principles-title">Small steps. Safe by default.</h2>
+  <div class="bb-tiles">
+    <article class="bb-tile">
+      <h3>One story</h3>
+      <p>Every lab uses Bright Bikes, a made-up repair shop. What you build at Level 200 feeds Level 300.</p>
+    </article>
+    <article class="bb-tile">
+      <h3>People stay in charge</h3>
+      <p>A person approves every email before it goes out. Replies go only to you.</p>
+      <p><a href={`${base}/safety/`}>Read the safety rails</a></p>
+    </article>
+    <article class="bb-tile">
+      <h3>Honest numbers</h3>
+      <p>We share time saved only from real tests. You time your own work. Fast but wrong does not count.</p>
+    </article>
+  </div>
+</section>

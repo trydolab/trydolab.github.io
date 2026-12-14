@@ -1,0 +1,98 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { KIT_ZIP, allGuides } from '../../lib/facilitators.mjs';
+import FileHint from '../../components/FileHint.astro';
+import '../../styles/facilitators.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const guides = allGuides();
+// Two guides share Level 100, so give each one its own plain name.
+const NAMES: Record<string, string> = { 'level-100': 'whole inbox', 'level-100-catch-up': 'catch-up', 'retrieval-check': 'retrieval check', 'retrieval-build': 'web research agent', 'retrieval-test': 'made-up answer test', 'foundations-map': 'world map', 'foundations-environments': 'environments', 'foundations-export-import': 'export and import' };
+const name = (g: any) => g.name ?? NAMES[g.id] ?? `Level ${g.level}`;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Facilitator kit',
+    description: 'Run the Bright Bikes labs with a group. Guides, slides, run sheets, a manager session and a pilot kit.',
+    tableOfContents: false,
+  }}
+>
+  <div data-pagefind-weight="0.3">
+  <section class="fk-box fk-box-floor fk-first" aria-labelledby="first-time" data-fk-first>
+    <h2 id="first-time">First time hosting? Try these 15 minutes</h2>
+    <p>Nobody signs in. Nobody needs Copilot. You need one screen to share.</p>
+    <ol>
+      <li><strong>0 to 3 minutes.</strong> Share the <a href={`${base}/monday/`}>Monday Inbox</a>. Sort the three emails together.</li>
+      <li><strong>3 to 8 minutes.</strong> Everyone opens <a href={`${base}/try-one/`}>Try one email</a> on their own device.</li>
+      <li><strong>8 to 12 minutes.</strong> Ask: what was the wrong promise? How did you check it?</li>
+      <li><strong>12 to 15 minutes.</strong> Each person picks one next step and says it out loud.</li>
+    </ol>
+  </section>
+
+  <section class="fk-box fk-box-warn" aria-labelledby="no-copilot" data-fk-no-copilot>
+    <h2 id="no-copilot">No Copilot for someone?</h2>
+    <p>They can still take part. Give them <a href={`${base}/try-one/`}>Try one email</a> or the <a href={`${base}/simulator/`}>Inbox simulator</a>. Neither needs an account.</p>
+  </section>
+
+  <div class="fk-actions">
+    <a class="bb-btn" href={`${base}/facilitators/workshop-pack/`}>Build a workshop pack</a>
+    <span><a class="bb-btn bb-btn-quiet" href={`${base}/downloads/${KIT_ZIP}`} download>Download the whole kit</a><FileHint file={KIT_ZIP} /></span>
+  </div>
+
+  <h2 id="guides">Guides for each level</h2>
+  <p>Each guide has a prep list, a run sheet for 60, 90 or 120 minutes, and answers.</p>
+  <ul class="fk-cards">
+    {
+      guides.map((g: any) => (
+        <li>
+          <article class="fk-card">
+            <span class="fk-tag">Level {g.level}</span>
+            <h3>{g.lab.title}</h3>
+            <p>{g.goal}</p>
+            <a href={`${base}/facilitators/${g.id}/`}>Open the {name(g)} guide</a>
+            <a href={`${base}/facilitators/slides/${g.id}/`}>Open the {name(g)} slides</a>
+          </article>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2 id="more">For managers and pilots</h2>
+  <ul class="fk-cards">
+    <li>
+      <article class="fk-card">
+        <span class="fk-tag">15 minutes</span>
+        <h3>Manager 15</h3>
+        <p>A short team session. Show it is safe to try, and safe to get it wrong.</p>
+        <a href={`${base}/facilitators/manager-15/`}>Open Manager 15</a>
+      </article>
+    </li>
+    <li>
+      <article class="fk-card">
+        <span class="fk-tag">Pick and download</span>
+        <h3>Workshop pack</h3>
+        <p>Pick a level and a length. Get the run sheet, slides and handouts in one zip.</p>
+        <a href={`${base}/facilitators/workshop-pack/`}>Open the workshop pack</a>
+      </article>
+    </li>
+    <li>
+      <article class="fk-card">
+        <span class="fk-tag">Test with people</span>
+        <h3>Pilot kit</h3>
+        <p>Watch real people try a lab. Write down what they did, not what you hoped.</p>
+        <a href={`${base}/facilitators/pilot-kit/`}>Open the pilot kit</a>
+      </article>
+    </li>
+  </ul>
+
+  <h2 id="how">How to run a session</h2>
+  <ol>
+    <li>Pick a level and a length on the workshop pack page.</li>
+    <li>Work through the prep list a week before.</li>
+    <li>Do the lab yourself once, on your own.</li>
+    <li>On the day, follow the run sheet. Read out the safety rules.</li>
+    <li>Collect the exit polls. Then clean up.</li>
+  </ol>
+  </div>
+</StarlightPage>

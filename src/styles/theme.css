@@ -1,0 +1,432 @@
+/* Copilot Skills Labs design system: "the bike shop".
+   Warm cream paper, deep workshop ink, sunshine yellow, race-bib numbers, short accent rules under headings.
+   Colour pairs are chosen for WCAG AA contrast. */
+
+@font-face {
+  font-family: 'Bricolage Grotesque Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+  --bb-yellow: #ffc933;
+  --bb-yellow-deep: #f2b100;
+  --bb-ink: #12202a;
+  --bb-orange: #c2410c;
+  --bb-teal: #0b6b73;
+  --bb-mint: #2ec4a6;
+
+  --sl-font: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sl-font-system-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, Menlo, monospace;
+  --bb-font-display: 'Bricolage Grotesque Variable', 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  --sl-content-width: 46rem;
+  --sl-sidebar-width: 17rem;
+  --sl-nav-height: 4rem;
+  --bb-radius: 1rem;
+  --bb-radius-sm: 0.6rem;
+  --bb-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(18 32 42 / 0.35);
+}
+
+/* Dark is the Starlight default. These are the dark values. */
+:root,
+:root[data-theme='dark'] {
+  --sl-color-white: #fff9ec;
+  --sl-color-gray-1: #f0ebdd;
+  --sl-color-gray-2: #d8d8ce;
+  --sl-color-gray-3: #afc2cb;
+  --sl-color-gray-4: #8da6b2;
+  --sl-color-gray-5: #3b5666;
+  --sl-color-gray-6: #1d3442;
+  --sl-color-gray-7: #14262f;
+  --sl-color-black: #0d1a21;
+  --sl-color-accent-low: #3a3210;
+  --sl-color-accent: #ffc933;
+  --sl-color-accent-high: #ffe08a;
+  --sl-color-text-accent: #ffd966;
+  --sl-color-text-invert: #12202a;
+  --bb-paper: #0d1a21;
+  --bb-card: #14262f;
+  --bb-card-strong: #1d3442;
+  --bb-line: #3b5666;
+  --bb-grid: rgb(255 255 255 / 0.05);
+  --bb-bib-bg: #fff9ec;
+  --bb-bib-ink: #12202a;
+  --bb-chip-bg: #1d3442;
+  --bb-warn-bg: #3a3210;
+  --bb-warn-line: #ffc933;
+  --bb-good: #7be0c3;
+  --bb-accent-text: #ffd966;
+  /* Journey groups: Microsoft 365 Copilot is teal, Copilot Studio is orange. Text pairs pass 4.5:1. */
+  --bb-m365-line: #5fd0c8;
+  --bb-m365-soft: #123a3f;
+  --bb-m365-ink: #7be0d8;
+  --bb-pp-line: #ffa36b;
+  --bb-pp-soft: #3d2416;
+  --bb-pp-ink: #ffb68a;
+}
+
+:root[data-theme='light'] {
+  --sl-color-white: #12202a;
+  --sl-color-gray-1: #1c2d38;
+  --sl-color-gray-2: #31434f;
+  --sl-color-gray-3: #4d5f6b;
+  --sl-color-gray-4: #5c6e79;
+  --sl-color-gray-5: #cfc7b3;
+  --sl-color-gray-6: #efe7d3;
+  --sl-color-gray-7: #f7f0df;
+  --sl-color-black: #fffbf2;
+  --sl-color-accent-low: #ffe9a8;
+  --sl-color-accent: #0b6b73;
+  --sl-color-accent-high: #08484e;
+  --sl-color-text-accent: #0b6b73;
+  --sl-color-text-invert: #ffffff;
+  --bb-paper: #fffbf2;
+  --bb-card: #ffffff;
+  --bb-card-strong: #f7f0df;
+  --bb-line: #cfc7b3;
+  --bb-grid: rgb(18 32 42 / 0.06);
+  --bb-bib-bg: #ffffff;
+  --bb-bib-ink: #12202a;
+  --bb-chip-bg: #efe7d3;
+  --bb-warn-bg: #fff1c2;
+  --bb-warn-line: #b98300;
+  --bb-good: #0a6b52;
+  --bb-accent-text: #0b6b73;
+  --bb-m365-line: #0b6b73;
+  --bb-m365-soft: #d9f2ef;
+  --bb-m365-ink: #0b6b73;
+  --bb-pp-line: #c2410c;
+  --bb-pp-soft: #fde3d3;
+  --bb-pp-ink: #9a3412;
+}
+
+/* Without JavaScript Starlight never sets data-theme, so follow the system setting. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --sl-color-white: #12202a;
+    --sl-color-gray-1: #1c2d38;
+    --sl-color-gray-2: #31434f;
+    --sl-color-gray-3: #4d5f6b;
+    --sl-color-gray-4: #5c6e79;
+    --sl-color-gray-5: #cfc7b3;
+    --sl-color-gray-6: #efe7d3;
+    --sl-color-gray-7: #f7f0df;
+    --sl-color-black: #fffbf2;
+    --sl-color-accent-low: #ffe9a8;
+    --sl-color-accent: #0b6b73;
+    --sl-color-accent-high: #08484e;
+    --sl-color-text-accent: #0b6b73;
+    --sl-color-text-invert: #ffffff;
+    --bb-paper: #fffbf2;
+    --bb-card: #ffffff;
+    --bb-card-strong: #f7f0df;
+    --bb-line: #cfc7b3;
+    --bb-grid: rgb(18 32 42 / 0.06);
+    --bb-chip-bg: #efe7d3;
+    --bb-warn-bg: #fff1c2;
+    --bb-warn-line: #b98300;
+    --bb-good: #0a6b52;
+    --bb-accent-text: #0b6b73;
+    --bb-m365-line: #0b6b73;
+    --bb-m365-soft: #d9f2ef;
+    --bb-m365-ink: #0b6b73;
+    --bb-pp-line: #c2410c;
+    --bb-pp-soft: #fde3d3;
+    --bb-pp-ink: #9a3412;
+  }
+}
+
+/* Large, readable type */
+html {
+  font-size: 112.5%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--bb-paper);
+  line-height: 1.7;
+  letter-spacing: 0.005em;
+}
+
+.sl-markdown-content {
+  --sl-content-gap-y: 1.35rem;
+}
+
+.sl-markdown-content :not(a, strong, em, del, span, input, code, br) + :not(a, strong, em, del, span, input, code, br, :where(.not-content *)) {
+  margin-top: var(--sl-content-gap-y);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--bb-font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+#_top,
+.sl-markdown-content h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+.sl-markdown-content h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  margin-top: 3rem;
+}
+
+.sl-markdown-content h3 {
+  font-size: 1.35rem;
+}
+
+/* Section rule: a short, calm accent bar under h2. Owner decision (2026-12-14): no chain links, nothing bike-themed,
+   because each lab has its own scenario. The accent-text colour is teal on light paper and yellow on dark ink. */
+.sl-markdown-content h2::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-top: 0.55rem;
+  border-radius: 2px;
+  background: var(--bb-accent-text);
+}
+
+/* A fact we have not yet checked in our demo (the source keeps its TO VERIFY marker; src/lib/unchecked.mjs). */
+.bb-unchecked {
+  padding: 0 0.3em;
+  border: 1px dashed var(--bb-line);
+  border-radius: 0.35em;
+  font-size: 0.9em;
+  /* Its own words in the surrounding text colour (inside code too), so contrast always holds; the border marks it. */
+  color: inherit;
+}
+
+/* Header: sunshine stripe, friendly bar */
+header.header {
+  border-bottom: 1px solid var(--bb-line);
+  background: color-mix(in srgb, var(--bb-paper) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+header.header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--bb-yellow) 0 36px, var(--bb-ink) 36px 44px);
+}
+
+:root[data-theme='dark'] header.header::before {
+  background: repeating-linear-gradient(90deg, var(--bb-yellow) 0 36px, #fff9ec 36px 44px);
+}
+
+.site-title {
+  font-family: var(--bb-font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  gap: 0.65rem;
+}
+
+.site-title img {
+  border-radius: 8px;
+}
+
+/* Links and focus: always visible */
+.sl-markdown-content a:not(.not-content a) {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--bb-yellow-deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+:root[data-theme='dark'] :focus-visible {
+  outline-color: var(--bb-yellow);
+}
+
+/* Sidebar */
+nav.sidebar .large {
+  font-family: var(--bb-font-display);
+  font-weight: 700;
+}
+
+nav.sidebar a[aria-current='page'] {
+  background: var(--bb-yellow);
+  color: var(--bb-ink);
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+
+/* Tables */
+.sl-markdown-content table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius-sm);
+  overflow: hidden;
+  background: var(--bb-card);
+  font-size: 0.95rem;
+}
+
+.sl-markdown-content :is(th, td) {
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  border-bottom: 1px solid var(--bb-line);
+  text-align: start;
+  vertical-align: top;
+}
+
+/* Narrow or zoomed screens: let long file names and words wrap inside cells. */
+@media (max-width: 40rem) {
+  .sl-markdown-content :is(th, td),
+  .sl-markdown-content :is(th, td) code {
+    overflow-wrap: anywhere;
+  }
+  .sl-markdown-content :is(th, td) {
+    padding: 0.55rem 0.6rem;
+  }
+  .sl-markdown-content :is(h1, h2, h3, h4) {
+    overflow-wrap: break-word;
+  }
+}
+
+.sl-markdown-content tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+
+.sl-markdown-content thead th {
+  background: var(--bb-card-strong);
+  font-family: var(--bb-font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sl-markdown-content :not(pre) > code {
+  background: var(--bb-card-strong);
+  border: 1px solid var(--bb-line);
+  border-radius: 0.35rem;
+  padding: 0.05em 0.35em;
+  font-size: 0.88em;
+}
+
+/* Buttons */
+.bb-button,
+.sl-link-button {
+  font-family: var(--bb-font-display);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  min-height: 2.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  border: 2px solid var(--bb-ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bb-button.primary {
+  background: var(--bb-yellow);
+  color: var(--bb-ink);
+  box-shadow: 0 4px 0 var(--bb-ink);
+}
+
+.bb-button.secondary {
+  background: transparent;
+  color: var(--sl-color-white);
+  border-color: var(--sl-color-white);
+}
+
+.bb-button:hover {
+  transform: translateY(-2px);
+}
+
+.bb-button.primary:hover {
+  box-shadow: 0 6px 0 var(--bb-ink);
+}
+
+.bb-button:active {
+  transform: translateY(1px);
+}
+
+/* Reduced motion: no movement, no smooth scroll */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .bb-button:hover,
+  .bb-button:active {
+    transform: none;
+  }
+}
+
+/* Footer */
+.bb-footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--bb-line);
+  font-size: 0.9rem;
+  color: var(--sl-color-gray-3);
+}
+
+.bb-footer strong {
+  color: var(--sl-color-white);
+}
+
+/* Skip links and utility */
+.bb-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Keep buttons, nested notes and badge artwork inside very narrow reading columns. */
+@media (max-width: 320px) {
+  :root { --sl-content-pad-x: 0.25rem; }
+  main { overflow-wrap: anywhere; }
+  .bb-lab .bb-chip { overflow-wrap: anywhere; }
+  :is(.bb-wrap, .content-panel, .sl-container) { padding-inline: 0.25rem; }
+  :is(.bb-helpful-btns, .bb-header-actions, .bb-rt-speed, .bb-prompt-head) { flex-wrap: wrap; }
+  main :is(fieldset, article, section, div, ul, li, span) { min-inline-size: 0; }
+  main :is(ul, ol) { padding-inline-start: min(1em, 5%); }
+  main :is(button, input, select, textarea) { max-inline-size: 100%; }
+  main :is(.bb-btn, .bb-button, .bb-rt-btn) { white-space: normal; }
+  .sl-markdown-content .fk-block-body, .sl-markdown-content .bb-shelf-slot { grid-template-columns: minmax(0, 1fr); }
+  .sl-markdown-content .bb-coin { width: min(100%, var(--s)); height: auto; aspect-ratio: 1; }
+  .sl-markdown-content .bb-help .bb-prompt, .sl-markdown-content .bb-prompt-head { padding-inline: 0.25rem; }
+}
+
+/* Print: black on white, no chrome */
+@media print {
+  header.header,
+  nav.sidebar,
+  .bb-footer,
+  .mobile-preferences,
+  .right-sidebar-container {
+    display: none !important;
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "EnvironmentVariables": [
+    {
+      "SchemaName": "bb_BrightBikes_ApproverAddress",
+      "Value": "",
+      "Name": {
+        "Default": "Bright Bikes - Approver address",
+        "ByLcid": {
+          "1033": "Bright Bikes - Approver address"
+        }
+      },
+      "TypeId": 100000000,
+      "Description": {
+        "Default": "Your own address. The only allowed sender and the person who reviews drafts. Split these two in real use. No default.",
+        "ByLcid": {
+          "1033": "Your own address. The only allowed sender and the person who reviews drafts. Split these two in real use. No default."
+        }
+      },
+      "IsRequired": false
+    },
+    {
+      "SchemaName": "bb_BrightBikes_LogLocation",
+      "Value": "",
+      "Name": {
+        "Default": "Bright Bikes - Log location",
+        "ByLcid": {
+          "1033": "Bright Bikes - Log location"
+        }
+      },
+      "TypeId": 100000000,
+      "Description": {
+        "Default": "The address of the environment whose Bright Bikes - Triage log table gets the rows, such as https://yourorg.crm.dynamics.com. No default.",
+        "ByLcid": {
+          "1033": "The address of the environment whose Bright Bikes - Triage log table gets the rows, such as https://yourorg.crm.dynamics.com. No default."
+        }
+      },
+      "IsRequired": false
+    },
+    {
+      "SchemaName": "bb_BrightBikes_SubjectTag",
+      "Value": "",
+      "Name": {
+        "Default": "Bright Bikes - Subject tag",
+        "ByLcid": {
+          "1033": "Bright Bikes - Subject tag"
+        }
+      },
+      "TypeId": 100000000,
+      "Description": {
+        "Default": "The words the email subject must hold, such as [Bright Bikes TEST]. Each environment sets its own value. No default.",
+        "ByLcid": {
+          "1033": "The words the email subject must hold, such as [Bright Bikes TEST]. Each environment sets its own value. No default."
+        }
+      },
+      "IsRequired": false
+    }
+  ],
+  "ConnectionReferences": [
+    {
+      "LogicalName": "bb_BrightBikes_Approvals",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+    },
+    {
+      "LogicalName": "bb_BrightBikes_CopilotStudio",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_microsoftcopilotstudio"
+    },
+    {
+      "LogicalName": "bb_BrightBikes_Dataverse",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+    },
+    {
+      "LogicalName": "bb_BrightBikes_Outlook",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_office365"
+    }
+  ],
+  "CopilotAgents": [
+    {
+      "AadGroupId": "00000000-0000-0000-0000-000000000000",
+      "Name": "bb_BrightBikes_Agent"
+    }
+  ]
+}

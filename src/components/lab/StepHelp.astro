@@ -1,0 +1,84 @@
+---
+// "Stuck? Help me" for one step: what you should see, the common oops for this exercise and where to report.
+// The fixes that share words with this step come first.
+import { expand, loadLabels } from '../../lib/labels.mjs';
+import { isPlaceholderAlt, willShow } from '../../lib/placeholder-note.mjs';
+import { displayDay } from '../../lib/dates';
+import '../../styles/stephelp.css';
+
+interface Props {
+  step: { instruction: string; screenshot?: { light: string; dark: string; alt: string; captured: Date } };
+  stuck: { problem: string; fix: string }[];
+  stepNumber: number;
+  labTitle: string;
+  reportUrl: string;
+  stepId: string;
+  /** A path page's no-account practice. Without it, the help offers the first email practice. */
+  noAccess?: { href: string; text: string };
+}
+const { step, stuck, stepNumber, labTitle, reportUrl, stepId, noAccess } = Astro.props;
+const labels = loadLabels();
+const x = (t: string) => expand(t, labels);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (s: string) => (s.startsWith('/') ? base + s : s);
+
+const STOP = new Set(['this', 'that', 'with', 'from', 'your', 'then', 'into', 'have', 'will', 'what', 'when', 'they', 'them', 'there', 'their', 'about', 'open', 'click', 'select', 'type']);
+const words = (t: string) => new Set(x(t).toLowerCase().match(/[a-z]{4,}/g)?.filter((w) => !STOP.has(w)) ?? []);
+const mine = words(step.instruction);
+const score = (s: { problem: string; fix: string }) => [...words(`${s.problem} ${s.fix}`)].filter((w) => mine.has(w)).length;
+const items = stuck.map((s, i) => ({ ...s, i, score: score(s) })).sort((a, b) => b.score - a.score || a.i - b.i);
+const shot = step.screenshot;
+const human = shot ? displayDay(shot.captured, { year: true, utc: true }) : '';
+---
+
+<details class="bb-stephelp">
+  <summary>Stuck? Help me<span class="bb-visually-hidden"> with step {stepNumber}</span></summary>
+  <div class="bb-stephelp-body">
+    <p>Can't open Copilot? {noAccess ? <a href={noAccess.href}>{noAccess.text}</a> : <a href={`${base}/try-one/`}>Try the practice example instead</a>}. No sign-in.</p>
+    <div class="bb-stephelp-part">
+      <p class="bb-stephelp-h">You should see</p>
+      {shot && isPlaceholderAlt(shot.alt) ? (
+        <p data-help-coming>No real picture yet. {willShow(x(shot.alt))}</p>
+      ) : shot ? (
+        <>
+          <p>{x(shot.alt)}</p>
+          <p>
+            <a class="bb-shot-link bb-stephelp-zoom" href={url(shot.light)} data-light={url(shot.light)} data-dark={url(shot.dark)} data-alt={x(shot.alt)} data-captured={human}>
+              Open the big picture<span class="bb-visually-hidden"> for step {stepNumber}</span>
+            </a>
+          </p>
+        </>
+      ) : (
+        <p>What the step says. If it looks different, the screen may have changed.</p>
+      )}
+    </div>
+    <div class="bb-stephelp-part">
+      <p class="bb-stephelp-h">Common oops</p>
+      <dl>
+        {items.map((s) => (
+          <>
+            <dt>{x(s.problem)}</dt>
+            <dd>{x(s.fix)}</dd>
+          </>
+        ))}
+      </dl>
+      <p><a href={`${base}/oops/?q=${encodeURIComponent(labTitle)}`}>Find more fixes in the Oops finder</a></p>
+    </div>
+    <p class="bb-stephelp-foot">
+      <a href={reportUrl} rel="noopener" data-report-step>
+        Report this step<span class="bb-visually-hidden"> ({stepId})</span>
+      </a>
+      <button type="button" class="bb-rt-btn bb-stephelp-read" data-read-step>Read this step aloud</button>
+    </p>
+  </div>
+</details>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('[data-read-step]');
+    const step = btn?.closest<HTMLElement>('li');
+    if (!btn || !step) return;
+    const text = step.querySelector<HTMLElement>('.bb-step-text');
+    document.dispatchEvent(new CustomEvent('bb:read', { detail: text ?? step }));
+  });
+</script>

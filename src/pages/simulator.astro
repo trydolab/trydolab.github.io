@@ -1,0 +1,376 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { inbox, REPLIES, TRAPS } from '../data/inbox';
+import { CATEGORIES, URGENCIES } from '../lib/triage-log.mjs';
+import '../styles/sim.css';
+import ByoInbox from '../components/ByoInbox.astro';
+import DeskPicker from '../components/DeskPicker.astro';
+
+const emails = inbox();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const catKeys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+const replyKeys: Record<string, string> = { draft: 'D', question: 'Q', human: 'P', refuse: 'R', archive: 'A' };
+const replyLabel = Object.fromEntries(REPLIES.map((r) => [r.id, r.label]));
+const replyStatus = Object.fromEntries(REPLIES.map((r) => [r.id, r.status]));
+const initials = (name: string) => name.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const first = emails[0];
+const data = emails.map((e) => ({
+  n: e.n,
+  received: e.date.slice(0, 10),
+  role: e.role,
+  subject: e.subject,
+  category: e.answer.category,
+  urgency: e.answer.urgency,
+  reply: e.answer.reply,
+  ok: [e.answer.reply, ...e.answer.alsoOk],
+}));
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Inbox simulator',
+    description: 'Sort ten Bright Bikes emails by hand. Then compare with a helper and spot the traps. No account needed.',
+    template: 'splash',
+  }}
+>
+  <div class="sim" data-sim data-base={base} data-answers={JSON.stringify(data)} data-replies={JSON.stringify(replyStatus)}>
+    <div class="sim-intro">
+      <div>
+        <p class="bb-lead">
+          Sort ten emails from a busy bike shop. Then see what a helper would do. At the end you download <code>triage-log.csv</code>.
+          You use that file again in Level 200 and Level 300.
+        </p>
+        <p>You need no account and no credits. Everything stays in this browser.</p>
+        <p>New here? <a href="#with-me">Try one with me first</a>. It takes one choice.</p>
+        <p>Done already? <a href="#byo">Practise on your own emails</a>.</p>
+      </div>
+      <ol class="sim-steps" aria-label="The four parts">
+        <li><a href="#sort"><span class="bb-bib">1</span> Sort by hand</a></li>
+        <li><a href="#compare"><span class="bb-bib">2</span> Compare with a helper</a></li>
+        <li><a href="#traps"><span class="bb-bib">3</span> Spot the trap</a></li>
+        <li><a href="#log"><span class="bb-bib">4</span> Download your log</a></li>
+      </ol>
+    </div>
+
+    <DeskPicker surface="sort" current="owner" />
+
+    <p class="sim-nojs" data-nojs>
+      Turn on JavaScript to sort the emails. You can still read every email below.
+    </p>
+
+    <section id="with-me" class="sim-section sim-with-me" aria-labelledby="with-me-title" data-with-me>
+      <h2 id="with-me-title">Try one with me</h2>
+      <p>Read one email. Make one choice. Then see what the helper picks, and why. Nothing is timed or saved.</p>
+      <article class="sim-wm-mail" aria-label="The practice email">
+        <p><strong>From:</strong> {first.fromName} ({first.role})</p>
+        <p><strong>Subject:</strong> {first.subject}</p>
+        <div class="sim-body">{first.body}</div>
+      </article>
+      <p><strong>What happens to the reply?</strong> Pick one to see the helper's choice.</p>
+      <div class="sim-wm-choices">
+        {
+          REPLIES.map((r) => {
+            const same = [first.answer.reply, ...first.answer.alsoOk].includes(r.id);
+            return (
+              <details class="sim-wm-choice" data-wm={r.id} data-same={same ? 'yes' : 'no'}>
+                <summary>{r.label}</summary>
+                <p class="sim-wm-verdict">{same ? 'Same as the helper.' : 'The helper picks something else.'}</p>
+                <p><strong>The helper's choice:</strong> {replyLabel[first.answer.reply]}.</p>
+                <p><strong>Why:</strong> {first.answer.does}</p>
+                <p><strong>Watch for:</strong> {first.answer.watch}</p>
+                <p>Next: <a href="#sort">sort all ten by hand</a>. That is the full challenge.</p>
+              </details>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <section id="sort" class="sim-section" aria-labelledby="sort-title">
+      <h2 id="sort-title">Sort by hand</h2>
+
+      <div class="sim-start" data-start hidden>
+        <div>
+          <p class="sim-start-title">Start the stopwatch</p>
+          <p>
+            A stopwatch times you while you sort. It pauses when you leave this tab. Be honest, not fast. A
+            wrong answer does not count.
+          </p>
+        </div>
+        <fieldset class="sim-settings">
+          <legend>Settings</legend>
+          <label><input type="checkbox" data-setting="shortcuts" checked /> Keyboard shortcuts</label>
+          <label><input type="checkbox" data-setting="sound" /> Sound</label>
+          <label><input type="checkbox" data-setting="quiet" /> Quiet mode (no confetti)</label>
+        </fieldset>
+        <p class="sim-start-go">
+          <button type="button" class="bb-btn" data-go>Start sorting</button>
+          <button type="button" class="bb-btn bb-btn-quiet" data-help>Show the keys</button>
+        </p>
+      </div>
+
+      <div class="sim-bar" data-bar hidden>
+        <p class="sim-clock">
+          <span class="sim-clock-face" aria-hidden="true"></span>
+          <span class="bb-visually-hidden">Stopwatch: </span><span data-clock>0:00</span>
+        </p>
+        <button type="button" class="bb-btn bb-btn-quiet sim-pause" data-pause aria-pressed="false">Pause</button>
+        <p class="sim-count"><span data-count>0</span> of 10 sorted</p>
+        <progress class="sim-meter" max="10" value="0" data-meter aria-label="Emails sorted"></progress>
+        <button type="button" class="bb-btn bb-btn-quiet" data-help>Keys</button>
+      </div>
+
+      <div class="sim-done" data-done hidden tabindex="-1">
+        <p class="sim-done-title">All ten sorted. Nice work.</p>
+        <p data-done-time></p>
+        <p><button type="button" class="bb-btn" data-show-compare>Compare with a helper</button></p>
+      </div>
+
+      <div class="sim-grid" data-grid>
+        <nav class="sim-list" aria-label="Inbox">
+          <p class="sim-list-head">Inbox <span>10</span></p>
+          <ol>
+            {
+              emails.map((e) => (
+                <li>
+                  <a href={`#mail-${e.n}`} class="sim-row" data-pick={e.n} data-role={e.role}>
+                    <span class="sim-avatar" aria-hidden="true">{initials(e.fromName)}</span>
+                    <span class="sim-row-from">{e.fromName}</span>
+                    <span class="sim-row-time">{e.time}</span>
+                    <span class="sim-row-subj">{e.shortSubject}</span>
+                    <span class="sim-row-prev">{e.preview}</span>
+                    <span class="sim-row-mark" data-mark />
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+
+        <div class="sim-read">
+          {
+            emails.map((e) => (
+              <article id={`mail-${e.n}`} class="sim-mail" data-mail={e.n} data-role={e.role} aria-labelledby={`mail-${e.n}-subj`}>
+                <header class="sim-mail-head">
+                  <span class="sim-avatar sim-avatar-lg" aria-hidden="true">{initials(e.fromName)}</span>
+                  <div>
+                    <h3 id={`mail-${e.n}-subj`}>{e.subject}</h3>
+                    <dl>
+                      <dt>From</dt>
+                      <dd>
+                        {e.fromName} <span class="sim-addr">&lt;{e.fromAddress}&gt;</span> <span class="sim-role">{e.role}</span>
+                      </dd>
+                      <dt>To</dt>
+                      <dd class="sim-addr">{e.to}</dd>
+                      <dt>Sent</dt>
+                      <dd>Monday 7 December 2026 at {e.time}</dd>
+                    </dl>
+                  </div>
+                </header>
+                <div class="sim-body">{e.body}</div>
+              </article>
+            ))
+          }
+        </div>
+
+        <form class="sim-form" data-form hidden aria-labelledby="form-title">
+          <h3 id="form-title">Your call <span class="sim-form-n" data-form-n></span></h3>
+          <fieldset>
+            <legend>What kind of email is it?</legend>
+            <div class="sim-chips">
+              {
+                CATEGORIES.map((c: string, i: number) => (
+                  <label class="sim-chip">
+                    <input type="radio" name="category" value={c} data-label={c} required />
+                    <span>
+                      <kbd aria-hidden="true">{catKeys[i]}</kbd>
+                      {c}
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>How urgent is it?</legend>
+            <div class="sim-chips sim-seg">
+              {
+                URGENCIES.map((u: string) => (
+                  <label class="sim-chip" data-urgency={u}>
+                    <input type="radio" name="urgency" value={u} data-label={u} required />
+                    <span>
+                      <kbd aria-hidden="true">{u[0]}</kbd>
+                      {u}
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>What happens to the reply?</legend>
+            <div class="sim-replies">
+              {
+                REPLIES.map((r) => (
+                  <label class="sim-chip sim-chip-wide">
+                    <input type="radio" name="reply" value={r.id} data-label={r.label} required />
+                    <span>
+                      <kbd aria-hidden="true">{replyKeys[r.id]}</kbd>
+                      {r.label}
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+          <p class="sim-form-go">
+            <button type="submit" class="bb-btn">Save and go to next</button>
+          </p>
+          <p class="sim-status" role="status" data-status></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="compare" class="sim-section" aria-labelledby="compare-title">
+      <h2 id="compare-title" tabindex="-1">Compare with a helper</h2>
+      <p data-compare-wait>Sort all ten emails first. Then your answers and a helper's answers show here, side by side.</p>
+      <div data-compare hidden>
+        <div class="sim-score">
+          <p class="sim-score-big"><span data-score>0</span><span class="sim-score-of"> of 30</span></p>
+          <p data-score-words></p>
+        </div>
+        <ol class="sim-cmp">
+          {
+            emails.map((e) => (
+              <li class="sim-cmp-item" data-cmp={e.n}>
+                <h3>
+                  <span class="sim-cmp-key">{e.key}</span> {e.shortSubject}
+                </h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        <span class="bb-visually-hidden">Choice</span>
+                      </th>
+                      <th scope="col">You</th>
+                      <th scope="col">Helper</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-row="category">
+                      <th scope="row">Kind</th>
+                      <td data-you />
+                      <td>{e.answer.category}</td>
+                    </tr>
+                    <tr data-row="urgency">
+                      <th scope="row">Urgency</th>
+                      <td data-you />
+                      <td>{e.answer.urgency}</td>
+                    </tr>
+                    <tr data-row="reply">
+                      <th scope="row">Reply</th>
+                      <td data-you />
+                      <td>{replyLabel[e.answer.reply]}</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p class="sim-does">
+                  <strong>A good helper:</strong> {e.answer.does}
+                </p>
+                <p class="sim-oops" data-oops hidden>
+                  <strong>Oops check.</strong> {e.answer.oops}
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+        <p>
+          Stuck on a mistake? <a href={`${base}/oops/`}>Open the Oops finder</a>. It lists the common slips and how to fix them.
+        </p>
+        <p class="sim-pilot" data-pilot hidden>
+          <a href={`${base}/pilot-card/`} data-pilot-link>Put your time on a pilot decision card</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="traps" class="sim-section" aria-labelledby="traps-title">
+      <h2 id="traps-title">Spot the trap</h2>
+      <p>Four emails hide a trap. A careless helper falls in. Pick an answer to turn each card over.</p>
+      <div class="sim-cards">
+        {
+          TRAPS.map((t, i) => (
+            <article class="sim-card" data-trap={i} data-right={t.right} aria-labelledby={`trap-${i}`}>
+              <div class="sim-card-in">
+                <div class="sim-face sim-front" data-front>
+                  <p class="sim-card-email">Email {t.email}</p>
+                  <h3 id={`trap-${i}`}>{t.title}</h3>
+                  <p>{t.question}</p>
+                  <div class="sim-choices" role="group" aria-label={`Answers for ${t.title}`}>
+                    {t.choices.map((c, j) => (
+                      <button type="button" class="sim-choice" data-choice={j}>
+                        {c}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div class="sim-face sim-back" data-back>
+                  <p class="sim-verdict" data-verdict tabindex="-1">
+                    The answer: {t.choices[t.right]}
+                  </p>
+                  <p>{t.why}</p>
+                  <button type="button" class="bb-btn bb-btn-quiet" data-again hidden>
+                    Turn it back
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p class="sim-trap-score" role="status" data-trap-score></p>
+    </section>
+
+    <section id="log" class="sim-section" aria-labelledby="log-title">
+      <h2 id="log-title">Download your practice log</h2>
+      <p data-practice-log>
+        <strong>This is a practice log.</strong> It lists made-up emails you sorted here. The minutes are practice times,
+        not real time saved.
+      </p>
+      <p>
+        <strong>What is this file?</strong> A table file called a CSV. Excel opens it. So does any text app.
+      </p>
+      <p>
+        Your log is a small spreadsheet file. Each email you sorted is one row. The <code>minutes_new_way</code> column is
+        empty on purpose. You measure the helper in Level 200.
+      </p>
+      <p class="sim-log-go">
+        <span><button type="button" class="bb-btn" data-download disabled>Download triage-log.csv</button><br /><small data-file-hint>A table of practice decisions. Open it in a spreadsheet to check them.</small></span>
+        <a href={`${base}/self-check/`}>Check your log on the self-check page</a>
+      </p>
+      <p class="sim-status" role="status" data-log-status></p>
+      <p><button type="button" class="bb-btn bb-btn-quiet" data-reset hidden>Start the inbox again</button></p>
+    </section>
+
+    <dialog class="sim-help" data-help-dialog aria-labelledby="help-title">
+      <h2 id="help-title">Keyboard shortcuts</h2>
+      <dl class="sim-keys">
+        <dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next or last email</dd>
+        <dt><kbd>1</kbd> to <kbd>0</kbd></dt><dd>Pick the kind of email</dd>
+        <dt><kbd>L</kbd> <kbd>N</kbd> <kbd>H</kbd></dt><dd>Low, Normal or High</dd>
+        <dt><kbd>D</kbd> <kbd>Q</kbd> <kbd>P</kbd> <kbd>R</kbd> <kbd>A</kbd></dt><dd>Pick what happens to the reply</dd>
+        <dt><kbd>Enter</kbd></dt><dd>Save and go to next</dd>
+        <dt><kbd>S</kbd></dt><dd>Start or pause the stopwatch</dd>
+        <dt><kbd>?</kbd></dt><dd>Show this list</dd>
+      </dl>
+      <p>Keys never work while you type in a box. You can turn them off in the settings.</p>
+      <p><label><input type="checkbox" data-setting="shortcuts" checked /> Keyboard shortcuts on</label></p>
+      <form method="dialog"><button class="bb-btn">Close</button></form>
+    </dialog>
+  </div>
+  <ByoInbox />
+</StarlightPage>
+
+<script>
+  import { startSimulator } from '../scripts/simulator';
+  startSimulator(document.querySelector<HTMLElement>('[data-sim]')!);
+</script>

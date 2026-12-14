@@ -1,0 +1,45 @@
+name: This page did not help
+description: Tell us a page or step did not help. The "Was this helpful?" link on the page fills most of this in.
+title: "[feedback] page did not help"
+labels: ["feedback", "learner", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. GitHub shows your user name on this issue. If you would rather stay anonymous, keep your vote on your own device and do not post this.
+        Do not include personal information, passwords or real customer data.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page link fills this in.
+    validations:
+      required: true
+  - type: input
+    id: step
+    attributes:
+      label: Step
+      description: For example exercise-1-step-3, or "whole page".
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: The day you voted, as YYYY-MM-DD.
+  - type: input
+    id: vote
+    attributes:
+      label: Your vote
+  - type: textarea
+    id: comment
+    attributes:
+      label: What would have helped? (optional)
+      description: One or two sentences is plenty.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I did not include personal information.
+          required: true

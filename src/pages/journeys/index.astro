@@ -1,0 +1,18 @@
+---
+// All learning paths, in their two groups. The same cards as the home page, plus a link to each path's steps.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import JourneyCards from '../../components/journeys/JourneyCards.astro';
+import SolutionCard from '../../components/journeys/SolutionCard.astro';
+import { GROUPS } from '../../data/journeys.ts';
+import '../../styles/journeys.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const headings = [...GROUPS.map((g) => ({ depth: 2, slug: `jr-group-${g.id}`, text: g.heading })), { depth: 2, slug: 'jr-solution-title', text: 'Do I need a solution?' }];
+---
+
+<StarlightPage frontmatter={{ title: 'Learning paths', description: 'Six learning paths in two groups. Each card says the time, the level, the steps and what you need.' }} headings={headings}>
+  <p class="jr-page-who">Pick one path. Each one is a short list of steps in order. Every step page shows where you are.</p>
+  <p><a href={`${base}/journeys/pick/`} data-picker-link>Not sure? Answer 3 questions</a>. Prefer levels? See <a href={`${base}/labs/`}>all labs, by level</a>.</p>
+  <div data-pagefind-ignore><JourneyCards groupLevel={2} cardLevel={3} pageLinks /></div>
+  <div data-pagefind-ignore><SolutionCard /></div>
+</StarlightPage>

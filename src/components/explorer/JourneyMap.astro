@@ -1,0 +1,69 @@
+---
+// The journey map (site-ia.md E11): three stations, the Cowork branch, two bands.
+// Inline SVG drawn with currentColor, so it follows the light or dark theme with no extra files.
+// The text version below says the same thing, for screen readers and for anyone who skips pictures.
+interface Props {
+  /** Heading level for the caption title. */
+  as?: 'h2' | 'h3';
+  id?: string;
+}
+const { as: H = 'h2', id = 'journey-map' } = Astro.props;
+---
+
+<figure class="bb-journey-map" aria-labelledby={`${id}-title`} data-journey-map>
+  <H id={`${id}-title`} class="bb-journey-map-title">Where the Power Platform foundations start</H>
+  <svg viewBox="0 0 720 300" role="img" aria-labelledby={`${id}-svg-title ${id}-svg-desc`} focusable="false">
+    <title id={`${id}-svg-title`}>Journey map: three stations, a Cowork branch, two bands</title>
+    <desc id={`${id}-svg-desc`}>Retrieval and the Cowork branch sit in the Microsoft Copilot band, with no environment and no solution. A gate marks where the foundations start. Task and Autonomous sit in the Copilot Studio band, inside an environment and a solution.</desc>
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="8" width="318" height="284" rx="18" fill="currentColor" fill-opacity="0.05" stroke-opacity="0.35" stroke-dasharray="6 6" />
+      <rect x="346" y="8" width="366" height="284" rx="18" fill="currentColor" fill-opacity="0.12" stroke-opacity="0.5" />
+      <path d="M40 150 H680" stroke-width="5" />
+      <path d="M170 150 C 200 150, 210 232, 250 232" stroke-width="4" stroke-dasharray="10 7" />
+      <path d="M336 104 V196" stroke-width="5" />
+      <path d="M326 104 H346 M326 196 H346" stroke-width="3" />
+      <circle cx="40" cy="150" r="7" fill="currentColor" />
+      <circle cx="170" cy="150" r="16" stroke-width="5" fill="currentColor" fill-opacity="0.08" />
+      <circle cx="262" cy="232" r="13" stroke-width="4" fill="currentColor" fill-opacity="0.08" />
+      <circle cx="460" cy="150" r="16" stroke-width="5" fill="currentColor" fill-opacity="0.3" />
+      <circle cx="620" cy="150" r="16" stroke-width="5" fill="currentColor" fill-opacity="0.3" />
+    </g>
+    <g fill="currentColor" font-family="inherit">
+      <text x="22" y="36" font-size="15" font-weight="700">Microsoft Copilot</text>
+      <text x="22" y="56" font-size="13">No environment. No solution.</text>
+      <text x="362" y="36" font-size="15" font-weight="700">Copilot Studio</text>
+      <text x="362" y="56" font-size="13">Inside an environment and a solution.</text>
+      <text x="40" y="128" font-size="12" text-anchor="middle">Start</text>
+      <text x="170" y="118" font-size="15" font-weight="700" text-anchor="middle">Retrieval</text>
+      <text x="170" y="186" font-size="12" text-anchor="middle">Agent Builder</text>
+      <text x="262" y="266" font-size="14" font-weight="700" text-anchor="middle">Cowork skills</text>
+      <text x="262" y="284" font-size="12" text-anchor="middle">a side branch</text>
+      <text x="336" y="90" font-size="12" font-weight="700" text-anchor="middle">Foundations</text>
+      <text x="336" y="216" font-size="12" font-weight="700" text-anchor="middle">start here</text>
+      <text x="460" y="118" font-size="15" font-weight="700" text-anchor="middle">Task</text>
+      <text x="460" y="186" font-size="12" text-anchor="middle">tools, a workflow, a person</text>
+      <text x="620" y="118" font-size="15" font-weight="700" text-anchor="middle">Autonomous</text>
+      <text x="620" y="186" font-size="12" text-anchor="middle">starts on its own</text>
+      <text x="540" y="256" font-size="12" text-anchor="middle">Environment, solution, publisher,</text>
+      <text x="540" y="274" font-size="12" text-anchor="middle">connection references, variables</text>
+    </g>
+  </svg>
+  <figcaption>
+    <p class="bb-journey-map-words"><strong>The map in words.</strong></p>
+    <ul>
+      <li><strong>Retrieval</strong> (Agent Builder) lives in Microsoft Copilot. It needs no environment and no solution.</li>
+      <li><strong>Cowork skills</strong> are a side branch there too. They need none of this either.</li>
+      <li>The <strong>foundations start</strong> at the line between the two bands.</li>
+      <li><strong>Task</strong> and <strong>Autonomous</strong> agents live in Copilot Studio. You build them inside an environment and a solution.</li>
+    </ul>
+  </figcaption>
+</figure>
+
+<style>
+  .bb-journey-map { margin: 1rem 0 0; }
+  .bb-journey-map-title { font-size: 1.05rem; margin: 0 0 0.5rem; }
+  .bb-journey-map svg { display: block; width: 100%; max-width: 44rem; height: auto; color: var(--sl-color-white); }
+  .bb-journey-map figcaption { margin-top: 0.6rem; }
+  .bb-journey-map figcaption ul { margin: 0.3rem 0 0; }
+  .bb-journey-map-words { margin: 0; }
+</style>

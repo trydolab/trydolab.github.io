@@ -1,0 +1,16 @@
+---
+import { FILE_KIND } from '../lib/step-help.mjs';
+const { file } = Astro.props as { file: string };
+const ext = file.split('.').pop()!;
+const hints: Record<string, string> = {
+  ...FILE_KIND,
+  zip: 'A folder of files in one ZIP. Open it and extract the files.',
+  html: 'A slide deck. Open it in your browser, or print it.',
+};
+if (!hints[ext]) throw new Error(`Missing download guidance for ${file}`);
+---
+<small class="file-hint" data-file-hint>{hints[ext]}</small>
+
+<style>
+  .file-hint { display: block; font-size: 0.9em; }
+</style>

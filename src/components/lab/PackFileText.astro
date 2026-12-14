@@ -1,0 +1,47 @@
+---
+// A pack Markdown file, shown as headings, lists and tables, so it reads on a phone.
+// Wide tables scroll sideways inside their own box. The raw text stays one tap away, to copy.
+import PromptBlock from './PromptBlock.astro';
+import { packBlocks } from '../../lib/pack-markdown.mjs';
+
+interface Props {
+  text: string;
+  name: string;
+}
+const { text, name } = Astro.props;
+const blocks = packBlocks(text);
+---
+
+<div class="bb-pack-md" data-pack-md>
+  {blocks.map((b: any) =>
+    b.type === 'h' ? <div class={`bb-pack-md-h bb-pack-md-h${Math.min(b.level, 3)}`}>{b.text}</div>
+    : b.type === 'p' ? <div class="bb-pack-md-p">{b.text}</div>
+    : b.type === 'ul' ? <ul>{b.items.map((t: string) => <li>{t}</li>)}</ul>
+    : b.type === 'ol' ? <ol>{b.items.map((t: string) => <li>{t}</li>)}</ol>
+    : b.type === 'pre' ? <pre tabindex="0">{b.text}</pre>
+    : b.type === 'hr' ? <hr />
+    : (
+      <div class="bb-pack-md-table" tabindex="0" role="region" aria-label={`Table from ${name}`}>
+        <table>
+          <thead><tr>{b.head.map((c: string) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>{b.rows.map((r: string[]) => <tr>{r.map((c: string) => <td>{c}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    ))}
+  <details class="bb-pack-md-raw" data-pagefind-ignore>
+    <summary>Plain text, to copy</summary>
+    <PromptBlock text={text} label={`Practice text: ${name}`} kind="file" />
+  </details>
+</div>
+
+<style>
+  .bb-pack-md { max-height: 24rem; overflow: auto; padding: 0.6rem 0.9rem; border: 1px solid var(--bb-line); border-radius: var(--bb-radius-sm); background: var(--bb-card); }
+  /* Divs, not paragraphs: the step help fold has one paragraph, and tests find it by that. */
+  .bb-pack-md-p, .bb-pack-md ul, .bb-pack-md ol { margin: 0.4rem 0; }
+  .bb-pack-md-h { font-weight: 700; margin-top: 0.8rem; }
+  .bb-pack-md-h1 { font-size: 1.1rem; }
+  .bb-pack-md-table { overflow-x: auto; margin: 0.5rem 0; }
+  .bb-pack-md-table table { border-collapse: collapse; min-width: 100%; font-size: 0.9rem; }
+  .bb-pack-md-table th, .bb-pack-md-table td { border: 1px solid var(--bb-line); padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; min-width: 7rem; overflow-wrap: normal; word-break: normal; }
+  .bb-pack-md pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.85rem; }
+</style>

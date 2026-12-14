@@ -1,0 +1,13 @@
+{
+  "name": "DoLab",
+  "short_name": "DoLab",
+  "description": "Learn Copilot by doing. Short hands-on Copilot labs with one fictional bike shop. Works offline after your first visit.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffbf2",
+  "theme_color": "#fffbf2",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

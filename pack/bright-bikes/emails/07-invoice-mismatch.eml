@@ -1,0 +1,19 @@
+From: Accounts <accounts@chainline-parts.example.com>
+To: Bright Bikes Front Desk <hello@brightbikes.example.com>
+Subject: [Bright Bikes] Invoice INV-2209 for your last order
+Date: Mon, 07 Dec 2026 14:20:00 +0000
+Message-ID: <bb-007@brightbikes.invalid>
+Content-Type: text/plain; charset=utf-8
+
+Dear Bright Bikes,
+
+Here is invoice INV-2209. Please pay within 14 days.
+
+  20 pairs of brake pads at $11.50 each = $230.00
+  40 inner tubes at $3.20 each         = $128.00
+
+  Total due: $358.00
+
+Thank you for your business.
+
+Chainline Parts Accounts

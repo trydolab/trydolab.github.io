@@ -1,0 +1,12 @@
+---
+import { HARNESS_NAMES } from '../../data/mission.mjs';
+import { expand, loadLabels } from '../../lib/labels.mjs';
+// The harness chip. "none" says plainly that this is not a Copilot Studio agent.
+interface Props {
+  harness: keyof typeof HARNESS_NAMES;
+}
+const { harness } = Astro.props;
+const name = expand(HARNESS_NAMES[harness], loadLabels());
+---
+
+<span class="bb-chip bb-chip-harness" data-harness={harness}><span class="bb-chip-label">Harness</span> {name}</span>

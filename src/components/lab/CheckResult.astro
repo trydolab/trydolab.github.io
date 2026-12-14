@@ -1,0 +1,18 @@
+---
+interface Props {
+  text: string;
+  exercise: string;
+}
+const { text, exercise } = Astro.props;
+// One landmark per exercise, so each needs its own name ("Check your result, exercise 2").
+const name = `Check your result, ${exercise.replace(/-/g, ' ')}`;
+---
+
+<aside class="bb-check" aria-label={name}>
+  <p class="bb-eyebrow">Check your result</p>
+  <p>{text}</p>
+  <label class="bb-tick" data-tick-wrap hidden>
+    <input type="checkbox" data-tick={exercise} />
+    <span>I can see this on my screen</span>
+  </label>
+</aside>

@@ -1,0 +1,30 @@
+---
+// A short, linear first path. No zip, no sign-in, nothing saved.
+import { START_RULE } from '../../data/try-one.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const steps = [
+  { time: '0 to 2 min', text: 'Check one urgent email.', href: `${base}/try-one/#step-1`, link: 'Open the email' },
+  { time: '2 to 5 min', text: 'Fix a draft: a reply nobody has sent.', href: `${base}/try-one/#step-2`, link: 'Check the draft' },
+  { time: '5 to 8 min', text: 'Edit a prompt: the request you type. Then copy it.', href: `${base}/prompt-coach/`, link: 'Open the Prompt Coach' },
+  { time: '8 to 10 min', text: 'Keep your prompt and pick a next step.', href: '#monday-ten-next', link: 'Choose what is next' },
+];
+---
+
+<section class="bb-wrap bb-ten" id="monday-ten" aria-labelledby="monday-ten-title" data-monday-ten>
+  <h2 id="monday-ten-title">Monday morning in 10 minutes</h2>
+  <p>Do these four in order. No sign-in. No files to download. Nothing is sent.</p>
+  <ol class="bb-ten-list">
+    {steps.map((s) => (
+      <li>
+        <span class="bb-ten-time">{s.time}</span>
+        <span class="bb-ten-text">{s.text}</span>
+        <a href={s.href}>{s.link}</a>
+      </li>
+    ))}
+  </ol>
+  <p id="monday-ten-next" class="bb-ten-next" data-start-rule>
+    Paste your prompt into a note you keep. Then pick one.{' '}
+    {START_RULE.shortAsk} <a href={`${base}/monday/`}>Sort three more emails</a>.{' '}
+    {START_RULE.longAsk} <a href={`${base}/labs/level-100-ask-and-delegate/`}>{START_RULE.longDo}</a>.
+  </p>
+</section>

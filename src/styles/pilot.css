@@ -1,0 +1,93 @@
+/* Pilot decision card. Loaded only on /pilot-card/. */
+
+.bb-nojs-note[hidden], .pc-form[hidden], .pc-actions[hidden] { display: none; }
+
+/* Form */
+.pc-form { display: grid; gap: 1.2rem; margin-top: 1.5rem; }
+.pc-form :is(fieldset, .pc-pair, .pc-pair > div, .pc-clock, .pc-clock-row, .pc-call) > * { margin-top: 0; }
+.pc-form fieldset {
+  margin: 0; padding: 0.9rem 1.2rem 1.1rem; border: 1px solid var(--bb-line); border-radius: var(--bb-radius);
+  background: var(--bb-card); display: grid; gap: 0.6rem; min-width: 0;
+}
+.pc-form > fieldset > legend {
+  font-family: var(--bb-font-display); font-weight: 800; font-size: 1.15rem; padding: 0.1rem 0.6rem;
+  border-radius: 999px; background: var(--bb-yellow); color: var(--bb-ink);
+}
+.pc-form label { font-weight: 700; display: block; }
+.pc-form input[type='number'], .pc-form input[type='text'] {
+  width: 100%; min-height: 2.75rem; padding: 0.4rem 0.7rem; border-radius: var(--bb-radius-sm);
+  border: 2px solid var(--bb-line); background: var(--sl-color-black); color: var(--sl-color-white); font: inherit;
+}
+.pc-form input:focus-visible { outline: 3px solid var(--bb-yellow-deep); outline-offset: 2px; border-color: var(--sl-color-white); }
+:root[data-theme='dark'] .pc-form input:focus-visible { outline-color: var(--bb-yellow); }
+.pc-pair { display: grid; gap: 0.9rem 1.5rem; grid-template-columns: minmax(0, 1fr); }
+.pc-pair > * { min-width: 0; }
+@media (min-width: 44rem) { .pc-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.pc-clock-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; }
+.pc-clock-row input { flex: 1 1 6rem; min-width: 0; }
+.pc-clock-row .bb-btn { flex: none; max-width: 100%; white-space: nowrap; }
+@media (max-width: 30rem) { .pc-clock-row .bb-btn { white-space: normal; } }
+.pc-tick { font-family: var(--sl-font-system-mono); font-variant-numeric: tabular-nums; font-weight: 700; }
+.pc-small { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); margin: 0.25rem 0 0; }
+.pc-small:empty { display: none; }
+.pc-form .pc-check, .pc-call label { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 600; min-height: 1.75rem; }
+.pc-check input, .pc-call input { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; flex: none; accent-color: var(--bb-teal); }
+.pc-form .pc-call { background: transparent; border-style: dashed; padding: 0.6rem 1rem 0.8rem; gap: 0.3rem; }
+.pc-call legend { font-weight: 800; padding: 0 0.3rem; }
+
+/* The card */
+.pc-card {
+  margin-top: 2rem; padding: 1.4rem 1.6rem 1.2rem; border-radius: var(--bb-radius); background: #fffdf5; color: #12202a;
+  border: 2px solid #12202a; box-shadow: 0 8px 0 #12202a; position: relative; overflow: hidden;
+}
+.pc-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 0.6rem; background: repeating-linear-gradient(90deg, #ffd23f 0 2rem, #12202a 2rem 4rem); }
+.pc-card :is(.pc-card-head, .pc-big, .pc-big > div) > * { margin-top: 0; }
+.pc-card :is(h2, h3, p, th, td, li, strong) { color: #12202a; }
+.pc-card-head { display: grid; gap: 0.3rem; padding-top: 0.4rem; }
+.pc-eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; font-weight: 800; color: #6b4a00 !important; }
+.sl-markdown-content .pc-card h2::after { display: none; }
+.pc-card h2 { font-family: var(--bb-font-display); font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.15; margin: 0; }
+.pc-meta { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-weight: 600; margin: 0; }
+.pc-meta span:empty { display: none; }
+.pc-stamp {
+  justify-self: start; margin: 0.3rem 0 0; padding: 0.2rem 0.7rem; border: 2px dashed #9a3412; border-radius: 0.4rem;
+  color: #9a3412 !important; font-weight: 800; font-size: 0.85rem; transform: rotate(-1deg);
+}
+.pc-stamp[data-real='true'] { border-color: #166534; border-style: solid; color: #166534 !important; }
+.pc-big { display: grid; gap: 0.8rem; margin-top: 1.2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 40rem) { .pc-big { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pc-big > div { border: 2px solid #12202a; border-radius: var(--bb-radius-sm); padding: 0.7rem 0.9rem; background: #fff; min-width: 0; overflow-wrap: anywhere; }
+.pc-big > div:first-child { background: #ffd23f; }
+.pc-big p { margin: 0; line-height: 1.35; }
+.pc-card .pc-num { font-family: var(--bb-font-display); font-weight: 800; font-size: clamp(1.4rem, 3.2vw, 2.1rem); line-height: 1.1; margin-bottom: 0.2rem; font-variant-numeric: tabular-nums; }
+.sl-markdown-content .pc-table { width: 100%; margin-top: 1rem; border-collapse: collapse; display: table; table-layout: fixed; border: 0; border-radius: 0; background: transparent; }
+.pc-card { overflow-wrap: anywhere; }
+.sl-markdown-content .pc-table :is(tr, th, td) { background: transparent; color: #12202a; }
+.pc-table th, .pc-table td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid #c9c3b0; border-inline: 0; background: transparent; }
+.pc-table th { width: 45%; font-weight: 700; }
+.pc-card h3 { font-size: 1.1rem; margin: 1.2rem 0 0.4rem; }
+.pc-rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.3rem; }
+.pc-card .pc-rules li { display: flex; gap: 0.6rem; align-items: baseline; margin: 0; }
+.pc-rules li::before {
+  content: ''; flex: none; width: 1rem; height: 1rem; border: 2px solid #12202a; border-radius: 0.2rem; transform: translateY(0.15rem);
+}
+.pc-rules li[data-ok='true']::before { content: '\2713'; background: #166534; border-color: #166534; color: #fff; font-size: 0.75rem; line-height: 0.85rem; text-align: center; font-weight: 800; }
+.pc-rules li[data-ok='false']::before { content: '\2715'; background: #9a3412; border-color: #9a3412; color: #fff; font-size: 0.75rem; line-height: 0.85rem; text-align: center; font-weight: 800; }
+.pc-rules li[data-ok='false'] { color: #9a3412; }
+.pc-rule-state { font-size: 0.9em; font-style: italic; color: #3d4a52; }
+.pc-rules li[data-ok='false'] .pc-rule-state { color: #9a3412; }
+.pc-call-out { margin: 1.1rem 0 0; padding: 0.6rem 0.9rem; border-radius: var(--bb-radius-sm); background: #12202a; color: #ffd23f !important; font-size: 1.1rem; }
+.pc-call-out strong, .pc-call-out span { color: #ffd23f !important; }
+.pc-card .pc-small { color: #3d4a52; }
+
+.pc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 2rem; }
+.pc-actions > * { margin: 0 !important; }
+
+@media (prefers-reduced-motion: reduce) { .pc-stamp { transform: none; } }
+
+/* Print just the card, on one page, in black and white friendly colours. */
+@media print {
+  @page { margin: 14mm; }
+  .sl-markdown-content > :not(.pc-card), #_top, .pagination-links, .sl-container > footer { display: none !important; }
+  .pc-card { box-shadow: none; margin: 0; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

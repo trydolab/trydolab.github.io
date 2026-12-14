@@ -1,0 +1,90 @@
+---
+import { REPLIES } from '../data/inbox';
+import { CATEGORIES, URGENCIES, FROM_ROLES } from '../lib/triage-log.mjs';
+import '../styles/byo.css';
+
+const replies = REPLIES.map((r) => ({ id: r.id, label: r.label, status: r.status }));
+---
+
+<section id="byo" class="byo" aria-labelledby="byo-title" data-byo data-replies={JSON.stringify(replies)} data-categories={JSON.stringify(CATEGORIES)} data-urgencies={JSON.stringify(URGENCIES)} data-roles={JSON.stringify(FROM_ROLES)}>
+  <h2 id="byo-title">Practise on your own emails</h2>
+  <p class="bb-lead">
+    The finish line: you sort up to five of your own emails the same way. Then you download a small <code>triage-log.csv</code>
+    for yourself.
+  </p>
+
+  <div class="byo-privacy" role="note" aria-labelledby="byo-privacy-title">
+    <h3 id="byo-privacy-title">Your emails stay here</h3>
+    <ul>
+      <li>They stay in this browser tab. Nothing is uploaded. There is no server.</li>
+      <li>Wipe them before you leave. Some browsers can restore a closed tab.</li>
+      <li><strong>Take out names, addresses, phone numbers and secrets first.</strong> Never paste a password.</li>
+      <li>Only use emails you are allowed to use. If you are not sure, use the Bright Bikes inbox above.</li>
+    </ul>
+  </div>
+
+  <p class="byo-nojs" data-byo-nojs>This part needs JavaScript. The Bright Bikes inbox above works without it.</p>
+
+  <div class="byo-app" data-byo-app hidden>
+    <p class="byo-gate">
+      <label>
+        <input type="checkbox" data-byo-ready />
+        I took out names, addresses, numbers and secrets.
+      </label>
+    </p>
+
+    <form class="byo-add" data-byo-form aria-labelledby="byo-add-title" novalidate>
+      <fieldset data-byo-fields disabled>
+        <legend id="byo-add-title">Add an email <span data-byo-count>(0 of 5)</span></legend>
+        <p>
+          <label for="byo-subject">Subject</label>
+          <input id="byo-subject" type="text" maxlength="150" autocomplete="off" spellcheck="false" data-byo-subject />
+        </p>
+        <p>
+          <label for="byo-body">The email text</label>
+          <textarea id="byo-body" rows="7" maxlength="4000" autocomplete="off" spellcheck="false" aria-describedby="byo-body-tip" data-byo-body></textarea>
+          <span id="byo-body-tip" class="byo-tip">Short is fine. A few lines are enough to practise.</span>
+        </p>
+        <div class="byo-scan" data-byo-scan data-no-read role="status" aria-live="polite"></div>
+        <p class="byo-actions">
+          <button type="submit" class="bb-btn" data-byo-add>Add this email</button>
+          <button type="button" class="bb-btn bb-btn-quiet" data-byo-hide hidden>Hide them for me</button>
+          <button type="button" class="bb-btn bb-btn-quiet" data-byo-force hidden>I checked. They are safe</button>
+        </p>
+      </fieldset>
+    </form>
+
+    <ol class="byo-list" data-byo-list data-no-read aria-label="Your emails"></ol>
+
+    <div class="byo-bar" data-byo-bar hidden>
+      <p class="byo-sum" data-byo-sum role="status"></p>
+      <p class="byo-actions">
+        <span><button type="button" class="bb-btn" data-byo-csv>Download triage-log.csv</button><br /><small data-file-hint>A table of your own decisions. Keep it private and open it in a spreadsheet.</small></span>
+        <button type="button" class="bb-btn bb-btn-quiet byo-wipe" data-byo-wipe>Wipe my emails now</button>
+      </p>
+      <p class="byo-tip">
+        This file is just for you. It is not the Bright Bikes log. The self-check page will say your subjects do not
+        start with <code>[Bright Bikes]</code>. That is fine.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const el = document.querySelector<HTMLElement>('[data-byo]');
+  if (el) {
+    let started = false;
+    const go = () => {
+      if (started) return;
+      started = true;
+      import('../scripts/byo-inbox').then((m) => m.startByo(el));
+    };
+    if (location.hash === '#byo' || !('IntersectionObserver' in window)) go();
+    else {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); go(); }
+      }, { rootMargin: '400px' });
+      io.observe(el);
+    }
+  }
+</script>

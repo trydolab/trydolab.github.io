@@ -1,0 +1,14 @@
+---
+interface Props {
+  floor: string;
+  ceiling?: string;
+}
+const { floor, ceiling } = Astro.props;
+---
+
+<span class="bb-chip bb-chip-credits">
+  <span class="bb-chip-label">Credits</span>
+  <span>Units your workplace pays for when some tools run.</span>
+  <span>Floor: {floor}</span>
+  {ceiling && <span>Ceiling: {ceiling}</span>}
+</span>

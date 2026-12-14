@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360">
+  <rect width="1000" height="360" rx="24" fill="#fffaee"/>
+  <rect x="30" y="120" width="260" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="160" y="176" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Your agent today</text>
+  <text x="160" y="212" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">answers from files</text>
+  <path d="M290 140H366" stroke="#a24d0d" stroke-width="5"/><path d="M362 128L380 140L362 152Z" fill="#a24d0d"/>
+  <path d="M290 220H366" stroke="#a24d0d" stroke-width="5"/><path d="M362 208L380 220L362 232Z" fill="#a24d0d"/>
+  <rect x="380" y="40" width="280" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="520" y="96" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">It only answers</text>
+  <text x="520" y="132" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">stay in Agent Builder</text>
+  <rect x="380" y="200" width="280" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="520" y="256" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">It must act</text>
+  <text x="520" y="292" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">plan a move</text>
+  <path d="M660 260H706" stroke="#a24d0d" stroke-width="5"/><path d="M702 248L720 260L702 272Z" fill="#a24d0d"/>
+  <rect x="720" y="200" width="260" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="850" y="256" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Task path</text>
+  <text x="850" y="292" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">a copy, set up first</text>
+  <text x="500" y="350" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="18" font-style="italic">A copy is a snapshot. It never syncs back.</text>
+</svg>

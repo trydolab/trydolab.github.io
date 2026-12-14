@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360">
+  <rect width="1000" height="360" rx="24" fill="#fffaee"/>
+  <rect x="30" y="70" width="260" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="160" y="126" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Sources you pick</text>
+  <text x="160" y="162" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">web pages, later files</text>
+  <path d="M290 130H356" stroke="#a24d0d" stroke-width="5"/><path d="M352 118L370 130L352 142Z" fill="#a24d0d"/>
+  <rect x="370" y="70" width="260" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="500" y="126" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">The agent reads</text>
+  <text x="500" y="162" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">and follows your rules</text>
+  <path d="M630 130H696" stroke="#a24d0d" stroke-width="5"/><path d="M692 118L710 130L692 142Z" fill="#a24d0d"/>
+  <rect x="710" y="70" width="260" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="840" y="126" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">An answer</text>
+  <text x="840" y="162" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">with a link to its source</text>
+  <rect x="370" y="240" width="260" height="80" rx="18" fill="#fde8d7" stroke="#a24d0d" stroke-width="4" stroke-dasharray="10 8"/>
+  <text x="500" y="290" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">It does not act</text>
+</svg>

@@ -1,0 +1,41 @@
+---
+// A small "What is new" note for people who have been here before. Built from the newest CHANGELOG release.
+import changelogMd from '../../CHANGELOG.md?raw';
+import { latestNews } from '../lib/changelog.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const news = latestNews(changelogMd, 3);
+---
+
+{news && (
+  <aside class="bb-news" data-news={news.id} aria-labelledby="bb-news-title" hidden>
+    <h2 id="bb-news-title">New since you last looked</h2>
+    <ul>
+      {news.lines.map((l) => <li>{l}</li>)}
+    </ul>
+    <p class="bb-news-actions">
+      <button type="button" class="bb-btn bb-btn-quiet" data-news-ok>Got it</button>
+      <a href={`${base}/changelog/`}>See every change</a>
+    </p>
+  </aside>
+)}
+
+<script>
+  import { load, update } from '../scripts/progress';
+  for (const box of document.querySelectorAll<HTMLElement>('[data-news]')) {
+    const p = load();
+    const id = box.dataset.news!;
+    const returning = p.days.length > 0 || Object.keys(p.labs).length > 0;
+    if (!returning || p.changesSeen === id) continue;
+    box.hidden = false;
+    box.querySelector('[data-news-ok]')!.addEventListener('click', () => {
+      update((q) => (q.changesSeen = id), false);
+      box.hidden = true;
+      const main = document.querySelector<HTMLElement>('main');
+      if (main) {
+        main.tabIndex = -1;
+        main.focus({ preventScroll: true });
+      }
+    });
+  }
+</script>

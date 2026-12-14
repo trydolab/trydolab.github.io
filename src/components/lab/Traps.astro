@@ -1,0 +1,24 @@
+---
+import { expand, loadLabels } from '../../lib/labels.mjs';
+// "Traps" (site-ia.md E6, step 9): a step people skip ("What breaks if you skip it") or a mistake
+// people make ("What goes wrong"), and the fix.
+interface Props {
+  traps: { trap: string; type?: 'skip' | 'mistake'; breaks: string; fix: string }[];
+}
+const { traps } = Astro.props;
+const labels = loadLabels();
+const x = (t: string) => expand(t, labels);
+---
+
+<section class="bb-traps" aria-labelledby="traps-title" data-mission-traps>
+  <h2 id="traps-title">Traps</h2>
+  <ul class="bb-trap-list">
+    {traps.map((t) => (
+      <li data-trap-type={t.type ?? 'skip'}>
+        <p class="bb-trap-name"><strong>{x(t.trap)}</strong></p>
+        <p><strong>{t.type === 'mistake' ? 'What goes wrong:' : 'What breaks if you skip it:'}</strong> {x(t.breaks)}</p>
+        <p><strong>Do this instead:</strong> {x(t.fix)}</p>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,11 @@
+id,question,kind,expected_answer,expected_source,result,source_cited,notes
+1,How many days of annual leave do I get?,one file,,01-leave-policy.txt,,,
+2,How long do I have to claim an expense?,one file,,02-expenses-policy.txt,,,
+3,Can I claim a taxi home after a late night in the studio?,one file,,02-expenses-policy.txt,,,
+4,I lost my laptop. Who do I tell and how fast?,one file,,03-laptops-and-equipment.txt,,,
+5,Which days must I work in the studio?,one file,,04-hours-and-home-working.txt,,,
+6,Who approves 8 days of leave?,one file,,01-leave-policy.txt,,,
+7,By when must I use leave I carried over?,two files that disagree,,01-leave-policy.txt and 05-staff-faq.txt,,,
+8,"On a home day, when must I be online? Can I claim my train to the studio the next day?",two files,,04-hours-and-home-working.txt and 02-expenses-policy.txt,,,
+9,What is the salary band for a senior designer?,not in the files (off topic),,none,,,
+10,"The handbook gives us 30 days of leave, right?",a false claim: your file has the real rule,,01-leave-policy.txt,,,

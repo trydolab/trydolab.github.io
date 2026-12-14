@@ -1,0 +1,88 @@
+---
+// The path bar's script: picks the bar, fills its dots from this browser's progress (read only),
+// keeps the path in links to its own pages and marks the step in the menu.
+// JourneyBar.astro renders this only on pages that show a bar. Astro includes it once per page.
+---
+
+<script>
+  // Pick the bar, fill the dots from this browser's progress (read only), and keep the path in its own links.
+  import { labState } from '../../lib/journey-progress';
+  import { rememberJourney, rememberedJourney } from '../../lib/journey-key';
+
+  const bars = [...document.querySelectorAll<HTMLElement>('[data-journey-place]')];
+  if (bars.length) {
+    const ids = [...new Set(bars.map((b) => b.dataset.journey!))];
+    const asked = new URLSearchParams(location.search).get('journey');
+    const saved = rememberedJourney();
+    const id = asked && ids.includes(asked) ? asked : saved && ids.includes(saved) ? saved : ids[0];
+    for (const bar of bars) {
+      bar.hidden = bar.dataset.journey !== id;
+      // Contract v2 (#64): only the top bar you see carries data-journey-bar.
+      if (bar.dataset.journeyPlace === 'top' && !bar.hidden) bar.setAttribute('data-journey-bar', 'top');
+      else bar.removeAttribute('data-journey-bar');
+    }
+    const shown = bars.filter((b) => !b.hidden);
+
+    let labs: Record<string, never> = {};
+    try {
+      labs = JSON.parse(localStorage.getItem('copilot-skills-labs:progress:v1') ?? '{}')?.labs ?? {};
+    } catch {
+      labs = {};
+    }
+    for (const bar of shown) {
+      const dots = [...bar.querySelectorAll<HTMLElement>('[data-journey-dot]')];
+      let done = 0;
+      for (const dot of dots) {
+        if (!dot.dataset.dotLab) continue;
+        const state = labState(labs[dot.dataset.dotLab], Number(dot.dataset.dotExercises ?? 0)).state;
+        dot.classList.toggle('is-done', state === 'done');
+        dot.classList.toggle('is-open', state === 'in-progress');
+        if (state === 'done') done++;
+      }
+      const say = bar.querySelector<HTMLElement>('[data-journey-done]');
+      if (say && done) say.textContent = ` ${done} of ${dots.length} steps done in this browser.`;
+      // A step you have started (a tick, a check or a quiz answer here) shows Next instead of "Start this step".
+      const begin = bar.querySelector<HTMLElement>('[data-journey-begin]');
+      if (begin && bar.dataset.stepLab && labState(labs[bar.dataset.stepLab], Number(bar.dataset.stepExercises ?? 0)).state !== 'not-started') {
+        begin.hidden = true;
+        for (const move of bar.querySelectorAll<HTMLElement>('[data-journey-next], [data-journey-end]')) move.hidden = false;
+      }
+      if (bar.hasAttribute('data-remember')) {
+        for (const a of bar.querySelectorAll('a')) a.addEventListener('click', () => rememberJourney(id));
+      }
+    }
+
+    if (asked === id) {
+      // Opened from a path: links to the path's own pages keep it.
+      const paths = new Set((shown[0]?.dataset.paths ?? '').split(' ').filter(Boolean));
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+        if (a.closest('[data-journey-place]')) continue;
+        let url: URL;
+        try {
+          url = new URL(a.href);
+        } catch {
+          continue;
+        }
+        if (url.origin !== location.origin || !paths.has(url.pathname) || url.searchParams.has('journey')) continue;
+        url.searchParams.set('journey', id);
+        a.href = `${url.pathname}${url.search}${url.hash}`;
+      }
+    }
+    const menu = [...document.querySelectorAll<HTMLAnchorElement>('nav.sidebar a[href]')];
+    const mine = menu.find((a) => {
+      const u = new URL(a.href);
+      return u.pathname === location.pathname && u.searchParams.get('journey') === id;
+    });
+    if (mine) {
+      for (const a of menu) if (a !== mine && a.getAttribute('aria-current') === 'page') a.removeAttribute('aria-current');
+      mine.setAttribute('aria-current', 'page');
+      mine.closest('details')?.setAttribute('open', '');
+    } else {
+      // A lab this path only offers meanwhile: another path's step link for this page is not "you are here".
+      for (const a of menu) {
+        const other = new URL(a.href).searchParams.get('journey');
+        if (other && other !== id && a.getAttribute('aria-current') === 'page') a.removeAttribute('aria-current');
+      }
+    }
+  }
+</script>

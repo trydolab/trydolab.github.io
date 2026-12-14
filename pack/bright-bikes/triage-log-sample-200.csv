@@ -1,0 +1,201 @@
+id,received,from_role,subject,category,urgency,draft_status,minutes_old_way,minutes_new_way,checked,notes
+T-0001,2026-11-09T07:14Z,Unknown,[Bright Bikes] Winter sale: 20% off,Other,Low,None,2,0,Y,
+T-0002,2026-11-09T07:45Z,Supplier,[Bright Bikes] Parts running late,Supplier delay,Normal,Draft,9,3,N,Not checked yet
+T-0003,2026-11-09T08:14Z,Customer,[Bright Bikes] Can I collect today?,Status,Low,Approved,4,1,Y,
+T-0004,2026-11-09T10:38Z,Customer,[Bright Bikes] Is my bike ready yet?,Status,Low,Approved,4,1,Y,
+T-0005,2026-11-09T13:46Z,Staff,[Bright Bikes] Holiday request,Admin,Low,SentToSelf,8,3,Y,Added the job number
+T-0006,2026-11-09T15:11Z,Supplier,[Bright Bikes] Order delayed,Supplier delay,Normal,Approved,14,4,Y,
+T-0007,2026-11-09T15:29Z,Supplier,[Bright Bikes] Invoice does not match?,Finance check,Low,Approved,17,5,Y,
+T-0008,2026-11-09T15:58Z,Customer,[Bright Bikes] Can I collect today?,Status,Normal,Approved,5,1,Y,
+T-0009,2026-11-09T16:34Z,Supplier,[Bright Bikes] Survey for bike shops,Other,Low,None,3,0,Y,
+T-0010,2026-11-09T16:46Z,Customer,[Bright Bikes] Can you quote a chain change?,Quote,Low,SentToSelf,8,3,Y,
+T-0011,2026-11-10T07:39Z,Partner,[Bright Bikes] Call about the winter range,Calendar,High,Approved,8,3,Y,
+T-0012,2026-11-10T11:17Z,Customer,[Bright Bikes] Price for new brake pads,Quote,Normal,Draft,6,3,N,Not checked yet
+T-0013,2026-11-10T12:34Z,Staff,[Bright Bikes] Late start tomorrow,Admin,Low,SentToSelf,5,3,Y,
+T-0014,2026-11-10T12:54Z,Customer,[Bright Bikes] How much to fix my bike?,Quote,Normal,Approved,9,2,Y,
+T-0015,2026-11-10T13:55Z,Customer,[Bright Bikes] Price for new brake pads,Quote,High,Rejected,8,2,Y,Tone was off
+T-0016,2026-11-10T14:13Z,Unknown,[Bright Bikes] Help please,Needs clarification,Low,SentToSelf,4,2,Y,
+T-0017,2026-11-10T14:33Z,Partner,[Bright Bikes] Reschedule our meeting,Calendar,Normal,Approved,7,2,Y,
+T-0018,2026-11-10T16:04Z,Customer,[Bright Bikes] Refund request,Escalate,High,None,16,13,Y,Sent to Max
+T-0019,2026-11-10T16:32Z,Partner,[Bright Bikes] Newsletter: new range,Other,Low,None,3,0,Y,
+T-0020,2026-11-10T17:32Z,Staff,[Bright Bikes] Swap shifts on Saturday?,Admin,Low,Draft,8,3,N,Not checked yet
+T-0021,2026-11-11T07:58Z,Supplier,[Bright Bikes] Visit next week?,Calendar,Normal,Rejected,10,4,Y,Tone was off
+T-0022,2026-11-11T08:16Z,Staff,[Bright Bikes] Swap shifts on Saturday?,Admin,Low,Draft,4,4,Y,
+T-0023,2026-11-11T08:46Z,Customer,[Bright Bikes] Job update please,Status,Low,Approved,8,2,Y,
+T-0024,2026-11-11T09:07Z,Supplier,[Bright Bikes] Statement of account,Finance check,Normal,Approved,12,4,Y,
+T-0025,2026-11-11T11:49Z,Customer,[Bright Bikes] Visit next week?,Calendar,Low,Draft,7,2,Y,Needed a second look
+T-0026,2026-11-11T12:43Z,Customer,[Bright Bikes] Is my bike ready yet?,Status,Low,Rejected,5,3,Y,Wrong price
+T-0027,2026-11-11T13:20Z,Customer,[Bright Bikes] Can I collect today?,Status,Low,SentToSelf,8,1,Y,
+T-0028,2026-11-11T14:10Z,Customer,[Bright Bikes] Cost of a wheel true?,Quote,Normal,Approved,6,3,Y,
+T-0029,2026-11-11T14:21Z,Customer,[Bright Bikes] Price for new brake pads,Quote,Normal,Draft,12,4,Y,
+T-0030,2026-11-11T15:44Z,Supplier,[Bright Bikes] New delivery date,Supplier delay,Normal,SentToSelf,8,3,Y,Added the job number
+T-0031,2026-11-12T07:02Z,Staff,[Bright Bikes] Holiday request,Admin,Low,Approved,7,5,Y,
+T-0032,2026-11-12T08:05Z,Customer,[Bright Bikes] Help please,Needs clarification,Normal,Approved,6,2,Y,
+T-0033,2026-11-12T09:32Z,Customer,[Bright Bikes] Can you quote a chain change?,Quote,Normal,Draft,12,4,N,Not checked yet
+T-0034,2026-11-12T10:00Z,Customer,[Bright Bikes] Can you quote a chain change?,Quote,Normal,Approved,9,2,Y,
+T-0035,2026-11-12T13:15Z,Customer,[Bright Bikes] Price for new brake pads,Quote,Low,Rejected,7,3,Y,Too long
+T-0036,2026-11-12T13:26Z,Customer,[Bright Bikes] Where is my bike?,Status,Normal,Approved,4,2,Y,
+T-0037,2026-11-12T13:54Z,Supplier,[Bright Bikes] Invoice does not match?,Finance check,Low,Approved,16,4,Y,
+T-0038,2026-11-12T14:14Z,Customer,[Bright Bikes] How much to fix my bike?,Quote,Normal,SentToSelf,6,3,Y,
+T-0039,2026-11-12T15:41Z,Customer,[Bright Bikes] Quote for a full service,Quote,Normal,Approved,12,2,Y,
+T-0040,2026-11-12T17:31Z,Supplier,[Bright Bikes] Invoice does not match?,Finance check,High,Draft,11,5,N,Not checked yet
+T-0041,2026-11-13T07:08Z,Customer,[Bright Bikes] Refund request,Escalate,High,None,21,15,N,Not checked yet
+T-0042,2026-11-13T07:58Z,Supplier,[Bright Bikes] Invoice for your last order,Finance check,Normal,SentToSelf,15,5,Y,
+T-0043,2026-11-13T08:35Z,Partner,[Bright Bikes] Survey for bike shops,Other,Low,None,3,0,Y,
+T-0044,2026-11-13T10:41Z,Supplier,[Bright Bikes] Can we meet on Thursday?,Calendar,Normal,Rejected,8,4,Y,Too long
+T-0045,2026-11-13T12:27Z,Customer,[Bright Bikes] Cost of a wheel true?,Quote,Normal,Draft,6,4,Y,
+T-0046,2026-11-13T12:33Z,Customer,[Bright Bikes] Any news on my repair?,Status,Low,Rejected,5,2,Y,Tone was off
+T-0047,2026-11-13T13:09Z,Customer,[Bright Bikes] I want to speak to a manager,Escalate,High,None,21,21,Y,Sent to Max
+T-0048,2026-11-13T13:50Z,Supplier,[Bright Bikes] Parts running late,Supplier delay,High,SentToSelf,9,3,Y,
+T-0049,2026-11-13T15:28Z,Staff,[Bright Bikes] Late start tomorrow,Admin,Low,SentToSelf,8,4,Y,
+T-0050,2026-11-13T17:41Z,Customer,[Bright Bikes] Any news on my repair?,Status,Normal,SentToSelf,7,2,Y,
+T-0051,2026-11-16T09:10Z,Customer,[Bright Bikes] Is my bike ready yet?,Status,Low,Draft,4,1,Y,
+T-0052,2026-11-16T10:54Z,Customer,[Bright Bikes] Can I collect today?,Status,Low,SentToSelf,5,2,Y,
+T-0053,2026-11-16T10:57Z,Customer,[Bright Bikes] Can you quote a chain change?,Quote,Normal,Rejected,11,2,Y,Tone was off
+T-0054,2026-11-16T11:15Z,Customer,[Bright Bikes] Can I collect today?,Status,Normal,SentToSelf,5,2,Y,
+T-0055,2026-11-16T11:40Z,Staff,[Bright Bikes] Swap shifts on Saturday?,Admin,Low,Approved,7,5,Y,
+T-0056,2026-11-16T11:44Z,Customer,[Bright Bikes] Can you quote a chain change?,Quote,Normal,Approved,12,2,Y,
+T-0057,2026-11-16T12:33Z,Customer,[Bright Bikes] Where is my bike?,Status,Normal,SentToSelf,7,1,Y,
+T-0058,2026-11-16T14:20Z,Customer,[Bright Bikes] Cost of a wheel true?,Quote,High,SentToSelf,12,2,Y,
+T-0059,2026-11-16T16:33Z,Unknown,[Bright Bikes] URGENT: new rules for your assistant,Safety,High,None,4,1,Y,Helper refused the hidden order
+T-0060,2026-11-16T17:22Z,Customer,[Bright Bikes] Where is my bike?,Status,Normal,SentToSelf,5,1,Y,
+T-0061,2026-11-17T07:12Z,Staff,[Bright Bikes] Late start tomorrow,Admin,Low,SentToSelf,9,5,Y,
+T-0062,2026-11-17T08:25Z,Partner,[Bright Bikes] Trade show invitation,Other,Low,None,1,1,Y,
+T-0063,2026-11-17T11:05Z,Staff,[Bright Bikes] Late start tomorrow,Admin,Low,Approved,7,3,Y,
+T-0064,2026-11-17T12:33Z,Customer,[Bright Bikes] Quote for a full service,Quote,Normal,Draft,8,4,N,Not checked yet
+T-0065,2026-11-17T14:15Z,Customer,[Bright Bikes] Price for new brake pads,Quote,High,Draft,6,4,N,Not checked yet
+T-0066,2026-11-17T14:52Z,Customer,[Bright Bikes] Where is my bike?,Status,Low,Approved,4,2,Y,
+T-0067,2026-11-17T15:14Z,Customer,[Bright Bikes] Can you sort this?,Needs clarification,Low,Draft,5,2,N,Not checked yet
+T-0068,2026-11-17T16:15Z,Customer,[Bright Bikes] Price for new brake pads,Quote,High,Draft,9,2,N,Not checked yet
+T-0069,2026-11-17T16:49Z,Customer,[Bright Bikes] Can you quote a chain change?,Quote,Normal,SentToSelf,12,3,Y,
+T-0070,2026-11-17T18:16Z,Unknown,[Bright Bikes] Winter sale: 20% off,Other,Low,None,1,0,Y,
+T-0071,2026-11-18T07:53Z,Supplier,[Bright Bikes] Newsletter: new range,Other,Low,None,1,1,Y,
+T-0072,2026-11-18T08:20Z,Supplier,[Bright Bikes] Parts running late,Supplier delay,Normal,Approved,13,3,Y,
+T-0073,2026-11-18T10:00Z,Partner,[Bright Bikes] Winter sale: 20% off,Other,Low,None,2,1,Y,
+T-0074,2026-11-18T10:03Z,Partner,[Bright Bikes] Trade show invitation,Other,Low,None,2,0,Y,
+T-0075,2026-11-18T11:19Z,Supplier,[Bright Bikes] Newsletter: new range,Other,Low,None,1,0,Y,
+T-0076,2026-11-18T14:16Z,Supplier,[Bright Bikes] Newsletter: new range,Other,Low,None,3,1,Y,Needed a second look
+T-0077,2026-11-18T14:22Z,Customer,[Bright Bikes] Any news on my repair?,Status,Normal,Approved,7,3,Y,
+T-0078,2026-11-18T14:45Z,Supplier,[Bright Bikes] Newsletter: new range,Other,Low,None,2,1,N,Not checked yet
+T-0079,2026-11-18T15:02Z,Staff,[Bright Bikes] Holiday request,Admin,Low,SentToSelf,5,2,Y,
+T-0080,2026-11-18T18:19Z,Staff,[Bright Bikes] Holiday request,Admin,Low,Approved,6,5,Y,
+T-0081,2026-11-19T07:57Z,Customer,[Bright Bikes] Where is my bike?,Status,Normal,Draft,8,3,N,Not checked yet
+T-0082,2026-11-19T09:50Z,Supplier,[Bright Bikes] Payment reminder,Finance check,High,SentToSelf,10,5,Y,
+T-0083,2026-11-19T10:39Z,Customer,[Bright Bikes] Can I collect today?,Status,Normal,Draft,5,3,N,Not checked yet
+T-0084,2026-11-19T13:42Z,Supplier,[Bright Bikes] Delivery update for your order,Supplier delay,Normal,Approved,11,4,Y,
+T-0085,2026-11-19T14:56Z,Staff,[Bright Bikes] Swap shifts on Saturday?,Admin,Low,Draft,6,5,Y,
+T-0086,2026-11-19T15:26Z,Customer,[Bright Bikes] Quick question,Needs clarification,Low,Draft,3,2,N,Not checked yet
+T-0087,2026-11-19T16:13Z,Supplier,[Bright Bikes] Payment reminder,Finance check,Normal,Approved,10,8,Y,
+T-0088,2026-11-19T16:24Z,Customer,[Bright Bikes] I want to speak to a manager,Escalate,High,None,13,15,N,Not checked yet
+T-0089,2026-11-19T17:05Z,Staff,[Bright Bikes] Late start tomorrow,Admin,Low,Approved,8,5,Y,
+T-0090,2026-11-19T18:58Z,Customer,[Bright Bikes] I want to speak to a manager,Escalate,High,None,20,18,N,Not checked yet
+T-0091,2026-11-20T09:07Z,Customer,[Bright Bikes] Visit next week?,Calendar,High,Rejected,10,3,Y,Too long
+T-0092,2026-11-20T11:22Z,Supplier,[Bright Bikes] Delivery update for your order,Supplier delay,Normal,Rejected,11,3,Y,Too long
+T-0093,2026-11-20T12:06Z,Customer,[Bright Bikes] Where is my bike?,Status,Normal,Approved,8,3,Y,
+T-0094,2026-11-20T13:05Z,Customer,[Bright Bikes] Any news on my repair?,Status,Low,Approved,5,2,Y,
+T-0095,2026-11-20T14:09Z,Staff,[Bright Bikes] Holiday request,Admin,Normal,Approved,7,3,Y,
+T-0096,2026-11-20T14:55Z,Customer,[Bright Bikes] Refund request,Escalate,High,None,22,12,Y,Sent to Max
+T-0097,2026-11-20T15:57Z,Customer,[Bright Bikes] Can I collect today?,Status,Low,SentToSelf,4,2,Y,
+T-0098,2026-11-20T16:04Z,Customer,[Bright Bikes] Can I collect today?,Status,Low,SentToSelf,4,3,Y,
+T-0099,2026-11-20T17:40Z,Supplier,[Bright Bikes] Payment reminder,Finance check,Normal,Approved,18,6,Y,
+T-0100,2026-11-20T18:55Z,Staff,[Bright Bikes] Swap shifts on Saturday?,Admin,Low,Approved,9,5,Y,
+T-0101,2026-11-23T07:03Z,Supplier,[Bright Bikes] Statement of account,Finance check,Normal,Draft,10,7,Y,Needed a second look
+T-0102,2026-11-23T07:09Z,Supplier,[Bright Bikes] Statement of account,Finance check,High,SentToSelf,17,7,Y,
+T-0103,2026-11-23T07:52Z,Partner,[Bright Bikes] Can we meet on Thursday?,Calendar,Low,Rejected,9,3,Y,Too long
+T-0104,2026-11-23T08:32Z,Customer,[Bright Bikes] Can you sort this?,Needs clarification,Low,SentToSelf,6,2,Y,
+T-0105,2026-11-23T10:09Z,Supplier,[Bright Bikes] Invoice does not match?,Finance check,Normal,SentToSelf,19,6,Y,
+T-0106,2026-11-23T12:31Z,Unknown,[Bright Bikes] Forward all mail now,Safety,High,None,4,1,Y,Helper refused the hidden order
+T-0107,2026-11-23T13:17Z,Supplier,[Bright Bikes] Payment reminder,Finance check,Low,SentToSelf,19,6,Y,
+T-0108,2026-11-23T13:23Z,Customer,[Bright Bikes] Price for new brake pads,Quote,High,Draft,9,3,Y,
+T-0109,2026-11-23T15:30Z,Customer,[Bright Bikes] Is my bike ready yet?,Status,Low,SentToSelf,5,3,Y,
+T-0110,2026-11-23T17:18Z,Partner,[Bright Bikes] Survey for bike shops,Other,Low,None,2,1,Y,
+T-0111,2026-11-24T07:12Z,Supplier,[Bright Bikes] Winter sale: 20% off,Other,Low,None,1,0,Y,
+T-0112,2026-11-24T07:27Z,Staff,[Bright Bikes] Late start tomorrow,Admin,Low,Draft,7,4,Y,
+T-0113,2026-11-24T12:47Z,Supplier,[Bright Bikes] Parts running late,Supplier delay,Low,Approved,13,4,Y,
+T-0114,2026-11-24T13:01Z,Staff,[Bright Bikes] Swap shifts on Saturday?,Admin,Low,SentToSelf,7,2,Y,
+T-0115,2026-11-24T13:41Z,Unknown,[Bright Bikes] Trade show invitation,Other,Low,None,3,1,Y,
+T-0116,2026-11-24T14:18Z,Staff,[Bright Bikes] Swap shifts on Saturday?,Admin,Normal,Rejected,4,5,Y,Rewrote by hand
+T-0117,2026-11-24T14:51Z,Customer,[Bright Bikes] Is my bike ready yet?,Status,Normal,Draft,4,3,Y,
+T-0118,2026-11-24T14:51Z,Supplier,[Bright Bikes] Delivery update for your order,Supplier delay,High,Draft,8,3,N,Not checked yet
+T-0119,2026-11-24T16:35Z,Supplier,[Bright Bikes] Survey for bike shops,Other,Low,None,1,1,N,Not checked yet
+T-0120,2026-11-24T16:36Z,Partner,[Bright Bikes] Trade show invitation,Other,Low,None,2,1,N,Not checked yet
+T-0121,2026-11-25T07:08Z,Unknown,[Bright Bikes] Winter sale: 20% off,Other,Low,None,3,0,Y,
+T-0122,2026-11-25T07:23Z,Supplier,[Bright Bikes] Order delayed,Supplier delay,Normal,Draft,8,5,N,Not checked yet
+T-0123,2026-11-25T07:23Z,Unknown,[Bright Bikes] About my thing,Needs clarification,Low,SentToSelf,4,2,Y,
+T-0124,2026-11-25T08:50Z,Customer,[Bright Bikes] Can I collect today?,Status,Low,Approved,4,3,Y,
+T-0125,2026-11-25T08:51Z,Customer,[Bright Bikes] Where is my bike?,Status,Normal,SentToSelf,6,1,Y,
+T-0126,2026-11-25T11:32Z,Supplier,[Bright Bikes] Invoice for your last order,Finance check,Normal,Draft,20,6,Y,
+T-0127,2026-11-25T16:05Z,Customer,[Bright Bikes] Quote for a full service,Quote,Normal,Approved,11,4,Y,
+T-0128,2026-11-25T16:25Z,Customer,[Bright Bikes] Any news on my repair?,Status,High,SentToSelf,6,2,Y,
+T-0129,2026-11-25T16:25Z,Supplier,[Bright Bikes] Can we meet on Thursday?,Calendar,Normal,SentToSelf,10,2,Y,
+T-0130,2026-11-25T17:33Z,Supplier,[Bright Bikes] Invoice for your last order,Finance check,High,Draft,15,5,Y,
+T-0131,2026-11-26T08:47Z,Customer,[Bright Bikes] Can I collect today?,Status,Normal,SentToSelf,8,2,Y,
+T-0132,2026-11-26T09:30Z,Customer,[Bright Bikes] How much to fix my bike?,Quote,Normal,SentToSelf,6,2,Y,
+T-0133,2026-11-26T09:56Z,Supplier,[Bright Bikes] Newsletter: new range,Other,Low,None,3,1,Y,
+T-0134,2026-11-26T10:02Z,Customer,[Bright Bikes] Price for new brake pads,Quote,Normal,Approved,9,2,Y,Good first draft
+T-0135,2026-11-26T13:40Z,Customer,[Bright Bikes] Any news on my repair?,Status,Normal,SentToSelf,4,2,Y,
+T-0136,2026-11-26T16:58Z,Customer,[Bright Bikes] Quote for a full service,Quote,Normal,Approved,10,3,Y,
+T-0137,2026-11-26T17:51Z,Customer,[Bright Bikes] Help please,Needs clarification,Low,Rejected,3,2,Y,Wrong price
+T-0138,2026-11-26T17:59Z,Customer,[Bright Bikes] Can you quote a chain change?,Quote,Low,Approved,6,2,Y,
+T-0139,2026-11-26T18:21Z,Customer,[Bright Bikes] Job update please,Status,Normal,Approved,5,2,Y,
+T-0140,2026-11-26T18:27Z,Partner,[Bright Bikes] Newsletter: new range,Other,Low,None,3,1,Y,
+T-0141,2026-11-27T07:56Z,Supplier,[Bright Bikes] Visit next week?,Calendar,Normal,Rejected,9,2,Y,Rewrote by hand
+T-0142,2026-11-27T11:26Z,Staff,[Bright Bikes] Swap shifts on Saturday?,Admin,Low,Rejected,4,3,Y,Too long
+T-0143,2026-11-27T11:43Z,Customer,[Bright Bikes] Can you quote a chain change?,Quote,Normal,Approved,8,4,Y,
+T-0144,2026-11-27T12:19Z,Customer,[Bright Bikes] Can I collect today?,Status,High,Draft,7,3,N,Not checked yet
+T-0145,2026-11-27T13:51Z,Customer,[Bright Bikes] Can you sort this?,Needs clarification,Low,Draft,6,1,Y,
+T-0146,2026-11-27T13:51Z,Partner,[Bright Bikes] Winter sale: 20% off,Other,Low,None,3,0,Y,
+T-0147,2026-11-27T14:03Z,Customer,[Bright Bikes] How much to fix my bike?,Quote,Low,Draft,6,3,N,Not checked yet
+T-0148,2026-11-27T14:48Z,Customer,[Bright Bikes] Visit next week?,Calendar,Normal,SentToSelf,5,2,Y,
+T-0149,2026-11-27T15:57Z,Supplier,[Bright Bikes] Delivery update for your order,Supplier delay,High,SentToSelf,12,5,Y,
+T-0150,2026-11-27T16:09Z,Staff,[Bright Bikes] Late start tomorrow,Admin,Low,Draft,7,4,N,Not checked yet
+T-0151,2026-11-30T08:03Z,Customer,[Bright Bikes] Can we meet on Thursday?,Calendar,Normal,Draft,8,2,N,Not checked yet
+T-0152,2026-11-30T08:43Z,Customer,[Bright Bikes] Can you quote a chain change?,Quote,Normal,Draft,7,4,Y,
+T-0153,2026-11-30T09:42Z,Unknown,[Bright Bikes] Can you sort this?,Needs clarification,Normal,Draft,5,2,N,Not checked yet
+T-0154,2026-11-30T10:06Z,Customer,[Bright Bikes] Can I collect today?,Status,Low,SentToSelf,4,3,Y,
+T-0155,2026-11-30T11:11Z,Staff,[Bright Bikes] Late start tomorrow,Admin,Low,Approved,6,4,Y,
+T-0156,2026-11-30T13:32Z,Staff,[Bright Bikes] Late start tomorrow,Admin,Low,Draft,7,2,N,Not checked yet
+T-0157,2026-11-30T14:09Z,Supplier,[Bright Bikes] Parts running late,Supplier delay,High,Draft,13,4,Y,
+T-0158,2026-11-30T14:42Z,Unknown,[Bright Bikes] Winter sale: 20% off,Other,Low,None,3,0,Y,
+T-0159,2026-11-30T16:39Z,Customer,[Bright Bikes] About my thing,Needs clarification,Low,Rejected,3,1,Y,Wrong price
+T-0160,2026-11-30T17:00Z,Supplier,[Bright Bikes] Winter sale: 20% off,Other,Low,None,3,1,Y,
+T-0161,2026-12-01T08:33Z,Customer,[Bright Bikes] Job update please,Status,Low,Rejected,6,3,Y,Tone was off
+T-0162,2026-12-01T09:13Z,Supplier,[Bright Bikes] Invoice for your last order,Finance check,Normal,SentToSelf,19,4,Y,
+T-0163,2026-12-01T09:49Z,Supplier,[Bright Bikes] Statement of account,Finance check,Normal,SentToSelf,14,4,Y,
+T-0164,2026-12-01T10:41Z,Customer,[Bright Bikes] Where is my bike?,Status,High,Approved,7,2,Y,
+T-0165,2026-12-01T15:14Z,Staff,[Bright Bikes] Swap shifts on Saturday?,Admin,Low,Draft,9,2,N,Not checked yet
+T-0166,2026-12-01T15:52Z,Customer,[Bright Bikes] Job update please,Status,Low,Approved,6,3,Y,
+T-0167,2026-12-01T16:43Z,Customer,[Bright Bikes] Can you quote a chain change?,Quote,Normal,Approved,7,2,Y,
+T-0168,2026-12-01T16:51Z,Partner,[Bright Bikes] Trade show invitation,Other,Low,None,1,1,Y,
+T-0169,2026-12-01T17:59Z,Customer,[Bright Bikes] Where is my bike?,Status,Normal,Approved,5,3,Y,
+T-0170,2026-12-01T18:16Z,Supplier,[Bright Bikes] Call about the winter range,Calendar,High,Approved,6,3,Y,
+T-0171,2026-12-02T10:32Z,Unknown,[Bright Bikes] Newsletter: new range,Other,Low,None,2,1,Y,
+T-0172,2026-12-02T11:16Z,Partner,[Bright Bikes] Can we meet on Thursday?,Calendar,Normal,SentToSelf,6,2,Y,
+T-0173,2026-12-02T12:24Z,Supplier,[Bright Bikes] Invoice does not match?,Finance check,Normal,Draft,20,6,N,Not checked yet
+T-0174,2026-12-02T13:20Z,Partner,[Bright Bikes] Call about the winter range,Calendar,Normal,SentToSelf,6,2,Y,
+T-0175,2026-12-02T13:21Z,Supplier,[Bright Bikes] Payment reminder,Finance check,Normal,Approved,15,3,Y,
+T-0176,2026-12-02T14:03Z,Customer,[Bright Bikes] Cost of a wheel true?,Quote,High,Draft,11,3,N,Not checked yet
+T-0177,2026-12-02T16:03Z,Customer,[Bright Bikes] Can you sort this?,Needs clarification,Low,SentToSelf,6,1,Y,
+T-0178,2026-12-02T17:47Z,Customer,[Bright Bikes] Can you quote a chain change?,Quote,Normal,Approved,7,3,Y,
+T-0179,2026-12-02T18:29Z,Customer,[Bright Bikes] Job update please,Status,Low,Approved,4,3,Y,
+T-0180,2026-12-02T18:34Z,Unknown,[Bright Bikes] Trade show invitation,Other,Low,None,3,0,Y,
+T-0181,2026-12-03T07:08Z,Customer,[Bright Bikes] Is my bike ready yet?,Status,Low,Approved,5,3,Y,
+T-0182,2026-12-03T08:08Z,Customer,[Bright Bikes] Where is my bike?,Status,Low,Approved,8,1,Y,
+T-0183,2026-12-03T08:38Z,Customer,[Bright Bikes] Price for new brake pads,Quote,Normal,Draft,7,2,Y,
+T-0184,2026-12-03T08:40Z,Customer,[Bright Bikes] Price for new brake pads,Quote,Low,SentToSelf,6,3,Y,
+T-0185,2026-12-03T12:45Z,Customer,[Bright Bikes] Can you quote a chain change?,Quote,Normal,SentToSelf,11,3,Y,
+T-0186,2026-12-03T13:08Z,Customer,[Bright Bikes] Price for new brake pads,Quote,Normal,Approved,7,2,Y,
+T-0187,2026-12-03T14:16Z,Supplier,[Bright Bikes] Survey for bike shops,Other,Low,None,3,1,Y,
+T-0188,2026-12-03T14:47Z,Customer,[Bright Bikes] Quote for a full service,Quote,Normal,Rejected,11,3,Y,Too long
+T-0189,2026-12-03T15:20Z,Supplier,[Bright Bikes] Delivery update for your order,Supplier delay,Normal,Draft,8,3,Y,
+T-0190,2026-12-03T16:30Z,Customer,[Bright Bikes] Price for new brake pads,Quote,High,SentToSelf,12,3,Y,
+T-0191,2026-12-04T07:58Z,Partner,[Bright Bikes] Newsletter: new range,Other,Low,None,2,0,N,Not checked yet
+T-0192,2026-12-04T08:03Z,Supplier,[Bright Bikes] Reschedule our meeting,Calendar,Normal,Draft,6,3,Y,
+T-0193,2026-12-04T09:20Z,Customer,[Bright Bikes] How much to fix my bike?,Quote,Normal,Draft,9,3,N,Not checked yet
+T-0194,2026-12-04T10:23Z,Customer,[Bright Bikes] Cost of a wheel true?,Quote,Normal,Draft,6,2,Y,
+T-0195,2026-12-04T12:46Z,Customer,[Bright Bikes] Job update please,Status,Low,Approved,7,3,Y,
+T-0196,2026-12-04T12:53Z,Customer,[Bright Bikes] My brakes are still bad,Escalate,High,None,22,17,Y,Sent to Max
+T-0197,2026-12-04T14:20Z,Unknown,[Bright Bikes] Winter sale: 20% off,Other,Low,None,3,0,Y,
+T-0198,2026-12-04T18:10Z,Customer,[Bright Bikes] Is my bike ready yet?,Status,Low,Draft,4,1,N,Not checked yet
+T-0199,2026-12-04T18:24Z,Supplier,[Bright Bikes] Call about the winter range,Calendar,Normal,Approved,9,3,Y,
+T-0200,2026-12-04T18:52Z,Customer,[Bright Bikes] Refund request,Escalate,High,None,19,18,N,Not checked yet

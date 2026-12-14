@@ -1,0 +1,9 @@
+job_id,customer,bike,work_requested,status,dropped_off,promised_date,notes
+BB-1029,Ravi M.,Red road bike,Full service,Collected,2026-11-27,2026-12-01,
+BB-1031,Joel W.,Blue mountain bike,Brake adjustment (both brakes),Collected,2026-12-03,2026-12-04,Customer collected on Friday 4 Dec
+BB-1038,Mei L.,Silver folding bike,Puncture repair,Ready for pickup,2026-12-05,2026-12-07,
+BB-1041,Tom H.,Black hybrid,Chain replacement,In the workshop,2026-12-04,2026-12-09,
+BB-1044,Aisha K.,White city bike,Gear tune,In the workshop,2026-12-06,2026-12-09,
+BB-1047,Priya R.,Green commuter bike,Wheel true and gear tune,Waiting for part,2026-11-30,2026-12-11,Waiting for a rear gear hanger. Part is on order CP-7731
+BB-1050,Chris D.,Orange kids bike,Basic service,Ready for pickup,2026-12-06,2026-12-08,
+BB-1052,Fatima Z.,Grey touring bike,Full service,Booked in,2026-12-12,2026-12-16,Not dropped off yet

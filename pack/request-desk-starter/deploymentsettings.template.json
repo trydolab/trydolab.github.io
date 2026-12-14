@@ -1,0 +1,77 @@
+{
+  "EnvironmentVariables": [
+    {
+      "SchemaName": "rqd_RequestDesk_ApproverAddress",
+      "Value": "",
+      "Name": {
+        "Default": "Request Desk - Approver Address",
+        "ByLcid": {
+          "1033": "Request Desk - Approver Address"
+        }
+      },
+      "TypeId": 100000000,
+      "Description": {
+        "Default": "Your own work address only. Never a team or another person.",
+        "ByLcid": {
+          "1033": "Your own work address only. Never a team or another person."
+        }
+      },
+      "IsRequired": false
+    },
+    {
+      "SchemaName": "rqd_RequestDesk_LogFolder",
+      "Value": "",
+      "Name": {
+        "Default": "Request Desk - Log Folder",
+        "ByLcid": {
+          "1033": "Request Desk - Log Folder"
+        }
+      },
+      "TypeId": 100000000,
+      "Description": {
+        "Default": "Your OneDrive log folder. It must start with /Request Desk Lab/.",
+        "ByLcid": {
+          "1033": "Your OneDrive log folder. It must start with /Request Desk Lab/."
+        }
+      },
+      "IsRequired": false
+    },
+    {
+      "SchemaName": "rqd_RequestDesk_SpendingLimit",
+      "Value": "",
+      "DefaultValue": "500",
+      "Name": {
+        "Default": "Request Desk - Spending Limit",
+        "ByLcid": {
+          "1033": "Request Desk - Spending Limit"
+        }
+      },
+      "TypeId": 100000001,
+      "Description": {
+        "Default": "Requests with a total above this need the desk lead. Empty means every request needs approval.",
+        "ByLcid": {
+          "1033": "Requests with a total above this need the desk lead. Empty means every request needs approval."
+        }
+      },
+      "IsRequired": false
+    }
+  ],
+  "ConnectionReferences": [
+    {
+      "LogicalName": "rqd_RequestDesk_Approvals_DeskLead",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_approvals"
+    },
+    {
+      "LogicalName": "rqd_RequestDesk_OneDrive_RequestLog",
+      "ConnectionId": "",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness"
+    }
+  ],
+  "CopilotAgents": [
+    {
+      "AadGroupId": "00000000-0000-0000-0000-000000000000",
+      "Name": "rqd_RequestDeskHelper"
+    }
+  ]
+}

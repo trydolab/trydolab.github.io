@@ -1,0 +1,10 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Explorer from '../../components/explorer/Explorer.astro';
+import '../../styles/explorer.css';
+const headings = [['box', '1. Look inside the box'], ['travels', '2. What travels, and what stays'], ['rooms', '3. One box, three rooms'], ['import', '4. Pretend import into test'], ['layers', '5. Layers: who wins?'], ['gate', '6. Gate practice: fix three failed checks']].map(([slug, text]) => ({ depth: 2, slug, text }));
+---
+
+<StarlightPage headings={headings} frontmatter={{ title: 'Solution Explorer', description: 'Open a made-up solution with no sign-in. See its publisher, parts, keys and notes in three rooms. Try a pretend import and a release gate.' }}>
+  <Explorer sampleId="request-desk" />
+</StarlightPage>

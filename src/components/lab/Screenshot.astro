@@ -1,0 +1,96 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { cardText } from '../../lib/step-help.mjs';
+import { displayDay } from '../../lib/dates';
+import { sizeOfFile } from '../../lib/image-size.mjs';
+import { expand, loadLabels } from '../../lib/labels.mjs';
+import { isPlaceholderAlt, willShow } from '../../lib/placeholder-note.mjs';
+// A "Show me" picture for one step: light and dark pair, click to zoom, date and a "may have changed" note.
+interface Props {
+  shot: {
+    light: string; dark: string; alt: string; captured: Date; placeholder?: boolean; dark_status?: string;
+    highlight?: { mode: 'burned' | 'overlay'; marks: { n: number; selector?: string; box?: { x: number; y: number; width: number; height: number } }[] };
+    caption?: string;
+  };
+  /** On a real mission page, a placeholder product picture is a quiet text slot, not a big fake screen. */
+  quiet?: boolean;
+}
+const { shot, quiet = false } = Astro.props;
+const labels = loadLabels();
+const x = (t: string) => expand(t, labels);
+// Labels in alt text and captions read as the real words, in the page and the zoom view (tester N8).
+const alt = x(shot.alt);
+const caption = shot.caption ? x(shot.caption) : undefined;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (s: string) => (s.startsWith('/') ? base + s : s);
+const iso = shot.captured.toISOString().slice(0, 10);
+const human = displayDay(shot.captured, { year: true, utc: true });
+// Real sizes stop the page jumping while pictures load. Old 16:9 is the fallback.
+const size = (s: string) => (s.startsWith('/') ? sizeOfFile(join(process.cwd(), 'public', s), { width: 1280, height: 720 }) : { width: 1280, height: 720 });
+const light = size(shot.light);
+const dark = size(shot.dark);
+// Numbered outlines (E12). "burned": the capture tool drew them into the picture, so the site draws
+// nothing. "overlay": the site draws each box, in percent so it scales: from the mark's box (pixels of
+// the final picture) or, for a selector-only mark, from the sidecar <stem>.json. One layer per theme.
+const marks = shot.highlight?.mode === 'overlay' ? shot.highlight.marks : [];
+const sidecarFile = /\.light\.webp$/i.test(shot.light) ? join(process.cwd(), 'public', shot.light.replace(/\.light\.webp$/i, '.json')) : '';
+const sidecar = marks.length && sidecarFile && existsSync(sidecarFile) ? JSON.parse(readFileSync(sidecarFile, 'utf8')) : null;
+const fix = (n: number) => `${n.toFixed(3)}%`;
+const pct = (n: number, of: number) => fix((n / of) * 100);
+// The number sits just outside the box's top-left corner. Near the picture's edge it would be cut off, so it stays inside.
+const EDGE = 8;
+const boxes = (dim: { width: number; height: number }, theme: 'light' | 'dark') => marks.flatMap((h) => {
+  if (h.box) return [{ n: h.n, edge: (h.box.x / dim.width) * 100 < EDGE || (h.box.y / dim.height) * 100 < EDGE, style: `left:${pct(h.box.x, dim.width)};top:${pct(h.box.y, dim.height)};width:${pct(h.box.width, dim.width)};height:${pct(h.box.height, dim.height)}` }];
+  const b = sidecar?.themes?.[theme]?.boxes?.find((x: any) => x.n === h.n);
+  return b ? [{ n: h.n, edge: b.x < EDGE || b.y < EDGE, style: `left:${fix(b.x)};top:${fix(b.y)};width:${fix(b.w)};height:${fix(b.h)}` }] : [];
+});
+const lightBoxes = boxes(light, 'light');
+const darkBoxes = boxes(dark, 'dark');
+// Example cards are drawings with words in them. Show those words as text too, so they are easy to read and zoom.
+const svgPath = shot.light.startsWith('/') && shot.light.endsWith('.svg') ? join(process.cwd(), 'public', shot.light) : '';
+const lines = /^Example card/.test(alt) && svgPath && existsSync(svgPath) ? cardText(readFileSync(svgPath, 'utf8')) : [];
+const coming = quiet && !!shot.placeholder && isPlaceholderAlt(alt);
+const exampleCard = /^Example card/.test(alt);
+---
+
+{coming ? (
+<figure class="bb-shot bb-shot-coming" data-shot data-picture-coming>
+  <p class="bb-shot-label">Picture coming</p>
+  {caption && <p class="bb-shot-caption" data-caption>{caption}</p>}
+  <p class="bb-shot-note">{willShow(alt)} We add real screenshots after our next live run.</p>
+</figure>
+) : (
+<figure class={`bb-shot${light.height > light.width ? ' bb-shot-portrait' : ''}`} data-shot data-highlight={shot.highlight?.marks.map((h) => h.n).join(',')} data-highlight-mode={shot.highlight?.mode}>
+  <p class="bb-shot-label">Show me</p>
+  <a class="bb-shot-link" href={url(shot.light)} data-light={url(shot.light)} data-dark={url(shot.dark)} data-alt={alt} data-captured={human} data-placeholder={shot.placeholder ? 'yes' : undefined}>
+    <img class="bb-shot-img bb-shot-light" src={url(shot.light)} alt={alt} loading="lazy" width={light.width} height={light.height} />
+    <img class="bb-shot-img bb-shot-dark" src={url(shot.dark)} alt={alt} loading="lazy" width={dark.width} height={dark.height} />
+    {lightBoxes.length > 0 && <span class="bb-shot-boxes bb-shot-light" aria-hidden="true" data-boxes="light">{lightBoxes.map((b) => <span class={b.edge ? 'bb-hl bb-hl-edge' : 'bb-hl'} style={b.style} data-box={b.n}><span class="bb-hl-num">{b.n}</span></span>)}</span>}
+    {darkBoxes.length > 0 && <span class="bb-shot-boxes bb-shot-dark" aria-hidden="true" data-boxes="dark">{darkBoxes.map((b) => <span class={b.edge ? 'bb-hl bb-hl-edge' : 'bb-hl'} style={b.style} data-box={b.n}><span class="bb-hl-num">{b.n}</span></span>)}</span>}
+    <span class="bb-shot-zoom">Click to zoom</span>
+  </a>
+  {
+    lines.length > 0 && (
+      <div class="bb-shot-text" data-card-text>
+        <p><strong>The example as text:</strong></p>
+        <ul>{lines.map((l) => <li>{l}</li>)}</ul>
+      </div>
+    )
+  }
+  <figcaption>
+    {caption && <span class="bb-shot-caption" data-caption>{caption}</span>}
+    {/* "Placeholder picture" only where the alt says so (a sample lab; real labs show a quiet "Picture coming" slot).
+        An example (a drawing, or a picture from an earlier test run) is there on purpose (parity fix 3). A drawn example
+        card is our own site content (source: site), never "Taken on" like a capture (capture wave 11, U3). */}
+    {(shot.placeholder || exampleCard) && <span class="bb-badge bb-badge-placeholder">{isPlaceholderAlt(alt) ? 'Placeholder picture' : exampleCard ? 'Example drawing' : 'Example'}</span>}
+    {shot.placeholder || exampleCard ? (
+      <>Made on <time datetime={iso}>{human}</time>. It is a drawing, not a real screenshot. The real screen may look different.</>
+    ) : (
+      <>Taken on <time datetime={iso}>{human}</time>. The screen may have changed since then.</>
+    )}
+    {shot.dark_status === 'light-only' && <span class="bb-shot-note" data-light-only> There is no dark-mode picture yet, so dark mode shows the light one.</span>}
+    {shot.dark_status === 'dimmed' && <span class="bb-shot-note" data-dimmed> The dark picture is the light one, made darker.</span>}
+  </figcaption>
+</figure>
+)}

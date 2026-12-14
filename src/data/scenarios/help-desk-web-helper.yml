@@ -1,0 +1,5 @@
+id: help-desk-web-helper
+title: A five-person IT help desk
+who: A five-person IT help desk that answers Microsoft 365 questions.
+today: The same questions come every day. Finding the right Learn page takes time.
+build: An agent that answers from chosen Learn sites. It cites them and says when it does not know.

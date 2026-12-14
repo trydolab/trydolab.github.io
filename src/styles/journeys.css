@@ -1,0 +1,226 @@
+/* Journeys: the cards on the home page and /journeys/, the journey pages and the path picker.
+   Loaded only on those pages, so other pages keep their CSS budget. Colours come from theme.css. */
+
+.jr-group-microsoft-365 { --jr-line: var(--bb-m365-line); --jr-soft: var(--bb-m365-soft); --jr-ink: var(--bb-m365-ink); }
+.jr-group-power-platform { --jr-line: var(--bb-pp-line); --jr-soft: var(--bb-pp-soft); --jr-ink: var(--bb-pp-ink); }
+
+/* ---------- Groups and cards ---------- */
+.jr-groups { display: grid; gap: 1.3rem; }
+.jr-group-head { display: grid; gap: 0.15rem; }
+/* Block, not flex, so a long word can wrap at 200% zoom on a small phone. */
+.jr-groups .jr-group-head :is(h2, h3) {
+  margin: 0; font-size: 1.25rem; line-height: 1.2; overflow-wrap: anywhere;
+}
+.jr-groups .jr-group-head :is(h2, h3)::before {
+  content: ''; display: inline-block; width: 0.85rem; height: 0.85rem; margin-inline-end: 0.5rem; border-radius: 999px; background: var(--jr-line); vertical-align: 0.05em;
+}
+.jr-groups .jr-group-head :is(h2, h3)::after { display: none; }
+.jr-group-head p { margin: 0; color: var(--sl-color-gray-2); font-size: 0.98rem; }
+
+.jr-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.85rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.jr-cards > * { margin: 0; min-width: 0; }
+
+.jr-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 0.75rem 0.95rem 0.85rem;
+  background: var(--bb-card);
+  border: 2px solid var(--bb-ink);
+  border-top: 7px solid var(--jr-line);
+  border-radius: var(--bb-radius);
+  box-shadow: 4px 4px 0 var(--bb-yellow-deep);
+}
+:root[data-theme='dark'] .jr-card { border-color: var(--bb-line); border-top-color: var(--jr-line); box-shadow: 4px 4px 0 rgb(255 201 51 / 0.45); }
+.jr-card-soon { border-style: dashed; border-top-style: solid; box-shadow: none; background: transparent; }
+:root[data-theme='dark'] .jr-card-soon { box-shadow: none; }
+.jr-card > * { margin: 0; }
+.jr-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.65rem; }
+.jr-card-head > * { min-width: 0; }
+.jr-card-icon {
+  display: inline-grid; place-items: center; flex: none;
+  width: 2.2rem; height: 2.2rem; border-radius: 0.7rem;
+  background: var(--jr-soft); color: var(--jr-ink);
+}
+/* A long word hyphenates, or breaks, only when it cannot fit (200% zoom on a small phone). */
+.jr-card .jr-card-title { flex: 1 1 8rem; margin: 0; font-size: 1.15rem; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+.jr-card .jr-card-title::after { display: none; }
+.jr-card-lines { color: var(--sl-color-gray-2); font-size: 0.92rem; line-height: 1.4; }
+.jr-card-meta { font-size: 0.86rem; font-weight: 700; line-height: 1.35; color: var(--sl-color-white); }
+
+.jr-meta { display: flex; flex-wrap: wrap; gap: 0.3rem 0.95rem; padding: 0; list-style: none; font-size: 0.9rem; font-weight: 700; color: var(--sl-color-white); }
+.jr-meta li { display: inline-flex; align-items: center; gap: 0.3rem; margin: 0; }
+.jr-meta .bb-icon { flex: none; color: var(--jr-ink); }
+.jr-meta-more { font-weight: 400; color: var(--sl-color-gray-2); }
+.jr-meta-soon { color: var(--jr-ink); }
+
+.jr-card-stage { align-self: flex-start; max-width: 100%; overflow-wrap: anywhere; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--jr-soft); color: var(--jr-ink); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.jr-card-access { display: inline-flex; align-items: flex-start; gap: 0.35rem; align-self: flex-start; max-width: 100%; padding: 0.15rem 0.65rem; border: 1.5px solid var(--bb-line); border-radius: 0.9rem; background: var(--bb-chip-bg); font-size: 0.86rem; font-weight: 700; }
+.jr-card-access .bb-icon { flex: none; margin-top: 0.12rem; color: var(--jr-ink); }
+.jr-card-access span { min-width: 0; overflow-wrap: anywhere; }
+
+.jr-card-status { font-size: 0.9rem; font-weight: 700; color: var(--bb-good); }
+.jr-card-status[hidden] { display: none; }
+.jr-card-action { margin-top: auto !important; padding-top: 0.15rem; }
+.jr-card .jr-start { width: 100%; max-width: 100%; min-height: 2.6rem; justify-content: center; text-align: center; padding: 0.45rem 1rem; white-space: normal; overflow-wrap: anywhere; }
+.jr-card .jr-start > span { min-width: 0; }
+.jr-card-more { font-size: 0.9rem; }
+
+/* ---------- One journey page ---------- */
+.jr-page > * + * { margin-top: 1.4rem; }
+.jr-page-who { font-size: 1.1rem; color: var(--sl-color-gray-2); }
+.jr-page .jr-meta { font-size: 0.95rem; }
+.jr-page-start { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.jr-page-start .bb-button { margin: 0; }
+.jr-page-start p { margin: 0; }
+.jr-access-explain { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.jr-access-explain li { margin: 0; }
+
+.jr-needs { width: 100%; }
+.jr-need { font-weight: 800; }
+.jr-needs th[scope='row'] { font-weight: 700; }
+.jr-need-explain { display: block; margin-top: 0.1rem; font-size: 0.88rem; font-weight: 400; color: var(--sl-color-gray-2); }
+.jr-need-needed { color: var(--sl-color-white); }
+.jr-need-optional { color: var(--sl-color-gray-2); }
+.jr-need-not-needed { color: var(--bb-good); }
+.jr-not-needed { padding: 0.7rem 0.9rem; border-inline-start: 5px solid var(--bb-good); border-radius: 0 var(--bb-radius-sm) var(--bb-radius-sm) 0; background: var(--bb-card); }
+
+.jr-steps { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.jr-steps > li { margin: 0; }
+.jr-step {
+  display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.2rem 0.8rem; align-items: start;
+  padding: 0.75rem 0.9rem; border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); background: var(--bb-card);
+}
+.jr-step-num {
+  grid-row: span 3; display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem;
+  border: 2px solid var(--bb-ink); border-radius: 0.6rem; background: var(--bb-bib-bg); color: var(--bb-bib-ink);
+  font-family: var(--bb-font-display); font-weight: 800;
+}
+.jr-step-title { margin: 0; font-family: var(--bb-font-display); font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+.jr-step-title a { text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.jr-step-facts { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; margin: 0; font-size: 0.88rem; color: var(--sl-color-gray-2); }
+.jr-step-state { font-weight: 800; }
+.jr-step-state[data-state='done'] { color: var(--bb-good); }
+.jr-step-state[data-state='in-progress'] { color: var(--sl-color-white); }
+.jr-tag { display: inline-block; padding: 0 0.45rem; border: 1px solid var(--bb-line); border-radius: 999px; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; }
+.jr-step-with { margin: 0; font-size: 0.9rem; }
+.jr-step-soon { border-style: dashed; background: transparent; }
+.jr-step-soon .jr-step-num { border-style: dashed; background: transparent; color: var(--sl-color-gray-2); font-size: 0.72rem; letter-spacing: 0.04em; }
+.jr-step-soon .jr-step-title { color: var(--sl-color-gray-2); }
+.jr-step-next { border-color: var(--bb-ink); box-shadow: 4px 4px 0 var(--bb-yellow-deep); }
+:root[data-theme='dark'] .jr-step-next { border-color: var(--bb-yellow); }
+
+.jr-solution { padding: 1rem 1.1rem; border: 2px solid var(--bb-line); border-top: 6px solid var(--bb-yellow-deep); border-radius: var(--bb-radius-sm); background: var(--bb-card); }
+.jr-solution > * { margin: 0; }
+.jr-solution > * + * { margin-top: 0.5rem; }
+.jr-solution ul { padding-inline-start: 1.2rem; }
+
+.jr-next-list { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.jr-next-list li { margin: 0; padding: 0.7rem 0.9rem; border: 1px solid var(--bb-line); border-radius: var(--bb-radius-sm); }
+
+/* ---------- Path page: breadcrumb, step needs and "Can't open it yet?" ---------- */
+.jr-crumbs ol { display: flex; flex-wrap: wrap; gap: 0.2rem 0; margin: 0 0 0.6rem; padding: 0; list-style: none; font-size: 0.92rem; }
+.jr-crumbs li { margin: 0; }
+.jr-crumbs li + li::before { content: '/'; margin-inline: 0.45rem; color: var(--sl-color-gray-3); }
+.jr-crumbs [aria-current='page'] { font-weight: 700; }
+.jr-step-needs { font-size: 0.92rem; color: var(--sl-color-gray-2); }
+.jr-cant > * { margin: 0; }
+.jr-cant > * + * { margin-top: 0.6rem; }
+.jr-cant ul { padding-inline-start: 1.2rem; }
+
+/* ---------- Path picker: one question at a time with JavaScript, a plain table without it ---------- */
+.jr-pick { padding: 1rem 1.1rem 1.1rem; border: 2px solid var(--bb-line); border-radius: var(--bb-radius); background: var(--bb-card); }
+.jr-pick[hidden], .jr-pick-q[hidden], .jr-pick-result[hidden], .jr-pick-static[hidden], .jr-pick-ask[hidden], .jr-needs[hidden] { display: none; }
+/* With JavaScript the questions show from the first paint and the table never does (pick.astro marks the page). */
+html[data-pick-js] .jr-pick[data-picker][hidden] { display: block; }
+html[data-pick-js] .jr-pick-static { display: none; }
+.jr-pick > * { margin: 0; }
+.jr-pick > * + * { margin-top: 0.8rem; }
+.jr-pick-count { font-size: 0.88rem; font-weight: 800; letter-spacing: 0.02em; color: var(--sl-color-gray-2); }
+.jr-pick fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.jr-pick legend { padding: 0; font-family: var(--bb-font-display); font-size: clamp(1.25rem, 3vw, 1.55rem); font-weight: 800; line-height: 1.25; }
+.jr-pick-hint { margin: 0.3rem 0 0; color: var(--sl-color-gray-2); }
+.jr-pick-options { display: grid; gap: 0.5rem; margin: 0.8rem 0 0; padding: 0; list-style: none; }
+.jr-pick-options li { margin: 0; }
+.jr-pick-options label { display: flex; align-items: center; gap: 0.7rem; min-height: 2.9rem; padding: 0.35rem 0.8rem; border: 1.5px solid var(--bb-line); border-radius: var(--bb-radius-sm); cursor: pointer; overflow-wrap: anywhere; }
+.jr-pick-options input { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--bb-teal); }
+.jr-pick-options label:has(input:checked) { border-color: var(--bb-ink); background: var(--bb-chip-bg); font-weight: 700; }
+:root[data-theme='dark'] .jr-pick-options label:has(input:checked) { border-color: var(--bb-yellow); }
+.jr-pick-say { font-weight: 700; }
+.jr-pick-all { font-size: 0.95rem; }
+.jr-pick-result { padding: 1rem 1.1rem; border: 2px solid var(--bb-ink); border-radius: var(--bb-radius); background: var(--bb-card); box-shadow: 4px 4px 0 var(--bb-yellow-deep); }
+.jr-pick-result > * { margin: 0; }
+.jr-pick-result > * + * { margin-top: 0.75rem; }
+.jr-pick-kicker { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sl-color-gray-2); }
+.jr-pick-result h2 { margin-top: 0.15rem; font-size: clamp(1.35rem, 3.2vw, 1.7rem); }
+.jr-pick-result h2::after, .jr-pick-static h2::after { display: none; }
+.jr-pick-result h3 { font-size: 1.05rem; }
+.jr-pick-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.jr-pick-facts div { min-width: 0; }
+.jr-pick-facts dt { font-size: 0.85rem; font-weight: 800; color: var(--sl-color-gray-2); }
+.jr-pick-facts dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.jr-pick-notes { margin: 0; padding-inline-start: 1.2rem; }
+.jr-pick-notes[hidden] { display: none; }
+.jr-pick-ask { padding: 0.7rem 0.9rem; border-inline-start: 5px solid var(--bb-yellow-deep); background: var(--sl-color-bg); }
+.jr-pick-ask ul { margin: 0.4rem 0 0; padding-inline-start: 1.2rem; }
+.jr-pick-actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
+/* The verdict button names a page, so it can be long: on a zoomed narrow phone it may break a long word rather than scroll sideways. */
+.jr-pick-actions .bb-button { max-width: 100%; overflow-wrap: anywhere; }
+.jr-pick-static > * { margin: 0; }
+.jr-pick-static > * + * { margin-top: 0.75rem; }
+.jr-pick-table { width: 100%; border-collapse: collapse; }
+.jr-pick-table th, .jr-pick-table td { padding: 0.6rem 0.7rem; vertical-align: top; text-align: start; border-bottom: 1px solid var(--bb-line); overflow-wrap: anywhere; }
+.jr-pick-table th[scope='row'] { width: 45%; font-weight: 700; }
+.jr-pick-table td > a { font-weight: 800; }
+.jr-pick-cell { display: block; margin-top: 0.25rem; font-size: 0.93rem; }
+.jr-pick-table-notes { margin: 0; padding-inline-start: 1.2rem; }
+.jr-pick-table-notes li + li { margin-top: 0.35rem; }
+/* ---------- Monday morning in 10 minutes (on the "Use Copilot every day" page) ---------- */
+.bb-ten > h2 { font-size: clamp(1.4rem, 3.2vw, 1.9rem); }
+.bb-ten-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.6rem; counter-reset: ten; }
+.bb-ten-list li {
+  display: grid; grid-template-columns: 7.5rem 1fr auto; gap: 0.4rem 1rem; align-items: center;
+  margin: 0; padding: 0.7rem 1rem; border: 2px solid var(--bb-line); border-radius: 12px; background: var(--bb-card);
+}
+.bb-ten-time { font-weight: 800; color: var(--bb-accent-text); }
+.bb-ten-text { font-weight: 600; }
+.bb-ten-list a { font-weight: 700; }
+.bb-ten-next { font-weight: 600; }
+
+@media (max-width: 40rem) {
+  .bb-ten-list li { grid-template-columns: 1fr; }
+  .jr-step { grid-template-columns: 2.2rem minmax(0, 1fr); padding-inline: 0.7rem; }
+  .jr-step-num { width: 2.1rem; height: 2.1rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jr-card .jr-start { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+}
+
+/* Links inside the journey blocks use the theme's link colour (Starlight only colours links in prose). */
+:where(.jr-groups, .jr-page, .jr-pick, .jr-pick-result, .jr-pick-static, .jr-solution, .jr-next-list, .jr-steps, .jr-access-explain, .jr-cant, .jr-crumbs) a:not(.bb-button, .jr-move) {
+  color: var(--sl-color-text-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+/* Wide screens: the group line sits beside its heading, so the first row of cards fits the first screen. */
+@media (min-width: 64rem) {
+  .jr-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; }
+}
+
+/* Phones: the first card and its button reach the first screen. */
+@media (max-width: 40rem) {
+  .jr-groups { gap: 1.4rem; }
+  .jr-group-head p { font-size: 0.9rem; line-height: 1.45; }
+  .jr-card-lines { font-size: 0.93rem; }
+}

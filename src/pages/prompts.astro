@@ -1,0 +1,121 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import PromptBlock from '../components/lab/PromptBlock.astro';
+import { PARTS, PROMPTS, SLOTS, type Slot } from '../data/prompts';
+import { LEVEL_NEEDS, TIER_INFO } from '../data/access';
+import '../styles/prompts.css';
+
+const slots = Object.entries(SLOTS) as [Slot, (typeof SLOTS)[Slot]][];
+const levels = [50, 100, 200, 300];
+// Split text on {slot} so each slot can be shown as a highlight.
+const pieces = (text: string) => text.split(/(\{\w+\})/).filter(Boolean);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const labs = (await getCollection('labs', ({ data }) => !data.sample && data.status !== 'retired'))
+  .map(({ data }) => data)
+  .sort((a, b) => a.level - b.level);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Prompt library',
+    description: 'Ready prompts for the Bright Bikes labs. Fill in your details once, then copy with one click.',
+    tableOfContents: false,
+  }}
+>
+  <p class="bb-lead">Ready prompts for the Bright Bikes labs. Fill in your details once. Then copy with one click.</p>
+
+  <ol class="pr-pattern" aria-label="The four parts of every prompt">
+    <li><b class="pr-k pr-k-what">What</b> do you want done?</li>
+    <li><b class="pr-k pr-k-which">Which</b> facts should it use?</li>
+    <li><b class="pr-k pr-k-dont">Don't</b>: what must it not do?</li>
+    <li><b class="pr-k pr-k-show">Show me</b>: how should it look?</li>
+  </ol>
+
+  <p class="pr-tools-link">
+    Want feedback on your own prompt? Try the <a href={`${base}/prompt-coach/`}>Prompt Coach</a>. Want prompts for every day? Use the <a href={`${base}/briefing-builder/`}>Daily Briefing Builder</a>.
+    Use a prompt every week? See if it should be a skill with the <a href={`${base}/skill-worth/`}>Skill Worth Calculator</a> and the <a href={`${base}/skill-starter/`}>Skill Starter</a>.
+  </p>
+
+  <p class="bb-nojs-note" data-prompt-nojs>
+    Without JavaScript you see the sample words in yellow. Swap them for your own after you paste.
+  </p>
+
+  <form class="pr-you" data-prompt-you hidden>
+    <fieldset>
+      <legend>Make them yours</legend>
+      <div class="pr-you-grid">
+        {slots.map(([key, s]) => (
+          <div>
+            <label for={`pr-${key}`}>{s.label}</label>
+            <input
+              id={`pr-${key}`}
+              name={key}
+              type={s.type}
+              placeholder={s.fallback}
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby={`pr-${key}-hint`}
+            />
+            <p class="pr-hint" id={`pr-${key}-hint`} data-hint={key}>{s.hint}</p>
+          </div>
+        ))}
+      </div>
+      <p class="pr-hint">Saved in this browser only. Nothing is sent anywhere.</p>
+      <button type="button" class="bb-btn bb-btn-quiet" data-you-clear>Clear my details</button>
+    </fieldset>
+  </form>
+
+  <fieldset class="pr-filter" data-prompt-filter hidden>
+    <legend>Show prompts for</legend>
+    <div class="pr-chips">
+      <label><input type="radio" name="level" value="all" checked /> All levels</label>
+      {levels.map((l) => <label><input type="radio" name="level" value={String(l)} /> Level {l}</label>)}
+    </div>
+    <label class="pr-mine" data-mine-wrap hidden><input type="checkbox" name="mine" data-mine /> Only what I can use today</label>
+    <p class="pr-hint" role="status" data-prompt-count></p>
+  </fieldset>
+
+  <div class="pr-list">
+    {PROMPTS.map((p) => (
+      <article class="pr-card" id={p.id} data-level={p.level} data-tier={p.needs} aria-labelledby={`${p.id}-t`}>
+        <div class="pr-head">
+          <h2 id={`${p.id}-t`}>{p.title}</h2>
+          <span class="pr-tag">Level {p.level}</span>
+          <span class="pr-tag pr-tag-needs">Needs {TIER_INFO[p.needs].name}</span>
+        </div>
+        <p class="pr-why">{p.why}</p>
+        <pre class="pr-body" tabindex="0" role="region" aria-label={`Prompt: ${p.title}`}><code data-prompt-code>{PARTS.map(([k, label], i) => (
+          <span class="pr-line"><b class={`pr-k pr-k-${k}`}>{label}:</b> {pieces(p[k]).map((bit) => {
+            const m = bit.match(/^\{(\w+)\}$/);
+            return m && m[1] in SLOTS ? <mark class="pr-slot" data-slot={m[1]}>{SLOTS[m[1] as Slot].fallback}</mark> : bit;
+          })}{i < PARTS.length - 1 ? '\n' : ''}</span>
+        ))}</code></pre>
+        <div class="pr-actions">
+          <button type="button" class="bb-btn" data-copy hidden>Copy prompt</button>
+          <span class="pr-hint" role="status" data-copy-status></span>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <p class="pr-empty" data-prompt-empty hidden>No prompts match. Pick another level.</p>
+  <p>Paste a prompt, then paste the email or file under it. Check every answer yourself.</p>
+
+  <h2>Prompts from the lab steps</h2>
+  <p>These are the exact words used in each lab. Open a lab to see when to use them.</p>
+  {labs.map((lab) => (
+    <details class="bb-details-box" data-lab-prompts={lab.slug} data-level={lab.level} data-tier={LEVEL_NEEDS[lab.level].floor}>
+      <summary>Level {lab.level}: {lab.title}</summary>
+      <p><a href={`${base}/labs/${lab.slug}/`}>Open the Level {lab.level} lab</a></p>
+      {lab.exercises.map((exercise) => exercise.steps.map((step, index) => step.prompt && (
+        <PromptBlock text={step.prompt} label={`${exercise.title} (step ${index + 1})`} />
+      )))}
+    </details>
+  ))}
+</StarlightPage>
+
+<script>
+  import { startPrompts } from '../scripts/prompts';
+  startPrompts();
+</script>

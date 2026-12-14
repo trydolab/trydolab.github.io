@@ -1,0 +1,32 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="bb-wrap bb-principles" aria-labelledby="tools-title">
+  <p class="bb-eyebrow">Four free helpers</p>
+  <h2 id="tools-title">Write better prompts. Turn tasks into skills.</h2>
+  <div class="bb-tiles">
+    <article class="bb-tile">
+      <h3>Prompt Coach</h3>
+      <p>Paste a prompt for an email or a meeting. See what is missing. Get a better version to edit.</p>
+      <p><a href={`${base}/prompt-coach/`}>Open the Prompt Coach</a></p>
+    </article>
+    <article class="bb-tile">
+      <h3>Daily Briefing Builder</h3>
+      <p>Answer five short questions. Get a daily briefing, a what did I miss prompt and a meeting follow-up.</p>
+      <p><a href={`${base}/briefing-builder/`}>Build my briefing</a></p>
+    </article>
+    <article class="bb-tile">
+      <h3>Skill Worth Calculator</h3>
+      <p>Is a skill worth building for your task? Answer six questions. See the time it could save, with your own numbers.</p>
+      <p><a href={`${base}/skill-worth/`}>Check a task</a></p>
+    </article>
+    <article class="bb-tile">
+      <h3>Skill Starter</h3>
+      <p>Fill in a few boxes. Get a clear, safe SKILL.md file for Cowork, with a checker and fixes.</p>
+      <p><a href={`${base}/skill-starter/`}>Start a skill</a></p>
+    </article>
+  </div>
+  <p>All four run only in your browser. Nothing is sent anywhere.</p>
+  <p>New to skills? Start with the <a href={`${base}/labs/level-100-learn-create-use-skills/`} data-home-skills-lab>skills lab</a>. It shows what a skill is, then you make one.</p>
+</section>

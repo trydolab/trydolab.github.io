@@ -1,0 +1,340 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection, render } from 'astro:content';
+import LabDetails from '../../components/lab/LabDetails.astro';
+import FinishLine from '../../components/lab/FinishLine.astro';
+import Setup from '../../components/lab/Setup.astro';
+import Exercise from '../../components/lab/Exercise.astro';
+import Quiz from '../../components/lab/Quiz.astro';
+import PreviewBadge from '../../components/lab/PreviewBadge.astro';
+import LabResume from '../../components/lab/LabResume.astro';
+import RideBar from '../../components/lab/RideBar.astro';
+import LabNotices from '../../components/lab/LabNotices.astro';
+import LabChips from '../../components/lab/LabChips.astro';
+import FirstDecision from '../../components/lab/FirstDecision.astro';
+import SkillsStory from '../../components/lab/SkillsStory.astro';
+// The journey map (site-ia.md E11) opens the architect's tour: it shows where the foundations start.
+import JourneyMap from '../../components/explorer/JourneyMap.astro';
+import { SKILLS_SLUG } from '../../data/skills-story.mjs';
+import { LEVEL_NAMES, NO_INFRA_STAGES, isDraft } from '../../lib/lab-schema.mjs';
+import { HOSTS } from '../../data/hosts';
+import { FRESH_RED_DAYS, reportStepUrl } from '../../data/site';
+import ScenarioCard from '../../components/lab/ScenarioCard.astro';
+import MissionChips from '../../components/lab/MissionChips.astro';
+import WhyAndModel from '../../components/lab/WhyAndModel.astro';
+import WhatYouNeed from '../../components/lab/WhatYouNeed.astro';
+import Verify from '../../components/lab/Verify.astro';
+import Traps from '../../components/lab/Traps.astro';
+import BeforeAfter from '../../components/lab/BeforeAfter.astro';
+import MissionDetails from '../../components/lab/MissionDetails.astro';
+import PhoneFold from '../../components/lab/PhoneFold.astro';
+import { BEFORE_AFTER } from '../../data/before-after.mjs';
+import FoundationPractice from '../../components/lab/FoundationPractice.astro';
+import PathEnd from '../../components/lab/PathEnd.astro';
+import { PATH_ENDS } from '../../data/path-ends.mjs';
+import CreditsWarning from '../../components/lab/CreditsWarning.astro';
+import DesignCompare from '../../components/lab/DesignCompare.astro';
+import FirstRunStrip from '../../components/lab/FirstRunStrip.astro';
+import { AUTONOMOUS_LABS, AUTONOMOUS_SETUP, GOOD_DESIGN_LABS } from '../../data/autonomous.mjs';
+import { expand, loadLabels } from '../../lib/labels.mjs';
+import { journeyIndex, pathPlace } from '../../lib/journey-index.mjs';
+import { loadScenarios, scenarioSchema } from '../../lib/scenarios.mjs';
+import { practiceForJourney } from '../../data/practices.mjs';
+
+// Path names for the chips: Phase 16's src/data/journeys.ts when it exists, else the design draft.
+const journeysTs = import.meta.glob('/src/data/journeys.ts', { eager: true });
+const journeysDraft = import.meta.glob('/docs/design/journeys-draft.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+export async function getStaticPaths() {
+  const labs = await getCollection('labs');
+  return labs.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry, all: labs.map((l) => l.data) } }));
+}
+
+const { entry, all } = Astro.props;
+const lab = entry.data;
+const { Content, headings: bodyHeadings } = await render(entry);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const labPath = `${base}/labs/${lab.slug}/`;
+const pageUrl = Astro.site ? new URL(labPath, Astro.site).href : labPath;
+const lastVerified = lab.last_verified.toISOString().slice(0, 10);
+const find = (slug: string | null) => all.find((l: any) => l.slug === slug);
+const prev = find(lab.prev);
+const next = find(lab.next);
+const host = HOSTS[lab.level as 50 | 100 | 200 | 300];
+const drawings = lab.exercises.flatMap((e: any) => e.steps).filter((s: any) => s.see?.kind === 'drawing').length;
+
+// Contract v2: a page with a stage uses the mission template (site-ia.md E6). Older pages are unchanged.
+const mission = !!lab.stage;
+const x = (t: string) => expand(t, loadLabels());
+const tsModule = Object.values(journeysTs)[0];
+const draft = Object.values(journeysDraft)[0];
+const paths = journeyIndex(tsModule ? { tsModule } : { draft }).journeys;
+const labPaths = (lab.journeys ?? []).map((id: string) => ({ id, title: paths.get(id)?.title ?? id }));
+const scenarioRaw = lab.scenario_id ? loadScenarios().get(lab.scenario_id)?.raw : undefined;
+const scenarioCard = scenarioRaw ? scenarioSchema.parse(scenarioRaw) : undefined;
+const cleanupLast = mission && !!lab.finish.cleanup;
+// Every page of the autonomous path, foundations pages included, carries the credits warning (critic fix 8).
+const onPath = AUTONOMOUS_LABS.includes(lab.slug);
+// The first run that starts by itself: the setup mission's last exercise, with the starter (route swap, E5).
+const firstRunExercise = lab.slug === AUTONOMOUS_SETUP ? lab.exercises.length : 0;
+const minutesBeforeFirstRun = lab.exercises.slice(0, Math.max(0, firstRunExercise - 1)).reduce((n: number, e: any) => n + (e.minutes ?? 0), 0);
+// Bright Bikes extras (practice inbox, desks, the pack, the cheat-sheet line) only where inbox triage fits:
+// every page written before v2, a v2 "use" page, or a v2 page on the Bright Bikes track (critic fix 8).
+// The Cowork path (stage extension) is not inbox triage: it keeps the pack for practice files, but no shop extras and
+// no bike-shop host voice (owner decision, S8 tester round). The level hosts are Bright Bikes staff, so they only
+// speak on Bright Bikes pages.
+const brightBikes = (!mission || lab.stage === 'use' || lab.track === 'bright-bikes') && lab.stage !== 'extension';
+const quizHost = brightBikes ? host : undefined;
+// A draft (not walked yet, or a sample) earns no badge, so it must never say it did.
+const notWalked = isDraft(lab);
+// One name for the end quiz on every lab page, in the page list, the heading and the contract (fix 9).
+const quizName = 'Check yourself';
+const noInfra = mission && NO_INFRA_STAGES.includes(lab.stage);
+// A Use page folds its long "before the steps" part, so the first step is a few screens down (critic fix 1).
+const foldDetails = mission && lab.stage === 'use' && !lab.sample;
+const beforeAfter = (BEFORE_AFTER as Record<string, { saves?: string; savesLink?: string }>)[lab.slug];
+// Foundation pages (foundations-track D2) keep "Best practice" and "Practise it without a tenant" in
+// their body, and show it right after the traps, where an architect reads it.
+const foundation = mission && lab.stage === 'foundations';
+// Task steps show their body (the T0 shortcut, T4's production shape) after the traps too, above Keep and the quiz.
+const bodyEarly = foundation || (mission && lab.stage === 'task');
+// A mission page's own body sections join the page list where they render (early: after the traps; others: after the quiz).
+const bodyH2 = mission ? bodyHeadings.filter((h) => h.depth === 2).map((h) => ({ depth: 2, slug: h.slug, text: h.text })) : [];
+const pathEnd = (PATH_ENDS as Record<string, any>)[lab.slug];
+const builds = lab.infrastructure ? ['environment', 'solution', 'publisher'].filter((r) => lab.infrastructure[r] === 'needed') : [];
+// A page on exactly one path keeps that path in its links, so ?journey= survives without JavaScript (site-ia.md E5).
+const onePath = lab.journeys?.length === 1 ? lab.journeys[0] : undefined;
+const place = onePath ? pathPlace(paths.get(onePath), lab.slug, new Set(all.map((l: any) => l.slug))) : null;
+// The path's setup step (kind: setup) shows the solution card open, at the top (blueprint B5).
+const setupStep = !!place && !!onePath && paths.get(onePath)?.steps?.find((s: any) => s.slug === lab.slug)?.kind === 'setup';
+// A path's decision step (kind: decision, such as R6) plans a move. It is not a beginner's first page.
+const decisionStep = !!place && !!onePath && paths.get(onePath)?.steps?.find((s: any) => s.slug === lab.slug)?.kind === 'decision';
+const labHref = (target: any) => `${base}/labs/${target.slug}/${onePath && target.journeys?.includes(onePath) ? `?journey=${onePath}` : ''}`;
+// Any path that lists this lab as a step gives it a step bar, so the bar alone moves between steps (parity fix 4).
+const pathStep = [...paths.values()].some((j: any) => j.steps?.some((s: any) => s.slug === lab.slug));
+const pathPractice = !brightBikes ? practiceForJourney(lab.journeys) : undefined;
+const noAccess = pathPractice ? { href: `${base}/practice/${pathPractice.id}/`, text: `Try the practice: ${pathPractice.title}` } : undefined;
+// The kicker names the path; on a single-path page it also says which step this is (site-ia.md S5).
+const kicker = mission
+  ? (place && onePath ? `${paths.get(onePath)?.title ?? onePath}, step ${place.builtTotal < place.total ? `${place.builtStep} of ${place.builtTotal} in this pilot` : `${place.step} of ${place.total}`}` : labPaths.map((p: any) => p.title).join(', ') || 'Mission')
+  : `Level ${lab.level}: ${(LEVEL_NAMES as Record<number, string>)[lab.level]}`;
+
+const headings = [
+  ...(mission && scenarioCard ? [{ depth: 2, slug: 'scenario-title', text: scenarioCard.title }] : []),
+  ...(lab.level === 50 && !lab.sample ? [{ depth: 2, slug: 'first-decision-title', text: 'Try your first decision here' }] : []),
+  ...(!mission && scenarioCard ? [{ depth: 2, slug: 'scenario-title', text: scenarioCard.title }] : []),
+  ...(lab.slug === AUTONOMOUS_SETUP ? [{ depth: 2, slug: 'credits-warning-title', text: 'Careful: credits' }] : []),
+  ...(scenarioCard ? [{ depth: 2, slug: 'scenario-title', text: scenarioCard.title }] : []),
+  ...(lab.why ? [{ depth: 2, slug: 'why-title', text: 'Why it matters' }] : []),
+  ...(lab.model ? [{ depth: 2, slug: 'model-title', text: 'In plain words' }] : []),
+  ...(GOOD_DESIGN_LABS.includes(lab.slug) ? [{ depth: 2, slug: 'design-title', text: 'Risky design vs good design' }] : []),
+  { depth: 2, slug: 'lab-details-title', text: 'Lab details' },
+  ...(lab.infrastructure ? [{ depth: 2, slug: 'need-title', text: 'What you need' }] : []),
+  { depth: 2, slug: 'setup-title', text: 'Before you start' },
+  ...lab.exercises.map((e: any, i: number) => ({ depth: 2, slug: `exercise-${i + 1}-title`, text: `${e.verb}: ${e.title}` })),
+  ...(mission ? [{ depth: 2, slug: 'verify-title', text: 'Verify' }] : []),
+  ...(lab.traps ? [{ depth: 2, slug: 'traps-title', text: 'Traps' }] : []),
+  ...(bodyEarly ? bodyH2 : []),
+  { depth: 2, slug: 'finish-title', text: lab.keep ? 'Keep' : 'You did it' },
+  { depth: 2, slug: 'quiz-title', text: quizName },
+  ...(!bodyEarly ? bodyH2 : []),
+  ...(pathEnd ? [{ depth: 2, slug: 'path-end-title', text: pathEnd.title }] : []),
+  { depth: 2, slug: 'deeper-title', text: 'Go deeper' },
+  ...(cleanupLast ? [{ depth: 2, slug: 'cleanup-title', text: 'Clean up' }] : []),
+];
+const labTerms = new Set<string>();
+const prompts = lab.exercises.flatMap((e: any) =>
+  e.steps.filter((s: any) => s.prompt).map((s: any) => ({ exercise: `${e.verb}: ${e.title}`, text: s.prompt })),
+);
+---
+
+<StarlightPage frontmatter={{ title: lab.title, description: lab.promise, pagefind: !lab.sample }} headings={headings}>
+  {/* Level 200 and 300 body text, a path's decision step (#69), and path labs past the Use stage (retrieval, task,
+      foundations) rank below the beginner pages in search (#72 search table). Cowork's Level 100 pages keep their weight:
+      C1 is the beginner skills lab that "learn" and "skill" find. Their titles still match in full. */}
+  <div class="bb-lab" data-lab data-slug={lab.slug} data-host={quizHost} data-draft={notWalked ? 'yes' : undefined} data-title={lab.title} data-level={lab.level} data-trophies={`${base}/trophies/`} data-pagefind-weight={lab.level >= 200 || decisionStep || (mission && !lab.sample && lab.stage !== 'use' && lab.stage !== 'extension') ? '0.1' : undefined}>
+    {/* A mission page in a path opens with where you are, then the finish line (site-ia.md E5, E6). The path bar
+        names the path, so it stands in for the kicker. Pages with no path bar keep the kicker; on a mission page
+        it is the path name only, because the level is in the chips. */}
+    {!(mission && !lab.sample && labPaths.length) && (
+      <p class="bb-lab-kicker">
+        {!mission && <span class="bb-bib bb-bib-sm" aria-hidden="true">{lab.level}</span>}
+        <span data-kicker>{kicker}</span>
+        {lab.preview && <PreviewBadge />}
+      </p>
+    )}
+    {/* Mission pages show MissionChips below the finish line; older pages show Phase 16's chips under the kicker. */}
+    {!mission && <LabChips lab={lab} />}
+    {!mission && <LabNotices lab={lab} pageUrl={pageUrl} lastVerified={lastVerified} drawings={drawings} />}
+
+    {/* One line above the finish card, on stage: autonomous pages only (owner decision). The contract audit allows
+        exactly this, and nothing else, before the finish line. */}
+    {lab.stage === 'autonomous' && <CreditsWarning variant="banner" />}
+    {/* The two credit lines sit inside the finish-line card, so they land on the first screen (critic fix 1). */}
+    {/* A decision step's body ranks low in search, but its finish line names its own decision (R6: stay, move or split). */}
+    <FinishLine promise={lab.promise} scenario={lab.scenario} hideScenario={!!scenarioCard} searchWeight={decisionStep ? '5' : undefined}>
+      {onPath && <CreditsWarning variant="top" />}
+    </FinishLine>
+    {mission && lab.infrastructure && (
+      <p class="bb-need-line" data-need-line>
+        <strong>You need:</strong> {lab.licence_name ? x(lab.licence_name) : 'a work or school account.'}{' '}
+        {noInfra ? 'Nothing to build or set up first.' : builds.length ? `You build inside your own ${builds.join(', ')}.` : ''}{' '}
+        <a href="#exercise-1-title" data-start-step>Start step 1</a>
+      </p>
+    )}
+    {/* What a skimmer looks for first: what it saves. Honest until a real team is timed (critic fix 7). */}
+    {mission && beforeAfter?.saves && (
+      <p class="bb-saves-line" data-saves-line data-pagefind-ignore>
+        {beforeAfter.saves} <a href="#before-after-title" data-saves-jump>{beforeAfter.savesLink}</a>
+      </p>
+    )}
+    {mission && lab.stage === 'retrieve' && noAccess && (
+      <p class="bb-phone-note" data-phone-note>Agent Builder needs a computer. Read now and build later, or <a href={noAccess.href}>try the five-minute practice</a> now.</p>
+    )}
+    {/* Every foundation step has a tenant-free practice (journeys-draft.md, architect-tour note). */}
+    {lab.stage === 'foundations' && (
+      <p class="bb-need-line" data-explorer-link>No account? Practise with made-up data in the <a href={`${base}/solution-explorer/`}>Solution Explorer</a>. No sign-in.</p>
+    )}
+    {mission && <LabNotices lab={lab} pageUrl={pageUrl} lastVerified={lastVerified} drawings={drawings} />}
+    {/* Owner: the credits warning is prominent, so it comes before the story and the chips (tester). */}
+    {onPath && <CreditsWarning variant={lab.slug === AUTONOMOUS_SETUP ? 'full' : 'short'} />}
+    {lab.slug === AUTONOMOUS_SETUP && <FirstRunStrip minutesBefore={minutesBeforeFirstRun} exercise={firstRunExercise} buildSlug="level-200-build-a-helper" />}
+    {/* On a mission page search skips the card: it retells the lab's own story, and would push practice pages down. */}
+    {mission && scenarioCard && <div data-pagefind-ignore><ScenarioCard card={scenarioCard} moment={lab.scenario} getLabel={lab.stage === 'use' ? 'What you get' : undefined} /></div>}
+    {!mission && scenarioCard && <ScenarioCard card={scenarioCard} moment={lab.scenario} />}
+    {/* On a phone, every v2 mission page that is not a Use page folds everything between its story and step 1 (chips,
+        why and plain words, lab details, what you need, before you start) into one closed Details box (PhoneFold), so
+        step 1 comes within three screens (parity critic fix 1). Setup steps fold too. On a laptop nothing changes. */}
+    <PhoneFold fold={mission && !foldDetails}>
+    {mission && <MissionChips lab={lab} paths={labPaths} />}
+    {lab.slug === SKILLS_SLUG && <SkillsStory />}
+    {/* The needs table holds the practice link on mission pages; when it is folded away, the plain line shows too. */}
+    {!lab.sample && brightBikes && (!(mission && lab.infrastructure) || foldDetails) && <p><a href={`${base}/simulator/`}>Try the practice inbox</a> without signing in.</p>}
+    {noAccess && <p data-path-practice>No account yet? <a href={noAccess.href}>{noAccess.text}</a>. No sign-in. It does not tick this lab.</p>}
+    {(lab.level === 50 || lab.level === 100) && !lab.sample && brightBikes && (
+      <aside class="bb-banner" aria-label="See it from another desk" data-desk-callout data-pagefind-ignore>
+        <strong>See it from another desk.</strong> Optional. Try the same traps as a <a href={`${base}/desks/cfo/`}>CFO</a>, a <a href={`${base}/desks/coo/`}>COO</a> or a <a href={`${base}/desks/sales/`}>head of sales</a>. <a href={`${base}/desks/`}>Pick your desk</a>.
+      </aside>
+    )}
+    <MissionDetails fold={foldDetails}>
+    {lab.level === 50 && !lab.sample && <FirstDecision />}
+    <WhyAndModel why={lab.why} model={lab.model} />
+    {lab.slug === 'foundations-map' && <JourneyMap />}
+    {GOOD_DESIGN_LABS.includes(lab.slug) && <DesignCompare />}
+    <LabDetails lab={lab} compact={mission} fold={mission && !foldDetails} />
+    {lab.infrastructure && (
+      <WhatYouNeed infrastructure={lab.infrastructure} stage={lab.stage} licenceName={lab.licence_name} cardOpen={setupStep}>
+        {mission && !lab.sample && brightBikes && (
+          <p class="bb-need-practice" data-need-practice>
+            <strong>No work account yet?</strong> <a href={`${base}/simulator/`}>Try the practice inbox</a> without signing in, or <a href={`${base}/try-one/`}>try one email now</a>. Practice never ticks this lab.
+          </p>
+        )}
+      </WhatYouNeed>
+    )}
+    <Setup setup={lab.setup} level={lab.level} slug={lab.slug} pack={brightBikes || lab.stage === 'extension' ? (lab.starter_pack ?? '') : (lab.starter_pack && lab.starter_pack !== 'bright-bikes' ? lab.starter_pack : '')} pathPractice={pathPractice} />
+    </MissionDetails>
+    </PhoneFold>
+
+    {lab.exercises.map((e: any, i: number) => (
+      <Exercise exercise={e} index={i} slug={lab.slug} labTitle={lab.title} lastVerified={lastVerified} pageUrl={pageUrl} pack={lab.starter_pack ?? ''} seenTerms={labTerms} noAccess={noAccess} quietPlaceholders={!lab.sample} />
+    ))}
+
+    {mission && <Verify exercises={lab.exercises} />}
+    {lab.traps && <Traps traps={lab.traps} />}
+    {foundation && (
+      <div class="sl-markdown-content bb-foundation-body" data-foundation-body>
+        <Content />
+        <FoundationPractice />
+      </div>
+    )}
+    {bodyEarly && !foundation && (
+      <div class="sl-markdown-content bb-task-body" data-task-body>
+        <Content />
+      </div>
+    )}
+
+    <section class="bb-finish" aria-labelledby="finish-title">
+      <h2 id="finish-title">{lab.keep ? 'Keep' : 'You did it'}</h2>
+      {lab.keep && <p class="bb-keep" data-mission-keep><strong>What you take away:</strong> {x(lab.keep)}</p>}
+      <ul class="bb-takeaways">{lab.finish.takeaways.map((t: string) => <li>{x(t)}</li>)}</ul>
+      <BeforeAfter slug={lab.slug} />
+      {lab.finish.stopwatch && (
+        <aside class="bb-stopwatch">
+          <p class="bb-eyebrow">Stopwatch moment</p>
+          <p>{x(lab.finish.stopwatch)}</p>
+        </aside>
+      )}
+      {lab.finish.challenge && (
+        <aside class="bb-challenge">
+          <p class="bb-eyebrow">Bring your own work</p>
+          <p>{x(lab.finish.challenge)}</p>
+        </aside>
+      )}
+      {lab.finish.cleanup && !cleanupLast && (
+        <>
+          <h3>Clean up</h3>
+          <ul>{lab.finish.cleanup.map((c: string) => <li>{x(c)}</li>)}</ul>
+        </>
+      )}
+      <p><button type="button" class="bb-btn bb-btn-quiet" data-print-cheat hidden>Print a cheat sheet</button></p>
+    </section>
+
+    <Quiz slug={lab.slug} quiz={lab.quiz} host={quizHost} title={quizName} />
+
+    {!bodyEarly && <div class="sl-markdown-content"><Content /></div>}
+
+    {pathEnd && <PathEnd end={pathEnd} all={all} />}
+
+    <aside class="bb-site-notes-end" aria-label="About this page" data-site-notes-end hidden>
+      <p class="bb-eyebrow">About this page</p>
+      <p><button type="button" class="bb-btn bb-btn-quiet" data-step-feedback-toggle aria-pressed="false">Show feedback buttons on each step</button></p>
+    </aside>
+
+    <section class="bb-deeper" aria-labelledby="deeper-title">
+      <h2 id="deeper-title">Go deeper</h2>
+      <ul>
+        {lab.sources.map((s: any) => <li><a href={s.url} rel="noopener">{s.title}</a></li>)}
+      </ul>
+      {/* Parity critic fix 4: on a path step the step bar is the one previous and next (it keeps ?journey= and works
+          without JavaScript). The front-matter card is only for labs no path lists as a step. */}
+      {!pathStep && (
+        <nav class="bb-prevnext" aria-label="Lab navigation">
+          {prev ? <a class="bb-prev" href={labHref(prev)}><span>Previous lab</span>{prev.title}</a> : <span />}
+          {next ? <a class="bb-next" href={labHref(next)}><span>Next lab</span>{next.title}</a> : <span />}
+        </nav>
+      )}
+      {place && place.soon.length > 0 && (
+        <div class="bb-soon" data-coming-soon>
+          <p><strong>Coming soon in this path.</strong> {next ? 'The next lab works without these steps.' : 'This is the last lab on this path for now.'}</p>
+          {!next && <p data-next-soon><strong>Next:</strong> {place.soon[0].title}. Coming soon.</p>}
+          <ul>{place.soon.map((s) => <li data-soon-step={s.id}>{s.title} <span class="bb-badge">Coming soon</span></li>)}</ul>
+        </div>
+      )}
+    </section>
+
+    {cleanupLast && (
+      <section class="bb-cleanup" aria-labelledby="cleanup-title" data-mission-cleanup>
+        <h2 id="cleanup-title">Clean up</h2>
+        <ul>{lab.finish.cleanup.map((c: string) => <li>{x(c)}</li>)}</ul>
+      </section>
+    )}
+
+    <section class="bb-cheat" aria-hidden="true">
+      <p class="bb-cheat-title">{lab.title}: cheat sheet</p>
+      <p>{lab.promise}</p>
+      <p class="bb-cheat-head">Prompts</p>
+      {prompts.map((p: any) => (
+        <div class="bb-cheat-block"><p><strong>{p.exercise}</strong></p><pre>{p.text}</pre></div>
+      ))}
+      <p class="bb-cheat-head">Remember</p>
+      <ul>{lab.finish.takeaways.map((t: string) => <li>{x(t)}</li>)}</ul>
+      <p>{brightBikes ? 'Bright Bikes labs. ' : ''}Made-up data only. Check every answer yourself.</p>
+    </section>
+  </div>
+</StarlightPage>
+
+<script>
+  import '../../scripts/lab-client';
+  import { placeSiteNotes } from '../../scripts/site-notes';
+  placeSiteNotes();
+</script>

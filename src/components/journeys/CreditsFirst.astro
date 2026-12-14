@@ -1,0 +1,21 @@
+---
+// The credits warning at the top of /journeys/autonomous-agent/, right under the title, inside the first screen on a
+// laptop and a phone (owner requirement, trunk #72). Its bullets come from pathWarningPoints() in
+// src/data/autonomous.mjs, the same source as CreditsWarning.astro's "path" variant, so the words stay in sync.
+// PageTitle renders this on every page's graph, so it imports no CSS (CreditsWarning imports autonomous-lab.css): its
+// styles live in src/styles/credits-first.css, which only the path page loads (the 30 KB CSS budget,
+// tests/budget.spec.ts). Plain HTML; it reads without JavaScript.
+import { CREDITS_WARNING as W, pathWarningPoints } from '../../data/autonomous.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const points = pathWarningPoints();
+// The credit calculator ships with the autonomous path; the box links it only when that page is built.
+const hasCalc = Object.keys(import.meta.glob('../../pages/autonomous/credits.astro')).length > 0;
+---
+
+<aside class="bb-credits-first" aria-labelledby="credits-first-title" data-credits-warning="path">
+  <h2 id="credits-first-title">{W.title}</h2>
+  <p class="bb-credits-first-one"><strong>If you only read one thing:</strong> {W.oneThing}</p>
+  <ul>{points.map((p) => <li>{p}</li>)}</ul>
+  {hasCalc && <p><a href={`${base}/autonomous/credits/`} data-credits-calc-link>Work out your own number with the credit calculator</a>. It needs no sign-in.</p>}
+</aside>

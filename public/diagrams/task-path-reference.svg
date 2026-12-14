@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-labelledby="t d">
+  <title id="t">The label travels, the key stays</title>
+  <desc id="d">Two rooms, dev and test. Each holds the same solution box with the label Request Desk - Excel - Request Log. In each room the label points to that room's own key.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #17373d; }
+    .room { fill: #fffaee; stroke: #1b4148; stroke-width: 4; }
+    .box { fill: #ffffff; stroke: #1b4148; stroke-width: 3; }
+    .key { fill: #a24d0d; }
+    .arrow { stroke: #1b4148; stroke-width: 3; fill: none; stroke-dasharray: 8 6; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f2f7f7; }
+      .room { fill: #14272b; stroke: #cfe6e9; }
+      .box { fill: #1d3439; stroke: #cfe6e9; }
+      .key { fill: #f0a868; }
+      .arrow { stroke: #cfe6e9; }
+    }
+  </style>
+  <rect class="room" x="20" y="20" width="440" height="280" rx="18"/>
+  <text x="40" y="58" font-size="24" font-weight="700">Dev room</text>
+  <rect class="box" x="40" y="80" width="260" height="120" rx="12"/>
+  <text x="170" y="112" font-size="18" text-anchor="middle">Solution box</text>
+  <text x="170" y="145" font-size="16" text-anchor="middle">Request Desk - Excel -</text>
+  <text x="170" y="167" font-size="16" text-anchor="middle">Request Log (label)</text>
+  <path class="arrow" d="M300 140 H360"/>
+  <circle class="key" cx="390" cy="140" r="22"/>
+  <text x="390" y="200" font-size="16" text-anchor="middle">Your key</text>
+  <text x="390" y="222" font-size="16" text-anchor="middle">stays here</text>
+  <rect class="room" x="500" y="20" width="440" height="280" rx="18"/>
+  <text x="520" y="58" font-size="24" font-weight="700">Test room</text>
+  <rect class="box" x="520" y="80" width="260" height="120" rx="12"/>
+  <text x="650" y="112" font-size="18" text-anchor="middle">Same solution box</text>
+  <text x="650" y="145" font-size="16" text-anchor="middle">Request Desk - Excel -</text>
+  <text x="650" y="167" font-size="16" text-anchor="middle">Request Log (label)</text>
+  <path class="arrow" d="M780 140 H840"/>
+  <circle class="key" cx="870" cy="140" r="22"/>
+  <text x="870" y="200" font-size="16" text-anchor="middle">Test's own key</text>
+  <text x="870" y="222" font-size="16" text-anchor="middle">bound on import</text>
+</svg>

@@ -1,0 +1,295 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import SkillsLabLink from '../components/skills/SkillsLabLink.astro';
+import {
+  QUESTIONS, AUTO_QUESTION, EXAMPLES, HONESTY, VERDICTS, MAX_WEEKS, DEFAULT_WEEKS, SAMPLE_NUMBERS,
+  breakEven, chartSvg, chartRows, chartTimeText, resultLines, judge, weeksText,
+} from '../lib/skill-worth.mjs';
+import { SKILL_FACTS, SKILL_LIMITS_SOURCE, SKILL_LIMITS_TEXT } from '../data/skills.mjs';
+import { LENSES } from '../data/lenses/index.mjs';
+import '../styles/coach.css';
+import '../styles/skills.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const sample = breakEven(SAMPLE_NUMBERS);
+const sampleLines = resultLines(sample, true);
+const examples = EXAMPLES.map((e) => ({ ...e, ...judge(e.answers, e.numbers) }));
+// One illustrative example from each desk. Kept apart from the nine, so the nine stay as they are.
+const deskExamples = LENSES.map((l) => ({ ...l.worth, desk: l.id, ...judge(l.worth.answers, l.worth.numbers) }));
+const paysOff = examples.filter((e) => e.pays);
+const doesNot = examples.filter((e) => !e.pays);
+const numberFields = [
+  { id: 'build', label: 'Minutes to build and test the skill', hint: 'Count writing it, trying it and fixing it.' },
+  { id: 'saved', label: 'Minutes saved each time you use it', hint: 'Time both ways. Include time to check the answer. Enter 0 if the skill is not faster.' },
+  { id: 'uses', label: 'Times you use it each week', hint: 'Once a month is about 0.23.' },
+  { id: 'upkeep', label: 'Minutes each month to keep it right', hint: 'Count small fixes and checks. Leave blank or enter 0 if there are none.' },
+];
+const sourceName = (href: string) => href.includes('use-cowork') ? 'Use Cowork: skills'
+  : href.includes('cowork-customize') ? 'Customize Cowork' : href === SKILL_LIMITS_SOURCE ? 'Skill file format' : 'Choose an approach';
+const sources = [...new Set([...SKILL_FACTS.map((f) => f.source), SKILL_LIMITS_SOURCE])];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Skill Worth Calculator',
+    description: 'Is a Cowork skill worth building for your task? Answer six questions and do a small sum. It all stays on your device.',
+    tableOfContents: false,
+  }}
+>
+  <p class="bb-lead">Is a skill worth building for your task? Answer six questions. Then do one small sum.</p>
+
+  <p class="cc-finish"><strong>Finish line:</strong> a clear answer for one task, with your reason and your time saved.</p>
+
+  <p class="sk-honest" role="note"><strong>Honest numbers.</strong> {HONESTY}</p>
+
+  <section class="sk-explain" aria-labelledby="sk-explain-title">
+    <h2 id="sk-explain-title">What is a skill and where does it live?</h2>
+    <dl class="sk-facts">
+      {SKILL_FACTS.map((f) => (
+        <div class="sk-fact" data-fact={f.id}>
+          <dt>{f.head}</dt>
+          <dd>{f.text}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="pr-hint">{SKILL_LIMITS_TEXT}</p>
+    <p class="pr-hint sk-sources">
+      Checked on Microsoft Learn:{' '}
+      {sources.map((href, i) => <>{i > 0 && ', '}<a href={href} rel="noopener">{sourceName(href)}</a></>)}.
+    </p>
+    <SkillsLabLink />
+  </section>
+
+  <p class="cc-private">
+    <strong>Private by design.</strong> The calculator uses simple rules, not AI. It runs only in this browser. Nothing you type is sent anywhere.
+  </p>
+
+  <p class="bb-nojs-note" data-worth-nojs>
+    Turn on JavaScript to score your own task. You can still read the worked example and the nine examples below.
+  </p>
+
+  <form class="sw-app" data-worth hidden aria-labelledby="sw-app-title" novalidate>
+    <h2 id="sw-app-title">Check your task</h2>
+
+    <div class="sw-step">
+      <h3 id="sw-pick-title"><span class="sw-num" aria-hidden="true">1</span> Name your task</h3>
+      <div class="cc-samples">
+        <label for="sw-example">Or load a practice example</label>
+        <select id="sw-example" data-example aria-describedby="sw-example-hint">
+          <option value="">Pick an example</option>
+          <optgroup label="These pay off">
+            {paysOff.map((e) => <option value={e.id}>{`${e.who}: ${e.task}`}</option>)}
+          </optgroup>
+          <optgroup label="These do not pay off">
+            {doesNot.map((e) => <option value={e.id}>{`${e.who}: ${e.task}`}</option>)}
+          </optgroup>
+        </select>
+        <label for="sw-desk-example">Or load one from another desk (illustrative)</label>
+        <select id="sw-desk-example" data-desk-select aria-describedby="sw-example-hint">
+          <option value="">Pick a desk example</option>
+          {deskExamples.map((e) => (
+            <option value={e.id} data-desk-example={JSON.stringify({ task: e.task, answers: e.answers, numbers: e.numbers })}>{`${e.who}: ${e.task}`}</option>
+          ))}
+        </select>
+        <p class="pr-hint" id="sw-example-hint">Examples are made up. They show how the sum works.</p>
+      </div>
+      <label class="cc-label" for="sw-task">Your task in a few words</label>
+      <input id="sw-task" class="sw-input sw-wide" name="task" data-task type="text" maxlength="120" autocomplete="off" placeholder="For example: sort the morning inbox" />
+    </div>
+
+    <div class="sw-step">
+      <h3><span class="sw-num" aria-hidden="true">2</span> Answer six questions</h3>
+      <div class="sw-questions">
+        {QUESTIONS.map((q, i) => (
+          <fieldset class="sw-q" data-q={q.id}>
+            <legend><span class="sw-q-n">{i + 1}.</span> {q.ask}</legend>
+            {q.options.map((o) => (
+              <label class="sw-opt">
+                <input type="radio" name={q.id} value={String(o.score)} />
+                <span>{o.text}</span>
+              </label>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+      <label class="sw-auto">
+        <input type="checkbox" name="auto" data-auto />
+        <span><b>Tick if true:</b> {AUTO_QUESTION}</span>
+      </label>
+    </div>
+
+    <div class="sw-step">
+      <h3><span class="sw-num" aria-hidden="true">3</span> Do the sum</h3>
+      <p class="pr-hint">Use your own minutes. A rough guess is fine. You can change it later.</p>
+      <p class="pr-hint">Use 1,200 for thousands and 1.25 for decimals. 1,25 also works.</p>
+      <div class="sw-numbers">
+        {numberFields.map((n) => (
+          <div class="sw-field">
+            <label for={`sw-${n.id}`}>{n.label}</label>
+            <input id={`sw-${n.id}`} class="sw-input" name={n.id} type="text" inputmode="decimal" autocomplete="off" maxlength="64" aria-describedby={`sw-${n.id}-hint`} />
+            <p class="pr-hint" id={`sw-${n.id}-hint`}>{n.hint}</p>
+          </div>
+        ))}
+        <div class="sw-field">
+          <label for="sw-weeks">Weeks to show on the chart</label>
+          <input id="sw-weeks" class="sw-input" name="weeks" type="text" inputmode="numeric" autocomplete="off" maxlength="64" value={DEFAULT_WEEKS} aria-describedby="sw-weeks-hint" />
+          <p class="pr-hint" id="sw-weeks-hint">From 1 to {MAX_WEEKS} weeks.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="sw-result" data-result data-verdict="none" aria-labelledby="sw-result-title">
+      <h2 id="sw-result-title" tabindex="-1">Your result</h2>
+      <p class="sw-print-only sw-print-head">Skill Worth Calculator. <span data-out-date></span></p>
+      <p class="sw-task-line" data-out-task hidden></p>
+      <div class="sw-verdict">
+        <p class="sw-verdict-name" data-out-verdict>Your answer will appear here.</p>
+        <p class="sw-verdict-line" data-out-line>Answer all six questions to see the answer.</p>
+      </div>
+      <ul class="sw-reasons" data-out-reasons></ul>
+
+      <div class="sw-time">
+        <h3>Your time saved</h3>
+        <p class="sw-yours" data-out-origin>These are your numbers, not a promise. Measure the real ones in a pilot.</p>
+        <p class="sw-big" data-out-week>Fill in the first three boxes to see the sum.</p>
+        <p class="sw-big" data-out-year></p>
+        <p data-out-payback></p>
+        <p data-out-net></p>
+        <p class="sw-warn" data-out-warn hidden></p>
+      </div>
+
+      <figure class="sw-figure">
+        <div class="sw-chart" data-chart></div>
+        <figcaption class="sw-key">
+          <span class="sw-key-saved">Solid line: time saved so far, after upkeep.</span>
+          <span class="sw-key-cost">Dashed line: time to build and test.</span>
+          <span class="sw-key-cross">Dot: where it pays back.</span>
+        </figcaption>
+      </figure>
+      <details class="bb-details-box sw-table-box" data-table-box>
+        <summary>Show the numbers as a table</summary>
+        <div class="sw-table-wrap" tabindex="0" role="region" aria-label="Time saved, week by week">
+          <table class="sw-table">
+            <caption class="bb-visually-hidden">Time saved compared with build time, week by week</caption>
+            <thead><tr><th scope="col">Week</th><th scope="col">Saved so far</th><th scope="col">Build and test</th></tr></thead>
+            <tbody data-table></tbody>
+          </table>
+        </div>
+      </details>
+      <p class="sw-stamp">{HONESTY}</p>
+      <p class="cc-live bb-visually-hidden" aria-live="polite" data-live></p>
+    </section>
+
+    <div class="cc-actions sw-actions">
+      <button type="button" class="bb-btn" data-save>Save to my progress</button>
+      <button type="button" class="bb-btn bb-btn-quiet" data-print>Print my result</button>
+      <button type="button" class="bb-btn bb-btn-quiet" data-clear>Start again</button>
+    </div>
+    <p class="cc-status" role="status" data-status></p>
+
+    <div class="sw-next" data-next>
+      <h2>What to do next</h2>
+      <ul>
+        <li data-next-build>Build it: write the file in the <a href={`${base}/skill-starter/`}>Skill Starter</a>.</li>
+        <li data-next-prompt>Try a prompt first: write one in the <a href={`${base}/prompt-coach/`}>Prompt Coach</a>.</li>
+        <li>Measure it for real on the <a href={`${base}/pilot-card/`}>pilot card</a>. Fast but wrong does not count.</li>
+      </ul>
+    </div>
+  </form>
+
+  <section class="sw-worked" aria-labelledby="sw-worked-title">
+    <h2 id="sw-worked-title">A worked example</h2>
+    <p>Illustrative means made up. No one measured these example times.</p>
+    <p>At Bright Bikes, sorting the inbox by hand takes 12 minutes. A skill takes 3 minutes, and checking takes 2. The difference is 7 minutes.</p>
+    <ul class="sw-sum">
+      <li>It takes {SAMPLE_NUMBERS.build} minutes to build and test.</li>
+      <li>It saves {SAMPLE_NUMBERS.saved} minutes each time.</li>
+      <li>You use it {SAMPLE_NUMBERS.uses} times a week.</li>
+      <li>Keeping it right takes {SAMPLE_NUMBERS.upkeep} minutes a month.</li>
+    </ul>
+    <p class="sw-formula"><b>Saved each week</b> = {SAMPLE_NUMBERS.saved} × {SAMPLE_NUMBERS.uses} = {sample.grossWeek} minutes.</p>
+    <p>To find the weekly upkeep, spread 12 months over 52 weeks.</p>
+    <p class="sw-formula"><b>Pays back in</b> = {SAMPLE_NUMBERS.build} ÷ ({sample.grossWeek} − {SAMPLE_NUMBERS.upkeep} × 12 ÷ 52) = {weeksText(sample.payback)}.</p>
+    <p>{sampleLines.week}</p>
+    <p>{sampleLines.year}</p>
+    <figure class="sw-figure">
+      <div class="sw-chart" set:html={chartSvg(sample, 'sw-worked-chart')}></div>
+      <figcaption class="sw-key">
+        <span class="sw-key-saved">Solid line: time saved so far, after upkeep.</span>
+        <span class="sw-key-cost">Dashed line: time to build and test.</span>
+        <span class="sw-key-cross">Dot: where it pays back.</span>
+      </figcaption>
+    </figure>
+    <div class="sw-table-wrap" tabindex="0" role="region" aria-label="Worked example, week by week">
+      <table class="sw-table">
+        <caption>Worked example, week by week, in minutes</caption>
+        <thead><tr><th scope="col">Week</th><th scope="col">Saved so far</th><th scope="col">Build and test</th></tr></thead>
+        <tbody>
+          {chartRows(sample).map((r) => <tr><td>{r.week}</td><td>{chartTimeText(r.saved)}</td><td>{chartTimeText(r.cost)}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sw-examples" aria-labelledby="sw-examples-title">
+    <h2 id="sw-examples-title">Nine practice examples</h2>
+    <p>Illustrative only. Six pay off and three do not. Nobody measured them.</p>
+    <div class="sw-table-wrap" tabindex="0" role="region" aria-label="Nine practice examples">
+      <table class="sw-table">
+        <caption class="bb-visually-hidden">Nine practice examples and their answers</caption>
+        <thead><tr><th scope="col">Task</th><th scope="col">Who</th><th scope="col">Answer</th><th scope="col">Pays back in</th></tr></thead>
+        <tbody>
+          {examples.map((e) => (
+            <tr data-example-row={e.id}>
+              <td>{e.task}</td>
+              <td>{e.who}</td>
+              <td><span class={`sw-pill sw-pill-${e.final.verdict}`}>{VERDICTS[e.final.verdict].name}</span></td>
+              <td>{e.score.stop ? 'Stop first' : weeksText(e.sum.payback)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sw-examples" aria-labelledby="sw-desks-title" data-desk-examples>
+    <h2 id="sw-desks-title">From another desk</h2>
+    <p>One illustrative example for each <a href={`${base}/desks/`}>desk</a>. Made up. Nobody measured them.</p>
+    <div class="sw-table-wrap" tabindex="0" role="region" aria-label="Examples from another desk">
+      <table class="sw-table">
+        <caption class="bb-visually-hidden">One illustrative example for each desk, and its answer</caption>
+        <thead><tr><th scope="col">Task</th><th scope="col">Desk</th><th scope="col">Answer</th><th scope="col">Pays back in</th></tr></thead>
+        <tbody>
+          {deskExamples.map((e) => (
+            <tr data-desk-row={e.id}>
+              <td>{e.task}</td>
+              <td><a href={`${base}/desks/${e.desk}/`}>{e.who}</a></td>
+              <td><span class={`sw-pill sw-pill-${e.final.verdict}`}>{VERDICTS[e.final.verdict].name}</span></td>
+              <td>{e.score.stop ? 'Stop first' : weeksText(e.sum.payback)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="bb-stuck cc-stuck">
+    <summary>Stuck? Help me</summary>
+    <dl>
+      <dt>I do not know my minutes.</dt>
+      <dd>Do the task once by hand. Time it. A rough guess is fine to start.</dd>
+      <dt>It says do not build, but I want to.</dt>
+      <dd>Read the reasons. Fix the risk first. Then try a saved prompt for a few weeks.</dd>
+      <dt>The numbers look too good.</dt>
+      <dd>Check them. Then measure for real on the pilot card. Fast but wrong does not count.</dd>
+    </dl>
+  </details>
+
+  <p class="cc-next">
+    Next: write the skill in the <a href={`${base}/skill-starter/`}>Skill Starter</a>, or browse the <a href={`${base}/prompts/`}>prompt library</a>.
+  </p>
+</StarlightPage>
+
+<script>
+  import('../scripts/skill-worth').then((m) => m.startWorth());
+</script>

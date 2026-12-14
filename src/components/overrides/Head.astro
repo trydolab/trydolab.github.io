@@ -1,0 +1,25 @@
+---
+// Starlight's Head, plus the offline manifest, the theme colour and an early reading-mode switch.
+// The service worker is registered in production builds only. Dev never gets one.
+import Default from '@astrojs/starlight/components/Head.astro';
+import headingFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
+import bodyFont from '@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2?url';
+import boldFont from '@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2?url';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const pwa = import.meta.env.PROD;
+const preloadText = Astro.url.pathname.startsWith(`${base}practice/`) || Astro.url.pathname === `${base}trophies/`;
+---
+
+<Default />
+{preloadText && [headingFont, bodyFont, boldFont].map(font => <link rel="preload" as="font" type="font/woff2" href={font} crossorigin="anonymous" />)}
+<link rel="manifest" href={`${base}manifest.webmanifest`} />
+<meta name="theme-color" content="#fffbf2" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0d1a21" media="(prefers-color-scheme: dark)" />
+<script is:inline>
+  try {
+    var bbReading = JSON.parse(localStorage.getItem('copilot-skills-labs:reading:v1') || '{}');
+    if (bbReading && bbReading.easy === true) document.documentElement.dataset.reading = 'easy';
+  } catch (e) {}
+</script>
+{pwa && <script is:inline src={`${base}sw-register.js`} defer></script>}

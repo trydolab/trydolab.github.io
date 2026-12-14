@@ -1,0 +1,99 @@
+---
+// Read aloud and Easy reading. Shown under each page title.
+// Read aloud uses the browser's own voice. No text leaves the device. It hides itself if the browser has no voice.
+---
+
+<div class="bb-reading" data-reading-tools data-pagefind-ignore hidden>
+  {/* One button, not three (critic-front-door.md, fix 2): Read aloud, Speed and Easy reading open from it. */}
+  <details class="bb-reading-fold" data-reading-fold>
+  <summary>Reading tools</summary>
+  <div class="bb-reading-body">
+  <span class="bb-ra" data-ra hidden>
+    <button type="button" class="bb-rt-btn" data-ra-play aria-describedby="bb-ra-note">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+      <span data-ra-label>Read aloud</span>
+    </button>
+    <button type="button" class="bb-rt-btn bb-rt-quiet" data-ra-stop hidden>Stop</button>
+    <label class="bb-rt-speed">
+      <span>Speed</span>
+      <select data-ra-rate>
+        <option value="0.75">Slow</option>
+        <option value="1" selected>Normal</option>
+        <option value="1.25">Quick</option>
+        <option value="1.5">Fast</option>
+      </select>
+    </label>
+    <span id="bb-ra-note" class="bb-visually-hidden">Uses a voice installed on this device.</span>
+  </span>
+  <button type="button" class="bb-rt-btn" data-reading-toggle aria-pressed="false">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4 5h16v2H4zm0 4h10v2H4zm0 4h16v2H4zm0 4h10v2H4z"/></svg>
+    <span>Easy reading</span>
+  </button>
+  </div>
+  </details>
+</div>
+
+<script>
+  const KEY = 'copilot-skills-labs:reading:v1';
+  type Saved = { easy?: boolean; rate?: number };
+  const load = (): Saved => {
+    try {
+      const v = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+      return v && typeof v === 'object' ? v : {};
+    } catch {
+      return {};
+    }
+  };
+  const save = (patch: Saved) => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...load(), ...patch }));
+    } catch {
+      /* Storage can be off. The setting then lasts for this page only. */
+    }
+  };
+
+  const tools = document.querySelector<HTMLElement>('[data-reading-tools]');
+  if (tools) {
+    tools.hidden = false;
+    const html = document.documentElement;
+    const easy = tools.querySelector<HTMLButtonElement>('[data-reading-toggle]')!;
+    const show = () => easy.setAttribute('aria-pressed', String(html.dataset.reading === 'easy'));
+    show();
+    // Easy reading stays on between pages: keep its switch in view, so turning it off is one click.
+    if (html.dataset.reading === 'easy') tools.querySelector<HTMLDetailsElement>('[data-reading-fold]')!.open = true;
+    easy.addEventListener('click', () => {
+      const on = html.dataset.reading !== 'easy';
+      if (on) html.dataset.reading = 'easy';
+      else delete html.dataset.reading;
+      save({ easy: on });
+      show();
+    });
+
+    const speech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+    if (speech) {
+      const ra = tools.querySelector<HTMLElement>('[data-ra]')!;
+      const rate = tools.querySelector<HTMLSelectElement>('[data-ra-rate]')!;
+      const saved = Number(load().rate);
+      if ([0.75, 1, 1.25, 1.5].includes(saved)) rate.value = String(saved);
+      const synth = window.speechSynthesis;
+      const showVoice = () => {
+        const available = synth.getVoices().some((voice) => voice.localService);
+        ra.hidden = !available;
+        html.classList.toggle('bb-can-speak', available);
+      };
+      showVoice();
+      synth.addEventListener('voiceschanged', showVoice);
+      const mod = () => import('../scripts/read-aloud');
+      tools.querySelector('[data-ra-play]')!.addEventListener('click', () => mod().then((m) => m.toggle(tools)));
+      tools.querySelector('[data-ra-stop]')!.addEventListener('click', () => mod().then((m) => m.stop()));
+      rate.addEventListener('change', () => {
+        save({ rate: Number(rate.value) });
+        mod().then((m) => m.setRate(Number(rate.value)));
+      });
+      document.addEventListener('bb:read', (e) => {
+        const target = (e as CustomEvent<HTMLElement>).detail;
+        if (target instanceof HTMLElement) mod().then((m) => m.readFrom(tools, target));
+      });
+    }
+  }
+</script>

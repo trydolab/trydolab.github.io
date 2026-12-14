@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img" aria-labelledby="t d">
+  <title id="t">The tool previews, a person decides later</title>
+  <desc id="d">Top lane: the agent's tool returns a preview and a request ID within 100 seconds. Bottom lane: later, the desk lead starts the log flow. Approve writes one file. Reject or timeout writes nothing.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #17373d; }
+    .box { fill: #ffffff; stroke: #1b4148; stroke-width: 3; }
+    .lane { fill: #fffaee; stroke: #1b4148; stroke-width: 2; stroke-dasharray: 8 6; }
+    .arrow { stroke: #1b4148; stroke-width: 3; fill: none; }
+    .no { fill: #a24d0d; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f2f7f7; }
+      .box { fill: #1d3439; stroke: #cfe6e9; }
+      .lane { fill: #14272b; stroke: #cfe6e9; }
+      .arrow { stroke: #cfe6e9; }
+      .no { fill: #f0a868; }
+    }
+  </style>
+  <rect class="lane" x="10" y="10" width="940" height="140" rx="14"/>
+  <text x="26" y="36" font-size="17" font-weight="700">In the chat, within 100 seconds</text>
+  <rect class="box" x="30" y="55" width="170" height="70" rx="12"/>
+  <text x="115" y="96" font-size="20" text-anchor="middle">Agent</text>
+  <path class="arrow" d="M200 90 H300"/><path class="arrow" d="M288 80 L300 90 L288 100"/>
+  <rect class="box" x="305" y="55" width="300" height="70" rx="12"/>
+  <text x="455" y="86" font-size="18" text-anchor="middle">Preview Request tool:</text>
+  <text x="455" y="108" font-size="18" text-anchor="middle">checks, never writes</text>
+  <path class="arrow" d="M605 90 H700"/><path class="arrow" d="M688 80 L700 90 L688 100"/>
+  <rect class="box" x="705" y="55" width="225" height="70" rx="12"/>
+  <text x="817" y="86" font-size="18" text-anchor="middle">Preview, RQ-...,</text>
+  <text x="817" y="108" font-size="18" text-anchor="middle">needs approval</text>
+  <rect class="lane" x="10" y="170" width="940" height="160" rx="14"/>
+  <text x="26" y="196" font-size="17" font-weight="700">Later, in a flow the desk lead starts</text>
+  <rect class="box" x="330" y="222" width="250" height="80" rx="12"/>
+  <text x="455" y="252" font-size="18" text-anchor="middle">Log flow: checks again,</text>
+  <text x="455" y="276" font-size="18" text-anchor="middle">asks your own address</text>
+  <path class="arrow" d="M580 255 H690"/><path class="arrow" d="M678 245 L690 255 L678 265"/>
+  <text x="635" y="245" font-size="16" text-anchor="middle">Approve</text>
+  <rect class="box" x="695" y="222" width="235" height="60" rx="12"/>
+  <text x="812" y="258" font-size="18" text-anchor="middle">Write one file</text>
+  <path class="arrow" d="M330 280 H230"/><path class="arrow" d="M242 270 L230 280 L242 290"/>
+  <text x="280" y="270" font-size="16" text-anchor="middle">Reject or</text>
+  <text x="280" y="310" font-size="16" text-anchor="middle">timeout</text>
+  <rect class="box" x="30" y="250" width="195" height="60" rx="12"/>
+  <text class="no" x="127" y="287" font-size="18" text-anchor="middle" font-weight="700">No write</text>
+</svg>

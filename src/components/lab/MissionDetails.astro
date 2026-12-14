@@ -1,0 +1,57 @@
+---
+// One closed fold for the long "before the steps" part of a Use page (critic-u0-u1-users.md, fix 1): first decision,
+// why, plain words, lab details, what you need and before you start. It keeps them in the page and in order, so
+// search and the contract still see them, but a learner reaches the steps in a few screens. Other pages pass
+// fold={false} and render the same children with no wrapper.
+interface Props {
+  fold: boolean;
+}
+const { fold } = Astro.props;
+---
+
+{fold ? (
+  <details class="bb-mission-details" data-mission-details>
+    <summary>Details: who it is for, what you need, credits</summary>
+    <div class="bb-mission-details-body">
+      <slot />
+    </div>
+  </details>
+) : (
+  <slot />
+)}
+
+<script>
+  // A link to a heading inside the closed fold (the "On this page" list, or a step that points at it) opens the fold
+  // first. Reading still works without JavaScript: the summary opens it.
+  const fold = document.querySelector<HTMLDetailsElement>('[data-mission-details]');
+  if (fold) {
+    const reveal = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      if (target && fold.contains(target) && !fold.open) {
+        fold.open = true;
+        target.scrollIntoView();
+      }
+    };
+    reveal();
+    window.addEventListener('hashchange', reveal);
+  }
+</script>
+
+<style>
+  .bb-mission-details {
+    margin-block: 1.25rem;
+    border: 2px solid var(--bb-line);
+    border-radius: var(--bb-radius-sm);
+    background: var(--bb-card);
+  }
+  .bb-mission-details > summary {
+    padding: 0.75rem 1rem;
+    min-height: 44px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .bb-mission-details-body {
+    padding: 0 1rem 0.5rem;
+  }
+</style>

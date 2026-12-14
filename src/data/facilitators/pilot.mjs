@@ -1,0 +1,82 @@
+// The pilot kit for testing the labs with real learners.
+// Protocol from docs/STRATEGY-success-forever.md section 5.4. Results template matches docs/findings/*.md.
+
+export const pilot = {
+  title: 'Pilot kit',
+  kind: 'Learner usability pilot. It is not a business pilot.',
+  notBusiness: [
+    'This kit tests the lab. Can people follow it?',
+    'It does not show that a helper saves time at work.',
+    'For that, run a business pilot. Use the pilot decision card and real, checked run data.',
+  ],
+  goal: 'Watch real people try a lab. Find where they get stuck. Fix the lab.',
+  plan: [
+    'Five testers for each level. Start with the floor path.',
+    'Each tester thinks out loud while they work.',
+    'The watcher stays quiet. Only help if a tester is stuck for 3 minutes.',
+    'Use the practice pack only. Never real mail.',
+    'Pilot size and the scoring scale are TO VERIFY. We may change them after the first round.',
+  ],
+  invitation: {
+    guidance: 'Use this as a draft. The address is made up. Do not send it to the example address.',
+    subject: '[Bright Bikes] Can you help us test a short lab?',
+    to: 'tester@example.com',
+    body: [
+      'Hi [first name],',
+      'We are testing a short, hands-on lab about AI at work. Could you try it?',
+      'It takes about [minutes] minutes. You use made-up emails from a made-up bike shop. You do not need any skill.',
+      'We test the lab, not you. If you get stuck, that helps us. You can stop at any time.',
+      'We will not record your name, your face or your voice. We only keep short notes.',
+      'Can you join on [day] at [time]? Just reply yes or no.',
+      'Thank you,',
+      '[your first name]',
+    ],
+  },
+  consent: {
+    title: 'Before we start',
+    lines: [
+      'We are testing the lab, not you.',
+      'You can stop at any time. You do not need to say why.',
+      'We do not record your name, face, voice or screen.',
+      'We write short notes, like "stuck at step 3 for 2 minutes".',
+      'Notes use a number, like Tester 3. Not your name.',
+      'Notes stay on this computer. We delete them when the lab is fixed.',
+      'Use the practice emails only. Please do not open your real mail.',
+    ],
+    ask: 'Is that OK with you? You can say yes or no.',
+    declined: 'If the tester says no, stop. Do not start the lab or take notes.',
+    localNote: 'The tick boxes on this page save only in this browser. Nothing is sent anywhere.',
+  },
+  script: [
+    { minutes: 2, title: 'Hello', say: 'Thank you for helping. We are testing the lab, not you. Read the consent lines with me.' },
+    { minutes: 1, title: 'Think out loud', say: 'Please say what you see and what you think as you go. There are no wrong answers.' },
+    { minutes: 1, title: 'Before score', say: 'From 1 to 5, how sure do you feel about using AI for this kind of work?' },
+    { minutes: 0, title: 'The lab', say: 'Here is the lab. Start at the top. I will stay quiet and take notes.' },
+    { minutes: 1, title: 'After score', say: 'From 1 to 5, how sure do you feel now?' },
+    { minutes: 3, title: 'Three questions', say: 'Where did you get stuck? Which word or picture confused you? What would you change?' },
+    { minutes: 1, title: 'Thank you', say: 'Thank you. Your notes will help the next person. Please close your chats now.' },
+  ],
+  observe: [
+    'Start time and finish time.',
+    'Time to the first win. Write the minute they first say "oh" or "done".',
+    'Each stuck point: where, what they said, and how long.',
+    'Any word they read twice or ask about.',
+    'Any picture that did not match the screen.',
+    'Did they finish? All, some or none.',
+  ],
+  measures: [
+    { name: 'Completion', how: 'Did the tester finish all, some or none of the floor path?', target: '4 of 5 testers finish.' },
+    { name: 'Minutes', how: 'Time from start to the end of the quiz.', target: 'Close to the time the lab says.' },
+    { name: 'First win', how: 'Minutes until the first thing works.', target: 'Half the testers in under 5 minutes. Almost all in under 8.' },
+    { name: 'Read test', how: 'Ask the tester to say one step back in their own words.', target: 'Pass if they say it right without reading it again.' },
+    { name: 'Confidence', how: 'Score from 1 to 5, before and after.', target: 'Write both scores. A lower after score can be good. It may mean they now check more. Ask why.' },
+    { name: 'Later task', how: 'One week later, give a new small task. Do not show the lab. Watch if they check the answer.', target: 'They check the answer before they use it. Write what happened.' },
+    { name: 'Credits used', how: 'Note the credits shown at the start and the end. Floor paths for Levels 50 and 100 use none.', target: 'Write the real number. Do not guess.' },
+  ],
+  rules: [
+    'Do not publish completion rates as a benchmark. Five testers is too few.',
+    'Practice data is not a pilot result. Say so on every chart.',
+    'Fast but wrong does not count.',
+    'A good usability result is not a business result. Do not use it to ask for budget.',
+  ],
+};

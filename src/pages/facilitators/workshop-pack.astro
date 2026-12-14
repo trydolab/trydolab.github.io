@@ -1,0 +1,172 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Checklist from '../../components/facilitators/Checklist.astro';
+import FileHint from '../../components/FileHint.astro';
+import RunSheet from '../../components/facilitators/RunSheet.astro';
+import { DL, KIT_ZIP, LENGTHS, allGuides, common, finishLine, finishWarning, kitFiles } from '../../lib/facilitators.mjs';
+import '../../styles/facilitators.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dl = `${base}/${DL}`;
+const guides = allGuides();
+const files = kitFiles();
+const packLevels = (file: string) =>
+  guides
+    .filter((g: any) => g.answerKeys.includes(file))
+    .map((g: any) => g.id)
+    .join(' ');
+const groups = [
+  { kind: 'runsheet', title: 'Run sheets' },
+  { kind: 'slides', title: 'Slides (HTML, print to PDF)' },
+  { kind: 'guide', title: 'Facilitator guides' },
+  { kind: 'poll', title: 'Exit polls' },
+  { kind: 'pack', title: 'Answer keys and handouts from the pack' },
+  { kind: 'manager', title: 'Manager 15' },
+  { kind: 'pilot', title: 'Pilot kit' },
+].map((g) => ({ ...g, files: files.filter((f: any) => f.kind === g.kind) }));
+const levelId = (f: any) => f.guide;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Workshop pack',
+    description: 'Pick a level and a session length. Download the run sheet, slides, handouts and answer keys in one zip.',
+  }}
+>
+  <div data-pagefind-weight="0.3">
+  <p class="fk-lead">Pick a level and a length. Then download just what you need, in one zip.</p>
+  <p class="bb-nojs-note" data-fk-nojs>The picker needs JavaScript. You can still download every file from the list below, or the whole kit.</p>
+
+  <div class="fk-actions">
+    <span><a class="bb-btn bb-btn-quiet" href={`${base}/downloads/${KIT_ZIP}`} download>Download the whole kit (zip)</a><FileHint file={KIT_ZIP} /></span>
+  </div>
+
+  <form class="fk-pack" data-fk-pack data-fk-base={dl} hidden aria-labelledby="pick-h">
+    <h2 id="pick-h">1. Pick your session</h2>
+    <p>
+      <label for="fk-level"><strong>Which session?</strong></label><br />
+      <select id="fk-level" class="fk-select" data-fk-level>
+        {guides.map((g: any) => <option value={g.id}>{g.title}</option>)}
+        <option value="manager">Manager 15 (15 minutes)</option>
+        <option value="all">Every lab</option>
+      </select>
+    </p>
+    <fieldset class="fk-picker" data-fk-pack-length>
+      <legend>How long is your session?</legend>
+      <div class="fk-picker-row">
+        {
+          LENGTHS.map((len: number) => (
+            <label>
+              <input type="radio" name="length" value={String(len)} checked={len === 90} />
+              {len} minutes
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="fk-finish-box" aria-live="polite" data-fk-finish-box>
+      {
+        guides.flatMap((g: any) =>
+          LENGTHS.map((len: number) => {
+            const fin = finishLine(g, len);
+            return (
+              <div data-fk-finish data-level={g.id} data-length={String(len)} data-changed={fin.changed ? 'true' : 'false'} hidden>
+                {fin.changed && <p class="fk-finish-warn" data-fk-finish-warn><strong>{finishWarning(g, len)}</strong></p>}
+                <p><strong>Finish line at {len} minutes:</strong> <span data-fk-finish-text>{fin.text}</span></p>
+                {fin.changed && <p class="fk-meta">The full lab finish line is: {fin.full}</p>}
+              </div>
+            );
+          }),
+        )
+      }
+    </div>
+
+    <h2 id="sheet-h">2. Check your run sheet</h2>
+    <p>The blocks move to fit your length. Short sessions cut the extras.</p>
+    <div aria-live="polite">
+      {guides.flatMap((g: any) => LENGTHS.map((len: number) => <RunSheet guide={g} len={len} preview />))}
+      <p data-fk-sheet-none hidden>Pick one level to see its run sheet. Manager 15 is on its <a href={`${base}/facilitators/manager-15/`}>own page</a>.</p>
+    </div>
+
+    <h2 id="files-h">3. Pick your files</h2>
+    <p>We ticked the files for your session. Change any you like.</p>
+    <div class="fk-actions">
+      <button type="button" class="bb-btn bb-btn-quiet" data-fk-all>Tick all</button>
+      <button type="button" class="bb-btn bb-btn-quiet" data-fk-none>Untick all</button>
+      <p class="fk-meta" data-fk-count role="status"></p>
+    </div>
+    {
+      groups.map((grp) => (
+        <fieldset class="fk-files-group">
+          <legend>{grp.title}</legend>
+          <ul class="fk-files">
+            {grp.files.map((f: any) => (
+              <li>
+                <label>
+                  <input
+                    type="checkbox"
+                    name="file"
+                    value={f.file}
+                    data-kind={f.kind}
+                    data-level={levelId(f)}
+                    data-length={f.length ? String(f.length) : undefined}
+                    data-levels={f.kind === 'pack' ? packLevels(f.file) : undefined}
+                    data-deck={f.file === 'slides-manager-15.html' ? 'manager-15' : undefined}
+                  />
+                  <span>
+                    {f.title}
+                    <span class="fk-meta">{f.file}</span>
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
+      ))
+    }
+
+    <h2 id="build-h">4. Build your zip</h2>
+    <div class="fk-actions">
+      <span><button type="submit" class="bb-btn" data-fk-zip>Build my zip</button><FileHint file="workshop.zip" /></span>
+      <p class="fk-meta" data-fk-zip-status role="status" aria-live="polite"></p>
+    </div>
+    <p class="fk-meta">The zip is made in your browser. Nothing is sent anywhere.</p>
+  </form>
+
+  <h2 id="countdown">Facilitator countdown</h2>
+  <p>Tick things off as you go. Your ticks stay in this browser only.</p>
+  {
+    common.countdown.map((c: any, i: number) => (
+      <>
+        <h3>{c.when}</h3>
+        <Checklist id={`countdown-${i}`} label={`${c.when} checklist`} items={c.items} />
+      </>
+    ))
+  }
+
+  <h2 id="all-files">Every file</h2>
+  <p>Open or download one file at a time. Slides open in your browser. Print them to save as PDF.</p>
+  <p>Get the <a href={`${base}/download-pack/`}>Bright Bikes practice pack</a> too. It has the practice emails and lab files.</p>
+  {
+    groups.map((grp) => (
+      <>
+        <h3>{grp.title}</h3>
+        <ul>
+          {grp.files.map((f: any) => (
+            <li>
+              <a href={`${dl}/${f.file}`} download={f.kind === 'slides' ? undefined : true}>{f.title}</a> <span class="fk-meta">({f.file})</span>
+              <FileHint file={f.file} />
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+  </div>
+</StarlightPage>
+
+<script>
+  import { startFacilitatorPage } from '../../scripts/facilitators';
+  startFacilitatorPage();
+</script>

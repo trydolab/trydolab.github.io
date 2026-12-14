@@ -1,0 +1,15 @@
+---
+// The tenant-free practice link (foundations-track D2). A foundation page's body ends with a
+// "Practise it without a tenant" section; this line follows it. Another session builds
+// /solution-explorer/. Until that page is in the build, the line says it is coming and links
+// nowhere, so no link is ever broken.
+const pages = import.meta.glob(['/src/pages/solution-explorer.astro', '/src/pages/solution-explorer/index.astro']);
+const ready = Object.keys(pages).length > 0;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+{ready ? (
+  <p class="bb-practice-line" data-foundation-practice data-ready="true"><a href={`${base}/solution-explorer/`}>Open the Solution Explorer</a>. It needs no account and no credits. Nothing you do there touches a real tenant.</p>
+) : (
+  <p class="bb-practice-line" data-foundation-practice data-ready="false">The Solution Explorer is coming soon. It will need no account and no credits. Until then, use the steps and the check above.</p>
+)}

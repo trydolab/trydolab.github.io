@@ -1,0 +1,11 @@
+---
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<details class="bb-reveal">
+  <summary>Reveal: the one-line lesson</summary>
+  <p>{text}</p>
+</details>

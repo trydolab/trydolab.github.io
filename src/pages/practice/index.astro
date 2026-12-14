@@ -1,0 +1,39 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import PracticeCard from '../../components/practice/PracticeCard.astro';
+import '../../styles/try-one.css';
+import '../../styles/practice.css';
+import { PRACTICES, PATH_PRACTICES } from '../../data/practices.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<StarlightPage frontmatter={{ title: 'Practice without sign-in', description: 'Short practices for each level and path that needs a work account. No sign-in. Nothing is sent.' }}>
+  <div class="px-page" data-practice-list>
+    <p class="t1-lead" data-pagefind-weight="5"><strong>Finish line:</strong> you practise the skill of every level and path, even with no work account.</p>
+    <ul class="t1-facts px-facts" aria-label="Before you start">
+      <li data-pagefind-weight="5">No sign-in</li>
+      <li>Nothing is sent</li>
+      <li>Made-up data</li>
+    </ul>
+    <p class="px-notice"><strong>These are practices, not the real product screens.</strong> Each one ends with a practice receipt. A practice never ticks a lab. Only doing the lab ticks it.</p>
+
+    <h2 id="practices">Practise for a level</h2>
+    <div class="px-shelf">
+      {PRACTICES.map((p) => <PracticeCard practice={p} as="h3" />)}
+    </div>
+
+    <h2 id="path-practices">Practise for a path</h2>
+    <div class="px-shelf">
+      {PATH_PRACTICES.map((p) => <PracticeCard practice={p} as="h3" />)}
+    </div>
+
+    <h2 id="more">More to try with no sign-in</h2>
+    <ul>
+      <li><a href={`${base}/try-one/`}>Try one email</a>. Stop one wrong promise in five minutes.</li>
+      <li><a href={`${base}/monday/`}>Monday inbox</a>. Sort three made-up emails.</li>
+      <li><a href={`${base}/simulator/`}>Simulator</a>. Practise the steps on a drawing of the screen.</li>
+      <li><a href={`${base}/desks/`}>Pick your desk</a>. Practise as a CFO, a COO or a head of sales.</li>
+      <li><a href={`${base}/prompt-coach/`}>Prompt coach</a>. Make a prompt clearer.</li>
+    </ul>
+  </div>
+</StarlightPage>

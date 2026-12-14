@@ -1,0 +1,22 @@
+---
+// The home page top: one title and one plain sentence (site-ia S1). The question and the path cards follow
+// straight after (src/components/journeys/HomeJourneys.astro). Other pages use Starlight's own hero.
+import Default from '@astrojs/starlight/components/Hero.astro';
+const route = Astro.locals.starlightRoute;
+const hero = route.entry.data.hero;
+const isHome = !!hero?.title;
+// The search title says what the home page offers first (the "No sign-in to start" card). Pagefind boosts title
+// matches, so "no sign in" finds home among the long labs (#72 search table).
+const searchTitle = `${route.entry.data.title}: start with no sign-in`;
+---
+
+{!isHome && <Default {...Astro.props}><slot /></Default>}
+
+{isHome && hero && (
+  <section class="bb-front" aria-labelledby="_top">
+    <div class="bb-wrap" data-pagefind-meta={`title:${searchTitle}`}>
+      <h1 id="_top">{hero.title}</h1>
+      {hero.tagline && <p class="bb-front-lead" data-front-lead data-pagefind-weight="10">{hero.tagline}</p>}
+    </div>
+  </section>
+)}

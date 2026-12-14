@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="t d">
+  <title id="t">Where to build: three rooms</title>
+  <desc id="d">Default is crossed out because everyone shares it and it has no manual backup. You build in your own dev room. A test room comes later.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #17373d; }
+    .room { fill: #ffffff; stroke: #1b4148; stroke-width: 4; }
+    .x { stroke: #a24d0d; stroke-width: 8; stroke-linecap: round; }
+    .note { font-size: 18px; }
+    .head { font-size: 26px; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f2f7f7; }
+      .room { fill: #1d3439; stroke: #cfe6e9; }
+      .x { stroke: #f0a868; }
+    }
+  </style>
+  <rect class="room" x="20" y="40" width="280" height="220" rx="18"/>
+  <text class="head" x="160" y="90" text-anchor="middle">Default</text>
+  <text class="note" x="160" y="130" text-anchor="middle">Everyone builds here</text>
+  <text class="note" x="160" y="160" text-anchor="middle">No manual backup</text>
+  <line class="x" x1="50" y1="70" x2="270" y2="230"/>
+  <line class="x" x1="270" y1="70" x2="50" y2="230"/>
+  <rect class="room" x="340" y="40" width="280" height="220" rx="18"/>
+  <text class="head" x="480" y="90" text-anchor="middle">Your dev room</text>
+  <text class="note" x="480" y="130" text-anchor="middle">Sandbox or managed</text>
+  <text class="note" x="480" y="155" text-anchor="middle">developer environment</text>
+  <text class="note" x="480" y="195" text-anchor="middle">You build here</text>
+  <rect class="room" x="660" y="40" width="280" height="220" rx="18" stroke-dasharray="12 8"/>
+  <text class="head" x="800" y="90" text-anchor="middle">Test room</text>
+  <text class="note" x="800" y="130" text-anchor="middle">Comes later</text>
+  <text class="note" x="800" y="160" text-anchor="middle">The finished helper</text>
+  <text class="note" x="800" y="185" text-anchor="middle">moves here</text>
+</svg>

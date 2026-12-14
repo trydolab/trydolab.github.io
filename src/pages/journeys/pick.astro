@@ -1,0 +1,239 @@
+---
+// "Not sure? Answer 3 or 4 questions." The answer is worked out in this browser. Nothing is stored or sent.
+// Without JavaScript: a static decision table with plain links.
+// With JavaScript: one question at a time. There is no form, no submission and no network request.
+// A one-line inline script marks the page before it paints, so the questions show at once and nothing jumps.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { JOURNEYS, NEED_ROWS, NEED_WORDS } from '../../data/journeys.ts';
+import { GOAL_TO_JOURNEY, PICK_WORDS, QUESTIONS, formatMinutes, journeyPaths, levelText, pickJourney, withJourney } from '../../lib/journeys.ts';
+import type { Goal } from '../../lib/journeys.ts';
+import { journeySite } from '../../lib/journeys-site.ts';
+import '../../styles/journeys.css';
+
+const { views } = await journeySite();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const viewOf = (id: string) => views.find((v) => v.journey.id === id)!;
+// Facts the verdict needs that only the build knows, such as each lab's real time.
+const facts = Object.fromEntries(views.map((v) => [v.journey.id, { time: v.start ? formatMinutes(v.minutes) : 'Coming soon', level: levelText(v.journey.levels) }]));
+const firstQuestion = QUESTIONS[0];
+// "Try first" in the table is exactly what the verdict says to someone who cannot open anything yet,
+// with the path kept in the link when the page belongs to that path.
+const tryFirst = (goal: Goal) => {
+  const verdict = pickJourney({ goal, opens: 'none', who: 'team', built: 'yes' }, JOURNEYS);
+  if (!verdict?.now) return null;
+  const inPath = journeyPaths(viewOf(verdict.journey)).includes(verdict.now.href);
+  return { title: verdict.now.title, href: inPath ? withJourney(verdict.now.href, verdict.journey) : verdict.now.href };
+};
+---
+
+<StarlightPage
+  frontmatter={{ title: 'Find your path', description: 'Not sure where to start? Answer three or four short questions and get one learning path. Nothing is saved or sent.', tableOfContents: false }}
+>
+  <p class="jr-page-who">Answer three or four short questions. You get one path to start with. Nothing is saved or sent.</p>
+
+  {/* With JavaScript, show the questions from the first paint, so the page does not jump when the script runs. */}
+  <script is:inline>document.documentElement.dataset.pickJs = '';</script>
+  <div class="jr-pick not-content" data-picker data-base={base} data-facts={JSON.stringify(facts)} hidden data-pagefind-ignore>
+    <p class="jr-pick-count" data-pick-count>Question 1 of 3</p>
+    {QUESTIONS.map((q, i) => (
+      <fieldset class="jr-pick-q" data-question={q.id} data-only-if={q.onlyIf} hidden={i > 0}>
+        <legend>{q.ask}</legend>
+        {q.hint && <p class="jr-pick-hint" id={`pick-hint-${q.id}`}>{q.hint}</p>}
+        <ul class="jr-pick-options">
+          {q.options.map((o) => (
+            <li><label><input type="radio" name={`pick-${q.id}`} value={o.value} aria-describedby={q.hint ? `pick-hint-${q.id}` : undefined} />{o.label}</label></li>
+          ))}
+        </ul>
+      </fieldset>
+    ))}
+    <p class="jr-pick-actions">
+      <button type="button" class="bb-button primary" data-pick-next>Next</button>
+      <button type="button" class="bb-button" data-pick-back hidden>Back</button>
+      <span class="jr-pick-say" data-pick-say role="status"></span>
+    </p>
+    <p class="jr-pick-all">Or <a href={`${base}/journeys/`}>see all six paths</a>.</p>
+  </div>
+
+  <section class="jr-pick-result not-content" data-pick-result tabindex="-1" aria-labelledby="pick-result-title" hidden data-pagefind-ignore>
+    <p class="jr-pick-kicker">Your path</p>
+    <h2 id="pick-result-title" data-pick-title>Your path</h2>
+    <p data-pick-reason></p>
+    <dl class="jr-pick-facts">
+      <div><dt>Start at</dt><dd data-pick-first></dd></div>
+      <div><dt>Time</dt><dd data-pick-time></dd></div>
+      <div><dt>Level</dt><dd data-pick-level></dd></div>
+    </dl>
+    <ul class="jr-pick-notes" data-pick-notes></ul>
+    <p class="jr-pick-actions">
+      <a class="bb-button primary" href={`${base}/journeys/`} data-pick-start>Start your path</a>
+      <a href={`${base}/journeys/`} data-pick-page>See the whole path</a>
+    </p>
+    <div class="jr-pick-ask" data-pick-ask hidden>
+      <h3>What to ask your IT team</h3>
+      <ul data-pick-ask-list></ul>
+    </div>
+    {views.map((v) => (
+      <table class="jr-needs" data-needs-for={v.journey.id} hidden>
+        <caption>What you need for {v.journey.title}</caption>
+        <thead><tr><th scope="col">Part</th><th scope="col">For this path</th></tr></thead>
+        <tbody>
+          {NEED_ROWS.map((r) => (
+            <tr><th scope="row">{r.label}</th><td class={`jr-need jr-need-${v.journey.needs[r.id]}`}>{NEED_WORDS[v.journey.needs[r.id]]}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    ))}
+    <p><button type="button" class="bb-button" data-pick-again>Change my answers</button></p>
+  </section>
+
+  <section class="jr-pick-static not-content" data-pick-static aria-labelledby="pick-table-title">
+    <h2 id="pick-table-title">Pick from this table</h2>
+    <p>Find what you want to do first. Then open its path.</p>
+    <table class="jr-pick-table">
+      <caption class="bb-visually-hidden">{firstQuestion.ask}</caption>
+      <thead><tr><th scope="col">If you want to</th><th scope="col">Open this path</th></tr></thead>
+      <tbody data-pagefind-ignore>
+        {firstQuestion.options.map((o) => {
+          const v = viewOf(GOAL_TO_JOURNEY[o.value as Goal].journey);
+          const first = tryFirst(o.value as Goal);
+          return (
+            <tr data-goal={o.value}>
+              <th scope="row">{o.label}</th>
+              <td>
+                <a href={`${base}/journeys/${v.journey.id}/`}>{v.journey.title}</a>
+                <span class="jr-pick-cell" data-pick-chip>{v.journey.accessChip}.</span>
+                {first && <span class="jr-pick-cell" data-pick-try>Try first: <a href={`${base}${first.href}`}>{first.title}</a></span>}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+    <ul class="jr-pick-table-notes" data-pick-table-notes>
+      <li><strong>Build a retrieval agent:</strong> step 1 checks if you can open Agent Builder. Your licences decide.</li>
+      <li><strong>Extend Cowork:</strong> {PICK_WORDS.billing}</li>
+      <li><strong>Make an agent autonomous:</strong> new to Copilot Studio? Do <a href={`${base}/journeys/task-agent/`}>Build a task agent</a> first.</li>
+    </ul>
+  </section>
+</StarlightPage>
+
+<script>
+  import { ACCESS, JOURNEYS } from '../../data/journeys';
+  import { journeyPaths, pickJourney, questionsFor, viewJourney, withJourney } from '../../lib/journeys';
+  import type { Answers } from '../../lib/journeys';
+
+  const box = document.querySelector<HTMLElement>('[data-picker]');
+  const result = document.querySelector<HTMLElement>('[data-pick-result]');
+  const table = document.querySelector<HTMLElement>('[data-pick-static]');
+  if (box && result && table) {
+    const base = box.dataset.base ?? '';
+    const facts = JSON.parse(box.dataset.facts ?? '{}') as Record<string, { time: string; level: string }>;
+    const count = box.querySelector<HTMLElement>('[data-pick-count]')!;
+    const next = box.querySelector<HTMLButtonElement>('[data-pick-next]')!;
+    const back = box.querySelector<HTMLButtonElement>('[data-pick-back]')!;
+    const say = box.querySelector<HTMLElement>('[data-pick-say]')!;
+    const answers: Partial<Record<keyof Answers, string>> = {};
+    let index = 0;
+    const asked = () => questionsFor(answers.goal);
+    const fieldset = (id: string) => box.querySelector<HTMLFieldSetElement>(`[data-question="${id}"]`)!;
+    const checked = (id: string) => box.querySelector<HTMLInputElement>(`input[name="pick-${id}"]:checked`);
+
+    const show = (focus: boolean) => {
+      const list = asked();
+      const id = list[index].id;
+      for (const fs of box.querySelectorAll<HTMLFieldSetElement>('[data-question]')) fs.hidden = fs.dataset.question !== id;
+      count.textContent = `Question ${index + 1} of ${list.length}`;
+      back.hidden = index === 0;
+      next.textContent = index === list.length - 1 ? 'Show my path' : 'Next';
+      say.textContent = '';
+      if (focus) (checked(id) ?? fieldset(id).querySelector<HTMLInputElement>('input'))!.focus();
+    };
+
+    const render = () => {
+      const verdict = pickJourney(answers as Partial<Answers>, JOURNEYS);
+      const journey = verdict && JOURNEYS.find((j) => j.id === verdict.journey);
+      if (!verdict || !journey) return;
+      const text = (sel: string, value: string) => (result.querySelector<HTMLElement>(sel)!.textContent = value);
+      text('[data-pick-title]', journey.title);
+      text('[data-pick-reason]', verdict.reason);
+      text('[data-pick-first]', verdict.first.href ? verdict.first.title : `${verdict.first.title} (coming soon)`);
+      text('[data-pick-time]', facts[journey.id]?.time ?? '');
+      text('[data-pick-level]', facts[journey.id]?.level ?? '');
+      const notes = result.querySelector<HTMLElement>('[data-pick-notes]')!;
+      notes.replaceChildren(...verdict.notes.map((n) => Object.assign(document.createElement('li'), { textContent: n })));
+      notes.hidden = verdict.notes.length === 0;
+      const ask = result.querySelector<HTMLElement>('[data-pick-ask]')!;
+      result.querySelector('[data-pick-ask-list]')!.replaceChildren(
+        ...verdict.ask.map((a) => Object.assign(document.createElement('li'), { textContent: `${ACCESS[a].label}. ${ACCESS[a].explain}` })),
+      );
+      ask.hidden = verdict.ask.length === 0;
+      for (const t of result.querySelectorAll<HTMLElement>('[data-needs-for]')) t.hidden = t.dataset.needsFor !== journey.id;
+      const page = `${base}/journeys/${journey.id}/`;
+      const start = result.querySelector<HTMLAnchorElement>('[data-pick-start]')!;
+      if (verdict.now) {
+        const inJourney = journeyPaths(viewJourney(journey, {})).includes(verdict.now.href);
+        start.href = `${base}${inJourney ? withJourney(verdict.now.href, journey.id) : verdict.now.href}`;
+        const verb = verdict.now.kind === 'step' ? 'Start' : verdict.now.kind === 'lab' ? 'Do this lab today' : verdict.now.kind === 'read' ? 'Read first' : 'Practise first';
+        start.textContent = `${verb}: ${verdict.now.title}`;
+      } else {
+        start.href = page;
+        start.textContent = 'See the plan';
+      }
+      result.querySelector<HTMLAnchorElement>('[data-pick-page]')!.href = page;
+      result.dataset.journey = journey.id;
+      // The answers ride in the address (#goal=…&opens=…), so the browser's Back brings the verdict back.
+      // Nothing is stored: no cookie, no local storage (front-door tester, item 5).
+      history.replaceState(null, '', `${location.pathname}#${new URLSearchParams(answers as Record<string, string>)}`);
+      box.hidden = true;
+      result.hidden = false;
+      result.focus();
+    };
+
+    next.addEventListener('click', () => {
+      const id = asked()[index].id;
+      const input = checked(id);
+      if (!input) {
+        say.textContent = 'Pick one answer, then choose Next.';
+        fieldset(id).querySelector<HTMLInputElement>('input')!.focus();
+        return;
+      }
+      answers[id] = input.value;
+      if (id === 'goal' && input.value !== 'auto') delete answers.built;
+      if (index < asked().length - 1) {
+        index++;
+        show(true);
+      } else render();
+    });
+    back.addEventListener('click', () => {
+      index = Math.max(0, index - 1);
+      show(true);
+    });
+    // Enter on an answer moves on, like a form would, without sending anything.
+    box.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && (event.target as HTMLElement).matches('input[type="radio"]')) {
+        event.preventDefault();
+        next.click();
+      }
+    });
+    result.querySelector('[data-pick-again]')!.addEventListener('click', () => {
+      index = 0;
+      result.hidden = true;
+      box.hidden = false;
+      history.replaceState(null, '', location.pathname);
+      show(true);
+    });
+
+    table.hidden = true;
+    box.hidden = false;
+    show(false);
+    // Back from a path page: the answers in the address show the same verdict again. Unknown values show nothing.
+    const kept = new URLSearchParams(location.hash.slice(1));
+    for (const [id, value] of kept) {
+      const input = box.querySelector<HTMLInputElement>(`input[name="pick-${CSS.escape(id)}"][value="${CSS.escape(value)}"]`);
+      if (!input) continue;
+      input.checked = true;
+      answers[id as keyof Answers] = value;
+    }
+    if (kept.size) render();
+  }
+</script>

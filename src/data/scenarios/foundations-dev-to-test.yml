@@ -1,0 +1,5 @@
+id: foundations-dev-to-test
+title: From dev to test
+who: The request desk helper works in dev. The team wants to try it in test.
+today: Nobody knows what the move takes, or what test will ask for.
+build: A post-import checklist, and one pretend import with no skipped key.

@@ -1,0 +1,3027 @@
+# The single list of product labels the labs quote.
+# Steps write {{ui:<id>}} and never retype the text, so a label change is one edit here.
+# Never invent a label. If a label is not checked, set verified: false and text: TO VERIFY.
+labels:
+  - id: copilot-chat
+    text: Copilot Chat
+    surface: Microsoft Copilot
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: public/screenshots/level-50-see-it/copilot-chat-mode.light.webp
+    source: https://learn.microsoft.com/copilot/plan/copilot-overview
+    note: Learn calls the baseline experience "Copilot Chat". Live UI 2026-12-13 shows the Chat choice, the Message Copilot box and Credits not in use.
+  - id: microsoft-copilot-harness
+    text: Microsoft Copilot harness
+    surface: Copilot Studio
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview
+    note: Formerly called the GitHub Copilot harness. The Studio screen may still show the old name. TO VERIFY on the day of each screenshot.
+  - id: copilot-studio
+    text: Copilot Studio
+    surface: Copilot Studio
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio
+    note: Product name.
+  - id: when-an-agent-calls-the-flow
+    text: When an agent calls the flow
+    surface: Copilot Studio workflows
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-agent
+    note: Seen on the canvas in Phase 0 (docs/findings/phase0-checks.md, screenshots 05 and 09). Learn uses the same words.
+  - id: request-information
+    text: "Request information"
+    surface: "Copilot Studio workflow designer, Human review panel"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-request-for-information
+    note: "Live UI, 2026-12-13. A new Human review box opens with its action already set to Request information. Learn says Request for information. The live label wins."
+  - id: cowork
+    text: Cowork
+    surface: Microsoft Copilot
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: public/screenshots/level-50-see-it/copilot-cowork-mode.light.webp
+    source: https://learn.microsoft.com/copilot/cowork/get-started#open-cowork
+    note: Learn's get-started page says "Select Cowork in the top toggle next to Chat". The newer overview page (2026-12-10) says you switch from the left menu or the prompt box. Live UI 2026-12-13 shows a Composer mode toggle with Chat and Cowork inside the message box. The Cowork box says Start a task.
+  - id: chat-mode
+    text: Chat
+    surface: Microsoft Copilot
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: public/screenshots/level-50-see-it/copilot-chat-mode.light.webp
+    source: https://learn.microsoft.com/copilot/cowork/get-started#open-cowork
+    note: The other side of the Chat and Cowork toggle. Seen in the live UI on 2026-12-13.
+  - id: send-to-cowork
+    text: Send to Cowork
+    surface: Copilot Chat (web)
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "docs/findings/capture-pass/labels.md (capture-pass wave 11, 2026-12-14, under a Chat answer)"
+    source: https://learn.microsoft.com/copilot/cowork/get-started#open-cowork
+    note: Not on Learn. Seen live on 2026-12-14 under a Chat answer, after "Want to set this in motion?". The words say Cowork can take the task on. It is not in the u3-catchup-answer picture.
+  - id: add-attachments
+    text: Add attachments
+    surface: Microsoft Copilot (Cowork)
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "docs/findings/capture-pass/labels.md (capture-pass wave 11, 2026-12-14, the Add attachments menu in Chat and Cowork)"
+    source: https://learn.microsoft.com/copilot/cowork/get-started#start-your-first-conversation
+    note: Learn calls the plus button "Add attachments (the + sign)". The screen shows only a plus sign. On 2026-12-14 its menu showed Add content, Upload images and files, and Attach cloud files and folders.
+  - id: cowork-send
+    text: Send
+    surface: Microsoft Copilot (Cowork approval)
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork#approve-actions
+    note: The action button on an email approval. Its label matches the action.
+  - id: cowork-more-options
+    text: More options
+    surface: Microsoft Copilot (Cowork approval)
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork#approve-actions
+    note: The dropdown next to the action button.
+  - id: cowork-only-to
+    text: Only to
+    surface: Microsoft Copilot (Cowork approval)
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork#approve-actions
+    note: Learn names the choice "Only to" a specific recipient. The menu adds the address after it. TO VERIFY the full wording with a screenshot.
+  - id: cowork-cancel
+    text: Cancel
+    surface: Microsoft Copilot (Cowork approval)
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: public/screenshots/level-50-see-it/cowork-delete-approval.light.webp
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork#approve-actions
+    note: Stops the action. Live UI 2026-12-13 shows a Delete this email? card with Cancel and Delete. After Cancel, Cowork said it did not delete the email.
+  - id: prompt-gallery
+    text: Prompt Gallery
+    surface: Microsoft Copilot
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery
+    note: Learn says users can save prompts they created in Prompt Gallery. The exact save button is not checked, so labs do not name it.
+  - id: ai-disclaimer
+    text: AI-generated content may be incorrect
+    surface: Copilot Chat (web)
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: public/screenshots/level-50-see-it/copilot-ai-disclaimer.light.webp
+    source: https://learn.microsoft.com/copilot/plan/copilot-overview
+    note: Not on Learn. Checked in the live UI on 2026-12-13. It sits under the message box in Chat.
+  # Level 200 labels. Numbers refer to screenshots in docs/findings/phase0-checks.md.
+  - id: workflows-menu
+    text: Workflows
+    surface: Copilot Studio left menu
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-request-for-information
+    note: Seen in Phase 0 (02). The left menu shows icons. Hover to see the name.
+  - id: new-workflow
+    text: New workflow
+    surface: Copilot Studio workflows page
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-request-for-information
+    note: Seen in Phase 0 (02). Learn uses the same words.
+  - id: trigger-type
+    text: Trigger type
+    surface: Copilot Studio workflow designer, trigger panel
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (04, 42).
+  - id: when-called-by-an-agent
+    text: When called by an agent
+    surface: Copilot Studio workflow designer, Trigger type list
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-agent
+    note: Seen in Phase 0 (04, 05). The list says "Trigger as a tool from an agent" under it. The canvas node is then called When an agent calls the flow.
+  - id: respond-to-the-agent
+    text: Respond to the agent
+    surface: Copilot Studio workflow designer
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-agent
+    note: Seen in Phase 0 (05, 09). Node name and panel title.
+  - id: add-an-input
+    text: Add an input
+    surface: Copilot Studio workflow designer, trigger and Human review panels
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-request-for-information
+    note: Seen in Phase 0 on the trigger panel (07). Learn uses the same words for Request for information.
+  - id: text-type
+    text: Text
+    surface: Copilot Studio workflow designer, input types
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-request-for-information
+    note: Seen in Phase 0 (06, 07). Other types are Number, Yes/No, Date, Email and File.
+  - id: yes-no-type
+    text: Yes/No
+    surface: Copilot Studio workflow designer, input types
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-request-for-information
+    note: Seen in Phase 0 on the trigger input list (06). Learn lists it for Request for information too.
+  - id: add-an-output
+    text: Add an output
+    surface: Copilot Studio workflow designer, Respond to the agent panel
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-agent
+    note: Seen in Phase 0 (09) under Outputs.
+  - id: agent-node
+    text: Agent
+    surface: Copilot Studio workflow designer, Add panel
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow
+    note: Seen in Phase 0 (09, 11, 12). First item in the Add panel.
+  - id: connection
+    text: Connection
+    surface: Copilot Studio workflow designer, node panel
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (12, 39, 42, 43). Shows Not connected until you pick one.
+  - id: create-new-connection
+    text: Create new connection
+    surface: Copilot Studio workflow designer, Connection list
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (17, 44).
+  - id: instructions
+    text: Instructions
+    surface: Copilot Studio agent node and agent Build tab
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow
+    note: Seen in Phase 0 (12, 24).
+  - id: output
+    text: Output
+    surface: Copilot Studio workflow designer, agent node panel
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow
+    note: Listed in the agent node panel in Phase 0. Learn calls it the Output dropdown.
+  - id: structured-output
+    text: "Structured output"
+    surface: "Copilot Studio workflow designer, agent node Output list"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow
+    note: "Seen in the live UI on 2026-12-13. The Output list shows Text response, Structured output and Custom structured output."
+  - id: human-review
+    text: Human review
+    surface: Copilot Studio workflow designer, Add panel
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-request-for-information
+    note: Seen in Phase 0 (43, 44). It needs its own connection.
+  - id: connector-node
+    text: Connector
+    surface: Copilot Studio workflow designer, Add panel and Trigger type list
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (38, 42). The trigger list says "Trigger from an external service" under it.
+  - id: excel-online-business
+    text: Excel Online (Business)
+    surface: Copilot Studio workflow designer, Select a connector
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/connectors/excelonlinebusiness/
+    note: Seen in Phase 0 (38). Excel Online (OneDrive) is a different connector. Do not pick it.
+  - id: see-all-actions
+    text: See all actions
+    surface: Copilot Studio workflow designer, Select a connector dialog
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (38), next to the connector name. Only four actions show before you select it.
+  - id: add-a-row-into-a-table
+    text: "Add a row into a table"
+    surface: "Excel Online (Business) connector actions"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/connectors/excelonlinebusiness/
+    note: "Seen in the designer on 2026-12-13. Fields: Location, Document library, File, Table."
+  - id: excel-location
+    text: Location
+    surface: Excel Online (Business) node panel
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/connectors/excelonlinebusiness/
+    note: Seen in Phase 0 (39).
+  - id: review-button
+    text: Review
+    surface: Copilot Studio workflow designer, top right
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (13). The Review panel says Ready to publish when all is well.
+  - id: publish-button
+    text: Publish
+    surface: Copilot Studio workflow designer, top right
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (15, 16, 19). The first publish failed until the agent node had a connection.
+  - id: draft-status
+    text: Draft
+    surface: Copilot Studio workflow name badge
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (14, 30). A turned-off workflow goes back to Draft and stays that way after a reload.
+  - id: published-status
+    text: Published
+    surface: Copilot Studio workflow name badge
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (19).
+  - id: run-button
+    text: Run
+    surface: Copilot Studio workflow designer, top bar and test form
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (14, 21). Grey until you publish. Tooltip says "Publish your changes before testing this flow". Learn may call it Test. TO VERIFY if the label drifts.
+  - id: choose-connections-for-this-test
+    text: Choose connections for this test
+    surface: Copilot Studio workflow test panel
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (20). Panel title after you select Run.
+  - id: continue-button
+    text: Continue
+    surface: Copilot Studio workflow test panel
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (20), next to Cancel.
+  - id: enter-trigger-inputs
+    text: Enter trigger inputs
+    surface: Copilot Studio workflow test panel
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (21). Shows one box per trigger input.
+  - id: activity-tab
+    text: Activity
+    surface: Copilot Studio workflow page
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (23). Shows each run and how long it took.
+  - id: home-agent-card
+    text: Agent
+    surface: Copilot Studio home page
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview
+    note: Seen in Phase 0 (01). The home page shows Agent, Workflow and App (preview) cards.
+  - id: tools
+    text: Tools
+    surface: Copilot Studio agent Build tab and agent node panel
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/tools-add-workflow
+    note: Seen in Phase 0 (12, 24). A new agent lists Work IQ here by default.
+  - id: add-a-tool
+    text: "Add a tool"
+    surface: "Copilot Studio agent Build tab"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/tools-add-workflow
+    note: "Seen in the live UI on 2026-12-13. Tabs: Featured, MCP, Connectors and Workflows."
+  - id: asynchronous-response
+    text: "Asynchronous response"
+    surface: "Copilot Studio workflow designer, Respond to the agent settings"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-agent
+    note: "Seen in the live UI on 2026-12-13, under Networking, off by default. Learn says keep it off so the agent gets an answer within 100 seconds."
+  - id: preview-tab
+    text: Preview
+    surface: Copilot Studio agent builder tabs
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview
+    note: Seen in Phase 0 (25). The tabs are Build, Preview, Evaluate and Monitor.
+  - id: new-chat
+    text: New chat
+    surface: Copilot Studio agent Preview tab
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview
+    note: Seen in Phase 0 (27), next to History and Debug mode.
+  - id: used-tool
+    text: Used tool
+    surface: Copilot Studio agent Preview chat
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/tools-add-workflow
+    note: Seen in Phase 0 (27) as "Used tool" followed by the workflow name.
+  - id: when-a-new-email-arrives
+    text: When a new email arrives (V3)
+    surface: Office 365 Outlook connector triggers
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/connectors/office365/
+    note: Seen in Phase 0 (42). Fires only on a matching subject. The filter is not case-sensitive.
+  - id: show-all
+    text: Show all
+    surface: Copilot Studio workflow designer, Advanced parameters
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: Seen in Phase 0 (42), next to "Showing 5 of 9" and Clear all.
+  - id: subject-filter
+    text: "Subject Filter"
+    surface: Office 365 Outlook trigger parameters
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/autonomous-trigger/at-subject-filter-from (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/connectors/office365/
+    note: "Seen in Phase 0 (42). Not case-sensitive. Capture wave 6 (2026-12-14) shows a capital F, under the trigger parameters, next to From and Folder."
+  - id: folder
+    text: Folder
+    surface: Office 365 Outlook trigger parameters
+    verified: true
+    verified_on: 2026-12-10
+    source: https://learn.microsoft.com/connectors/office365/
+    note: Seen in Phase 0 (42). Defaults to Inbox.
+  # Level 300 labels.
+  - id: apps-home-tile
+    text: App
+    surface: Copilot Studio Apps
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/microsoft-copilot-studio/apps-experience/create-app
+    note: Learn says "select the App tile" on Home. The Phase 0 card read "App (preview)" on 2026-12-10.
+  - id: apps-menu
+    text: Apps
+    surface: Copilot Studio Apps
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/microsoft-copilot-studio/apps-experience/create-app
+    note: Side pane item. The Phase 0 hover label read "Apps (Preview)" on 2026-12-10.
+  - id: apps-new-app
+    text: New app
+    surface: Copilot Studio Apps
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/microsoft-copilot-studio/apps-experience/create-app
+    note: Button on the Apps page. Seen in Phase 0 on 2026-12-10.
+  - id: apps-attach
+    text: '+'
+    surface: Copilot Studio Apps
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/microsoft-copilot-studio/apps-experience/data-and-connections
+    note: The plus button in the app chat. It attaches a file as context. Seen in Phase 0.
+  - id: apps-submit
+    text: Submit
+    surface: Copilot Studio Apps
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/microsoft-copilot-studio/apps-experience/create-app
+    note: Learn says Submit. On screen it is a round arrow button with no visible word. Its accessible name was Send on 2026-12-11.
+  - id: apps-data
+    text: Data
+    surface: Copilot Studio Apps
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/microsoft-copilot-studio/apps-experience/data-and-connections
+    note: Opened from the app name in the command bar. Seen on screen in the L300 run on 2026-12-11.
+  - id: apps-connections
+    text: Connections
+    surface: Copilot Studio Apps
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/microsoft-copilot-studio/apps-experience/data-and-connections
+    note: Select the app name in the command bar, then Connections. Seen on screen on 2026-12-11. Empty state reads No connections yet.
+  - id: apps-publish
+    text: Publish
+    surface: Copilot Studio Apps
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/microsoft-copilot-studio/apps-experience/publish-share-app
+    note: In Phase 0 the first build published itself.
+  - id: apps-share
+    text: Share
+    surface: Copilot Studio Apps
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/microsoft-copilot-studio/apps-experience/publish-share-app
+    note: Sharing an app does not give data access by itself.
+  - id: mcp-channels
+    text: Channels
+    surface: Copilot Studio agents
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/publication-channels-mcp-agent-to-agent
+    note: On a published agent.
+  - id: mcp-add-a-channel
+    text: Add a channel
+    surface: Copilot Studio agents
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/publication-channels-mcp-agent-to-agent
+    note: Opens a dialog of channels.
+  - id: mcp-client
+    text: MCP client
+    surface: Copilot Studio agents
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/publication-channels-mcp-agent-to-agent
+    note: Preview. Only in early release cycle environments. Not captured in Phase 0. TO VERIFY on screen.
+  - id: cli-local-play
+    text: Local Play
+    surface: Copilot Managed Runtime CLI and Power Apps CLI
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/copilot/managed-runtime/developer/apps/quickstart-managed-apps-cli
+    note: The dev server prints a Local Play URL. The Power Apps code apps page says the same. Not run in Phase 0.
+  - id: purview-audit
+    text: Audit
+    surface: Microsoft Purview portal
+    verified: true
+    verified_on: 2026-12-11
+    source: https://learn.microsoft.com/purview/audit-copilot
+    note: The Audit solution in the Purview portal. Admin only. Not captured in Phase 0.
+  - id: cowork-plugins
+    text: Plugins
+    surface: Copilot Cowork
+    verified: true
+    verified_on: 2026-12-12
+    source: https://learn.microsoft.com/copilot/cowork/cowork-customize
+    note: The Plugins page. Its filter next to the search bar can show Skills only. Not captured in Phase 0.
+  - id: cowork-add
+    text: Add
+    surface: Copilot Cowork
+    verified: true
+    verified_on: 2026-12-12
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork#cowork-skills
+    note: On the Plugins page. Opens New skill. An arrow next to it opens Upload. Not captured in Phase 0.
+  - id: cowork-new-skill
+    text: New skill
+    surface: Copilot Cowork
+    verified: true
+    verified_on: 2026-12-12
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork#cowork-skills
+    note: Under Add on the Plugins page. Starts a guided chat that asks for a name, description, category and instructions.
+  - id: cowork-upload
+    text: Upload
+    surface: Copilot Cowork
+    verified: true
+    verified_on: 2026-12-14
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork#cowork-skills
+    note: Under Add on the Plugins page, after New skill. Takes a .md, .zip or .skill file. The trust reminder shows on every upload (2026-12-14).
+  - id: cowork-skill-save
+    text: Save
+    surface: Copilot Cowork
+    verified: true
+    verified_on: 2026-12-12
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork#cowork-skills
+    note: Ends the New skill flow. The skill is saved to OneDrive in Documents/Cowork/skills.
+  - id: cowork-skills-panel
+    text: Skills
+    surface: Copilot Cowork
+    verified: true
+    verified_on: 2026-12-14
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork#cowork-skills
+    note: "DRIFT 2026-12-14: the side panel is called Workspace. A skill in use shows under Plugins there. No Skills section was seen. The Cowork labs no longer use this label."
+  - id: cowork-skill-report
+    text: Skill Report
+    surface: Copilot Cowork
+    verified: true
+    verified_on: 2026-12-14
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork#cowork-skills
+    note: "In a task the report has no Skill Report heading (wave 8, 2026-12-15): a Checks table, a Quality score row and a Score breakdown. The saved skill-report.html file is titled Skill Report. Not shown after an upload: ask Cowork in a task to validate the skill."
+  - id: cowork-skill-share
+    text: Share
+    surface: Copilot Cowork
+    verified: true
+    verified_on: 2026-12-14
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork#cowork-skills
+    note: On a skill's own page, top right. It opens a dialog titled Publish with Only you, Everyone in your organization and Specific users in your organization.
+  - id: cowork-only-you
+    text: Only you
+    surface: Copilot Cowork
+    verified: true
+    verified_on: 2026-12-14
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork#cowork-skills
+    note: First choice in the Publish dialog that Share opens. It keeps a skill to yourself. The lab uses only this one.
+  - id: chat-agents
+    text: Agents
+    surface: Copilot Chat
+    verified: true
+    verified_on: 2026-12-12
+    source: https://learn.microsoft.com/plugins/build-copilot-chat-skills
+    note: Start of the Upload skill path. Chat skills need Microsoft Copilot (Premium). Not captured in Phase 0.
+  - id: chat-more-agents
+    text: More agents
+    surface: Copilot Chat
+    verified: true
+    verified_on: 2026-12-12
+    source: https://learn.microsoft.com/plugins/build-copilot-chat-skills
+    note: Under Agents. The drop-down beside Add holds Upload skill.
+  - id: chat-upload-skill
+    text: Upload skill
+    surface: Copilot Chat
+    verified: true
+    verified_on: 2026-12-12
+    source: https://learn.microsoft.com/plugins/build-copilot-chat-skills
+    note: Takes a SKILL.md file or a zip. Premium only. Not captured in Phase 0.
+  - id: studio-add-skill
+    text: Add skill
+    surface: Copilot Studio agents
+    verified: true
+    verified_on: 2026-12-12
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-create
+    note: In the Skills part of the Build tab, for agents built with the Microsoft Copilot harness. Not captured in Phase 0.
+
+  # ---------------------------------------------------------------------------------------
+  # Seed from the journey-first truth table (docs/design/glossary-truth-table.md, K3 to K6).
+  # Added 2026-12-13 by build session S2. None of these has been seen on screen: every one is
+  # verified: false until the evidence pass flips it. learn_date is the source page's ms.date and
+  # learn_checked_on is the day we read it; neither is a verification date. To verify a label, set
+  # verified: true, verified_on, and seen_in (the capture that showed it on screen).
+  # The seed script fetched each source page on 2026-12-13 and looked for the exact words.
+  # stage_gate: task marks Power Platform foundation labels and "Copy to Copilot Studio". The audit
+  # fails a use, retrieval or Cowork lab that uses one (they need no environment, solution,
+  # publisher, connection reference or environment variable, and R6 is a decision, not a copy).
+  # Not seeded, because they are facts, not labels: the Agent Builder limits (K3), Cowork
+  # companion-file limits (K4), who needs a licence to chat with a shared agent (K5), the
+  # prefix rules and how workflows join solutions or read environment variables (K6).
+  # Already in the registry above, so not repeated: Cowork Plugins, Add, New skill, Upload,
+  # Share, Only you, Send, Cancel and the Cowork toggle; Copilot Studio Agent tile, Preview,
+  # Tools, Add a tool, Workflows, New workflow, Respond to the agent, Asynchronous response,
+  # Human review, Request for information and the workflow tool trigger.
+  # Pruned on 2026-12-13 (S2 critic fix 10): one-word labels ("Name", "Next", "Save") rot quietly,
+  # so only Describe, Configure and Create stay, because R0, R1 and R4 name them (module-spec F3).
+  # Add a one-word label back only when a lab step uses it.
+  # ---------------------------------------------------------------------------------------
+  - id: ab-new-agent
+    text: "New agent"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), observed live, not in a picture: Agents, then New agent, opens /agents/new"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "In the Copilot sidebar, under Agents. Learn uses the same words."
+  - id: ab-describe
+    text: "Describe"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "DRIFT 2026-12-13 (run 4): no Describe tab on screen. The New agent page shows a box that asks What would you like help with? (ab-help-box). Do not use. TO VERIFY."
+  - id: ab-configure
+    text: "Configure"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-preview-menu"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "A view menu at the top of the agent: Configure, Preview, Monitor. Learn calls it a tab."
+  - id: ab-skip-to-configure
+    text: "Skip to configure"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "DRIFT 2026-12-13 (run 4): the button says Skip (ab-skip). Do not use. TO VERIFY."
+  - id: ab-start-with-a-template
+    text: "Start with a template"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: ab-create
+    text: "Create"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-configure-name-instructions"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "Top right of the agent. After the first Create it becomes Update (ab-update)."
+  - id: ab-search-all-websites
+    text: "Search all websites"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "DRIFT 2026-12-13 (run 4): there is no such switch. Web search starts with a Search all tag (ab-search-all), and adding a site removes the tag. Learn still describes it, so R1 names it only as Learn describes, not seen on 2026-12-13. TO VERIFY."
+  - id: ab-only-use-specified-sources
+    text: "Only use specified sources"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "DRIFT 2026-12-13 (run 4): not in Knowledge settings. A What's new note says agents now put your knowledge first on their own. Learn still describes it, so R1 names it only as Learn describes, not seen on 2026-12-13. TO VERIFY."
+  - id: ab-web-content
+    text: "TO VERIFY"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    candidates: ["Web content"]
+    note: "The overview calls the web toggle \"Web content\". The knowledge page says \"Search all websites\". Glossary K3. Not in learner copy until seen on screen. TO VERIFY."
+  - id: ab-create-documents-charts-and-code
+    text: "Create documents, charts, and code"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-knowledge-settings"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "A switch in Knowledge settings (ab-knowledge-settings)."
+  - id: ab-create-images
+    text: "Create images"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-knowledge-settings"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "A switch in Knowledge settings (ab-knowledge-settings)."
+  - id: ab-quick-response
+    text: "Quick response"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-auto-modes"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "In the Auto menu at the top right of Configure. On screen: Quick response, Answers right away."
+  - id: ab-think-deeper
+    text: "Think deeper"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-auto-modes"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "In the Auto menu at the top right of Configure. On screen: Think deeper, Thinks longer for better answers."
+  - id: ab-can-edit
+    text: "Can edit"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 3 0d5b085 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-share/r5-people-list"
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "The owner row says (You) and Can edit."
+  - id: ab-can-chat
+    text: "Can chat"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: ab-org-wide-sharing
+    text: "Org-wide sharing for chat access"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 3 0d5b085 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-share/r5-org-switch-chat-link"
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "A switch in the share dialog. Off in the dry run."
+  - id: ab-copy-chat-link
+    text: "Copy chat link"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 3 0d5b085 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-share/r5-org-switch-chat-link"
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "A button at the foot of the share dialog, with a small arrow."
+  - id: ab-edit-link
+    text: "Edit link"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: ab-submit-to-org-catalog
+    text: "Submit to your org catalog"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: ab-add-name-box
+    text: "Add a name, group, or email"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 3 0d5b085 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-share/r5-name-box-empty"
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "The box at the top of the share dialog. Never typed in during the dry run."
+  - id: ab-send-notification
+    text: "Send notification"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "A checkbox on the Add people panel. Selected, it emails the people you add (S4b, R5). Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: ab-attach-cloud-files
+    text: "Attach cloud files"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 3 0d5b085 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-ground-in-files/r2-attach-cloud-files"
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "A small cloud button at the right end of the box that opens from the Cloud files row plus (Add cloud file source). It opens Pick items, where a folder can be picked."
+  - id: ab-more-options
+    text: "More options"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/plugins/copy-agent-to-copilot-studio
+    learn_date: 2026-09-30
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: ab-copy-to-copilot-studio
+    text: "Copy to Copilot Studio"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/plugins/copy-agent-to-copilot-studio
+    learn_date: 2026-09-30
+    stage_gate: task
+    note: "Learn shows these words on this page. Copying is a Task ceiling after T0, F2 and F3, so a retrieval page may not use this label in a step. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: ab-left-pane-path
+    text: "Agents, then New agent"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), observed live, not in a picture"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "The sidebar path on 2026-12-13. It may differ by rollout."
+  - id: ab-test-tab
+    text: "Preview"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-preview-menu"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "Learn's build page says Try it; the screen says Preview. Same as ab-preview."
+  - id: ab-starter-prompts
+    text: "Suggested prompts"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-suggested-prompts"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "Learn says Starter Prompts and suggested prompts; the screen says Suggested prompts. Same as ab-suggested-prompts."
+  # Session S4 (retrieval pilot R0, R1, R4). Read on Microsoft Learn on 2026-12-13. None seen on screen yet.
+  # Seen on screen in real-tenant run 4 (2026-12-13), or seen to drift. Evidence: docs/findings/img/agent-builder/*.json.
+  - id: ab-agents
+    text: "Agents"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), observed live, not in a picture"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "In the Copilot sidebar. New agent sits under it."
+  - id: ab-help-box
+    text: "What would you like help with?"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-check/r0-new-agent-describe"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "The box on the New agent page, under Get support on everyday work. Learn describes it as the Describe tab."
+  - id: ab-skip
+    text: "Skip"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-check/r0-new-agent-describe"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "Goes straight to the Configure view. Learn says Skip to configure."
+  - id: ab-templates
+    text: "Templates"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-check/r0-new-agent-describe"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "A tab on the New agent page."
+  - id: ab-my-agents
+    text: "My agents"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-check/r0-new-agent-describe"
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "A tab on the New agent page. Lists agents you own or can edit."
+  - id: ab-preview
+    text: "Preview"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-preview-menu"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "The test view, in the view menu with Configure and Monitor. Learn's build page says Try it."
+  - id: ab-monitor
+    text: "Monitor"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-preview-menu"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "In the view menu. Learn does not show this word on the build page."
+  - id: ab-describe-your-agent
+    text: "Describe your agent"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-configure-name-instructions"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "The description box under the name. Learn gives a 1,000-character limit. Seen 2026-12-14 (capture-pass wave 1): a counter n/1,000; over it says You have exceeded the character limit."
+  - id: ab-suggest-improvements
+    text: "Suggest improvements"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-configure-name-instructions"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "A button above the instructions. Learn does not show these words."
+  - id: ab-agents-and-skills
+    text: "Agents & Skills"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/agent-builder-web-research/r1-drafted-skill-row (capture-pass wave 7, 2026-12-14). First seen in real-tenant-run-4-edge f2df0e9 (2026-12-13), picture agent-builder-web-research/r1-configure-name-instructions"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "A section of the Configure view."
+  - id: ab-auto
+    text: "Auto"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-configure-name-instructions"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "The answer mode picker, top right of the Configure view. Learn lists Auto, Quick response and Think deeper."
+  - id: ab-cloud-files
+    text: "Cloud files"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), observed live, not in a picture"
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "A Knowledge source. On for a new agent, tagged Search all. Default list for Copilot Chat-only accounts: TO VERIFY."
+  - id: ab-outlook
+    text: "Outlook"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-four-websites"
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "A Knowledge source. On for a new agent, tagged Search all."
+  - id: ab-teams
+    text: "Teams"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-four-websites"
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "A Knowledge source. On for a new agent, tagged Search all."
+  - id: ab-web-search
+    text: "Web search"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-four-websites"
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "A Knowledge source with a box for up to four websites. Learn's overview calls it Web content."
+  - id: ab-search-all
+    text: "Search all"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-four-websites"
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "A tag on a Knowledge source. On Web search it goes away once you add a site."
+  - id: ab-paste-a-link
+    text: "Paste a link to find a website"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-four-websites"
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "The box under Web search. Deep addresses are cut to two levels and query strings are dropped, with no warning. DRIFT 2026-12-14 (capture-pass wave 1): the box opens from Add knowledge and reads Paste a link or search for your data (ab-paste-link-or-search)."
+  - id: ab-websites-limit
+    text: "You can add up to 4 websites"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-four-websites"
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "Shows when you try a fifth website. Learn gives the same limit."
+  - id: ab-knowledge-already-added
+    text: "This knowledge source has already been added."
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge 8c23c3e (2026-12-13, demo work account with the Microsoft 365 Copilot licence), raw capture r4-fix-exact-page-merged in docs/findings/img/agent-builder"
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "Shows when a new address trims back to a site already listed. So a single page cannot be added beside its site."
+  - id: ab-add-knowledge
+    text: "Add knowledge"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-paste-a-link"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-add-knowledge
+    learn_date: 2026-12-13
+    note: "At the top of Knowledge. It opens the box for links and files."
+  - id: ab-paste-link-or-search
+    text: "Paste a link or search for your data"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-paste-a-link"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-add-knowledge
+    learn_date: 2026-12-13
+    note: "The box that opens from Add knowledge. It also lists your own files. Its plus button is named Add."
+  - id: ab-work-content
+    text: "Work content"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-check/r0-knowledge-defaults"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-add-knowledge
+    learn_date: 2026-12-13
+    note: "The heading over Cloud files, Outlook, Teams, Fabric and Copilot connectors."
+  - id: ab-fabric
+    text: "Fabric"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-four-websites"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-add-knowledge
+    learn_date: 2026-12-13
+    note: "A switch under Work content. Off in our captures."
+  - id: ab-copilot-connectors
+    text: "Copilot connectors"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-four-websites"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-add-knowledge
+    learn_date: 2026-12-13
+    note: "A switch under Work content. Off in our captures."
+  - id: ab-edit-instructions
+    text: "Edit instructions"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), observed live, the pencil button by Instructions"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-build-agents
+    learn_date: 2026-12-13
+    note: "Instructions open in a read view. This pencil lets you type."
+  - id: ab-remove
+    text: "Remove"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-draft-chat-and-configure shows the skill; observed live in its menu"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-build-agents
+    learn_date: 2026-12-13
+    note: "In the menu of a skill under Agents & Skills. It opens a Remove skill dialog."
+  - id: ab-remove-suggested-prompt
+    text: "Remove suggested prompt"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), observed live, the trash button on a prompt row"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-build-agents
+    learn_date: 2026-12-13
+    note: "The trash button on each suggested prompt."
+  - id: ab-draft-auto-saved
+    text: "Draft auto-saved"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), observed live, the tooltip of the green check in the header"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-build-agents
+    learn_date: 2026-12-13
+    note: "Leaving without Create keeps a draft. It shows in View all with Status Draft."
+  - id: ab-view-all
+    text: "View all"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-my-agents-edit-delete"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents
+    learn_date: 2026-12-13
+    note: "On the New agent page. It opens My agents, with tabs All, Draft, Modified and Created."
+  - id: ab-edit
+    text: "Edit"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-my-agents-edit-delete"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents
+    learn_date: 2026-12-13
+    note: "The pencil on an agent row in View all."
+  - id: ab-more
+    text: "More"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-my-agents-edit-delete"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents
+    learn_date: 2026-12-13
+    note: "On an agent row in View all. For a created agent: New chat, Download .zip file and Delete."
+  - id: ab-delete
+    text: "Delete"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-my-agents-edit-delete"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents
+    learn_date: 2026-12-13
+    note: "In the row More menu in View all, and in the editor More menu."
+  - id: ab-published
+    text: "Published"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 1 66c5e61 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), observed live, the Status column in View all"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents
+    learn_date: 2026-12-13
+    note: "A created agent shows Published even while it is private to you. It means saved, not shared."
+  - id: ab-add-cloud-file-source
+    text: "Add cloud file source"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 3 0d5b085 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), observed live, the plus on the Cloud files row when you point at it"
+    source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-add-knowledge
+    learn_date: 2026-12-13
+    note: "The plus on the Cloud files row. It opens a box, Enter a name or paste a link to find a file or site, with Attach cloud files at its right end."
+  - id: ab-updated-successfully
+    text: "Your agent was updated successfully!"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge 8c23c3e (2026-12-13, demo work account with the Microsoft 365 Copilot licence), observed live after Update, not in a picture"
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "Shows after Update. Learn says changes can take a few minutes to reach users."
+  - id: ab-knowledge-settings
+    text: "Knowledge settings"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-knowledge-settings"
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "Opens from the gear next to Knowledge. Three switches only: People data, Create documents, charts, and code, Create images."
+  - id: ab-people-data
+    text: "People data"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-knowledge-settings"
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "A switch in Knowledge settings."
+  - id: ab-suggested-prompts
+    text: "Suggested prompts"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-suggested-prompts"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "A section of the Configure view. Up to 12 prompts, each with a title (30 characters) and a message (4,000)."
+  - id: ab-add-suggested-prompt
+    text: "Add a suggested prompt"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), observed live, not in a picture"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "Adds a row under Suggested prompts."
+  - id: ab-prompt-title
+    text: "Title"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-four-websites"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "A column under Suggested prompts. 30 characters at most."
+  - id: ab-prompt-message
+    text: "Message"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-four-websites"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "A column under Suggested prompts. 4,000 characters at most."
+  - id: ab-update
+    text: "Update"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), observed live, not in a picture: Create becomes Update after the first save"
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "Makes your changes live. Learn says changes can take a few minutes to reach users."
+  - id: ab-created-message
+    text: "Your agent was created successfully!"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-created-private"
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "Followed by: This agent is currently private and only available to you."
+  - id: ab-share
+    text: "Share"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-created-private"
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "On the created message, and in the agent menu."
+  - id: ab-start-chat
+    text: "Start chat"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-created-private"
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "On the created message. Opens the agent as a normal chat."
+  - id: ab-instructions
+    text: "Instructions"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-web-research/r1-configure-name-instructions"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "Learn gives an 8,000-character limit. The counter under the box read 699/8,000 in real-tenant-run-4-edge 8c23c3e (picture agent-builder-test-answers/r4-fix-instructions), so the limit is seen on screen too."
+  - id: ab-knowledge
+    text: "Knowledge"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge f2df0e9 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), observed live, not in a picture"
+    source: https://learn.microsoft.com/plugins/agent-builder-add-knowledge
+    learn_date: 2026-11-20
+    note: "A section of the Configure view. A gear next to it opens Knowledge settings."
+  - id: ab-new-chat
+    text: "New chat"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "real-tenant-run-4-edge 7c7a245 (2026-12-13, demo work account with the Microsoft 365 Copilot licence), picture agent-builder-test-answers/r4-answerable-cited"
+    source: https://learn.microsoft.com/plugins/agent-builder-build-agents
+    learn_date: 2026-11-16
+    note: "Top right of the Preview pane. Starts a fresh test conversation."
+  - id: ab-view-all-agents
+    text: "View all agents"
+    surface: "Agent Builder (Microsoft Copilot)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/plugins/agent-builder-share-manage-agents
+    learn_date: 2026-11-12
+    note: "DRIFT 2026-12-13 (run 4): the New agent page shows Templates and My agents tabs (ab-my-agents). Not used. TO VERIFY."
+  - id: cw-roles-and-industry
+    text: "Roles & Industry"
+    surface: "Copilot Cowork"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/copilot/cowork/cowork-customize
+    learn_date: 2026-11-25
+    note: "Glossary K4 lists this label, but the exact words were not found on this Learn page on 2026-12-13. TO VERIFY on screen."
+  - id: cw-specific-users
+    text: "Specific users in your organization"
+    surface: "Copilot Cowork"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-plugins-share/c3-share-only-you-specific"
+    source: https://learn.microsoft.com/copilot/cowork/cowork-customize
+    learn_date: 2026-11-25
+    note: "Third choice in the Publish dialog that Share opens, after Only you and Everyone in your organization."
+  - id: cw-sources-and-skills
+    text: "Sources & Skills"
+    surface: "Copilot Cowork"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/copilot/cowork/cowork-plugins
+    learn_date: 2026-11-25
+    note: "DRIFT 2026-12-14 (capture pass wave 4): no Sources & Skills panel found. The on and off switch is on each plugin's own page. Do not use. TO VERIFY."
+  - id: cw-managed-by-your-organization
+    text: "Managed by your organization"
+    surface: "Copilot Cowork"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins
+    learn_date: 2026-11-25
+    note: "Learn shows these words. Not seen on 2026-12-14 on any of nine added plugins, from an admin account. Cite Learn only. TO VERIFY."
+  - id: cw-always-allow
+    text: "Always allow"
+    surface: "Copilot Cowork"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/copilot/cowork/get-started
+    learn_date: 2026-09-14
+    note: "Learn shows these words for emails and Teams messages. Not tested on screen: on 2026-12-14 only Delete and schedule cards showed, and both offered Allow in this session. TO VERIFY."
+  - id: cw-settings-and-more
+    text: "Settings and more"
+    surface: "Copilot Cowork"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-cost
+    learn_date: 2026-11-16
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cw-admin-installed-for
+    text: "Installed for"
+    surface: "Microsoft 365 admin center (Cowork)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins
+    learn_date: 2026-11-25
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cw-admin-cost-management
+    text: "Cost Management"
+    surface: "Microsoft 365 admin center (Cowork)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/copilot/cowork/cowork-admin-governance
+    learn_date: 2026-11-17
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cw-admin-add-spending-policy
+    text: "+ Add spending policy"
+    surface: "Microsoft 365 admin center (Cowork)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/copilot/cowork/cowork-admin-governance
+    learn_date: 2026-11-17
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cw-new-project
+    text: "New project"
+    surface: "Copilot Cowork"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/copilot/cowork/cowork-projects
+    learn_date: 2026-10-27
+    note: "Learn shows these words (Move to project, then New project). Not seen on screen yet. TO VERIFY on screen."
+  - id: cw-edit-instructions
+    text: "Edit instructions"
+    surface: "Copilot Cowork"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/copilot/cowork/cowork-projects
+    learn_date: 2026-10-27
+    note: "DRIFT 2026-12-14 (capture pass wave 4): the project menu holds Edit project, Archive and Delete. Edit project covers name and colour only. Do not use. TO VERIFY."
+  - id: cw-add-to-project-context
+    text: "TO VERIFY"
+    surface: "Copilot Cowork"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/copilot/cowork/cowork-projects
+    learn_date: 2026-10-27
+    candidates: ["Add to project context"]
+    note: "Named by Agent Academy, not found on the Learn Projects page on 2026-12-13. Not in learner copy until seen on screen. TO VERIFY."
+  - id: cw-quality-score
+    text: "Quality score"
+    surface: "Copilot Cowork (skill check in a task)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 8 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture level-100-learn-create-use-skills/c1-skill-report"
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork
+    learn_date: 2026-11-25
+    note: "A row in the Checks table when you ask Cowork to validate a skill. It shows Fail or Pass and a score like 64/100 (needs 70)."
+  - id: cw-added
+    text: "Added"
+    surface: "Copilot Cowork"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-plugins-share/c3-plugins-added-discover"
+    source: https://learn.microsoft.com/copilot/cowork/cowork-customize
+    learn_date: 2026-11-25
+    note: "Plugins page heading with a count, like Added (8). Plugins you or your admin added."
+  - id: cw-discover
+    text: "Discover"
+    surface: "Copilot Cowork"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-plugins-share/c3-plugins-added-discover"
+    source: https://learn.microsoft.com/copilot/cowork/cowork-customize
+    learn_date: 2026-11-25
+    note: "Plugins page heading below Added. Learn says it shows Marketplace plugins and plugins you published."
+  - id: cw-skills-filter
+    text: "Skills"
+    surface: "Copilot Cowork (Plugins page filter)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-check/c0-skills-filter"
+    source: https://learn.microsoft.com/copilot/cowork/cowork-customize
+    learn_date: 2026-11-25
+    note: "A choice in the Filter menu next to the search bar on the Plugins page. The menu reads All, Plugins, Skills."
+  - id: cw-publish
+    text: "Publish"
+    surface: "Copilot Cowork (skill Share dialog)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-plugins-share/c3-share-close"
+    source: https://learn.microsoft.com/copilot/cowork/cowork-customize
+    learn_date: 2026-11-25
+    note: "Share on a skill opens a dialog titled Publish, then the skill name. Publish is also its last button. The labs never select it."
+  - id: cw-automations
+    text: "Automations"
+    surface: "Copilot Cowork"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-safe-delegation/c4-automations-scheduled"
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork
+    learn_date: 2026-11-25
+    note: "Left menu item, below Library. The page says Manage recurring tasks for Cowork, with tabs All, Scheduled and Triggers."
+  - id: cw-manage-schedules
+    text: "Manage schedules"
+    surface: "Copilot Cowork (Automations page)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork
+    learn_date: 2026-11-25
+    note: "DRIFT 2026-12-14 (capture pass wave 4): the Automations tabs are All, Scheduled and Triggers. Do not use. TO VERIFY."
+  - id: cw-runs
+    text: "Runs"
+    surface: "Copilot Cowork (a schedule's own page)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-safe-delegation/c4-runs-none"
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork
+    learn_date: 2026-11-25
+    note: "Heading on a schedule's own page, with a count, like Runs (0). Says No runs yet when nothing ran."
+  - id: cw-projects
+    text: "Projects"
+    surface: "Copilot Cowork and Chat"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-projects/c2-projects-plus"
+    source: https://learn.microsoft.com/copilot/cowork/cowork-projects
+    learn_date: 2026-10-27
+    note: "Heading in the left menu with a New project plus sign next to it."
+  - id: cw-project-create
+    text: "Create"
+    surface: "Copilot Cowork and Chat (new project)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-projects/c2-new-project-create"
+    source: https://learn.microsoft.com/copilot/cowork/cowork-projects
+    learn_date: 2026-10-27
+    note: "Last button in the New project dialog, after Project name and Color."
+  - id: cw-more-actions
+    text: "More actions"
+    surface: "Copilot Cowork (project page and schedule page)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-safe-delegation/c4-delete-schedule"
+    source: https://learn.microsoft.com/copilot/cowork/cowork-projects
+    learn_date: 2026-10-27
+    note: "On a project page it holds Edit project, Archive and Delete. On a schedule page it holds Rename and Delete. No Edit instructions on screen."
+  - id: cw-outputs
+    text: "Outputs"
+    surface: "Copilot Cowork and Chat (project page)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-projects/c2-project-outputs"
+    source: https://learn.microsoft.com/copilot/cowork/cowork-projects
+    learn_date: 2026-10-27
+    note: "Tab on a project page, between Recent and Project context. Learn says output files cannot be removed yet."
+  - id: cw-everyone-in-org
+    text: "Everyone in your organization"
+    surface: "Copilot Cowork (skill Share dialog)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-plugins-share/c3-share-only-you-specific"
+    source: https://learn.microsoft.com/copilot/cowork/cowork-customize
+    learn_date: 2026-11-25
+    note: "Middle choice in the Publish dialog. Learn says sharing with the whole organization waits for an admin. The labs never pick it."
+  - id: cw-allow-in-session
+    text: "Allow in this session"
+    surface: "Copilot Cowork (approval card arrow)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-safe-delegation/c4-more-options-menu"
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork
+    learn_date: 2026-11-25
+    note: "The one item under the approval card arrow. It reads Covers: Delete email, and Cowork will still ask before anything high-risk. The labs never pick it."
+  - id: cw-create-recurring
+    text: "Create recurring task?"
+    surface: "Copilot Cowork (schedule card)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-safe-delegation/c4-schedule-card"
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork
+    learn_date: 2026-11-25
+    note: "Title of the card Cowork shows before it makes a schedule. It has Name, Repeat, Run in, Description and Run once now. No draft choice."
+  - id: cw-run-once-now
+    text: "Run once now"
+    surface: "Copilot Cowork (schedule card)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-safe-delegation/c4-schedule-card"
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork
+    learn_date: 2026-11-25
+    note: "Tick box on the Create recurring task? card. Ticked by default. The labs clear it."
+  - id: cw-schedule-confirm
+    text: "Schedule"
+    surface: "Copilot Cowork (schedule card)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-safe-delegation/c4-schedule-card"
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork
+    learn_date: 2026-11-25
+    note: "Last button on the Create recurring task? card. It makes the schedule active at once."
+  - id: cw-scheduled
+    text: "Scheduled"
+    surface: "Copilot Cowork (Automations page)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-safe-delegation/c4-automations-scheduled"
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork
+    learn_date: 2026-11-25
+    note: "Tab on the Automations page, between All and Triggers. It shows a week strip with each schedule."
+  - id: cw-schedule-status
+    text: "Schedule status"
+    surface: "Copilot Cowork (a schedule's own page)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-safe-delegation/c4-pause-switch"
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork
+    learn_date: 2026-11-25
+    note: "The switch at the top of a schedule's page. It reads Active, then Paused after you turn it off."
+  - id: cw-schedule-delete
+    text: "Delete"
+    surface: "Copilot Cowork (schedule More actions menu)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-safe-delegation/c4-delete-schedule"
+    source: https://learn.microsoft.com/copilot/cowork/use-cowork
+    learn_date: 2026-11-25
+    note: "In More actions on a schedule's page, under Rename. A Delete scheduled task? box then asks you to confirm."
+  - id: cw-project-context
+    text: "Project context"
+    surface: "Copilot Cowork and Chat (project page)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-projects/c2-project-context-file"
+    source: https://learn.microsoft.com/copilot/cowork/cowork-projects
+    learn_date: 2026-10-27
+    note: "Tab on a project page, after Outputs. Files added here are references for the project's tasks."
+  - id: cw-add-to-project-context
+    text: "Add to project context"
+    surface: "Copilot Cowork and Chat (project page)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 4 (2026-12-14, demo work account with the Microsoft 365 Copilot licence), docs/findings/capture-pass/labels.md, picture cowork-projects/c2-project-context-file"
+    source: https://learn.microsoft.com/copilot/cowork/cowork-projects
+    learn_date: 2026-10-27
+    note: "The plus button on the Project context tab. It adds a file you upload or a cloud file."
+  - id: cs-new-agent
+    text: "New agent"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-first-bot
+    learn_date: 2026-11-04
+    note: "Glossary K5 lists this label, but the exact words were not found on this Learn page on 2026-12-13. TO VERIFY on screen."
+  - id: cs-agent-settings
+    text: "Agent settings"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview
+    learn_date: 2026-12-02
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-agent-details
+    text: "Agent details"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview
+    learn_date: 2026-12-02
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-schema-name
+    text: "Schema name"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview
+    learn_date: 2026-12-02
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-primary-language
+    text: "Primary language"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview
+    learn_date: 2026-12-02
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-other-ways-to-build
+    text: "Other ways to build"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/switch-experiences
+    learn_date: 2026-11-06
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass. Capture wave 6 (2026-12-14) found no such words on the home page; labs use explore-what-else-agents instead."
+  - id: cs-open-classic-experience
+    text: "Open classic experience"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/switch-experiences
+    learn_date: 2026-11-06
+    note: "Learn shows these words on this page. Which route to the standard harness is current. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-add-knowledge
+    text: "Add knowledge"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview
+    learn_date: 2026-11-17
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-add-tool-mcp
+    text: "Model Context Protocol (MCP)"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview
+    learn_date: 2026-11-17
+    note: "Glossary K5 lists this label, but the exact words were not found on this Learn page on 2026-12-13. TO VERIFY on screen."
+  - id: cs-blocked-by-policy
+    text: "Blocked by policy"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview
+    learn_date: 2026-11-17
+    note: "Glossary K5 lists this label, but the exact words were not found on this Learn page on 2026-12-13. TO VERIFY on screen."
+  - id: cs-when-an-agent-calls-the-workflow
+    text: "When an agent calls the workflow"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-agent
+    learn_date: 2026-12-02
+    note: "Learn shows these words on this page. Learn shows \"When an agent calls the flow\" and \"When an agent calls the workflow\" on one page. The screen showed \"When called by an agent\" on 2026-12-10: the screen wins. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-run-a-multistage-approval
+    text: "Run a multistage approval"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/flows-advanced-approvals
+    learn_date: 2025-09-04
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-first-to-respond
+    text: "First to respond"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/flows-advanced-approvals
+    learn_date: 2025-09-04
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-everyone-must-approve
+    text: "Everyone must approve"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/flows-advanced-approvals
+    learn_date: 2025-09-04
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-request-information-short
+    text: "Request information"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-request-for-information
+    learn_date: 2026-06-22
+    note: "Learn shows these words on this page. Learn writes both \"Request information\" and \"Request for information\". Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-moderation-level
+    text: "Moderation level"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview
+    learn_date: 2026-12-02
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-hook-pre-tool-use
+    text: "Pre tool use"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/hooks-overview
+    learn_date: 2026-11-30
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-trigger-options
+    text: "Trigger options"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger
+    learn_date: 2026-11-12
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-editable-by-user
+    text: "Editable by user"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger
+    learn_date: 2026-11-12
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-add-trigger
+    text: "Add trigger"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger
+    learn_date: 2026-11-12
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-activate-for-myself
+    text: "Activate for myself"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-add-event-trigger
+    learn_date: 2026-11-12
+    note: "Learn shows these words on this page. Learn shows variants of this label on one page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-channel-teams-m365
+    text: "Teams + Microsoft 365"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/publication-channels-overview
+    learn_date: 2026-11-12
+    note: "Glossary K5 lists this label, but the exact words were not found on this Learn page on 2026-12-13. TO VERIFY on screen."
+  - id: cs-make-agent-available-in-copilot
+    text: "Make agent available in Microsoft Copilot"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/publication-channels-overview
+    learn_date: 2026-11-12
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-demo-website
+    text: "Demo website"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/publication-channels-overview
+    learn_date: 2026-11-12
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-can-use
+    text: "Can use"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent
+    learn_date: 2026-10-20
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-can-edit
+    text: "Can edit"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent
+    learn_date: 2026-10-20
+    note: "Glossary K5 lists this label, but the exact words were not found on this Learn page on 2026-12-13. TO VERIFY on screen."
+  - id: cs-can-view-analytics
+    text: "Can view analytics"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent
+    learn_date: 2026-10-20
+    note: "Glossary K5 lists this label, but the exact words were not found on this Learn page on 2026-12-13. TO VERIFY on screen."
+  - id: cs-remove-access
+    text: "Remove access"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-share-agent
+    learn_date: 2026-10-20
+    note: "Glossary K5 lists this label, but the exact words were not found on this Learn page on 2026-12-13. TO VERIFY on screen."
+  - id: cs-no-authentication
+    text: "No authentication"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview
+    learn_date: 2026-12-02
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-authenticate-with-microsoft
+    text: "Authenticate with Microsoft"
+    surface: "Copilot Studio"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview
+    learn_date: 2026-12-02
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-stop-usage
+    text: "Stop usage"
+    surface: "Power Platform admin center"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness
+    learn_date: 2026-10-28
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-new-solution
+    text: "New solution"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-solution
+    learn_date: 2026-01-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-set-as-your-preferred-solution
+    text: "Set as your preferred solution"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-solution
+    learn_date: 2026-01-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-more-options
+    text: "More options"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-solution
+    learn_date: 2026-01-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-solution-display-name
+    text: "TO VERIFY"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-solution
+    learn_date: 2026-01-09
+    candidates: ["Display Name", "Display name"]
+    stage_gate: task
+    note: "Learn writes \"Display Name\" and \"Display name\". Glossary K6. Not in learner copy until seen on screen. TO VERIFY."
+  - id: pp-solution-form-save
+    text: "TO VERIFY"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-solution
+    learn_date: 2026-01-09
+    candidates: ["Save", "Create"]
+    stage_gate: task
+    note: "Learn pages differ on the new solution form button. Glossary K6. Not in learner copy until seen on screen. TO VERIFY."
+  - id: pp-new-publisher
+    text: "New publisher"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-solution
+    learn_date: 2026-01-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-choice-value-prefix
+    text: "Choice value prefix"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-solution
+    learn_date: 2026-01-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-default-publisher-name
+    text: "TO VERIFY"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-solution
+    learn_date: 2026-01-09
+    stage_gate: task
+    note: "The default publisher's on-screen name online. Glossary K6. Not in learner copy until seen on screen. TO VERIFY."
+  - id: pp-connection-reference
+    text: "Connection Reference"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference
+    learn_date: 2026-01-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-cr-display-name
+    text: "Display name"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference
+    learn_date: 2026-01-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-cr-add-a-description
+    text: "Add a description"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference
+    learn_date: 2026-01-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-environment-variable
+    text: "Environment variable"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables
+    learn_date: 2026-10-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-ev-display-name
+    text: "Display name"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables
+    learn_date: 2026-10-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-ev-data-type
+    text: "Data Type"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables
+    learn_date: 2026-10-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-ev-current-value
+    text: "Current Value"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables
+    learn_date: 2026-10-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-ev-default-value
+    text: "Default Value"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables
+    learn_date: 2026-10-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-ev-type-decimal-number
+    text: "Decimal number"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables
+    learn_date: 2026-10-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-ev-type-data-source
+    text: "Data source"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables
+    learn_date: 2026-10-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-ev-type-two-options
+    text: "TO VERIFY"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables
+    learn_date: 2026-10-09
+    candidates: ["Two options", "Yes/No"]
+    stage_gate: task
+    note: "Learn says \"Two options\". The screen may say \"Yes/No\". Glossary K6. Not in learner copy until seen on screen. TO VERIFY."
+  - id: pp-remove-from-this-solution
+    text: "Remove from this solution"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables
+    learn_date: 2026-10-09
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-before-you-export
+    text: "Before you export"
+    surface: "Power Apps solutions"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/foundations-managed-unmanaged/fmu-before-you-export (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/export-solutions
+    learn_date: 2026-11-02
+    stage_gate: task
+    note: "Capture wave 6 (2026-12-14): the first export pane, with Publish all changes."
+  - id: pp-publish-all-changes
+    text: "Publish all changes"
+    surface: "Power Apps solutions"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/foundations-managed-unmanaged/fmu-before-you-export (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/export-solutions
+    learn_date: 2026-11-02
+    stage_gate: task
+    note: "Capture wave 6 (2026-12-14): in the Before you export pane."
+  - id: pp-export-as
+    text: "Export as"
+    surface: "Power Apps solutions"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/foundations-managed-unmanaged/fmu-export-as-version (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/export-solutions
+    learn_date: 2026-11-02
+    stage_gate: task
+    note: "Capture wave 6 (2026-12-14): choices Managed (recommended) and Unmanaged."
+  - id: pp-version-number
+    text: "Version number"
+    surface: "Power Apps solutions"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/foundations-managed-unmanaged/fmu-export-as-version (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/export-solutions
+    learn_date: 2026-11-02
+    stage_gate: task
+    note: "Capture wave 6 (2026-12-14): in the Export this solution pane, with the current version under it."
+  - id: pp-run-solution-checker-on-export
+    text: "Run solution checker on export"
+    surface: "Power Apps solutions"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/foundations-managed-unmanaged/fmu-run-checker-ticked (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/export-solutions
+    learn_date: 2026-11-02
+    stage_gate: task
+    note: "Capture wave 6 (2026-12-14): a tick box in the Export this solution pane."
+  - id: pp-import-solution
+    text: "Import solution"
+    surface: "Power Apps solutions"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/autonomous-setup-import/asi-import-solution (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/import-update-export-solutions
+    learn_date: 2026-05-08
+    stage_gate: task
+    note: "Capture wave 6 (2026-12-14): in the command bar of the Solutions page."
+  - id: pp-import-a-solution
+    text: "Import a solution"
+    surface: "Power Apps solutions"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/autonomous-setup-import/asi-import-details (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/import-update-export-solutions
+    learn_date: 2026-05-08
+    stage_gate: task
+    note: "Capture wave 6 (2026-12-14): the title of the import pane."
+  - id: pp-this-device
+    text: "This device"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/import-update-export-solutions
+    learn_date: 2026-05-08
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-advanced-settings
+    text: "Advanced settings"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/import-update-export-solutions
+    learn_date: 2026-05-08
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-download-log-file
+    text: "Download Log File"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/import-update-export-solutions
+    learn_date: 2026-05-08
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-stage-for-upgrade
+    text: "Stage for Upgrade"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/update-solutions
+    learn_date: 2026-05-20
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-apply-upgrade
+    text: "TO VERIFY"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/update-solutions
+    learn_date: 2026-05-20
+    candidates: ["Apply Upgrade", "Apply upgrade"]
+    stage_gate: task
+    note: "Learn spells \"Apply Upgrade\" in more than one way. Glossary K6. Not in learner copy until seen on screen. TO VERIFY."
+  - id: pp-see-solution-layers
+    text: "See solution layers"
+    surface: "Power Apps solutions"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/foundations-managed-unmanaged/fmu-see-solution-layers (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/solutions-overview
+    learn_date: 2026-01-09
+    stage_gate: task
+    note: "Capture wave 6 (2026-12-14): in a row's menu, under Advanced."
+  - id: pp-add-existing
+    text: "Add existing"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-solutions-import-export
+    learn_date: 2026-04-30
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-add-required-objects
+    text: "Add required objects"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-solutions-import-export
+    learn_date: 2026-04-30
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-set-preferred-solution
+    text: "Set preferred solution"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/preferred-solution
+    learn_date: 2026-05-20
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-add-a-dataverse-data-store
+    text: "Add a Dataverse data store"
+    surface: "Power Platform admin center"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/admin/create-environment
+    learn_date: 2026-10-08
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-data-and-privacy
+    text: "Data and privacy"
+    surface: "Power Platform admin center"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+    learn_date: 2026-04-07
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-data-policy
+    text: "Data policy"
+    surface: "Power Platform admin center"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+    learn_date: 2026-04-07
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-new-policy
+    text: "+ New Policy"
+    surface: "Power Platform admin center"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
+    learn_date: 2026-04-07
+    stage_gate: task
+    note: "Learn shows these words on this page. The data policy wizard order and casing. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-users-and-permissions
+    text: "Users + Permissions"
+    surface: "Power Platform admin center"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/admin/database-security
+    learn_date: 2026-12-07
+    stage_gate: task
+    note: "Glossary K6 lists this label, but the exact words were not found on this Learn page on 2026-12-13. TO VERIFY on screen."
+  - id: pp-security-roles
+    text: "Security roles"
+    surface: "Power Platform admin center"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/admin/database-security
+    learn_date: 2026-12-07
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-application-users
+    text: "Application users"
+    surface: "Power Platform admin center"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/admin/database-security
+    learn_date: 2026-12-07
+    stage_gate: task
+    note: "Glossary K6 lists this label, but the exact words were not found on this Learn page on 2026-12-13. TO VERIFY on screen."
+  - id: pp-new-app-user
+    text: "+ New app user"
+    surface: "Power Platform admin center"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/admin/database-security
+    learn_date: 2026-12-07
+    stage_gate: task
+    note: "Glossary K6 lists this label, but the exact words were not found on this Learn page on 2026-12-13. TO VERIFY on screen."
+  - id: pp-deploy-here
+    text: "Deploy here"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/alm/run-pipeline
+    learn_date: 2025-01-30
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-run-history
+    text: "Run history"
+    surface: "Power Apps solutions"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/foundations-pipelines/fp-pipelines-page (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-platform/alm/run-pipeline
+    learn_date: 2025-01-30
+    stage_gate: task
+    note: "Capture wave 6 (2026-12-14): a tab on the solution Pipelines page. The demo had no pipeline host, so no run was seen."
+  - id: pp-is-delegated-deployment
+    text: "Is delegated deployment"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/alm/delegated-deployments-setup
+    learn_date: 2026-08-19
+    stage_gate: task
+    note: "Learn shows these words on this page. Casing on screen. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-service-principal
+    text: "Service Principal"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/alm/delegated-deployments-setup
+    learn_date: 2026-08-19
+    stage_gate: task
+    note: "Learn shows these words on this page. Casing on screen. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-pre-export-step-required
+    text: "Pre-export Step Required"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/alm/extend-pipelines
+    learn_date: 2026-12-10
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-pre-approval-step-required
+    text: "Pre-approval Step Required"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/alm/extend-pipelines
+    learn_date: 2026-12-10
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-pre-deployment-step-required
+    text: "Pre-deployment Step Required"
+    surface: "Power Apps solutions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-platform/alm/extend-pipelines
+    learn_date: 2026-12-10
+    stage_gate: task
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pp-solution-checker
+    text: "Solution checker"
+    surface: "Power Apps solutions"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/foundations-pipelines/fp-solution-checker-menu (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/use-powerapps-checker
+    learn_date: 2026-08-03
+    stage_gate: task
+    note: "Capture wave 6 (2026-12-14): in the Solutions command bar. Its menu has Run, View results and Download results."
+  - id: pp-checker-view-results
+    text: "View results"
+    surface: "Power Apps solutions"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/foundations-pipelines/fp-solution-checker-menu (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/use-powerapps-checker
+    learn_date: 2026-08-03
+    stage_gate: task
+    note: "Capture wave 6 (2026-12-14): in the Solution checker menu."
+
+  # ---------------------------------------------------------------------------------------
+  # Task path (S5 and S6): the standard-harness, solution-aware route. Added 2026-12-13.
+  # Every label is from Microsoft Learn, read on 2026-12-13, and none has been seen on screen:
+  # verified: false until the task route proof (docs/findings/task-route-proof.md) or a capture
+  # session sees it. One-word places (the side bar's Solutions, Agents, Knowledge, the Overview page,
+  # the Publisher, Prefix and Version boxes) are described in plain words, not seeded, per S2 fix 10.
+  # Seed them as verified labels once a capture run sees them.
+  # ---------------------------------------------------------------------------------------
+  - id: cs-new-experience
+    text: "New experience"
+    surface: "Copilot Studio home page"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-first-bot
+    learn_date: 2026-08-31
+    note: "Learn: turn off New experience to reach the Home page for standard-harness agents. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-create-blank-agent
+    text: "Create blank agent"
+    surface: "Copilot Studio Agents page (standard harness)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-first-bot
+    learn_date: 2026-08-31
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-create-advanced-settings
+    text: "Advanced settings"
+    surface: "Copilot Studio, create agent (standard harness)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-first-bot
+    learn_date: 2026-08-31
+    note: "Learn: Advanced settings holds the primary language, solution and schema name before you create. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-upload-file
+    text: "Upload file"
+    surface: "Copilot Studio Add knowledge dialog (standard harness)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-unstructured-data
+    learn_date: 2026-10-30
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-add-to-agent
+    text: "Add to agent"
+    surface: "Copilot Studio Add knowledge dialog (standard harness)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/knowledge-add-file-upload
+    learn_date: 2026-09-29
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: cs-test-your-agent
+    text: "Test your agent"
+    surface: "Copilot Studio test panel (standard harness)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-test-bot
+    learn_date: 2026-11-19
+    note: "Learn: use the Test your agent panel. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: excel-list-rows
+    text: "List rows present in a table"
+    surface: "Excel Online (Business) connector actions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/connectors/excelonlinebusiness/
+    learn_date: 2024-03-01
+    note: "From the connector reference. A read-only action: it reads rows and writes nothing. TO VERIFY in the agent flow designer."
+  - id: approvals-start-and-wait
+    text: "Start and wait for an approval"
+    surface: "Approvals connector actions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/connectors/approvals/
+    learn_date: 2024-03-01
+    note: "From the connector reference. The task path puts it after Respond to the agent, never before. TO VERIFY in the agent flow designer and against the task route proof."
+  # Task path, after the task route proof (docs/findings/task-route-proof.md on its proof
+  # branch, 2026-12-13). These were seen on screen in that run.
+  # They stay verified: false here until the proof report merges; then set verified: true and seen_in.
+  - id: pp-preview-of-new-object-name
+    text: "Preview of new object name"
+    surface: "Power Apps solutions, new publisher form"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-solution
+    learn_date: 2026-01-09
+    stage_gate: task
+    note: "Seen on screen in the task route proof (2026-12-13), capture f2-publisher-form. Not on the Learn page. Shows rqd_Object for prefix rqd. TO VERIFY until the proof merges."
+  - id: pp-objects-cloud-flows
+    text: "Cloud flows"
+    surface: "Power Apps solution objects tree"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-solution
+    learn_date: 2026-01-09
+    stage_gate: task
+    note: "Seen on screen in the task route proof (2026-12-13), capture t4-solution-objects. TO VERIFY until the proof merges."
+  - id: pp-objects-connection-references
+    text: "Connection references"
+    surface: "Power Apps solution objects tree, and a flow's details page"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/create-connection-reference
+    learn_date: 2026-01-09
+    stage_gate: task
+    note: "Seen on screen in the task route proof (2026-12-13), captures t4-solution-objects and t4-run-history. TO VERIFY until the proof merges."
+  - id: pp-objects-environment-variables
+    text: "Environment variables"
+    surface: "Power Apps solution objects tree"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables
+    learn_date: 2026-10-09
+    stage_gate: task
+    note: "Seen on screen in the task route proof (2026-12-13), capture t4-solution-objects. TO VERIFY until the proof merges."
+  - id: pp-reestablish-connections
+    text: "Re-establish connections to activate your solution."
+    surface: "Power Apps, Import a solution, Connections step"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/import-update-export-solutions
+    learn_date: 2026-05-08
+    stage_gate: task
+    note: "Seen on screen in the task route proof (2026-12-13), capture f4-import-connections. Not on the Learn page yet. TO VERIFY until the proof merges."
+  - id: pp-switch-account
+    text: "Switch account"
+    surface: "Power Apps, Import a solution, Connections step row menu"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/import-update-export-solutions
+    learn_date: 2026-05-08
+    stage_gate: task
+    note: "Seen on screen in the task route proof (2026-12-13). The row menu offered only this; there was no connection picker. TO VERIFY until the proof merges."
+  - id: cs-ask-a-question
+    text: "Ask a question or describe what you need"
+    surface: "Copilot Studio test panel (standard harness)"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-test-bot
+    learn_date: 2026-11-19
+    note: "Seen on screen in the task route proof (2026-12-13) as the box in Test your agent. TO VERIFY until the proof merges."
+  - id: onedrive-for-business
+    text: "OneDrive for Business"
+    surface: "Connector name"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/connectors/onedriveforbusiness/
+    learn_date: 2024-03-01
+    note: "The connector the task route proof wrote with, on screen 2026-12-13. TO VERIFY until the proof merges."
+  - id: onedrive-create-file
+    text: "Create file"
+    surface: "OneDrive for Business connector actions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/connectors/onedriveforbusiness/
+    learn_date: 2024-03-01
+    note: "From the connector reference. The task route proof wrote one file per request. TO VERIFY in the designer."
+  - id: onedrive-list-files
+    text: "List files in folder"
+    surface: "OneDrive for Business connector actions"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/connectors/onedriveforbusiness/
+    learn_date: 2024-03-01
+    note: "From the connector reference. A read-only action. TO VERIFY in the designer."
+  - id: approvals-choose-your-response
+    text: "Choose your response"
+    surface: "Power Automate Approvals, respond panel"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/connectors/approvals/
+    learn_date: 2024-03-01
+    note: "Seen on screen in the task route proof (2026-12-13), capture t4-approval-rejected. Choices Approve, Reject, Reassign. TO VERIFY until the proof merges."
+  - id: approvals-response-recorded
+    text: "Response successfully recorded"
+    surface: "Power Automate Approvals, after Confirm"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/connectors/approvals/
+    learn_date: 2024-03-01
+    note: "Seen on screen in the task route proof (2026-12-13). TO VERIFY until the proof merges."
+  - id: pa-run-flow
+    text: "Run flow"
+    surface: "Power Automate, Run panel of an instant flow"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-automate/create-instant-flows
+    learn_date: 2022-05-27
+    note: "Seen on screen in the task route proof (2026-12-13): Run, then the Run flow panel and its Run flow button. TO VERIFY until the proof merges."
+  - id: pa-flow-run-started
+    text: "Your flow run successfully started."
+    surface: "Power Automate, Run flow panel"
+    verified: false
+    learn_checked_on: 2026-12-13
+    source: https://learn.microsoft.com/power-automate/create-instant-flows
+    learn_date: 2022-05-27
+    note: "Seen on screen in the task route proof (2026-12-13). TO VERIFY until the proof merges."
+  - id: insert-dynamic-content
+    text: "Insert dynamic content"
+    surface: "Copilot Studio workflow designer, token picker on any input box"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-agent
+    note: "Seen in the live UI on 2026-12-13. Typing / in a box also opens it. Typing @ does not."
+  - id: add-property
+    text: "Add property"
+    surface: "Copilot Studio workflow designer, agent node Structured output"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow
+    note: "Seen in the live UI on 2026-12-13. Types are Text, Number, Yes/No, Choice, Array, List and File."
+  - id: excel-document-library
+    text: "Document library"
+    surface: "Excel Online (Business) node panel, Add a row into a table"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/connectors/excelonlinebusiness/
+    note: "Live UI, 2026-12-13. For OneDrive pick OneDrive."
+  - id: excel-file
+    text: "File"
+    surface: "Excel Online (Business) node panel, Add a row into a table"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/connectors/excelonlinebusiness/
+    note: "Live UI, 2026-12-13."
+  - id: excel-table
+    text: "Table"
+    surface: "Excel Online (Business) node panel, Add a row into a table"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/connectors/excelonlinebusiness/
+    note: "Live UI, 2026-12-13."
+  - id: change-it-anyway
+    text: "Change it anyway"
+    surface: "Copilot Studio workflow designer, changing the trigger type"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: "Seen in the live UI on 2026-12-13. The box says the agent will not be able to call the workflow after this."
+  - id: insert-token
+    text: "Insert token"
+    surface: "Copilot Studio workflow designer, agent node instructions"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: "Seen in the live UI on 2026-12-13. It opens Insert dynamic content with a search box."
+  - id: body-token
+    text: "Body"
+    surface: "Copilot Studio workflow designer, dynamic content for When a new email arrives"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/connectors/office365/
+    note: "Seen in the live UI on 2026-12-13. Described as The body of the message. Body Preview sits next to it."
+  - id: enabled-switch
+    text: "Enabled"
+    surface: "Copilot Studio Workflows list, a switch on each row"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: "Seen in the live UI on 2026-12-13. Turning it off sets the status to Draft. To turn it on again you publish the workflow."
+  - id: review-problems
+    text: "Review problems"
+    surface: "Copilot Studio workflow designer, Review panel"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: "Seen in the live UI on 2026-12-13 after Review."
+  - id: ready-to-publish
+    text: "Ready to publish"
+    surface: "Copilot Studio workflow designer, Review panel"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: "Seen in the live UI on 2026-12-13, with the line We did not find any problems."
+  - id: estimated-credits-used
+    text: "Estimated credits used"
+    surface: "Copilot Studio workflow run details"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/guidance/workflows-credit-consumption
+    note: "Seen on three run pages on 2026-12-13. The tooltip says the estimate is for planning and actual use shows in Monitor."
+  - id: monitor-page
+    text: "Monitor"
+    surface: "Copilot Studio, where actual credit use shows"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1, credits row"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview
+    note: "Run 4 saw Monitor show 0 runs and no credits on the day of the runs; the run page tooltip says actual usage shows in Monitor. Learn lists Monitor as an agent tab. Which page a learner opens first is TO VERIFY in the evidence pass."
+  - id: test-step-button
+    text: "Test"
+    surface: "Copilot Studio workflow designer, on each step"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1, \"Test one step\""
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: "Seen in the live UI on 2026-12-13. Each step has a Test button. It opens a Run node tab."
+  - id: run-node-tab
+    text: "Run node"
+    surface: "Copilot Studio workflow designer, step test panel"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/real-tenant-run-4-edge.md (draft PR #59), section 1, \"Test one step\""
+    source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer
+    note: "Seen in the live UI on 2026-12-13. It takes email_text and shows the step output. Credit use of one step test is not measured yet."
+  - id: pp-draw-from-tenant
+    text: "Draw from the available capacity in my tenant"
+    surface: "Power Platform admin center, Copilot Studio capacity allocation"
+    verified: false
+    learn_checked_on: 2026-12-14
+    source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#overage-management
+    learn_date: 2026-12-14
+    stage_gate: task
+    note: "Learn shows these words on this page. Selected by default for an environment with no allocation. learn_date is the day we read it; the fetch showed no page date. Not seen on screen yet. TO VERIFY in the evidence pass."
+  - id: pa-trigger-conditions
+    text: "Trigger conditions"
+    surface: "Power Automate designer, the trigger's Settings tab, General"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/autonomous-trigger/at-trigger-settings (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-automate/customize-triggers
+    learn_date: 2026-12-14
+    note: "Capture wave 6 (2026-12-14): under General, below Concurrency control, with + Add and three expressions."
+  - id: sr-approvals-received
+    text: "Received"
+    surface: "Power Automate, Approvals"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/task-route-proof.md (draft PR #79), the E3 standard-route proof"
+    source: https://learn.microsoft.com/power-automate/get-started-approvals
+    note: "Seen in E3: Approvals > Received lists requests waiting for you."
+  - id: sr-choose-your-response
+    text: "Choose your response"
+    surface: "Power Automate, Approvals panel"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/task-route-proof.md (draft PR #79), the E3 standard-route proof"
+    source: https://learn.microsoft.com/power-automate/get-started-approvals
+    note: "Seen in E3: the panel where you answer a request."
+  - id: sr-approve
+    text: "Approve"
+    surface: "Power Automate, Approvals panel"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/task-route-proof.md (draft PR #79), the E3 standard-route proof"
+    source: https://learn.microsoft.com/power-automate/get-started-approvals
+    note: "Seen in E3 as a choice under Choose your response."
+  - id: sr-reject
+    text: "Reject"
+    surface: "Power Automate, Approvals panel"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/task-route-proof.md (draft PR #79), the E3 standard-route proof"
+    source: https://learn.microsoft.com/power-automate/get-started-approvals
+    note: "Seen in E3 as a choice under Choose your response."
+  - id: sr-confirm
+    text: "Confirm"
+    surface: "Power Automate, Approvals panel"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/task-route-proof.md (draft PR #79), the E3 standard-route proof"
+    source: https://learn.microsoft.com/power-automate/get-started-approvals
+    note: "Seen in E3: the button that sends your answer."
+  - id: sr-response-recorded
+    text: "Response successfully recorded"
+    surface: "Power Automate, Approvals panel"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/task-route-proof.md (draft PR #79), the E3 standard-route proof"
+    source: https://learn.microsoft.com/power-automate/get-started-approvals
+    note: "Seen in E3 after Confirm."
+  - id: sr-test-your-agent
+    text: "Test your agent"
+    surface: "Copilot Studio, standard agent"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/task-route-proof.md (draft PR #79), the E3 standard-route proof"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-test-bot
+    note: "Seen in E3: the test pane, where the tool trace shows."
+  - id: sr-reestablish-connections
+    text: "Re-establish connections to activate your solution"
+    surface: "Power Apps solutions, import"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/task-route-proof.md (draft PR #79), the E3 standard-route proof"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/import-update-export-solutions
+    note: "Seen in E3: the import step that picks existing connections. Its row menu only offered Switch account."
+  - id: sr-run-flow
+    text: "Run flow"
+    surface: "Power Automate, manual run panel"
+    verified: true
+    verified_on: 2026-12-13
+    seen_in: "docs/findings/task-route-proof.md (draft PR #79), the E3 standard-route proof"
+    source: https://learn.microsoft.com/power-automate/disable-flow
+    note: "Seen in E3 when a flow was run by hand."
+  - id: sr-new-email-v3
+    text: "When a new email arrives V3"
+    surface: "Power Automate, Office 365 Outlook trigger"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/autonomous-trigger/at-mail-trigger-card (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/connectors/office365/
+    learn_date: 2026-12-14
+    note: "E5 read \"When a new email arrives (V3)\" from connector metadata (docs/findings/triage-standard-route.md, draft PR #94). Capture wave 6 (2026-12-14) shows the trigger card as When a new email arrives V3, with no brackets. Its From, Subject Filter and Folder boxes filter mail in the trigger."
+  - id: sr-power-apps-calls
+    text: "When Power Apps calls a flow (V2)"
+    surface: "Power Automate, trigger of Bright Bikes - Triage core"
+    verified: false
+    learn_checked_on: 2026-12-14
+    learn_date: 2026-12-14
+    source: https://learn.microsoft.com/power-apps/maker/canvas-apps/using-logic-flows
+    note: "E5 read these words from connector metadata through the API (docs/findings/triage-standard-route.md, draft PR #94). Not seen on screen yet. TO VERIFY in the capture pass."
+  - id: sr-execute-agent-and-wait
+    text: "Execute Agent and wait"
+    surface: "Power Automate, Microsoft Copilot Studio action"
+    verified: false
+    learn_checked_on: 2026-12-14
+    learn_date: 2026-12-14
+    source: https://learn.microsoft.com/connectors/microsoftcopilotstudio/
+    note: "E5 read these words from connector metadata through the API (docs/findings/triage-standard-route.md, draft PR #94). The core flow calls the agent with it and waits about 10 seconds. Not seen on screen yet. TO VERIFY in the capture pass."
+  - id: sr-add-a-new-row
+    text: "Add a new row to selected environment"
+    surface: "Power Automate, Microsoft Dataverse action"
+    verified: false
+    learn_checked_on: 2026-12-14
+    learn_date: 2026-12-14
+    source: https://learn.microsoft.com/connectors/commondataserviceforapps/
+    note: "E5 read these words from connector metadata through the API (docs/findings/triage-standard-route.md, draft PR #94). The claim step. A table key refuses a copy. Not seen on screen yet. TO VERIFY in the capture pass."
+  - id: sr-start-and-wait-approval
+    text: "Start and wait for an approval"
+    surface: "Power Automate, Approvals action"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/autonomous-guardrails/ag-review-approval-designer (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/connectors/approvals/
+    learn_date: 2026-12-14
+    note: "Used in Bright Bikes - Review draft, with a 10-minute time-out. Capture wave 6 (2026-12-14) shows these words in the About of the card named Ask the approver."
+  - id: sr-turn-off
+    text: "Turn off"
+    surface: "Power Automate, flow menu and details page"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/autonomous-stop-and-rollback/asr-mail-turn-off (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-automate/disable-flow
+    learn_date: 2026-12-14
+    note: "Capture wave 6 (2026-12-14): in the command bar of the flow details page. The button label changes only after a reload."
+  - id: sr-turn-on
+    text: "Turn on"
+    surface: "Power Automate, flow menu and details page"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/autonomous-setup-import/asi-mail-turn-on (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-automate/disable-flow
+    learn_date: 2026-12-14
+    note: "Capture wave 6 (2026-12-14): in the command bar of the flow details page. The button label changes only after a reload."
+  - id: sr-all-runs
+    text: "All runs"
+    surface: "Power Automate, the 28-day run history"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/autonomous-setup-import/asi-mail-off-and-runs (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/troubleshoot/power-platform/power-automate/flow-run-issues/triggers-troubleshoot
+    learn_date: 2026-12-14
+    note: "Capture wave 6 (2026-12-14): the link under the 28-day run history on the flow details page."
+  - id: sr-concurrency-control
+    text: "Concurrency control"
+    surface: "Power Automate, the trigger's Settings tab, General"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/autonomous-trigger/at-trigger-settings (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-automate/limits-and-config
+    learn_date: 2026-12-14
+    note: "E5 set it to 1 on the mail trigger. Capture wave 6 (2026-12-14) shows Limit On, Degree of parallelism 1 and Maximum waiting runs 10."
+  - id: sr-content-moderation
+    text: "Content moderation level"
+    surface: "Copilot Studio, standard agent, Settings, Generative AI, Moderation"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/autonomous-guardrails/ag-content-moderation-high (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio
+    learn_date: 2026-12-14
+    note: "E5 set it to High through Dataverse. It blocked the hostile email (ContentFiltered). Capture wave 6 (2026-12-14) shows it under Moderation, set to High."
+  - id: sr-manage-copilot-credits
+    text: "Manage Copilot Credits"
+    surface: "Power Platform admin center, Licensing, Copilot Studio"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/autonomous-stop-and-rollback/asr-manage-copilot-credits (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#manage-capacity
+    learn_date: 2026-12-14
+    note: "Capture wave 6 (2026-12-14): it opens the Manage capacity panel, with each environment and its allocated capacity. The per-environment panel was not opened."
+  - id: sr-capacity-overages
+    text: "Capacity overages"
+    surface: "Power Platform admin center, the allocation panel"
+    verified: false
+    learn_checked_on: 2026-12-14
+    learn_date: 2026-12-14
+    source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#overage-management
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the capture pass."
+  - id: sr-manage-agents
+    text: "Manage Agents"
+    surface: "Power Platform admin center, Licensing, Copilot Studio"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "docs/findings/capture-pass/labels.md (capture-pass wave 6, 2026-12-14, the admin center Copilot Studio page)"
+    source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#manage-monthly-consumption-limits-for-copilot-studio-agents
+    learn_date: 2026-12-14
+    note: "Capture wave 6 (2026-12-14) saw it listed on the Copilot Studio page of the admin center. It was not opened, so the monthly limit and Stop usage are not seen yet."
+  # Task path, capture wave 5 (2026-12-14, docs/findings/capture-pass/labels.md "Wave 5"). Seen on screen,
+  # so verified, with the capture that showed each one. Non-seed ids: the seeded cs- and pp- labels stay
+  # unverified until the seed itself is re-run.
+  - id: more-options
+    text: "More options"
+    surface: "Copilot Studio, foot of the left rail"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/studio-create-agent/t1-open-classic-experience (capture pass wave 5)"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-get-started
+    note: "The dots at the foot of the left rail. Not named on Learn."
+  - id: open-classic-experience
+    text: "Open classic experience"
+    surface: "Copilot Studio, More options menu"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/studio-create-agent/t1-open-classic-experience (capture pass wave 5)"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-get-started
+    note: "Learn's quickstart says to turn off New experience. On 2026-12-14 there was no such switch; this menu item was the route."
+  - id: skip-feedback
+    text: "Skip feedback"
+    surface: "Copilot Studio, feedback form before the classic experience"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "docs/findings/capture-pass/labels.md (wave 5, T1 2.1)"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-get-started
+    note: "Seen on screen. Not named on Learn."
+  - id: new-agent-menu
+    text: "New agent"
+    surface: "Copilot Studio, Agents page"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/studio-create-agent/t1-new-agent-standard (capture pass wave 5)"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-first-bot
+    note: "Its menu offers Agent, Customer conversation agent, and Agent with a Standard tag (rule-based)."
+  - id: agent-settings-optional
+    text: "Agent settings (Optional)"
+    surface: "Copilot Studio, Name your agent dialog"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/studio-create-agent/t1-name-and-settings (capture pass wave 5)"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-first-bot
+    note: "Holds Language, Solution and Schema name. Learn calls it Advanced settings. The Solution box starts at Default Solution, even with a preferred solution."
+  - id: allow-ungrounded-responses
+    text: "Allow ungrounded responses"
+    surface: "Copilot Studio, Settings, Generative AI, Knowledge"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/studio-knowledge-instructions/t2-ungrounded-off (capture pass wave 5)"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/knowledge-copilot-studio
+    note: "Next to Use information from the Web. Both were Off."
+  - id: action-timeout
+    text: "Action timeout"
+    surface: "Power Automate, approval step, Settings, General"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/studio-human-approval/t4-approval-timeout-setting (capture pass wave 5)"
+    source: https://learn.microsoft.com/power-automate/get-started-approvals
+    note: "Takes an ISO 8601 duration. The box shows Example: P1D."
+  - id: export-value
+    text: "Export value"
+    surface: "Power Apps, environment variable edit pane, Advanced"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/foundations-environment-variables/f5-export-value-off (capture pass wave 5)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables
+    note: "No removes the current value from the exported solution file. There is no Remove from this solution for a current value."
+  - id: set-preferred-solution
+    text: "Set preferred solution"
+    surface: "Power Apps, Solutions page command bar"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "docs/findings/capture-pass/labels.md (wave 5, F3 2.1)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/preferred-solution
+    note: "The menu place when you skip the tick on the New solution form."
+  - id: onedrive-get-file-metadata-using-path
+    text: "Get file metadata using path"
+    surface: "OneDrive for Business connector actions"
+    verified: false
+    learn_checked_on: 2026-12-14
+    source: https://learn.microsoft.com/connectors/onedriveforbusiness/
+    learn_date: 2024-03-01
+    note: "From the connector reference. The finished starter checks for a request ID with it, in a step named Get log file. A new ID returns not found. TO VERIFY in the designer."
+  # Autonomous path, capture wave 6 (2026-12-14, docs/findings/capture-pass/labels.md "Wave 6"). Seen on screen,
+  # so verified. The sr-, pa- and pp- labels it saw are marked verified in place, above.
+  - id: explore-what-else-agents
+    text: "Explore what else is possible with agents"
+    surface: "Copilot Studio home page"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/level-200-build-a-helper/l200-other-ways-to-build (capture-pass wave 6, 2026-12-14)"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/switch-experiences
+    note: "The card reads: Build a standard agent, create an agent flow, or create a Customer Conversation agent. Learn's page says Other ways to build (cs-other-ways-to-build); the home page showed no such words."
+  # Go further (T5 and T6): Copilot Studio skills and a read-only MCP server. Added 2026-12-14.
+  # Every label is from Microsoft Learn, read on 2026-12-14. None has been seen on screen yet.
+  # One-word places (the Build tab's Skills part, the trace's Skill step, the None choice) are described
+  # in plain words, not seeded. Seed them as verified labels once a capture run sees them.
+  # ---------------------------------------------------------------------------------------
+  - id: cs-add-skill
+    text: "Add skill"
+    surface: "Copilot Studio Build tab, Skills (Microsoft Copilot harness)"
+    verified: false
+    learn_checked_on: 2026-12-14
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-add-existing
+    learn_date: 2026-11-13
+    note: "Learn: in the components panel, select Skills, then in Add skill select Upload a skill. Not seen on screen yet. TO VERIFY in the capture pass."
+  - id: cs-upload-a-skill
+    text: "Upload a skill"
+    surface: "Copilot Studio Add skill dialog (Microsoft Copilot harness)"
+    verified: false
+    learn_checked_on: 2026-12-14
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-add-existing
+    learn_date: 2026-11-13
+    note: "Learn shows these words on this page. Takes a Markdown file, or a zip with a SKILL.md inside. Not seen on screen yet. TO VERIFY in the capture pass."
+  - id: cs-debug-mode
+    text: "Debug mode"
+    surface: "Copilot Studio Preview tab (Microsoft Copilot harness)"
+    verified: false
+    learn_checked_on: 2026-12-14
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-activity-trace
+    learn_date: 2026-06-23
+    note: "Learn: keep the Debug mode toggle on to see the activity trace beside the chat. Phase 0 noted it next to History (see new-chat). TO VERIFY in the capture pass."
+  - id: cs-mcp-new-tool
+    text: "New tool"
+    surface: "Copilot Studio Add a tool dialog (standard harness)"
+    verified: false
+    learn_checked_on: 2026-12-14
+    source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    learn_date: 2026-11-18
+    note: "Learn shows these words on this page, before Model Context Protocol. Not seen on screen yet. TO VERIFY in the capture pass."
+  - id: cs-mcp-model-context-protocol
+    text: "Model Context Protocol"
+    surface: "Copilot Studio Add a tool dialog, Create new (standard harness)"
+    verified: false
+    learn_checked_on: 2026-12-14
+    source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    learn_date: 2026-11-18
+    note: "Learn: opens the MCP onboarding wizard. Not the same place as cs-add-tool-mcp on the Microsoft Copilot harness. Not seen on screen yet. TO VERIFY in the capture pass."
+  - id: cs-mcp-server-name
+    text: "Server name"
+    surface: "Copilot Studio MCP onboarding wizard (standard harness)"
+    verified: false
+    learn_checked_on: 2026-12-14
+    source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    learn_date: 2026-11-18
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the capture pass."
+  - id: cs-mcp-server-description
+    text: "Server description"
+    surface: "Copilot Studio MCP onboarding wizard (standard harness)"
+    verified: false
+    learn_checked_on: 2026-12-14
+    source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    learn_date: 2026-11-18
+    note: "Learn: the orchestrator reads it to decide when to call the server. Not seen on screen yet. TO VERIFY in the capture pass."
+  - id: cs-mcp-server-url
+    text: "Server URL"
+    surface: "Copilot Studio MCP onboarding wizard (standard harness)"
+    verified: false
+    learn_checked_on: 2026-12-14
+    source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    learn_date: 2026-11-18
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the capture pass."
+  - id: cs-mcp-create-new-connection
+    text: "Create a new connection"
+    surface: "Copilot Studio Add tool dialog, after the MCP wizard (standard harness)"
+    verified: false
+    learn_checked_on: 2026-12-14
+    source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    learn_date: 2026-11-18
+    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the capture pass."
+  - id: cs-mcp-allow-all
+    text: "Allow all"
+    surface: "Copilot Studio MCP server settings page, Tools (standard harness)"
+    verified: false
+    learn_checked_on: 2026-12-14
+    source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-components-to-agent
+    learn_date: 2026-10-30
+    note: "Learn: on by default. Turn it off to switch single tools off. New tools then start off. Not seen on screen yet. TO VERIFY in the capture pass."

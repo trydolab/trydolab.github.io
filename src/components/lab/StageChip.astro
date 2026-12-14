@@ -1,0 +1,10 @@
+---
+import { STAGE_NAMES } from '../../data/mission.mjs';
+// The stage chip: Use, Retrieve, Task, Autonomous, Extension or Foundations. Text first; colour is extra.
+interface Props {
+  stage: keyof typeof STAGE_NAMES;
+}
+const { stage } = Astro.props;
+---
+
+<span class="bb-chip bb-chip-stage" data-stage={stage}><span class="bb-chip-label">Stage</span> {STAGE_NAMES[stage]}</span>

@@ -1,0 +1,19 @@
+---
+// "Which path do you want to learn?": one line on Agent Builder or Copilot Studio, the six path cards in two groups,
+// and one small link to the picker (site-ia E2). Only the home page uses this, so its styles load only there.
+import JourneyCards from './JourneyCards.astro';
+import '../../styles/home.css';
+import '../../styles/journeys.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="bb-wrap bb-journeys-home not-content" aria-labelledby="journeys-title" data-home-journeys>
+  <h2 id="journeys-title">Which path do you want to learn?</h2>
+  {/* Critic fix 6: one line for "Agent Builder or Copilot Studio?". The first card is the no-sign-in door (fix 5). */}
+  <p class="bb-journeys-agent" data-front-agent>Making an agent? If it answers from your files or sites, start with Agent Builder. If it does tasks or starts by itself, use Copilot Studio.</p>
+  {/* Front-door tester item 6: below the cards it sat under the first screen, so it sits right under the question. */}
+  <p class="bb-journeys-pick"><a href={`${base}/journeys/pick/`} data-picker-link>Not sure? Answer 3 or 4 questions.</a></p>
+  <JourneyCards groupLevel={3} cardLevel={4} />
+  <p class="bb-front-trust" data-front-trust data-pagefind-weight="10">No sign-in to start. Nothing you type is sent. Every email is made up.</p>
+</section>

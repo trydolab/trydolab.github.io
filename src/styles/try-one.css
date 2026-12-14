@@ -1,0 +1,132 @@
+/* Try one email: a no-sign-in first win. Works without JavaScript (details reveal the answers). */
+.sl-markdown-content .t1-lead {
+  font-size: 1.2rem; margin-top: 0; padding: 0.6rem 0.9rem;
+  border: 2px solid var(--bb-ink); border-inline-start: 8px solid var(--bb-yellow-deep);
+  border-radius: var(--bb-radius-sm); background: var(--bb-card);
+}
+:root[data-theme='dark'] .sl-markdown-content .t1-lead { border-color: var(--bb-line); border-inline-start-color: var(--bb-yellow-deep); }
+.sl-markdown-content .t1-facts { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
+.sl-markdown-content .t1-facts li {
+  margin: 0; padding: 0.2rem 0.7rem; border-radius: 999px;
+  background: var(--bb-chip-bg); font-weight: 700; font-size: 0.9rem;
+}
+.sl-markdown-content .t1-step { margin-block: 2rem; }
+.sl-markdown-content .t1-mail,
+.sl-markdown-content .t1-job,
+.sl-markdown-content .t1-draft {
+  border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm, 10px);
+  background: var(--bb-card); padding: 0.9rem 1.1rem;
+}
+.sl-markdown-content .t1-mail > * + * { margin-top: 0.4rem; }
+.sl-markdown-content .t1-subject { font-weight: 800; }
+.sl-markdown-content .t1-label {
+  display: inline-block; margin-right: 0.4rem; font-size: 0.75rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--bb-accent-text);
+}
+.sl-markdown-content .t1-draft { border-style: dashed; border-color: var(--bb-warn-line); background: var(--bb-warn-bg); container-type: inline-size; }
+.sl-markdown-content .t1-draft-tag { font-weight: 800; }
+.sl-markdown-content .t1-choices { display: grid; gap: 0.6rem; }
+.sl-markdown-content details.t1-choice { margin-top: 0.6rem; }
+.sl-markdown-content details.t1-choice > summary {
+  cursor: pointer; list-style: none; min-height: 2.75rem; display: flex; align-items: center;
+  padding: 0.55rem 0.9rem; border: 2px solid var(--bb-ink, currentColor); border-radius: 10px;
+  background: var(--bb-card); font-weight: 700;
+}
+.sl-markdown-content details.t1-choice > summary::-webkit-details-marker { display: none; }
+.sl-markdown-content details.t1-choice > summary:focus-visible { outline: 3px solid var(--bb-accent-text); outline-offset: 2px; }
+.sl-markdown-content details.t1-choice[open] > summary { border-color: var(--bb-accent-text); }
+.sl-markdown-content details.t1-choice[open][data-right='yes'] > summary,
+.sl-markdown-content details.t1-choice[open][data-wrong='yes'] > summary { border-color: var(--bb-good); }
+.sl-markdown-content .t1-why { margin: 0.5rem 0 0; padding-left: 0.9rem; border-left: 4px solid var(--bb-line); }
+.sl-markdown-content details[data-right='yes'] .t1-why,
+.sl-markdown-content details[data-wrong='yes'] .t1-why { border-left-color: var(--bb-good); }
+.sl-markdown-content .t1-fix { font-weight: 700; padding: 0.6rem 0.9rem; border-radius: 8px; background: var(--bb-card); }
+.sl-markdown-content .t1-finish {
+  margin-top: 0.8rem; padding: 0.9rem 1.1rem; border-radius: 10px;
+  border: 3px solid var(--bb-good); background: var(--bb-card);
+}
+.sl-markdown-content .t1-finish-head { margin: 0; font-weight: 800; font-size: 1.25rem; }
+.sl-markdown-content .t1-finish-body { margin-top: 0.3rem; }
+
+/* The shop receipt: the old promise beside what the job list supports. Text labels carry the meaning. */
+.sl-markdown-content .t1-receipt {
+  margin-top: 0.9rem; padding: 0.8rem 1rem; max-width: 34rem;
+  border-block: 2px dashed var(--bb-line); background: var(--bb-card);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.95rem;
+}
+.sl-markdown-content .t1-receipt-title { margin: 0; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
+.sl-markdown-content .t1-receipt dl { margin: 0.6rem 0 0; }
+.sl-markdown-content .t1-receipt-row { margin: 0; padding-block: 0.5rem; }
+.sl-markdown-content .t1-receipt-row + .t1-receipt-row { border-top: 1px dashed var(--bb-line); }
+.sl-markdown-content .t1-receipt dt { margin: 0; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+.sl-markdown-content .t1-receipt dd { margin: 0.2rem 0 0; }
+.sl-markdown-content .t1-receipt [data-t1-said] dd { text-decoration: line-through; text-decoration-thickness: 1px; }
+.sl-markdown-content .t1-receipt [data-t1-supports] dd { font-weight: 700; }
+.sl-markdown-content .t1-receipt-foot { margin: 0.5rem 0 0; font-size: 0.8rem; text-align: center; }
+.sl-markdown-content .t1-print { margin-top: 0.6rem; }
+
+/* A red pencil without the red: each change is labelled in words. */
+.sl-markdown-content .t1-diff { margin-top: 0.9rem; }
+.sl-markdown-content .t1-diff-title { margin: 0; font-weight: 800; }
+.sl-markdown-content details.t1-diff > summary { cursor: pointer; padding-block: 0.6rem; }
+.sl-markdown-content details.t1-diff > summary:focus-visible { outline: 3px solid var(--bb-accent-text); outline-offset: 2px; }
+.sl-markdown-content .t1-diff ol { margin: 0.3rem 0 0; padding-left: 1.3rem; }
+.sl-markdown-content .t1-diff li { margin-top: 0.6rem; }
+.sl-markdown-content .t1-diff li > p { margin: 0.15rem 0 0; }
+.sl-markdown-content .t1-diff li > p:not(.t1-diff-why) { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 0.4rem; }
+.sl-markdown-content .t1-diff-tag { font-weight: 800; }
+@media (max-width: 30rem) { .sl-markdown-content .t1-diff li > p:not(.t1-diff-why) { grid-template-columns: minmax(0, 1fr); } }
+.sl-markdown-content .t1-diff del { text-decoration: line-through; }
+.sl-markdown-content .t1-diff ins { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 0.2em; }
+.sl-markdown-content .t1-diff-why { font-style: italic; }
+.sl-markdown-content .t1-practice-only { margin: 0.9rem 0 0; font-weight: 700; }
+@container (max-width: 24rem) {
+  .sl-markdown-content .t1-draft details { padding-inline: 0.25rem; overflow-wrap: anywhere; }
+  .sl-markdown-content .t1-finish, .sl-markdown-content .t1-receipt { padding-inline: 0.4rem; }
+  .sl-markdown-content .t1-receipt dd { margin-inline-start: 0; }
+  .sl-markdown-content .t1-print button { max-width: 100%; }
+}
+
+/* One invitation, one thing to keep, and permission to stop. */
+.sl-markdown-content .t1-next { margin-block: 2rem; }
+.sl-markdown-content .t1-next-go { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.sl-markdown-content a.t1-next-primary {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.2rem;
+  border: 2px solid var(--bb-ink); border-radius: 999px; background: var(--bb-yellow); color: var(--bb-ink);
+  font-family: var(--bb-font-display); font-weight: 800; text-decoration: none; box-shadow: 0 3px 0 var(--bb-ink);
+}
+:root[data-theme='dark'] .sl-markdown-content a.t1-next-primary { border-color: var(--bb-yellow); box-shadow: 0 3px 0 #8a6a00; }
+.sl-markdown-content a.t1-next-primary:focus-visible { outline: 3px solid var(--bb-accent-text); outline-offset: 3px; }
+.sl-markdown-content .t1-next-facts { font-size: 0.9rem; }
+.sl-markdown-content details.t1-keep,
+.sl-markdown-content details.t1-more { margin-top: 1rem; }
+.sl-markdown-content details.t1-keep > summary,
+.sl-markdown-content details.t1-more > summary { cursor: pointer; font-weight: 700; min-height: 2.75rem; display: flex; align-items: center; }
+.sl-markdown-content details.t1-keep > summary:focus-visible,
+.sl-markdown-content details.t1-more > summary:focus-visible { outline: 3px solid var(--bb-accent-text); outline-offset: 2px; }
+.sl-markdown-content .t1-stop { margin-top: 1rem; }
+
+/* Phones: the whole receipt stays open, just tighter, so the next step sits closer to the win. */
+@media (max-width: 40rem) {
+  .sl-markdown-content .t1-finish { padding-block: 0.75rem; }
+  .sl-markdown-content .t1-finish-body, .sl-markdown-content .t1-practice-only { margin-top: 0.4rem; }
+  .sl-markdown-content .t1-receipt { margin-top: 0.6rem; padding-block: 0.5rem; font-size: 0.9rem; line-height: 1.45; }
+  .sl-markdown-content .t1-receipt dl { margin-top: 0.3rem; }
+  .sl-markdown-content .t1-receipt-row { padding-block: 0.35rem; }
+  .sl-markdown-content .t1-receipt dd { margin-inline-start: 0; padding-inline-start: 0; }
+  .sl-markdown-content .t1-receipt-foot { margin-top: 0.3rem; }
+  .sl-markdown-content .t1-print, .sl-markdown-content .t1-diff { margin-top: 0.4rem; }
+  .sl-markdown-content details.t1-diff { padding-inline-start: 0.6rem; }
+  .sl-markdown-content .t1-step, .sl-markdown-content .t1-next { margin-block: 1.25rem; }
+  .sl-markdown-content .t1-next > h2 { margin-top: 0; }
+}
+
+/* Print the receipt alone when the learner asks for it. */
+@media print {
+  :root[data-t1-printing='receipt'] body * { visibility: hidden; }
+  :root[data-t1-printing='receipt'] body *:not(:has(.t1-receipt)):not(.t1-receipt, .t1-receipt *) { display: none !important; }
+  :root[data-t1-printing='receipt'] .t1-draft { container-type: normal; }
+  :root[data-t1-printing='receipt'] .t1-receipt,
+  :root[data-t1-printing='receipt'] .t1-receipt * { visibility: visible; }
+  :root[data-t1-printing='receipt'] .t1-receipt { position: absolute; inset: 0 auto auto 0; width: 100%; max-width: 34rem; color: #000; background: #fff; }
+}

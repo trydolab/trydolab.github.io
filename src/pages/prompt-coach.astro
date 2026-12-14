@@ -1,0 +1,207 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { SAMPLES, analysePrompt, improvePrompt, PART_INFO, PART_KEYS } from '../lib/prompt-coach.mjs';
+import '../styles/prompts.css';
+import '../styles/coach.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// "Strong" means the badge rules pass, not just four of four parts.
+const strength = (score: number, strong: boolean) => (strong ? 'Strong' : score >= 2 ? 'Okay' : 'Weak');
+const samples = SAMPLES.map((s) => {
+  const a = analysePrompt(s.text);
+  return { ...s, score: a.score, safe: a.safe, label: strength(a.score, a.strong), better: improvePrompt(s.text) };
+});
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Prompt Coach',
+    description: 'Write a prompt for email, calendar or meetings. The coach checks it for the four parts and for safety. It all stays on your device.',
+    tableOfContents: false,
+  }}
+>
+  <p class="bb-lead">A prompt is the request you type: what you want the helper to do. Try one here. The coach shows what you could add.</p>
+
+  <p class="cc-finish"><strong>Finish line:</strong> one strong, safe prompt you can use tomorrow.</p>
+
+  <ol class="pr-pattern" aria-label="The four parts of every prompt">
+    <li><b class="pr-k pr-k-what">What</b> do you want done?</li>
+    <li><b class="pr-k pr-k-which">Which</b> facts should it use?</li>
+    <li><b class="pr-k pr-k-dont">Don't</b>: what must it not do?</li>
+    <li><b class="pr-k pr-k-show">Show me</b>: how should it look?</li>
+  </ol>
+
+  <p class="cc-private">
+    <strong>Private by design.</strong> The coach uses simple rules, not AI. It runs only in this browser. Nothing you type is sent anywhere.
+  </p>
+
+  <p class="bb-nojs-note" data-coach-nojs>
+    Turn on JavaScript to check your own prompt. You can still read the samples below, with a better version of each.
+  </p>
+
+  <section class="cc-app" data-coach hidden aria-labelledby="cc-write-title">
+    <h2 id="cc-write-title">Write your prompt</h2>
+    <div class="cc-samples">
+      <label for="cc-sample">Or start with a sample</label>
+      <select id="cc-sample" data-sample>
+        <option value="">Pick a sample prompt</option>
+        {samples.map((s, i) => <option value={s.id}>{`${i + 1}. ${s.title} (${s.label})`}</option>)}
+      </select>
+    </div>
+
+    <label class="cc-label" for="cc-text">Your prompt for an email, calendar or meeting task</label>
+    <p class="pr-hint" id="cc-text-hint">Use made-up names. Never paste passwords or real customer details.</p>
+    <textarea
+      id="cc-text"
+      class="cc-text"
+      data-text
+      rows="6"
+      maxlength="6000"
+      spellcheck="true"
+      autocomplete="off"
+      aria-describedby="cc-text-hint cc-keys-hint"
+      placeholder="For example: Catch me up on the emails below. Do not send anything."></textarea>
+    <p class="pr-hint" id="cc-keys-hint" data-keys-hint>Press Ctrl and Enter for a better version. Press the question mark key for all shortcuts.</p>
+
+    <div class="cc-actions">
+      <button type="button" class="bb-btn" data-improve>Make it better</button>
+      <button type="button" class="bb-btn bb-btn-quiet" data-copy-mine>Copy my prompt</button>
+      <button type="button" class="bb-btn bb-btn-quiet" data-save>Save to my prompts</button>
+      <button type="button" class="bb-btn bb-btn-quiet" data-clear>Clear</button>
+      <button type="button" class="bb-btn bb-btn-quiet" data-help-open aria-haspopup="dialog">Shortcuts</button>
+    </div>
+    <p class="cc-status" role="status" data-status></p>
+
+    <div class="cc-results" data-results>
+      <section class="cc-score" aria-labelledby="cc-score-title">
+        <h3 id="cc-score-title">Your score</h3>
+        <p class="cc-score-line">
+          <span class="cc-score-num" data-score>0</span><span class="cc-score-of"> of 4 parts</span>
+        </p>
+        <div class="cc-dots" aria-hidden="true">
+          {PART_KEYS.map((k) => <span class={`cc-dot cc-dot-${k}`} data-dot={k}></span>)}
+        </div>
+        <p class="cc-level" data-level>Empty so far</p>
+        <p class="cc-level-line" data-level-line>Paste or write a prompt to start.</p>
+        <p class="cc-live bb-visually-hidden" aria-live="polite" data-live></p>
+      </section>
+
+      <section class="cc-parts" aria-labelledby="cc-parts-title">
+        <h3 id="cc-parts-title">The four parts</h3>
+        <ul class="cc-part-list">
+          {PART_KEYS.map((k) => (
+            <li class="cc-part" data-part={k} data-found="false">
+              <span class="cc-mark" aria-hidden="true"></span>
+              <span><b class={`pr-k pr-k-${k}`}>{PART_INFO[k].label}</b> <span class="cc-part-state" data-part-state>missing.</span> <span data-part-text>{PART_INFO[k].missing}</span></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="cc-safety" aria-labelledby="cc-safe-title">
+        <h3 id="cc-safe-title">Make it safer</h3>
+        <ul class="cc-check-list" data-checks></ul>
+        <ul class="cc-tips" data-tips></ul>
+      </section>
+
+      <section class="cc-hl-box" aria-labelledby="cc-hl-title">
+        <h3 id="cc-hl-title">What the coach found</h3>
+        <p class="pr-hint">Each part has a small name tag and a colour. Words with no tag are fine too.</p>
+        <div class="cc-hl" data-highlight tabindex="0" role="region" aria-label="Your prompt with each part marked"><p class="cc-hl-empty">Nothing yet.</p></div>
+      </section>
+    </div>
+
+    <section class="cc-better" data-better hidden aria-labelledby="cc-better-title">
+      <h2 id="cc-better-title" tabindex="-1">A better version</h2>
+      <p>It keeps your words where it can. It fills the missing parts and adds the safety lines. Edit it to fit.</p>
+      <div class="cc-compare">
+        <div>
+          <h3>Before</h3>
+          <pre class="cc-before" data-before tabindex="0" role="region" aria-label="Before"></pre>
+          <p class="cc-mini" data-before-score></p>
+        </div>
+        <div>
+          <h3><label for="cc-better-text">After, you can edit it</label></h3>
+          <textarea id="cc-better-text" class="cc-text cc-after" rows="7" data-better-text spellcheck="true"></textarea>
+          <p class="cc-mini" data-after-score></p>
+        </div>
+      </div>
+      <div class="cc-actions">
+        <button type="button" class="bb-btn" data-copy-better>Copy better version</button>
+        <button type="button" class="bb-btn bb-btn-quiet" data-use-better>Check this one</button>
+        <button type="button" class="bb-btn bb-btn-quiet" data-save-better>Save to my prompts</button>
+      </div>
+    </section>
+
+    <section class="cc-badge" data-badge hidden aria-labelledby="cc-badge-title">
+      <span class="cc-badge-stamp" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h32v20H22l-8 8v-8H8zM15 18h18M15 23h11" /></svg>
+      </span>
+      <div>
+        <h2 id="cc-badge-title">Badge won: Prompt writer</h2>
+        <p>You saved a strong, safe prompt. <a href={`${base}/trophies/`}>See it on your trophy shelf</a>.</p>
+      </div>
+    </section>
+
+    <section class="cc-saved" aria-labelledby="cc-saved-title">
+      <h2 id="cc-saved-title">My saved prompts</h2>
+      <p class="pr-hint">Up to 10 prompts. Saved in this browser only.</p>
+      <p data-saved-empty>Nothing saved yet. Save a strong prompt to win a badge.</p>
+      <ol class="cc-saved-list" data-saved-list></ol>
+    </section>
+  </section>
+
+  <h2 id="cc-samples-title">Twelve sample prompts</h2>
+  <p>They go from weak to strong. Open one to see a better version.</p>
+  <div class="cc-gallery">
+    {samples.map((s, i) => (
+      <details class="bb-details-box cc-sample" id={`sample-${s.id}`}>
+        <summary>
+          <span>{i + 1}. {s.title}</span>
+          <span class={`cc-pill cc-pill-${s.label.toLowerCase()}`}>{s.label}, {s.score} of 4</span>
+          {!s.safe && <span class="cc-pill cc-pill-risk">Not safe</span>}
+        </summary>
+        <p><strong>Before</strong></p>
+        <pre class="cc-before">{s.text}</pre>
+        <p><strong>After</strong></p>
+        <pre class="cc-before cc-after-static">{s.better}</pre>
+      </details>
+    ))}
+  </div>
+
+  <details class="bb-stuck cc-stuck">
+    <summary>Stuck? Help me</summary>
+    <dl>
+      <dt>The score will not go up.</dt>
+      <dd>Look at the four parts list. Add one short line for each missing part.</dd>
+      <dt>It says my prompt is not safe.</dt>
+      <dd>Read the Make it safer list. Take out passwords. Ask for drafts, not sending.</dd>
+      <dt>I do not know what to write.</dt>
+      <dd>Pick a sample. Then press Make it better and edit the words.</dd>
+      <dt>Copy does not work.</dt>
+      <dd>The text gets selected instead. Press Ctrl and C to copy it.</dd>
+    </dl>
+  </details>
+
+  <p class="cc-next">
+    Next: build your own <a href={`${base}/briefing-builder/`}>daily briefing</a>, or browse the <a href={`${base}/prompts/`}>prompt library</a>.
+  </p>
+
+  <dialog class="cc-help" data-help aria-labelledby="cc-help-title">
+    <h2 id="cc-help-title">Keyboard shortcuts</h2>
+    <dl>
+      <dt><kbd>Ctrl</kbd> <kbd>Enter</kbd></dt><dd>Make a better version</dd>
+      <dt><kbd>Ctrl</kbd> <kbd>S</kbd></dt><dd>Save to my prompts</dd>
+      <dt><kbd>W</kbd></dt><dd>Jump to the prompt box. W is for write.</dd>
+      <dt><kbd>?</kbd></dt><dd>Show this list</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close this list</dd>
+    </dl>
+    <p class="pr-hint">On a Mac, use the Command key in place of Ctrl.</p>
+    <p><label><input type="checkbox" data-shortcuts checked /> Keyboard shortcuts on</label></p>
+    <form method="dialog"><button class="bb-btn">Close</button></form>
+  </dialog>
+</StarlightPage>
+
+<script>
+  import('../scripts/coach').then((m) => m.startCoach());
+</script>

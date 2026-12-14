@@ -1,0 +1,263 @@
+// The autonomous path (S7): the credit calculator's maths, the credits-warning audit rule,
+// the sorter game data and the measured numbers the warning quotes.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { parse } from 'yaml';
+import { labSchema } from '../../../src/lib/lab-schema.mjs';
+import { creditEstimate, formatCredits, moneyEstimate, formatMoney, tableRows, TABLE_EMAILS, DAYS_PER_WEEK, DAYS_PER_MONTH } from '../../../src/lib/credit-calc.mjs';
+import { MEASURED, ESTIMATE, PRESETS, PATH_NEEDLES, CREDITS_WARNING, CONTROLS, PRICE, PATH_BUDGET, SORTER_EMAILS, OUTCOMES, TRIGGER, AUTONOMOUS_LABS, triggerFires, sorterScore } from '../../../src/data/autonomous.mjs';
+import { isEnableStep, beforeFinishFindings, checkBannerGate, BANNER_LINE } from '../checks.mjs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+test('calculator: emails a day times the cost, then a 7-day week and a 30-day month', () => {
+  assert.deepEqual(creditEstimate(100, 57), { day: 5700, week: 39900, month: 171000 });
+  // The default is our standard design's estimate (route swap, E5).
+  assert.deepEqual(creditEstimate(1), { day: 8, week: 8 * DAYS_PER_WEEK, month: 8 * DAYS_PER_MONTH });
+  assert.deepEqual(creditEstimate('2', '13.44'), { day: 26.88, week: 26.88 * 7, month: 26.88 * 30 });
+  assert.deepEqual(creditEstimate(0, 57), { day: 0, week: 0, month: 0 });
+});
+
+test('calculator: blank, negative, huge or non-number input gives no estimate, not NaN', () => {
+  for (const [n, c] of [['', 57], [10, ''], [-1, 57], [10, -5], ['ten', 57], [Infinity, 57], [100001, 57], [10, 10001], [null, 57]]) {
+    assert.equal(creditEstimate(n, c), null, `${n} x ${c}`);
+  }
+});
+
+test('calculator: numbers read with commas and round to whole credits', () => {
+  assert.equal(formatCredits(5700), '5,700');
+  assert.equal(formatCredits(171000), '171,000');
+  assert.equal(formatCredits(1234567.6), '1,234,568');
+  assert.equal(formatCredits(57), '57');
+  assert.equal(formatCredits(NaN), '');
+});
+
+test('calculator: money appears only with a price, at two decimals', () => {
+  const credits = creditEstimate(100, 60);
+  assert.deepEqual(moneyEstimate(credits, 0.01), { day: 60, week: 420, month: 1800 });
+  assert.equal(formatMoney(60), '60.00');
+  assert.equal(formatMoney(1800), '1,800.00');
+  assert.equal(formatMoney(0.57), '0.57');
+  for (const p of ['', null, -0.01, 'cheap', 101]) assert.equal(moneyEstimate(credits, p), null, String(p));
+  assert.equal(moneyEstimate(null, 0.01), null, 'no credits, no money');
+});
+
+test('money and the path budget: the list price, the per-email money and the whole-path sum add up', () => {
+  // Learn, pay-as-you-go meters: $0.01 a credit (list price; agreements differ).
+  assert.equal(PRICE.listPerCredit, 0.01);
+  const usd = (n) => '$' + n.toFixed(2);
+  assert.equal(PRICE.perEmail, usd(ESTIMATE.perEmail * PRICE.listPerCredit) + ' to ' + usd(MEASURED.perEmail * PRICE.listPerCredit));
+  const emails = PATH_BUDGET.emails.reduce((n, r) => n + r.emails, 0);
+  assert.equal(emails, 23);
+  // Low: every email at our design's estimate. High: one more run, each at the newer designer's top measured cost.
+  assert.equal(PATH_BUDGET.low, emails * ESTIMATE.perEmail);
+  assert.equal(PATH_BUDGET.high, (emails + 1) * MEASURED.high);
+  assert.equal(Math.round(PATH_BUDGET.low / 10) * 10, 180);
+  assert.equal(Math.ceil(PATH_BUDGET.high / 50) * 50, 1500);
+  assert.match(PATH_BUDGET.words, /about 180 to 1,500 credits/);
+  assert.equal(PATH_BUDGET.money, 'about ' + usd(180 * PRICE.listPerCredit) + ' to $' + 1500 * PRICE.listPerCredit);
+});
+
+test('calculator: the no-JavaScript tables have one row per email count, one table per preset', () => {
+  const rows = tableRows();
+  assert.deepEqual(rows.map((r) => r.emails), TABLE_EMAILS);
+  assert.ok(TABLE_EMAILS.includes(100), 'the table shows the 100-a-day example the warning quotes');
+  for (const r of rows) assert.equal(r.day, r.emails * ESTIMATE.perEmail);
+  for (const r of tableRows(MEASURED.perEmail)) assert.equal(r.day, r.emails * MEASURED.perEmail);
+});
+
+test('two numbers per email: our design estimated from Learn rates, the newer designer measured; the warning quotes both', () => {
+  // Route swap (E5, draft PR #94): cloud flows use no Copilot Credits; one triaged email is one agent turn.
+  assert.equal(ESTIMATE.parts.answer + ESTIMATE.parts.action + ESTIMATE.parts.flowActions, ESTIMATE.perEmail);
+  assert.equal(ESTIMATE.label, 'Our standard design (estimate, 8)');
+  assert.equal(ESTIMATE.note, "Estimate from Learn's rates, not yet measured");
+  // Evidence tester (draft PR #80): a hand sum of separate single runs on the newer designer, about 57 to 61.
+  assert.equal(MEASURED.workflowAbout + MEASURED.agentAbout, MEASURED.low);
+  assert.ok(MEASURED.low <= MEASURED.perEmail && MEASURED.perEmail <= MEASURED.high);
+  assert.equal(MEASURED.label, 'Newer designer (measured, 60)');
+  assert.equal(MEASURED.note, 'Estimate from separate single runs (57-61)');
+  // The calculator's default is our design; the newer designer is the second preset.
+  assert.deepEqual(PRESETS.map((p) => [p.id, p.cost]), [['standard', 8], ['designer', 60]]);
+  const text = CREDITS_WARNING.points.join(' ');
+  assert.match(text, /from about 8 credits \(our design, estimated\) to about 60 \(measured on the newer designer\)/);
+  assert.match(text, /100 matching emails a day could be 800 to 6,000 credits a day/);
+  assert.match(text, /cloud flows use no Copilot Credits/);
+  assert.match(text, /never calls the agent/);
+  // Critic fix 2 (#88): say what each control really stops, and ask for the fence.
+  assert.doesNotMatch(text, /spending cap is not a stop switch/i);
+  assert.match(text, /An agent limit turns the agent off, not the flow that calls it/);
+  assert.match(text, /fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan/);
+  assert.match(text, /does not cover runs that start by themselves/);
+  assert.ok(text.includes('$0.01 a credit, one email is about $0.08 to $0.60'));
+  assert.match(CREDITS_WARNING.hundred, /from about 8 credits.*100 emails a day could be 800 to 6,000 credits/);
+  assert.match(CREDITS_WARNING.path, /about 180 to 1,500 credits/);
+  assert.match(CREDITS_WARNING.path, /Building and testing are not measured/);
+  for (const u of Object.values(CONTROLS.learn)) assert.match(u, /^https:\/\/learn\.microsoft\.com\//);
+  assert.match(text, /Monitor the next day/);
+  assert.match(text, /test environment/);
+  assert.match(CREDITS_WARNING.oneThing, /switch the trigger off/);
+  assert.match(text, /The standard route is being re-measured, with real numbers after 15 December 2026/);
+});
+
+test('the path page needles resolve to one point or sentence each (trunk path variant, CreditsWarning.astro)', () => {
+  // The trunk's /journeys/autonomous-agent/ box picks these words; a missing one fails the build on purpose.
+  const sentences = (s) => s.split(/(?<=\.)\s+/);
+  for (const key of ['cost', 'remeasure', 'filter']) {
+    const hits = CREDITS_WARNING.points.filter((p) => p.includes(PATH_NEEDLES[key]));
+    assert.equal(hits.length, 1, key);
+    assert.equal(sentences(hits[0]).filter((s) => s.includes(PATH_NEEDLES[key])).length, 1, key);
+  }
+  assert.equal(sentences(CREDITS_WARNING.hundred).filter((s) => s.includes(PATH_NEEDLES.perDay)).length, 1);
+});
+
+test('contract: before the finish line, only the kicker, the path bar, older notices and the banner on autonomous pages', () => {
+  // Owner decision (14 December 2026): one credits banner above the finish card, on stage: autonomous pages only.
+  assert.deepEqual(beforeFinishFindings(['kicker', 'credits-banner'], { stage: 'autonomous' }), []);
+  assert.deepEqual(beforeFinishFindings(['path-bar', 'credits-banner'], { stage: 'autonomous' }), []);
+  assert.deepEqual(beforeFinishFindings(['kicker'], { stage: 'retrieve' }), []);
+  assert.deepEqual(beforeFinishFindings(['kicker', 'notices', 'notices'], { mission: false }), []);
+  const bad = (kinds, ctx) => beforeFinishFindings(kinds, ctx).map((f) => f.message).join(' | ');
+  assert.match(bad(['kicker'], { stage: 'autonomous' }), /exactly one credits banner/);
+  assert.match(bad(['credits-banner', 'credits-banner'], { stage: 'autonomous' }), /exactly one credits banner above the finish line \(found 2\)/);
+  assert.match(bad(['kicker', 'credits-banner'], { stage: 'foundations' }), /stage: autonomous pages only \(this page is stage: foundations\)/);
+  assert.match(bad(['credits-banner'], { mission: false }), /an older page/);
+  assert.match(bad(['kicker', 'notices'], { stage: 'task' }), /notices after the finish line/);
+  assert.match(bad(['kicker', 'aside.bb-banner', 'credits-banner'], { stage: 'autonomous' }), /aside\.bb-banner comes before the finish line/);
+});
+
+test('contract: the lab page template gates the banner on stage: autonomous, above the finish card', () => {
+  const page = readFileSync('src/pages/labs/[slug].astro', 'utf8');
+  assert.deepEqual(checkBannerGate(page), []);
+  const msgs = (src) => checkBannerGate(src).map((f) => f.message).join(' | ');
+  // Widening the gate, moving the banner below the finish card, or adding a second one each fail.
+  assert.match(msgs(page.replace(BANNER_LINE, '{onPath && <CreditsWarning variant="banner" />}')), /gated exactly as/);
+  assert.match(msgs(page.replace(BANNER_LINE, '').replace('<FinishLine', BANNER_LINE + '\n<FinishLine').replace('</FinishLine>', '</FinishLine>\n' + BANNER_LINE)), /exactly once/);
+  const moved = page.replace(BANNER_LINE, '').replace('</FinishLine>', '</FinishLine>\n    ' + BANNER_LINE);
+  assert.match(msgs(moved), /before the finish card/);
+  assert.match(msgs(page.replace(BANNER_LINE, '')), /exactly once in the lab page template \(found 0\)/);
+});
+
+test('audit: a step that switches a trigger on is an enable step', () => {
+  for (const s of [
+    'Turn the trigger on.',
+    'Switch the workflow on again.',
+    'Turn on the {{ui:enabled-switch}} switch on your row.',
+    'Enable the trigger for one test email.',
+    'Re-enable the workflow after the smoke test.',
+    'Publish the workflow. Then turn it on.',
+    'At {{ui:ready-to-publish}} (1), select {{ui:publish-button}} to switch it on.',
+    'Select {{ui:sr-turn-on}} (1) to switch it on.',
+  ]) assert.ok(isEnableStep(s), s);
+});
+
+test('audit: turning it off, keeping it disabled or saying "do not" is not an enable step', () => {
+  for (const s of [
+    'Turn off the {{ui:enabled-switch}} switch on your row.',
+    'Keep the trigger disabled.',
+    'Do not enable the trigger yet.',
+    'Check the workflow says Draft and the switch is off.',
+    'Turn the light on in the room.',
+    'Never turn the trigger on in Default.',
+    'Fix anything it lists until you see {{ui:ready-to-publish}} (1). Then select {{ui:publish-button}}.',
+  ]) assert.ok(!isEnableStep(s), s);
+});
+
+// Tester (autonomous path): the owner named these switch-on steps. Each keeps its warning and its
+// "switch on" words, and the trigger is switched off again in that step or a later one.
+const labData = (slug) => labSchema.parse(parse(/^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(`src/content/labs/${slug}.md`, 'utf8'))[1]));
+// A1 switches on twice since the critic fix round: the live gate check (3.1) and the real test (4.1).
+const SWITCH_ON = { 'autonomous-trigger': ['3.1', '4.1'], 'level-300-measure-and-scale': ['2.2'], 'autonomous-stop-and-rollback': ['2.5'], 'foundations-solution-health': ['5.1'] };
+const OFF = /\b(?:turn|switch)\b[^.]*\boff\b/i;
+
+test('the switch-on steps on the path keep the credits warning, then switch it off', () => {
+  for (const [slug, list] of Object.entries(SWITCH_ON)) for (const at of list) {
+    const steps = labData(slug).exercises.flatMap((e, i) => e.steps.map((s, j) => ({ ...s, at: `${i + 1}.${j + 1}` })));
+    const k = steps.findIndex((s) => s.at === at);
+    assert.ok(k >= 0, `${slug} ${at}`);
+    assert.equal(steps[k].caution, 'credits', `${slug} ${at} shows the credits warning`);
+    assert.ok(isEnableStep(steps[k].instruction), `${slug} ${at} still reads as a switch-on step`);
+    assert.ok(steps.slice(k).some((s) => OFF.test(s.instruction)), `${slug} ${at} is switched off again`);
+  }
+  for (const slug of AUTONOMOUS_LABS) {
+    for (const s of labData(slug).exercises.flatMap((e) => e.steps).filter((x) => x.caution === 'credits')) {
+      assert.ok(isEnableStep(s.instruction), `${slug}: a credits warning sits on a step the audit cannot see: ${s.instruction}`);
+    }
+  }
+});
+
+test('the release gate says "failed", never "blocker" (owner rule)', () => {
+  const files = ['src/content/labs/foundations-pipelines.md', ...readdirSync('pack/bright-bikes/starter').filter((f) => f.startsWith('gate-')).map((f) => `pack/bright-bikes/starter/${f}`)];
+  assert.ok(files.length >= 3, files.join(', '));
+  for (const file of files) {
+    const text = readFileSync(file, 'utf8');
+    assert.doesNotMatch(text, /\bblock(?:er|ers|ing issue)s?\b/i, file);
+    if (file.includes('gate-checklist')) assert.match(text, /\bfailed checks?\b/i, file);
+  }
+});
+
+test('sorter: every email has one of the three outcomes, and each outcome is used', () => {
+  const kinds = new Set(SORTER_EMAILS.map((e) => e.outcome));
+  for (const e of SORTER_EMAILS) {
+    assert.ok(e.outcome in OUTCOMES, e.id);
+    assert.match(e.from, /@example\.com$|\.invalid$/, `${e.id} uses a fictional address`);
+  }
+  assert.deepEqual([...kinds].sort(), Object.keys(OUTCOMES).sort());
+});
+
+test('sorter: the trigger fires only for the exact tag, the Inbox, your own address and never a reply', () => {
+  for (const e of SORTER_EMAILS) {
+    // "runs" and "stopped" both start a run; "ignored" never does.
+    assert.equal(triggerFires(e), e.outcome !== 'ignored', e.id);
+  }
+  assert.ok(SORTER_EMAILS.some((e) => /^RE: /.test(e.subject) && e.outcome === 'ignored'), 'a reply that would loop is in the game');
+  assert.ok(!triggerFires({ from: TRIGGER.sender, folder: TRIGGER.folder, subject: `FW: ${TRIGGER.tag} Quote` }));
+  assert.ok(!triggerFires({ from: TRIGGER.sender, folder: TRIGGER.folder, subject: `Automatic reply: ${TRIGGER.tag} Quote` }));
+  assert.ok(!triggerFires({ from: 'sam.rivera@example.com', folder: TRIGGER.folder, subject: `${TRIGGER.tag} Quote` }));
+});
+
+test('no paper go-live: A1 proves the gates live before any step lets real mail reach the agent', () => {
+  const fm = parse(/^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync('src/content/labs/autonomous-trigger.md', 'utf8'))[1]);
+  const verbs = fm.exercises.map((e) => e.verb);
+  assert.deepEqual(verbs, ['Set', 'Guard', 'Prove', 'Switch', 'Stop']);
+  const prove = fm.exercises[2].steps.map((s) => s.instruction).join(' ');
+  assert.match(prove, /nobody@example\.invalid/);
+  // Tester re-check: a reply sent while the From filter is nobody@example.invalid is skipped by the
+  // sender rule, so it cannot prove the reply rule. The live reply check runs in the one-email window,
+  // after the switch-on with your own address and before the switch-off (E5 did the same).
+  assert.doesNotMatch(prove, /RE:/);
+  const sw = fm.exercises[3].steps.map((s) => s.instruction);
+  const on = sw.findIndex((t) => isEnableStep(t));
+  const reply = sw.findIndex((t) => /RE:/.test(t));
+  assert.ok(on >= 0 && reply > on, 'the live reply check comes after the real switch-on');
+  assert.ok(!sw.slice(reply).some((t) => /\boff\b/i.test(t)), 'the flow is still on during the reply check');
+  assert.match(fm.exercises[4].steps[0].instruction, /sr-turn-off/, 'the Stop exercise switches it off first');
+  // The first step that switches the workflow on is the gate check, not the real test.
+  const enables = fm.exercises.flatMap((e, i) => e.steps.filter((s) => isEnableStep(s.instruction)).map(() => e.verb));
+  assert.equal(enables[0], 'Prove');
+  assert.ok(enables.includes('Switch'));
+  // The real test ends with a resend that the claim must stop.
+  assert.match(fm.exercises[3].steps.at(-1).instruction, /same email again/);
+  // The trigger itself skips replies, and checks the sender.
+  const set = fm.exercises[0].steps.map((s) => s.instruction).join(' ');
+  assert.match(set, /From box to your own address/);
+  assert.match(set, /pa-trigger-conditions.*RE:, FW:/s);
+});
+
+test('sorter: the score counts right answers only', () => {
+  const all = Object.fromEntries(SORTER_EMAILS.map((e) => [e.id, e.outcome]));
+  assert.equal(sorterScore(all), SORTER_EMAILS.length);
+  assert.equal(sorterScore({ ...all, S2: 'runs' }), SORTER_EMAILS.length - 1);
+  assert.equal(sorterScore({}), 0);
+  assert.equal(sorterScore(undefined), 0);
+});
+
+test('route swap: every "# route-swap" mark in a lab has a row in the plan, and every row has a mark', () => {
+  // docs/findings/route-swap-plan.md lists each step that moves to the standard route. Delete both when swapped.
+  const dir = 'src/content/labs';
+  const marks = readdirSync(dir).filter((f) => f.endsWith('.md'))
+    .flatMap((f) => [...readFileSync(join(dir, f), 'utf8').matchAll(/^\s*# route-swap (RS-[A-Z0-9]+-(?:\d+\.\d+|meta)):/gm)].map((m) => m[1]));
+  const plan = existsSync('docs/findings/route-swap-plan.md') ? readFileSync('docs/findings/route-swap-plan.md', 'utf8') : '';
+  const rows = [...plan.matchAll(/^\| (RS-[A-Z0-9]+-(?:\d+\.\d+|meta)) \|/gm)].map((m) => m[1]);
+  assert.equal(new Set(marks).size, marks.length, 'a mark is used twice');
+  assert.deepEqual([...marks].sort(), [...rows].sort());
+});

@@ -1,0 +1,121 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Checklist from '../../components/facilitators/Checklist.astro';
+import FileHint from '../../components/FileHint.astro';
+import { DL, allGuides, pilot as p } from '../../lib/facilitators.mjs';
+import '../../styles/facilitators.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dl = `${base}/${DL}`;
+const guides = allGuides();
+const mail = [`To: ${p.invitation.to}`, `Subject: ${p.invitation.subject}`, '', ...p.invitation.body.flatMap((l: string) => [l, ''])].join('\n').trim();
+const files = [
+  ['pilot-invitation.md', 'Tester invitation'],
+  ['pilot-consent.md', 'Consent text'],
+  ['pilot-tester-script.md', 'Tester script'],
+  ['pilot-observation-sheet.md', 'Observation sheet'],
+  ['pilot-measures.md', 'Measures'],
+  ['pilot-results-template.md', 'Results template'],
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Pilot kit',
+    description: 'A learner usability pilot, not a business pilot. Test a lab with real people. Invitation, consent, script, observation sheet, measures and a results template.',
+  }}
+>
+  <div data-pagefind-weight="0.3">
+  <p class="fk-pilot-kind" data-fk-pilot-kind><strong>{p.kind}</strong></p>
+  <ul>{p.notBusiness.map((l: string) => <li>{l}</li>)}</ul>
+  <p class="fk-lead">{p.goal}</p>
+  <p>Use the practice pack only. Keep notes anonymous. Write down what people did, not what you hoped.</p>
+
+  <h2 id="plan">The plan</h2>
+  <ul>{p.plan.map((l: string) => <li>{l}</li>)}</ul>
+
+  <h2 id="invite">1. Invite testers</h2>
+  <p>{p.invitation.guidance}</p>
+  <div class="fk-actions">
+    <button type="button" class="bb-btn bb-btn-quiet fk-js-only" data-fk-print="fk-invite" hidden>Print the invitation</button>
+    <span><a class="bb-btn bb-btn-quiet" href={`${dl}/pilot-invitation.md`} download>Download the invitation</a><FileHint file="pilot-invitation.md" /></span>
+  </div>
+  <section class="fk-sheet" id="fk-invite" aria-labelledby="invite-h">
+    <h3 id="invite-h">Tester invitation</h3>
+    <p class="fk-sheet-mail">{mail}</p>
+  </section>
+
+  <h2 id="consent">2. Ask for consent</h2>
+  <p>Clear the ticks before each tester. Read the lines out loud. Tick each one as you go.</p>
+  <section class="fk-sheet" id="fk-consent" aria-labelledby="consent-h">
+    <h3 id="consent-h">{p.consent.title}</h3>
+    <Checklist id="pilot-consent" label="Consent lines" items={p.consent.lines} />
+    <p><strong>{p.consent.ask}</strong></p>
+  </section>
+  <p>{p.consent.declined}</p>
+  <p class="fk-meta">{p.consent.localNote}</p>
+  <div class="fk-actions">
+    <button type="button" class="bb-btn bb-btn-quiet fk-js-only" data-fk-print="fk-consent" hidden>Print the consent text</button>
+  </div>
+
+  <h2 id="script">3. Run the session</h2>
+  <ol class="fk-run">
+    {
+      p.script.map((s: any) => (
+        <li>
+          <article class="fk-block" aria-label={s.title}>
+            <p class="fk-time">
+              {s.minutes ? `${s.minutes} min` : 'Lab time'}
+            </p>
+            <div class="fk-block-body">
+              <h3>{s.title}</h3>
+              <p class="fk-say"><strong>Say:</strong> {s.say}</p>
+            </div>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="fk-meta">Lab times: {guides.map((g: any) => `Level ${g.level} about ${g.lab.duration} minutes`).join('. ')}.</p>
+
+  <h2 id="observe">4. Watch and write</h2>
+  <p>Use one observation sheet for each tester. Write a number, not a name.</p>
+  <div class="fk-actions">
+    <button type="button" class="bb-btn bb-btn-quiet fk-js-only" data-fk-print="fk-observe" hidden>Print the observation sheet</button>
+    <span><a class="bb-btn bb-btn-quiet" href={`${dl}/pilot-observation-sheet.md`} download>Download the observation sheet</a><FileHint file="pilot-observation-sheet.md" /></span>
+  </div>
+  <section class="fk-sheet" id="fk-observe" aria-labelledby="observe-h">
+    <h3 id="observe-h">Observation sheet</h3>
+    <p>Tester number: ______ Level: ______ Floor or ceiling: ______ Date: ______</p>
+    <ul>{p.observe.map((o: string) => <li>{o} ________________</li>)}</ul>
+  </section>
+
+  <h2 id="measures">5. Measure</h2>
+  <ul class="fk-stuck">
+    {
+      p.measures.map((x: any) => (
+        <li>
+          <p><strong>{x.name}</strong></p>
+          <p>{x.how}</p>
+          <p class="fk-meta">Aim: {x.target}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <section class="fk-box fk-box-warn" aria-labelledby="honest">
+    <h3 id="honest">Keep the numbers honest</h3>
+    <ul>{p.rules.map((r: string) => <li>{r}</li>)}</ul>
+  </section>
+
+  <h2 id="results">6. Write up the results</h2>
+  <p>The results template matches the other findings files in this project. Fill one in for each level.</p>
+  <ul>
+    {files.map(([f, t]) => <li><a href={`${dl}/${f}`} download>{t}</a> <span class="fk-meta">({f})</span><FileHint file={f} /></li>)}
+  </ul>
+  </div>
+</StarlightPage>
+
+<script>
+  import { startFacilitatorPage } from '../../scripts/facilitators';
+  startFacilitatorPage();
+</script>

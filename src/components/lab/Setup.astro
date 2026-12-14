@@ -1,0 +1,131 @@
+---
+interface Props {
+  setup: {
+    floor: { summary: string; needs: string[] };
+    ceiling?: { summary: string; needs: string[] };
+    own_account: string[];
+    cost?: { could_cost: string[]; limit: string[] };
+  };
+  level?: number;
+  /** The lab slug, so the fold box can offer that lab's signed-out practice. */
+  slug?: string;
+  /** The starter pack to offer. None on a v2 page that tells its own story. */
+  pack?: string;
+  /** A path page's no-account practice, offered when no lane fits the learner's tools. */
+  pathPractice?: { id: string; title: string; level: number; minutes: number; short: string };
+}
+import { LEVEL_NEEDS } from '../../data/access';
+import ChatOnly from '../ChatOnly.astro';
+import PracticeCard from '../practice/PracticeCard.astro';
+import FileHint from '../FileHint.astro';
+import { practiceForLab } from '../../data/practices.mjs';
+import { readFileSync } from 'node:fs';
+import { PACK_DIR, parseCsv } from '../../../scripts/lib/pack.mjs';
+const { setup, level, slug, pack = 'bright-bikes', pathPractice } = Astro.props;
+const practice = slug ? practiceForLab(slug) : undefined;
+const needs = level ? LEVEL_NEEDS[level] : undefined;
+// Level 300 fold box: three real rows from the made-up sample log. One is not checked yet.
+const PICK = ['T-0002', 'T-0005', 'T-0007'];
+let rows: Record<string, string>[] = [];
+if (level === 300) {
+  const [head, ...body] = parseCsv(readFileSync(`${PACK_DIR}/triage-log-sample-200.csv`, 'utf8'));
+  rows = body.filter((r: string[]) => PICK.includes(r[0])).map((r: string[]) => Object.fromEntries(head.map((h: string, i: number) => [h, r[i]])));
+}
+const unchecked = rows.find((r) => r.checked !== 'Y');
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const packHref = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/download-pack/`;
+// A path's own pack (for example request-desk) is a separate zip, named after its folder.
+const packName = pack ? pack.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ') : '';
+// A v2 page's own pack (never Bright Bikes on a retrieval page). `npm run pack` writes the zip.
+const OWN_PACKS: Record<string, { zip: string; name: string; what: string }> = {
+  'studio-handbook': { zip: 'studio-handbook-pack-v1.zip', name: 'the studio handbook pack', what: 'Five short practice policy files and a test sheet. All made up.' },
+};
+const ownPack = OWN_PACKS[pack];
+---
+
+<section class="bb-setup" aria-labelledby="setup-title">
+  <h2 id="setup-title">Before you start</h2>
+
+  <div class="bb-lanes">
+    <div class="bb-lane bb-lane-floor" data-needs={needs?.floor}>
+      <p class="bb-lane-tag">Floor path</p>
+      <p>{setup.floor.summary}</p>
+      <ul>{setup.floor.needs.map((n) => <li>{n}</li>)}</ul>
+    </div>
+    {setup.ceiling && (
+      <div class="bb-lane bb-lane-ceiling" data-needs={needs?.ceiling}>
+        <p class="bb-lane-tag">Ceiling path (optional)</p>
+        <p>{setup.ceiling.summary}</p>
+        <ul>{setup.ceiling.needs.map((n) => <li>{n}</li>)}</ul>
+      </div>
+    )}
+  </div>
+
+  <div class="bb-lanes-empty" data-lanes-empty hidden>
+    <p><strong>No path here fits what you have yet.</strong></p>
+    {level === 200 && (
+      <div data-fold-alt>
+        <p>You can check a draft here. Sit in the approver's chair. No sign-in.</p>
+        {practice && <PracticeCard practice={practice} />}
+        <p>Or <a href={`${base}/try-one/#step-2`}>spot the wrong promise</a> in one email.</p>
+      </div>
+    )}
+    {level === 300 && rows.length > 0 && (
+      <div data-fold-alt>
+        <p>Check three sample rows. They are made up. Which one should not count in a time-saved total yet?</p>
+        <div class="bb-table-wrap">
+          <table class="bb-mini-table">
+            <thead><tr><th scope="col">Row</th><th scope="col">Subject</th><th scope="col">Minutes saved</th><th scope="col">Checked</th></tr></thead>
+            <tbody>{rows.map((r) => <tr><th scope="row">{r.id}</th><td>{r.subject}</td><td>{Number(r.minutes_old_way) - Number(r.minutes_new_way)}</td><td>{r.checked === 'Y' ? 'Yes' : 'No'}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <details class="bb-details-box">
+          <summary>Show the answer</summary>
+          <p>{unchecked?.id}. Nobody checked it yet. Fast but wrong does not count.</p>
+        </details>
+        {practice && <p>Then try a longer one. Fix a total on a drawn dashboard.</p>}
+        {practice && <PracticeCard practice={practice} />}
+      </div>
+    )}
+    {pathPractice && (
+      <div data-fold-alt>
+        <p>You can still practise the skill. No sign-in.</p>
+        <PracticeCard practice={pathPractice} />
+      </div>
+    )}
+    <ul>
+      <li>Read along anyway. Press <em>Show it anyway</em> on a path.</li>
+      {pack === 'bright-bikes' && <li>Practise sorting in the <a href={`${base}/simulator/`}>practice inbox</a>.</li>}
+      <li>See <a href={`${base}/practice/`}>every practice with no sign-in</a>.</li>
+      <li>Go back to a <a href={`${base}/labs/`}>level you can do</a>.</li>
+    </ul>
+  </div>
+
+  <ChatOnly />
+  {setup.cost && (
+    <div class="bb-cost-box" data-cost-box>
+      <h3>What could this cost, and how to put a limit on it</h3>
+      <p><strong>What costs credits</strong></p>
+      <ul>{setup.cost.could_cost.map((n) => <li>{n}</li>)}</ul>
+      <p><strong>How to put a limit on it</strong></p>
+      <ul>{setup.cost.limit.map((n) => <li>{n}</li>)}</ul>
+    </div>
+  )}
+  {pack === 'bright-bikes' && <p>Get the fictional data first: <a href={packHref}>download the Bright Bikes pack</a>.</p>}
+  {/* A pack with its own words (studio-handbook, #69) uses them; any other path pack (request-desk, #76) gets the plain line. */}
+  {ownPack && <p data-pack-download={pack}>Get the practice files first: <a href={`${base}/downloads/${ownPack.zip}`} download>Download {ownPack.name} (zip)</a><br /><small data-file-hint>{ownPack.what} Open the zip, then use the files in the lab.</small></p>}
+  {pack && pack !== 'bright-bikes' && !ownPack && (
+    <p data-own-pack={pack}>Get the fictional files first: <a href={`${base}/downloads/${pack}-pack-v1.zip`} download>download the {packName} pack</a><FileHint file={`${pack}-pack-v1.zip`} /> Keep it in a private folder of your own.</p>
+  )}
+
+  <details class="bb-details-box">
+    <summary>Using your own account? View setup requirements</summary>
+    <ul>{setup.own_account.map((n) => <li>{n}</li>)}</ul>
+    {pack === 'bright-bikes' && <p>Use one account for every connection. Do not use a production environment.</p>}
+  </details>
+</section>
+
+<script>
+  import { applyAccess } from '../../scripts/access';
+  applyAccess();
+</script>

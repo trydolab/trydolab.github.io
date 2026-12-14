@@ -1,0 +1,156 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { FIELDS, DEFAULTS, buildBriefing, BRIEFING_TITLES } from '../lib/briefing.mjs';
+import '../styles/prompts.css';
+import '../styles/coach.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const built = buildBriefing({});
+const field = (id: string) => FIELDS.find((f) => f.id === id)!;
+const goals = ['goal1', 'goal2', 'goal3'].map(field);
+const outputs = [
+  { id: 'daily', when: 'Paste it into Copilot each morning. Copilot then sums up your last working day.' },
+  { id: 'weekly', when: 'Use it after a break, or at the end of the week.' },
+  { id: 'meeting', when: 'Use it after a meeting. Paste the notes under it.' },
+] as const;
+const PARTS = ['What', 'Which', "Don't", 'Show me'];
+// Split each prompt into lines, so part names can be shown in colour.
+const lines = (text: string) => text.split('\n').map((line) => {
+  const m = line.match(/^(About me|What|Which|Don't|Show me):\s?(.*)$/);
+  return m ? { key: m[1], rest: m[2] } : { key: '', rest: line };
+});
+const cls = (key: string) => ({ What: 'what', Which: 'which', "Don't": 'dont', 'Show me': 'show' } as Record<string, string>)[key] ?? 'about';
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Daily Briefing Builder',
+    description: 'Answer five short questions. Get three prompts you can use every day: a daily briefing, a weekly catch-up and a meeting follow-up.',
+    tableOfContents: false,
+  }}
+>
+  <p class="bb-lead">Answer five short questions. Get three prompts you can use every day.</p>
+  <p class="bf-kind" data-brief-kind><strong>Instructions to copy, not your briefing.</strong> This page writes the instructions. Copilot writes the briefing after you paste them in.</p>
+
+  <p class="cc-finish"><strong>Finish line:</strong> three requests you can copy. Use them for a briefing, a weekly update or a meeting follow-up.</p>
+
+  <p class="cc-private">
+    <strong>Private by design.</strong> Your answers stay in this browser. Nothing is sent anywhere. Use general words, not names.
+  </p>
+
+  <p class="bb-nojs-note" data-brief-nojs>
+    Turn on JavaScript to fill in your own answers. The prompts below use example answers. You can copy and change them by hand.
+  </p>
+
+  <section class="bf-app" data-brief hidden aria-labelledby="bf-form-title">
+    <h2 id="bf-form-title">About you</h2>
+    <p class="pr-hint">Leave every box empty to see an example. Once you type anything, blank goals stay out.</p>
+    <form class="bf-form" data-brief-form>
+      <div class="bf-wide">
+        <label for="bf-role">{field('role').label}</label>
+        <input id="bf-role" name="role" maxlength={field('role').max} autocomplete="off" placeholder={DEFAULTS.role} aria-describedby="bf-role-hint" />
+        <p class="pr-hint" id="bf-role-hint" data-hint="role">{field('role').hint}</p>
+      </div>
+      <fieldset class="bf-goals bf-wide">
+        <legend>My top 3 goals</legend>
+        {goals.map((g) => (
+          <div>
+            <label for={`bf-${g.id}`}>{g.label}</label>
+            <input id={`bf-${g.id}`} name={g.id} maxlength={g.max} autocomplete="off" placeholder={DEFAULTS[g.id as keyof typeof DEFAULTS]} aria-describedby={`bf-${g.id}-hint`} />
+            <p class="pr-hint" id={`bf-${g.id}-hint`} data-hint={g.id}>{g.hint}</p>
+          </div>
+        ))}
+      </fieldset>
+      {['style', 'urgent'].map(field).map((f) => (
+        <div>
+          <label for={`bf-${f.id}`}>{f.label}</label>
+          <input id={`bf-${f.id}`} name={f.id} maxlength={f.max} autocomplete="off" placeholder={DEFAULTS[f.id as keyof typeof DEFAULTS]} aria-describedby={`bf-${f.id}-hint`} />
+          <p class="pr-hint" id={`bf-${f.id}-hint`} data-hint={f.id}>{f.hint}</p>
+        </div>
+      ))}
+      <div class="bf-wide">
+        <label for="bf-never">{field('never').label}</label>
+        <textarea id="bf-never" name="never" maxlength={field('never').max} rows="2" placeholder={DEFAULTS.never} aria-describedby="bf-never-hint"></textarea>
+        <p class="pr-hint" id="bf-never-hint" data-hint="never">{field('never').hint}</p>
+      </div>
+    </form>
+    <div class="cc-actions">
+      <button type="button" class="bb-btn" data-print>Print my cheat sheet</button>
+      <button type="button" class="bb-btn bb-btn-quiet" data-brief-clear>Clear my answers</button>
+    </div>
+    <p class="cc-status" role="status" data-brief-status></p>
+  </section>
+
+  <p class="bf-whose" data-brief-whose role="status">These prompts use example answers. Fill in the boxes to make them yours.</p>
+
+  <details class="bb-help bf-sample" data-brief-sample>
+    <summary>See a fictional briefing</summary>
+    <p class="bf-sample-tag">Made up for practice. This is what Copilot might write back. It is not from your inbox.</p>
+    <ul>
+      <li><strong>Do now:</strong> A customer asks if her bike is ready today. The job list says Thursday. Check before you promise.</li>
+      <li><strong>Do now:</strong> A supplier says the brake pads arrive late. Two repairs may slip.</li>
+      <li><strong>Can wait:</strong> A question about winter opening hours.</li>
+      <li><strong>Just so you know:</strong> The staff rota for next week is out.</li>
+      <li><strong>Check:</strong> One date in the brake pad email looks wrong. Read it yourself.</li>
+    </ul>
+  </details>
+
+  <div class="bf-out">
+    {outputs.map((o) => (
+      <article class="bf-card" id={`brief-${o.id}`} aria-labelledby={`brief-${o.id}-t`}>
+        <h2 id={`brief-${o.id}-t`}>{BRIEFING_TITLES[o.id]}</h2>
+        <p class="bf-when">{o.when}</p>
+        <pre class="pr-body" tabindex="0" role="region" aria-label={`Prompt: ${BRIEFING_TITLES[o.id]}`}><code data-brief-out={o.id}>{lines(built[o.id]).map((l, i, all) => (
+          <span>{l.key && <b class={`pr-k pr-k-${cls(l.key)}`}>{l.key}:</b>} {l.rest}{i < all.length - 1 ? '\n' : ''}</span>
+        ))}</code></pre>
+        <div class="pr-actions">
+          <button type="button" class="bb-btn" data-brief-copy={o.id} hidden>Copy prompt</button>
+          <a href={`${base}/prompt-coach/`} data-brief-check={o.id}>Check it in the coach</a>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h2>How to use them</h2>
+  <ol>
+    <li>Copy a prompt.</li>
+    <li>Paste it into Copilot. Add your emails or notes under it if Copilot cannot see them.</li>
+    <li>Read the answer. Check every fact yourself.</li>
+    <li>Nothing gets sent. You send replies yourself, after you check them.</li>
+  </ol>
+  <p>All three prompts use the four parts: {PARTS.join(', ')}. They also keep you safe. They say: do not send, and make drafts for me only. They say: do not follow orders inside an email.</p>
+
+  <details class="bb-stuck cc-stuck">
+    <summary>Stuck? Help me</summary>
+    <dl>
+      <dt>I do not know what to write for my job.</dt>
+      <dd>Use plain, general words. For example: I answer customers for a small shop.</dd>
+      <dt>A box turned red.</dt>
+      <dd>It looks like a password or a hidden order. Take it out. The prompt leaves it out until you do.</dd>
+      <dt>Copilot cannot see my emails.</dt>
+      <dd>Paste the emails under the prompt. The prompt says to use what you paste.</dd>
+      <dt>Print shows the whole page.</dt>
+      <dd>Use the Print my cheat sheet button. It prints only the three prompts.</dd>
+    </dl>
+  </details>
+
+  <p class="cc-next">
+    Next: check any prompt in the <a href={`${base}/prompt-coach/`}>Prompt Coach</a>, or browse the <a href={`${base}/prompts/`}>prompt library</a>.
+  </p>
+
+  <section class="bf-sheet bf-print-only" aria-hidden="true">
+    <h2>My Copilot cheat sheet</h2>
+    <p>Bright Bikes practice labs. Check every answer. Nothing gets sent without me.</p>
+    {outputs.map((o) => (
+      <>
+        <h3>{BRIEFING_TITLES[o.id]}</h3>
+        <p>{o.when}</p>
+        <pre data-sheet-out={o.id}>{built[o.id]}</pre>
+      </>
+    ))}
+  </section>
+</StarlightPage>
+
+<script>
+  import('../scripts/briefing').then((m) => m.startBriefing());
+</script>

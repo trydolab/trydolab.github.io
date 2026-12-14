@@ -1,0 +1,34 @@
+---
+// "Was this helpful?" Yes / No. The vote stays in this browser only.
+// On "No" it offers a GitHub issue link that is filled in with the page, step and date.
+// Without JavaScript the buttons stay hidden and the links still work.
+import { REPO_URL } from '../data/site';
+
+interface Props {
+  /** Step id such as exercise-1-step-2. Leave empty for the whole page. */
+  step?: string;
+  /** Short label for the step, read by screen readers. */
+  label?: string;
+}
+const { step = '', label = '' } = Astro.props;
+const isStep = !!step;
+const q = isStep ? 'Did this step help?' : 'Was this page helpful?';
+---
+
+<fieldset class:list={['bb-helpful', { 'bb-helpful-page': !isStep }]} data-helpful data-step={step} data-repo={REPO_URL} data-ready="false">
+  <legend>{q}{label && <span class="bb-visually-hidden"> ({label})</span>}</legend>
+  <span class="bb-helpful-btns">
+    <button type="button" class="bb-helpful-btn" data-vote="yes" aria-pressed="false">Yes</button>
+    <button type="button" class="bb-helpful-btn" data-vote="no" aria-pressed="false">No</button>
+  </span>
+  <span class="bb-helpful-nojs">Voting needs JavaScript.</span>
+  <span class="bb-helpful-status" role="status" data-helpful-status></span>
+  <div class="bb-helpful-more" data-helpful-more hidden>
+    <p>Sorry about that. Your vote is saved on this device only.</p>
+    <p>
+      Want it fixed? <a data-helpful-issue href={`${REPO_URL}/issues/new?template=page-feedback.yml`} rel="noopener">Tell us on GitHub</a>.
+      The page, step and date are filled in for you. GitHub shows your user name.
+      To stay anonymous, just keep your vote here.
+    </p>
+  </div>
+</fieldset>

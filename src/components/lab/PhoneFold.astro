@@ -1,0 +1,82 @@
+---
+// On a phone, everything between a v2 mission page's story and step 1 (chips, why and plain words, lab details, what
+// you need, before you start) sits in one closed "Details" box, so step 1 comes within three screens (the Cowork
+// builder's idea, widened by parity critic fix 1, trunk #72). On a wider screen the box stays open and its summary is
+// hidden, so the page looks as before. The box is open in the HTML and a small inline script closes it on a phone
+// before the first paint; without JavaScript it stays open and reads. Use pages already fold this into MissionDetails.
+interface Props {
+  fold: boolean;
+}
+const { fold } = Astro.props;
+---
+
+{fold ? (
+  <details class="bb-phone-fold" data-phone-fold open>
+    <summary>Details: why it matters, lab details, what you need, before you start</summary>
+    <div class="bb-phone-fold-body">
+      <slot />
+    </div>
+  </details>
+) : (
+  <slot />
+)}
+
+{fold && (
+  <script is:inline>
+    (() => {
+      const fold = document.currentScript && document.currentScript.previousElementSibling;
+      if (!fold || !fold.matches('[data-phone-fold]')) return;
+      const phone = matchMedia('(max-width: 49.99rem)');
+      // On a phone the outer box is the only fold: the "Lab details" box inside it opens with it.
+      const inner = fold.querySelector('[data-lab-details-fold]');
+      const apply = () => {
+        fold.open = !phone.matches;
+        if (inner && phone.matches) inner.open = true;
+      };
+      apply();
+      phone.addEventListener('change', apply);
+      // A link to a heading inside the closed box (the "On this page" list, or a step) opens the box first.
+      const reveal = () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const target = id ? document.getElementById(id) : null;
+        if (target && fold.contains(target) && !fold.open) {
+          fold.open = true;
+          target.scrollIntoView();
+        }
+      };
+      addEventListener('DOMContentLoaded', reveal);
+      addEventListener('hashchange', reveal);
+    })();
+  </script>
+)}
+
+<style>
+  .bb-phone-fold {
+    margin-block: 1.25rem;
+    border: 2px solid var(--bb-line);
+    border-radius: var(--bb-radius-sm);
+    background: var(--bb-card);
+  }
+  .bb-phone-fold > summary {
+    padding: 0.75rem 1rem;
+    min-height: 44px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .bb-phone-fold-body {
+    padding: 0 1rem 0.5rem;
+  }
+  @media (min-width: 50rem) {
+    .bb-phone-fold {
+      margin-block: 0;
+      border: 0;
+      background: none;
+    }
+    .bb-phone-fold > summary {
+      display: none;
+    }
+    .bb-phone-fold-body {
+      padding: 0;
+    }
+  }
+</style>

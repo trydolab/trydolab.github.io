@@ -1,0 +1,100 @@
+/* The autonomous path on lab pages: the credits warning, risky vs good design and the first-run strip.
+   Split from autonomous.css on the trunk (#72): every lab page shares one CSS bundle, so the lab pages carry only
+   these rules and stay inside the 30 KB budget (tests/budget.spec.ts). Existing tokens only. No motion. */
+
+[data-calc-form][hidden], [data-calc-error][hidden], [data-sorter-feedback][hidden], [data-sorter-score][hidden],
+[data-safety-print][hidden], [data-safety-print-hint][hidden], .bb-nojs-note[hidden], [data-calc-money][hidden] { display: none; }
+
+/* Credits warning */
+.bb-credits-warn {
+  border: 3px solid var(--bb-orange);
+  border-inline-start-width: 10px;
+  border-radius: var(--bb-radius-sm);
+  background: var(--bb-warn-bg);
+  padding: 1rem 1.2rem;
+  margin-block: 1.5rem;
+}
+.bb-credits-warn h2 { margin-top: 0; font-size: 1.35rem; }
+.bb-credits-warn ul { padding-inline-start: 1.2rem; }
+.bb-credits-warn li + li { margin-top: 0.3rem; }
+.bb-credits-one {
+  font-size: 1.1rem;
+  border-block: 2px dashed var(--bb-warn-line);
+  padding-block: 0.5rem;
+}
+.bb-credits-basis { font-size: 0.95rem; }
+.bb-credits-warn-short { padding: 0.7rem 1rem; border-width: 2px; border-inline-start-width: 8px; }
+.bb-credits-warn-step { margin-block: 0.6rem 0.8rem; padding: 0.7rem 1rem; }
+.bb-credits-warn-step p { margin: 0.3rem 0; }
+/* One line above the finish card on stage: autonomous pages. It must not wrap on a 390 px phone. */
+.bb-credits-banner {
+  margin: 0 0 0.5rem;
+  padding: 0.2rem 0.45rem;
+  border-inline-start: 4px solid var(--bb-orange);
+  border-radius: var(--bb-radius-sm);
+  background: var(--bb-warn-bg);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.bb-credits-banner-short { display: none; }
+@media (max-width: 36rem) {
+  .bb-credits-banner { font-size: 0.75rem; }
+  .bb-credits-banner-long { display: none; }
+  .bb-credits-banner-short { display: inline; }
+}
+
+/* Two lines under the finish line, inside the first screen. */
+.bb-credits-top {
+  border-inline-start: 8px solid var(--bb-orange);
+  border-radius: var(--bb-radius-sm);
+  background: var(--bb-warn-bg);
+  padding: 0.5rem 0.9rem;
+  margin-block: 0.6rem 1rem;
+}
+.bb-credits-top p { margin: 0.2rem 0; }
+/* Inside the yellow finish-line card: ink on yellow in both themes, set off by a dashed rule. */
+.bb-promise .bb-credits-top {
+  background: transparent;
+  color: var(--bb-ink);
+  border: 0;
+  border-top: 2px dashed var(--bb-ink);
+  border-radius: 0;
+  padding: 0.5rem 0 0;
+  margin: 0.6rem 0 0;
+}
+.bb-promise .bb-credits-top a { color: var(--bb-ink); text-decoration: underline; }
+/* The payoff, shown first on the setup mission */
+.bb-first-run { margin-block: 1rem 1.5rem; }
+.bb-first-run-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.bb-first-run figure { margin: 0; }
+.bb-first-run img { width: 100%; height: auto; max-height: 220px; object-fit: contain; object-position: left top; border: 1px solid var(--bb-line); border-radius: var(--bb-radius-sm); }
+.bb-first-run figcaption { font-size: 0.9rem; margin-top: 0.25rem; }
+.bb-first-run p { margin-block: 0.5rem; }
+
+/* Risky vs good design */
+.bb-design { margin-block: 2rem; }
+.bb-design-table { width: 100%; border-collapse: collapse; }
+.bb-design-table :is(th, td) { vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--bb-line); }
+.bb-design-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0 0.5rem;
+  margin-inline-end: 0.2rem;
+  border: 1px solid currentColor;
+}
+.bb-design-risky { color: var(--bb-orange); }
+.bb-design-good { color: var(--bb-good); }
+/* The warm orange is too dark on the dark card; a lighter warm tone keeps 4.5 to 1. */
+:root[data-theme='dark'] .bb-design-risky, :root[data-theme='dark'] .bb-calc-error { color: #ffb38a; }
+@media (max-width: 40rem) {
+  .bb-design-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bb-design-table, .bb-design-table tbody, .bb-design-table tr, .bb-design-table th, .bb-design-table td { display: block; width: 100%; }
+  .bb-design-table tr { border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); margin-bottom: 0.8rem; padding: 0.3rem 0; }
+  .bb-design-table :is(th, td) { border-bottom: 0; }
+}
+
+/* Wide tables scroll inside their own box, never the page. */
+.bb-calc .bb-table-wrap, .bb-design .bb-table-wrap { overflow-x: auto; max-width: 100%; }
+.bb-safety-card, .bb-safety-card * { overflow-wrap: anywhere; }

@@ -1,0 +1,21 @@
+---
+import { SOLUTION_CARD, solutionCases } from '../../data/mission.mjs';
+// "Do I need a solution?" (journey-first blueprint, B5). Shows this page's case; the others are in a fold.
+interface Props {
+  stage?: string;
+}
+const { stage } = Astro.props;
+const { current, others } = solutionCases(stage);
+---
+
+<aside class="bb-solution-card" aria-labelledby="solution-card-title" data-solution-card>
+  <h3 id="solution-card-title">{SOLUTION_CARD.title}</h3>
+  {current && <p data-current><strong>{current.ask}</strong> {current.answer}</p>}
+  {!!stage && SOLUTION_CARD.move.stage.includes(stage) && <p class="bb-solution-move" data-solution-move><strong>{SOLUTION_CARD.move.title}</strong> {SOLUTION_CARD.move.text}</p>}
+  <details class="bb-details-box" data-solution-others>
+    <summary>{SOLUTION_CARD.more}</summary>
+    <p>{SOLUTION_CARD.lead}</p>
+    <ul>{others.map((c) => <li><strong>{c.ask}</strong> {c.answer}</li>)}</ul>
+    <p class="bb-solution-tip">{SOLUTION_CARD.tip}</p>
+  </details>
+</aside>

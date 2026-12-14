@@ -1,0 +1,32 @@
+---
+// "Risky design vs good design": the well-behaved autonomous agent, side by side.
+// A real table, so it reads with JavaScript off and stacks on a phone.
+import { DESIGN_ROWS } from '../../data/autonomous.mjs';
+import '../../styles/autonomous-lab.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="bb-design" aria-labelledby="design-title" data-design-compare>
+  <h2 id="design-title">Risky design vs good design</h2>
+  <p>Same agent, same inbox. The good design is the one you build on this path.</p>
+  <div class="bb-table-wrap">
+    <table class="bb-design-table">
+      <thead>
+        <tr><th scope="col">Choice</th><th scope="col">Risky design</th><th scope="col">Good design</th></tr>
+      </thead>
+      <tbody>
+        {DESIGN_ROWS.map((r) => (
+          <tr>
+            <th scope="row">{r.part}</th>
+            <td data-label="Risky design"><span class="bb-design-tag bb-design-risky" aria-hidden="true">Risky</span> {r.risky}</td>
+            <td data-label="Good design"><span class="bb-design-tag bb-design-good" aria-hidden="true">Good</span> {r.good}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="bb-design-tools">
+    Practise it with no sign-in: <a href={`${base}/autonomous/which-emails/`}>Which emails would start it?</a>
+    Then keep the <a href={`${base}/autonomous/safety-card/`}>autonomous agent safety card</a>.
+  </p>
+</section>

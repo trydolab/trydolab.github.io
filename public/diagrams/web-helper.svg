@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360">
+  <rect width="1000" height="360" rx="24" fill="#fffaee"/>
+  <rect x="30" y="40" width="260" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="160" y="96" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Instructions</text>
+  <text x="160" y="132" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">how to answer</text>
+  <rect x="30" y="200" width="260" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="160" y="256" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Knowledge</text>
+  <text x="160" y="292" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">where to look</text>
+  <path d="M290 100H356" stroke="#a24d0d" stroke-width="5"/><path d="M352 88L370 100L352 112Z" fill="#a24d0d"/>
+  <path d="M290 260H356" stroke="#a24d0d" stroke-width="5"/><path d="M352 248L370 260L352 272Z" fill="#a24d0d"/>
+  <rect x="370" y="120" width="260" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="500" y="176" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Help desk agent</text>
+  <text x="500" y="212" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">answers and cites</text>
+  <path d="M630 180H696" stroke="#a24d0d" stroke-width="5"/><path d="M692 168L710 180L692 192Z" fill="#a24d0d"/>
+  <rect x="710" y="120" width="260" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="840" y="176" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">You check</text>
+  <text x="840" y="212" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">open every citation</text>
+</svg>

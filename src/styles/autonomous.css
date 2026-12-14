@@ -1,0 +1,74 @@
+/* The autonomous path's tool pages: the credit calculator, the "Which emails would start it?" game and the safety
+   card. The credits warning and design rules they share with the lab pages live in autonomous-lab.css. */
+
+.bb-calc-presets { border: 0; padding: 0; margin: 0 0 0.6rem; }
+.bb-calc-presets legend { font-weight: 700; padding: 0; }
+.bb-calc-presets label { display: block; margin-block: 0.2rem; }
+
+
+/* Credit calculator */
+.bb-calc { margin-block: 2rem; }
+.bb-calc-table { width: 100%; }
+.bb-calc-table caption { text-align: start; font-weight: 700; padding-bottom: 0.4rem; }
+.bb-calc-table :is(td, th) { text-align: end; }
+.bb-calc-table th[scope='col']:first-child, .bb-calc-table th[scope='row'] { text-align: start; }
+.bb-calc-label { font-weight: 700; color: var(--bb-accent-text); }
+.bb-calc-form { display: grid; gap: 0.4rem; max-width: 36rem; }
+.bb-calc-form label { display: block; font-weight: 700; }
+.bb-calc-form input { font: inherit; padding: 0.4rem 0.6rem; min-height: 44px; width: 100%; max-width: 14rem; border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); background: var(--bb-card); color: inherit; }
+.bb-calc-hint { display: block; font-size: 0.9rem; }
+.bb-calc-result { border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); padding: 0.8rem 1rem; background: var(--bb-card); }
+.bb-calc-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: 0.6rem; margin: 0; }
+.bb-calc-out dt { font-weight: 700; }
+.bb-calc-out dd { margin: 0; font-size: 1.6rem; font-family: var(--bb-font-display); font-weight: 700; }
+.bb-calc-error { color: var(--bb-orange); font-weight: 700; }
+
+/* Which emails would start it? */
+.bb-sorter { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.bb-sorter-card fieldset { border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); padding: 0.8rem 1rem; margin: 0; background: var(--bb-card); }
+.bb-sorter-card legend { font-weight: 700; padding: 0 0.3rem; }
+.bb-sorter-id { display: inline-block; border: 1px solid currentColor; border-radius: 999px; padding: 0 0.45rem; margin-inline-end: 0.3rem; font-size: 0.85rem; }
+.bb-sorter-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0.2rem 0 0.6rem; font-size: 0.95rem; }
+.bb-sorter-choices { display: grid; gap: 0.3rem; }
+.bb-sorter-choices label { display: flex; gap: 0.5rem; align-items: center; min-height: 44px; }
+.bb-sorter-card[data-result='right'] fieldset { border-color: var(--bb-good); }
+.bb-sorter-card[data-result='wrong'] fieldset { border-color: var(--bb-orange); }
+.bb-sorter-feedback { font-weight: 700; }
+.bb-sorter-score { font-size: 1.2rem; font-weight: 700; }
+
+/* Safety card */
+.bb-safety-card {
+  border: 3px solid var(--bb-ink);
+  border-radius: var(--bb-radius);
+  background: var(--bb-card);
+  padding: 1rem 1.2rem;
+  margin-block: 1.5rem;
+}
+:root[data-theme='dark'] .bb-safety-card { border-color: var(--bb-line); }
+.bb-safety-card h2 { margin-top: 0.2rem; }
+.bb-safety-one { border-block: 2px dashed var(--bb-warn-line); padding-block: 0.5rem; }
+.bb-safety-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 0.4rem 1.5rem; }
+.bb-safety-grid h3 { margin-top: 0.8rem; }
+.bb-safety-list { list-style: none; padding: 0; margin: 0; }
+.bb-safety-list li { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0.25rem 0; }
+.bb-safety-box { flex: none; width: 1rem; height: 1rem; border: 2px solid currentColor; border-radius: 3px; margin-top: 0.25rem; }
+.bb-safety-card footer { font-size: 0.9rem; border-top: 1px solid var(--bb-line); margin-top: 0.8rem; }
+
+/* The card prints alone, on one A4 or Letter sheet (tester: it printed on three). */
+@media print {
+  @page { margin: 12mm; }
+  body:has([data-safety-card]) *:not(:has([data-safety-card])):not([data-safety-card], [data-safety-card] *) { display: none !important; }
+  body:has([data-safety-card]) [data-safety-card] { position: absolute; inset: 0 0 auto 0; margin: 0; }
+  .bb-safety-card { border-color: #000; box-shadow: none; font-size: 11pt; line-height: 1.35; padding: 0.5rem 0.9rem; }
+  /* Paper is white even in the dark theme, so the card prints in black ink. */
+  .bb-safety-card, .bb-safety-card * { color: #000 !important; background: #fff !important; }
+  .sl-markdown-content .bb-safety-card :is(h2, h3, p, ul, li, header, footer, section, div) { margin-block: 0; }
+  .sl-markdown-content .bb-safety-card h2 { font-size: 16pt; }
+  .sl-markdown-content .bb-safety-card :is(.bb-eyebrow, .bb-safety-one, footer p) { margin-block: 0.2rem; }
+  .bb-safety-grid { grid-template-columns: 1fr 1fr; gap: 0 1.2rem; }
+  .sl-markdown-content .bb-safety-grid h3 { font-size: 12.5pt; margin-block: 0.5rem 0.15rem; }
+  .sl-markdown-content .bb-safety-list li { margin-block: 0.15rem; }
+  .bb-safety-box { width: 0.8rem; height: 0.8rem; margin-top: 0.15rem; }
+  .bb-safety-card footer { font-size: 9.5pt; margin-top: 0.4rem; }
+  .bb-credits-warn { break-inside: avoid; }
+}

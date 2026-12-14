@@ -1,0 +1,16 @@
+---
+// The link to the Cowork skills lab. Data-driven, so a new slug does not break it.
+// The lab is part of the site now. If it goes missing, fail the build rather than show a dead promise.
+import { getCollection } from 'astro:content';
+import { findSkillsLab } from '../../data/skills.mjs';
+
+interface Props { lead?: string }
+const { lead = 'Learn it step by step in' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const lab = findSkillsLab(await getCollection('labs'));
+if (!lab) throw new Error('The skills lab is missing. The skill tools link to it, so add it back or remove the link.');
+---
+
+<p class="sk-lab" data-skills-lab={lab.slug}>
+  {lead} the skills lab: <a href={`${base}/labs/${lab.slug}/`}>{lab.title}</a>.
+</p>

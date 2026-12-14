@@ -1,0 +1,46 @@
+---
+title: DoLab
+description: Learn Copilot by doing. Hands-on labs that teach anyone at work to use Microsoft Copilot and Copilot Studio. Pick a learning path. Start with no sign-in.
+template: splash
+hero:
+  title: DoLab
+  tagline: Learn Copilot by doing. Hands-on labs that show anyone at work what Microsoft Copilot is and what Copilot Studio can build.
+---
+
+import HomeJourneys from '../../components/journeys/HomeJourneys.astro';
+import SolutionCard from '../../components/journeys/SolutionCard.astro';
+import HomeAccess from '../../components/home/HomeAccess.astro';
+import FloorCeiling from '../../components/home/FloorCeiling.astro';
+import Ladder from '../../components/home/Ladder.astro';
+import Principles from '../../components/home/Principles.astro';
+import Tools from '../../components/home/Tools.astro';
+import WhatsNew from '../../components/WhatsNew.astro';
+import PracticeShelf from '../../components/home/PracticeShelf.astro';
+
+<HomeJourneys />
+
+{/* "New since you last looked" shows only to a returning learner, once, so it stays outside the fold. */}
+<div data-pagefind-ignore data-home-part="news"><WhatsNew /></div>
+
+{/* The home page stops after the paths and the picker (critic-front-door.md, fix 10). Everything else waits
+    behind one button: practices, the solution card, tools, levels and principles. Search reads it as before. */}
+<details class="bb-wrap bb-home-more" data-home-more>
+<summary>More ways to learn: practices, tools and levels</summary>
+
+{/* Below the fold (site-ia E2): the no-sign-in practice shelf first. Parts that repeat pages search already finds,
+    or that name the builder labs, are skipped by search here. */}
+<PracticeShelf />
+
+<div class="bb-wrap bb-home-solution" data-pagefind-ignore data-home-part="solution"><SolutionCard /></div>
+
+<div data-pagefind-ignore data-home-part="floor"><FloorCeiling /></div>
+
+<div data-pagefind-ignore data-home-part="access"><HomeAccess /></div>
+
+<div data-pagefind-ignore data-home-part="tools"><Tools /></div>
+
+<div data-pagefind-ignore data-home-part="ladder"><Ladder /></div>
+
+<div data-pagefind-ignore data-home-part="principles"><Principles /></div>
+
+</details>

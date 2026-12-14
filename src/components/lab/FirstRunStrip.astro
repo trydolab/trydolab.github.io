@@ -1,0 +1,40 @@
+---
+// The payoff, shown first (critic fix 9): two real run 4 pictures on the setup mission, and when the first
+// run that starts by itself comes: exercise 5 of the same page, with the starter (route swap, E5).
+// Plain HTML and CSS; it reads the same without JavaScript.
+import { displayDay } from '../../lib/dates';
+import '../../styles/autonomous-lab.css';
+interface Props { minutesBefore: number; exercise: number; buildSlug: string }
+const { minutesBefore, exercise, buildSlug } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dir = `${base}/screenshots/level-200-build-a-helper`;
+const captured = new Date('2026-12-13T00:00:00Z');
+const day = displayDay(captured, { year: true, utc: true });
+const hours = Math.round(minutesBefore / 30) / 2;
+const when = hours < 1 ? `about ${minutesBefore} minutes in` : `about ${hours} ${hours === 1 ? 'hour' : 'hours'} in`;
+const shots = [
+  { stem: 'mail-run-succeeded', caption: 'One email, one run.', alt: 'The Activity tab. One run, started by a tagged email, is outlined. It shows a green tick and its time.' },
+  { stem: 'activity', caption: 'It waits for your yes.', alt: 'The Activity tab. A run that succeeded is outlined, and the log step that ran after the human check.' },
+];
+---
+
+<section class="bb-first-run" aria-labelledby="first-run-title" data-first-run data-pagefind-ignore>
+  <p class="bb-eyebrow" id="first-run-title">Where this path ends up</p>
+  <div class="bb-first-run-shots">
+    {shots.map((s) => (
+      <figure>
+        <img class="bb-shot-light" src={`${dir}/${s.stem}.light.webp`} alt={s.alt} loading="lazy" />
+        <img class="bb-shot-dark" src={`${dir}/${s.stem}.dark.webp`} alt={s.alt} loading="lazy" />
+        <figcaption><strong>{s.caption}</strong> On the newer designer, <time datetime="2026-12-13">{day}</time>. Yours looks different.</figcaption>
+      </figure>
+    ))}
+  </div>
+  <p data-first-run-when>
+    Your first run by itself comes in <a href={`#exercise-${exercise}-title`}>exercise {exercise} of this page</a>, {when}.
+    The starter you import has every safety check built in, and you switch it off again straight after.
+  </p>
+  <p data-starter-note>
+    <strong>The starter is ready.</strong> It was proved live on 14 December 2026.
+    Cannot import it? <a href={`${base}/labs/${buildSlug}/`}>Build the helper yourself</a> in the next lab.
+  </p>
+</section>

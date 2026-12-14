@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360">
+  <rect width="1000" height="360" rx="24" fill="#fffaee"/>
+  <rect x="30" y="40" width="300" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="180" y="96" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Instructions</text>
+  <text x="180" y="132" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">how it answers</text>
+  <rect x="30" y="200" width="300" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="180" y="256" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Knowledge and access</text>
+  <text x="180" y="292" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">what it can read</text>
+  <path d="M330 100H406" stroke="#a24d0d" stroke-width="5"/><path d="M402 88L420 100L402 112Z" fill="#a24d0d"/>
+  <path d="M330 260H406" stroke="#a24d0d" stroke-width="5"/><path d="M402 248L420 260L402 272Z" fill="#a24d0d"/>
+  <rect x="420" y="120" width="260" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="550" y="176" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Handbook agent</text>
+  <text x="550" y="212" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">answers in your style</text>
+  <path d="M680 180H706" stroke="#a24d0d" stroke-width="5"/><path d="M702 168L720 180L702 192Z" fill="#a24d0d"/>
+  <rect x="720" y="120" width="260" height="120" rx="18" fill="#ffffff" stroke="#1b4148" stroke-width="4"/>
+  <text x="850" y="176" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="24" font-weight="700">You test</text>
+  <text x="850" y="212" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="17">off-topic still slips</text>
+  <text x="500" y="350" text-anchor="middle" fill="#17373d" font-family="system-ui, sans-serif" font-size="18" font-style="italic">Instructions shape answers. Only knowledge and access limit what it reads.</text>
+</svg>

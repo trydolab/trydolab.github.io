@@ -1,0 +1,143 @@
+---
+// The journey bar (site-ia E5). It is built into the page for every path that lists the page.
+// Every bar root has data-journey-place="top" or "end". Contract v2 (#64): exactly one element has data-journey-bar,
+// the top bar you see. It stays at most 48 px tall on a 1366 x 768 laptop (one line) and 104 px on a
+// 390 x 844 phone (two lines), dots included. Long names are cut with an ellipsis on screen only: the step name first,
+// then the path name. "Step n of N:" is never cut, and Previous is an arrow, so the path name has room.
+// Without JavaScript, the bar for the first path that lists the page shows, so reading still works.
+// A lab a path offers while its steps are coming soon gets that path's bar after every other bar:
+// "Not a step". It has no dots, and it never counts or remembers anything.
+// With JavaScript, ?journey=<id> picks the bar. With no ?journey=, the last path you moved along picks it,
+// if it lists this page. Dots: filled = exercises done, ring = opened, star = you are here.
+// Practice never fills a dot. Coming-soon steps are never links and never counted.
+// The dots use their own data-journey-dot names, never data-lab or data-dot: the lab page finds its root with [data-lab],
+// and the Monday inbox has its own [data-dot].
+import JourneyIcon from './JourneyIcon.astro';
+import JourneyBarScript from './JourneyBarScript.astro';
+import { barsForPath, journeyPaths, withJourney } from '../../lib/journeys.ts';
+import type { BarLink } from '../../lib/journeys.ts';
+import { journeySite } from '../../lib/journeys-site.ts';
+import { JOURNEY_KEY } from '../../lib/journey-key.ts';
+import { JOURNEYS } from '../../data/journeys.ts';
+import { journeyIndex } from '../../lib/journey-index.mjs';
+import { pathPosition } from '../../lib/path-step.mjs';
+
+interface Props {
+  position?: 'top' | 'end';
+}
+const { position = 'top' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname.startsWith(base) ? Astro.url.pathname.slice(base.length) || '/' : Astro.url.pathname;
+const { views, exercises } = await journeySite();
+const bars = barsForPath(views, path);
+// Pilot preview (#72): the top bar, above the title on every step, also carries the U0/U1 path bar's parts
+// (data-path-step, "Step n of N", the Practice tag and "All steps"), so it replaces that bar instead of stacking.
+const labSlug = /^\/labs\/([a-z0-9-]+)\/$/.exec(path)?.[1];
+const pos = position === 'top' ? pathPosition(journeyIndex({ tsModule: { JOURNEYS } }), labSlug ? { slug: labSlug } : { page: path }, base) : undefined;
+// Critic fix 3: on a step you have not started, the bright button starts this step; it never skips it.
+const beginHref = labSlug ? '#exercise-1-title' : path === '/try-one/' ? '#step-1' : null;
+const kindNote = (s: { kind: string; optional: boolean; comingSoon: boolean }) =>
+  s.comingSoon ? 'Coming soon' : s.kind === 'practice' ? 'Practice, never counts as done' : s.optional ? 'Optional' : '';
+const viewOf = (id: string) => views.find((v) => v.journey.id === id)!;
+const pathsOf = Object.fromEntries(views.map((v) => [v.journey.id, journeyPaths(v).map((p) => `${base}${p}`).join(' ')]));
+const go = (l: BarLink, id: string) => `${base}${withJourney(l.href!, id)}`;
+const label = position === 'top' ? 'Your path' : 'Your path: what is next';
+---
+
+{bars.map((b, i) => {
+  const page = `${base}/journeys/${b.journey}/`;
+  const ready = viewOf(b.journey).ready;
+  const here = b.mode === 'step' ? ready.find((s) => s.n === b.step.n) : undefined;
+  // Moving along a path from a lab remembers it. A practice, a tool, a desk or a lab offered meanwhile never writes anything.
+  const remember = here?.kind === 'lab';
+  // Only the bar for the path that pathPosition found carries the path-bar parts.
+  const ps = pos && pos.journey.id === b.journey ? pos : undefined;
+  // Only a step page's own top bar starts the step; a practice or helper page keeps Next.
+  const begin = position === 'top' && b.mode === 'step' && beginHref ? beginHref : null;
+  // The part before the step name. "Step n of N:" and "Not a step:" are never cut on screen (--jr-keep characters).
+  const count = b.mode === 'step'
+    ? `Step ${b.step.n} of ${b.total}:`
+    : b.mode === 'meanwhile'
+      ? 'Not a step:'
+      : b.step.n !== null
+        ? `Practice for step ${b.step.n} of ${b.total}:`
+        : 'Practice for a step that is coming soon:';
+  // On a practice page the path name matters more than its step number, so only "Practice" is kept whole.
+  const keep = b.mode === 'with' ? 'Practice' : count;
+  const where = `${count} ${b.step.title}`;
+  return (
+    <nav class:list={[`jr-bar jr-bar-${position}`, { 'jr-bar-steps': !!ps }]} aria-label={label} data-journey-place={position}
+      data-journey-bar={position === 'top' && i === 0 ? 'top' : undefined} data-journey={b.journey} data-journey-default={i === 0 ? '' : undefined} data-path-step={ps ? '' : undefined} data-step-lab={begin && labSlug ? labSlug : undefined} data-step-exercises={begin && labSlug ? exercises[labSlug] ?? 0 : undefined}
+      data-paths={pathsOf[b.journey]} data-remember={remember ? '' : undefined} data-pagefind-ignore hidden={i > 0}>
+      <p class="jr-bar-where">
+        <a class="jr-bar-name" href={page} data-journey-name><JourneyIcon name="map" size={16} /><span class="jr-bar-name-text">{b.journeyTitle}</span></a>
+        {/* Critic fix 4: on a step's top bar, "Step n of N" and the path name in full; the step title is the heading
+            right below, so it is read out here but not shown twice. The end bar keeps the full words, cut at the end. */}
+        {ps && b.mode === 'step'
+          ? <span class="jr-bar-step" data-journey-where><span data-path-n>Step {b.step.n} of {b.total}</span><span class="bb-visually-hidden">: {b.step.title}</span></span>
+          : <span class="jr-bar-step" data-journey-where style={`--jr-keep: ${keep.length}`}>{where}</span>}
+        {ps && ps.step.kind === 'practice' && <span class="bb-pathstep-tag" data-path-practice>Practice</span>}
+        <span class="bb-visually-hidden" data-journey-done></span>
+      </p>
+      <div class="jr-bar-row">
+        {b.prev && (
+          <a class="jr-move jr-move-prev" href={go(b.prev, b.journey)} rel="prev" data-journey-prev><JourneyIcon name="back" size={16} /><span><span class="jr-move-label">{b.mode === 'with' ? 'Back to step' : 'Previous'}</span><span class="jr-move-title">: step {b.prev.n}, {b.prev.title}</span></span></a>
+        )}
+        {ready.length > 1 && (
+          <ol class="jr-track" aria-hidden="true">
+            {ready.map((s) => (
+              <li data-journey-dot={s.id} data-dot-lab={s.lab} data-dot-exercises={s.lab ? exercises[s.lab] ?? 0 : undefined} class:list={{ 'is-here': here?.id === s.id }}>
+                {here?.id === s.id && <svg viewBox="0 0 20 20" width="14" height="14" focusable="false"><path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="currentColor" /></svg>}
+              </li>
+            ))}
+          </ol>
+        )}
+        {begin && (
+          <a class="jr-move jr-move-next" href={begin} data-journey-begin><span>Start this step</span><JourneyIcon name="arrow" size={16} /></a>
+        )}
+        {b.next ? (
+          <a class="jr-move jr-move-next" href={go(b.next, b.journey)} rel="next" data-journey-next hidden={!!begin}><span>Next<span class="jr-move-title">: step {b.next.n}, {b.next.title}</span></span><JourneyIcon name="arrow" size={16} /></a>
+        ) : (
+          <a class="jr-move jr-move-next" href={`${page}#where-next`} data-journey-end hidden={!!begin}><span>Next<span class="jr-move-title">: where this path leads</span></span><JourneyIcon name="arrow" size={16} /></a>
+        )}
+        {position === 'end' && <a class="jr-move jr-move-back" href={page} data-journey-back>Back to path</a>}
+        {ps && (
+          <details class="bb-pathstep-all" data-path-all>
+            <summary>All steps</summary>
+            <ol>
+              {ps.steps.map((s) => (
+                <li aria-current={s.current ? 'step' : undefined} data-path-item={s.id}>
+                  {s.current ? <strong>{s.title} (you are here)</strong> : s.href ? <a href={s.href} data-path-prev={s.n === ps.n - 1 ? '' : undefined} data-path-next={s.n === ps.n + 1 ? '' : undefined}>{s.title}</a> : <span>{s.title}</span>}
+                  {kindNote(s) && <span class="bb-pathstep-note"> {kindNote(s)}.</span>}
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+      </div>
+    </nav>
+  );
+})}
+
+{/* A page in two paths: pick the bar before the page paints, so it never swaps in view. It only reads. */}
+{position === 'top' && bars.length > 1 && (
+  <script is:inline define:vars={{ key: JOURNEY_KEY }}>
+    try {
+      var bars = document.querySelectorAll('[data-journey-place="top"]');
+      var ids = Array.prototype.map.call(bars, function (b) { return b.getAttribute('data-journey'); });
+      var asked = new URLSearchParams(location.search).get('journey');
+      var saved = null;
+      try { saved = localStorage.getItem(key); } catch (e) {}
+      var id = ids.indexOf(asked) >= 0 ? asked : ids.indexOf(saved) >= 0 ? saved : ids[0];
+      Array.prototype.forEach.call(bars, function (b) {
+        b.hidden = b.getAttribute('data-journey') !== id;
+        if (b.hidden) b.removeAttribute('data-journey-bar');
+        else b.setAttribute('data-journey-bar', 'top');
+      });
+    } catch (e) {}
+  </script>
+)}
+
+
+{/* Only pages that show a bar load its script. Other pages, such as the self-check, stay as light as before. */}
+{bars.length > 0 && <JourneyBarScript />}

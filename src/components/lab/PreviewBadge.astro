@@ -1,0 +1,8 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = 'Preview' } = Astro.props;
+---
+
+<span class="bb-badge bb-badge-preview" title="This feature is in preview. Menus and names may change.">{label}</span>

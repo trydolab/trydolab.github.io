@@ -1,0 +1,427 @@
+---
+slug: studio-agent-skill
+title: Give your agent a skill
+level: 200
+duration: 25
+persona: A maker building the Request Desk Helper in Copilot Studio
+products:
+  - Copilot Studio
+setup:
+  floor:
+    summary: You make a small second agent on the Microsoft Copilot harness. You give it one skill from the pack, and prove the skill runs.
+    needs:
+      - Your solution set as preferred, from the solution step.
+      - The skill file skills/request-check.md, from the Request Desk pack.
+      - Copilot Credits in your build environment. Ask IT if you are not sure.
+  own_account:
+    - Learn says skills work on the Microsoft Copilot and Customer Conversation harnesses. On the standard harness, skills are not a focus.
+    - Learn says a skill file is Markdown, with a name and a description at the top. A zip must hold a SKILL.md file.
+    - Learn says building and testing on this harness might use Copilot Credits. We have not measured it.
+    - Learn says the solution is set in Agent details before the first save. After that it is fixed.
+    - Whether a skill travels inside a solution export is TO VERIFY. So are the exact labels on the way.
+  cost:
+    could_cost:
+      - Each test message on this harness can use Copilot Credits, per Learn.
+      - This step needs three test messages. Not measured by us yet.
+    limit:
+      - Ask your admin to set an agent limit. Learn says an agent must use some credits first.
+      - Upload the file. Do not ask Copilot to write the skill for you.
+credits_estimate:
+  floor: Some. Testing on this harness uses Copilot Credits, per Learn. Not measured by us yet.
+# A placeholder date. A draft page shows "Not walked yet" until a person walks every step.
+last_verified: 2026-12-14
+verified_on:
+  surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only. No tenant run yet.
+  tenant: Not walked yet. No route proof has built a skill.
+  locale: en-US
+ui_labels:
+  - home-agent-card
+  - cs-agent-settings
+  - cs-agent-details
+  - cs-add-skill
+  - cs-upload-a-skill
+  - preview-tab
+  - cs-debug-mode
+status: preview
+successor: null
+first_win_minutes: 5
+prev: foundations-data-policies
+next: studio-connect-more
+promise: A small agent uses one skill from the pack. A request comes back as a fixed card, and the trace shows the skill ran.
+scenario: Staff keep asking the desk to check a request before they order. You pack that check into one skill file, and prove the agent uses it.
+preview: true
+placeholder: true
+journeys:
+  - task-agent
+stage: task
+harness: microsoft-copilot
+access: Copilot Studio, with credits in your build environment
+licence_name: Copilot Studio with a work account. The environment needs Copilot Credits.
+infrastructure:
+  licence: needed
+  environment: needed
+  solution: needed
+  publisher: needed
+  connection_reference: not-needed
+  environment_variable: not-needed
+  credits: needed
+why: A skill packs one job into one file. The agent opens it only when a request matches. You can reuse the file in other agents, and the same idea works in Cowork.
+model:
+  plain: A skill is a recipe card in a drawer. The agent takes the card out only when a request matches its title line.
+  architect: >-
+    Learn defines a skill as a name, a description and Markdown instructions. The agent reads only the descriptions until a request matches one. Then it loads that skill's instructions. A skill adds instructions, not connections. Tools are what reach other services.
+
+    Skills live on the Microsoft Copilot harness and the Customer Conversation harness. Learn's harness table says skills are not a focus on the standard harness. Its nearest parts are topics, prompts and child agents. Learn also says standard and Microsoft Copilot harness agents cannot call each other today. So this skill agent stands on its own, beside the Request Desk Helper. An upgrade would copy the helper to the new harness, not link the two. It would leave the knowledge and child agents behind, and it uses credits. On this harness you upload a skill file, write one from blank, or ask Copilot. Testing here may use credits, while standard test chat does not. Cowork uses the same file idea for one person's own work, saved in OneDrive. A Cowork skill suits a job that is yours alone. A Copilot Studio skill suits a job everyone using the agent needs, governed inside a solution.
+traps:
+  - trap: Looking for skills on the standard-harness helper.
+    type: mistake
+    breaks: You lose time hunting for a place that is not there. You may start an upgrade you did not plan.
+    fix: Use a Microsoft Copilot harness agent for skills. Leave the Request Desk Helper as it is.
+  - trap: Saving before you set the solution.
+    type: skip
+    breaks: The agent lands in the wrong solution. Learn says you cannot change it after the first save.
+    fix: Set the solution in Agent details first. Then save.
+  - trap: Writing a vague description.
+    type: mistake
+    breaks: The agent cannot tell when to use the skill. It never runs, or it runs for everything.
+    fix: Say what the skill does and when, in one line. The agent picks a skill by that line.
+  - trap: Taking a listed skill as proof it runs.
+    type: mistake
+    breaks: A skill with a bad top block is skipped. The agent still answers, so it looks fine.
+    fix: Check the trace for the Skill step, and the sign-off line in the answer.
+  - trap: Uploading a skill you have not read.
+    type: mistake
+    breaks: A skill is a set of orders for the agent. One bad line can do harm.
+    fix: Read every line first. Only add skills from people you trust.
+keep: A small Microsoft Copilot harness agent in your solution. It has one skill you proved runs.
+scenario_id: request-desk
+starter_pack: request-desk
+exercises:
+  - verb: Plan
+    title: Why a second agent, and the skill file
+    minutes: 5
+    tool: This page and the Request Desk pack
+    outcome: Know why this step makes a second agent. Know the line that proves the skill ran.
+    steps:
+      - instruction: Read why this step makes a second, small agent.
+        see:
+          kind: page
+          says: Skills live on the Microsoft Copilot harness. Your Request Desk Helper runs on the standard harness. It stays as it is.
+      - instruction: Open skills/request-check.md from the pack. Find the name and the description at the top.
+        help: The two lines between the dashes are all the agent reads at first. The description says when to use the skill.
+        see:
+          kind: file
+          file: skills/request-check.md
+          says: The name is request-check. The description says to use it to check, price or order an item.
+          lines: 4
+          start: 1
+      - instruction: Find the reply card. Its last line is the sign-off. You look for it when you test.
+        see:
+          kind: file
+          file: skills/request-check.md
+          says: The card ends with the line Checked by the request-check skill.
+          lines: 10
+          start: 18
+      - instruction: Read when a Cowork skill is the better place. Then come back.
+        link:
+          href: /labs/level-100-learn-create-use-skills/
+          text: The Cowork skills step
+        see:
+          kind: page
+          says: A Cowork skill is for your own work, saved in your OneDrive. A Copilot Studio skill is for everyone who uses one agent.
+    result_check: You can say why there is a second agent. You know the sign-off line that proves the skill ran.
+    reveal: The same kind of file works in two places. Where it lives decides who it helps.
+    check:
+      question: Your Request Desk Helper runs on the standard harness. Can it take this skill?
+      correct:
+        answer: No. Learn lists skills on the Microsoft Copilot harness, not the standard one.
+        why: That is why this step makes a small second agent.
+      incorrect:
+        answer: Yes. Every Copilot Studio agent takes skills.
+        why: Not today. Learn's harness table says skills are not a focus on the standard harness.
+    stuck:
+      - problem: I cannot find the skill file.
+        fix: It is in the Request Desk pack, in the skills folder. The file is request-check.md.
+  - verb: Build
+    title: A small agent with one skill
+    minutes: 12
+    tool: Copilot Studio, Microsoft Copilot harness
+    outcome: Make the agent in your solution, and upload the skill.
+    steps:
+      - instruction: On the Copilot Studio home page, select the {{ui:home-agent-card}} card (1). Name it Request Desk Skill Helper.
+        help: Check you are in your build environment, not Default. The environment name is at the top of the page.
+        screenshot:
+          light: /screenshots/task-path/placeholder.light.svg
+          dark: /screenshots/task-path/placeholder.dark.svg
+          alt: Placeholder picture. A real one will show the Copilot Studio home page, with the Agent card outlined.
+          captured: 2026-12-14
+          placeholder: true
+          caption: The Agent card, on the home page.
+          highlight:
+            mode: burned
+            marks:
+              - n: 1
+                selector: "text=Agent"
+      - instruction: Open {{ui:cs-agent-settings}}, then {{ui:cs-agent-details}} (1). Set the solution to Request Desk Helper. Do it before you save.
+        help: Learn says the solution and schema name are fixed after the first save. Learn puts settings under the three dots in the toolbar.
+        screenshot:
+          light: /screenshots/task-path/placeholder.light.svg
+          dark: /screenshots/task-path/placeholder.dark.svg
+          alt: Placeholder picture. A real one will show Agent settings, Agent details, with the solution box outlined.
+          captured: 2026-12-14
+          placeholder: true
+          caption: Agent details. Pick your solution before the first save.
+          highlight:
+            mode: burned
+            marks:
+              - n: 1
+                selector: "text=Agent details"
+      - instruction: In the Build tab, write the instructions below (1). Save the agent.
+        prompt: You help staff check equipment requests for the Request Desk. Use the request-check skill to check, price or order an item. Never log or order anything.
+        help: One short instruction is enough. The skill holds the detail. Where the instructions box sits is TO VERIFY.
+        screenshot:
+          light: /screenshots/task-path/placeholder.light.svg
+          dark: /screenshots/task-path/placeholder.dark.svg
+          alt: Placeholder picture. A real one will show the Build tab, with the instructions box outlined.
+          captured: 2026-12-14
+          placeholder: true
+          caption: The instructions, on the Build tab.
+          highlight:
+            mode: burned
+            marks:
+              - n: 1
+                selector: "text=Instructions"
+      - instruction: In the components panel, open Skills. Select {{ui:cs-add-skill}}, then {{ui:cs-upload-a-skill}} (1). Drop in request-check.md.
+        help: Learn says the file is checked as it uploads. A Markdown file works. So does a zip with a SKILL.md inside.
+        screenshot:
+          light: /screenshots/task-path/placeholder.light.svg
+          dark: /screenshots/task-path/placeholder.dark.svg
+          alt: Placeholder picture. A real one will show the Add skill choices, with Upload a skill outlined.
+          captured: 2026-12-14
+          placeholder: true
+          caption: Upload a skill, in Add skill.
+          highlight:
+            mode: burned
+            marks:
+              - n: 1
+                selector: "text=Upload a skill"
+      - instruction: Check request-check is listed under Skills (1). Save the agent.
+        help: Missing after you save? Learn says a skill with a bad top block is skipped. Check the name and description lines.
+        screenshot:
+          light: /screenshots/task-path/placeholder.light.svg
+          dark: /screenshots/task-path/placeholder.dark.svg
+          alt: Placeholder picture. A real one will show the components panel, with the request-check skill outlined.
+          captured: 2026-12-14
+          placeholder: true
+          caption: The skill, listed in the components panel.
+          highlight:
+            mode: burned
+            marks:
+              - n: 1
+                selector: "text=request-check"
+    result_check: The agent is in your solution. The request-check skill is listed in its components panel.
+    reveal: You added a job, not a connection. The skill can only change how the agent answers.
+    check:
+      question: When must you set the agent's solution?
+      correct:
+        answer: Before the first save, in Agent details.
+        why: Learn says the solution and schema name are fixed after that.
+      incorrect:
+        answer: Any time, from the solutions page.
+        why: Not for the agent's own setting. After the first save it is read-only.
+    stuck:
+      - problem: The home page shows no Agent card.
+        fix: Ask IT if this harness is open in your environment. Learn says Dataverse for Teams environments cannot build it.
+      - problem: The upload is refused.
+        fix: Save the file as UTF-8. Check the top block has a name and a description between two lines of dashes.
+  - verb: Prove
+    title: The skill runs, and only when it should
+    minutes: 8
+    tool: Copilot Studio Preview tab and solution
+    outcome: See one request come back as the skill's card. See a hello that does not use it. Find the agent in your solution.
+    steps:
+      - instruction: Open the {{ui:preview-tab}} tab. Check {{ui:cs-debug-mode}} is on (1).
+        help: Learn says the activity trace shows beside the chat when it is on. It is the default.
+        screenshot:
+          light: /screenshots/task-path/placeholder.light.svg
+          dark: /screenshots/task-path/placeholder.dark.svg
+          alt: Placeholder picture. A real one will show the Preview tab, with the Debug mode toggle outlined.
+          captured: 2026-12-14
+          placeholder: true
+          caption: Debug mode on, so the trace shows.
+          highlight:
+            mode: burned
+            marks:
+              - n: 1
+                selector: "text=Debug mode"
+      - instruction: Ask for two 24-inch screens. Read the reply card (1).
+        prompt: Please check a request for two 24-inch screens.
+        help: A good result shows MON-24, a quantity of 2 and a total of 320. It ends with Checked by the request-check skill.
+        screenshot:
+          light: /screenshots/task-path/placeholder.light.svg
+          dark: /screenshots/task-path/placeholder.dark.svg
+          alt: Placeholder picture. A real one will show the reply card for two screens, with the sign-off line outlined.
+          captured: 2026-12-14
+          placeholder: true
+          caption: The skill's card, ending with the sign-off line.
+          highlight:
+            mode: burned
+            marks:
+              - n: 1
+                selector: "text=Checked by the request-check skill"
+      - instruction: Find the Skill step in the activity trace (1). Open it, and read what went in.
+        help: Learn lists a Skill step among the trace steps. How it looks on screen is TO VERIFY.
+        screenshot:
+          light: /screenshots/task-path/placeholder.light.svg
+          dark: /screenshots/task-path/placeholder.dark.svg
+          alt: Placeholder picture. A real one will show the activity trace, with the Skill step outlined.
+          captured: 2026-12-14
+          placeholder: true
+          caption: The Skill step, in the activity trace.
+          highlight:
+            mode: burned
+            marks:
+              - n: 1
+                selector: "text=request-check"
+      - instruction: Now say hello, and ask what the agent can do. Check there is no reply card (1).
+        prompt: Hello. What can you help me with?
+        help: A good result is a short answer, with no card and no sign-off line. The skill is not for this.
+        screenshot:
+          light: /screenshots/task-path/placeholder.light.svg
+          dark: /screenshots/task-path/placeholder.dark.svg
+          alt: Placeholder picture. A real one will show a short hello answer, with no reply card, outlined.
+          captured: 2026-12-14
+          placeholder: true
+          caption: A hello. No card, so no skill.
+          highlight:
+            mode: burned
+            marks:
+              - n: 1
+                selector: "text=Hello"
+      - instruction: Open your solution. Find Request Desk Skill Helper in the list (1).
+        help: Missing? Add it with the add existing button, then check again.
+        screenshot:
+          light: /screenshots/task-path/placeholder.light.svg
+          dark: /screenshots/task-path/placeholder.dark.svg
+          alt: Placeholder picture. A real one will show your solution, with the Request Desk Skill Helper row outlined.
+          captured: 2026-12-14
+          placeholder: true
+          caption: The skill agent, inside your solution.
+          highlight:
+            mode: burned
+            marks:
+              - n: 1
+                selector: "text=Request Desk Skill Helper"
+    result_check: Two screens came back as a card with a total of 320 and the sign-off line. The trace showed the skill. The hello did not use it. The agent is in your solution.
+    reveal: The skill ran when it matched, and stayed put when it did not. That is what a good description does.
+    check:
+      question: The skill is listed in the panel. Is that proof it ran?
+      correct:
+        answer: No. The Skill step in the trace and the sign-off line are the proof.
+        why: Learn says a skill with a bad top block is skipped, and the agent still answers.
+      incorrect:
+        answer: Yes. Listed means it ran.
+        why: Listed means it loaded. Only the trace shows it ran for this request.
+    stuck:
+      - problem: The answer has no card and no sign-off line.
+        fix: Read the skill's description. Ask with the words it uses, such as check a request. Then check the instructions name the skill.
+      - problem: The card shows a different price.
+        fix: The skill must use its own list. Check the Never lines in the file. Upload it again with replace.
+quiz:
+  pass_percent: 60
+  questions:
+    - type: multiple
+      question: What can you upload as a skill, per Learn? Pick all that apply.
+      options:
+        - text: A Markdown file with a name and a description at the top
+          correct: true
+          why: That is the simplest skill file.
+        - text: A zip with a SKILL.md file inside
+          correct: true
+          why: A zip can also carry scripts, templates and reference files.
+        - text: A connection to another service
+          correct: false
+          why: That is a tool. A skill holds instructions.
+        - text: Your Copilot Studio licence
+          correct: false
+          why: A licence is never part of a skill.
+    - type: single
+      question: Why does this step build on the Microsoft Copilot harness?
+      options:
+        - text: Skills live there. The standard harness has no skills.
+          correct: true
+          why: Learn's harness table says skills are not a focus on the standard harness.
+        - text: The standard harness is retired.
+          correct: false
+          why: No. Learn says the standard harness stays fully supported.
+        - text: Tests there are free.
+          correct: false
+          why: The other way round. Tests on this harness may use credits.
+    - type: single
+      question: How do you know the skill ran for a request?
+      options:
+        - text: The Skill step in the trace, and the sign-off line
+          correct: true
+          why: Both come from the run itself.
+        - text: The answer sounds right
+          correct: false
+          why: A good answer can come without the skill.
+        - text: The skill is listed in the components panel
+          correct: false
+          why: Listed means loaded. It does not mean it ran.
+    - type: single
+      question: A job only you do, in your own files. Where should its skill live?
+      options:
+        - text: In Cowork, saved in your OneDrive
+          correct: true
+          why: A Cowork skill is for your own work.
+        - text: In a Copilot Studio agent
+          correct: false
+          why: That suits a job everyone using the agent needs.
+        - text: In the Request Desk Helper's instructions
+          correct: false
+          why: Long instructions get ignored. A skill keeps a job in one place.
+finish:
+  takeaways:
+    - A skill is a name, a description and instructions.
+    - Skills live on the Microsoft Copilot harness, not the standard one.
+    - Prove a skill ran with the trace, not just the answer.
+  cleanup:
+    - Keep the skill agent if you want to try more skills. It does not change the Request Desk Helper.
+    - Do not publish it. The preview is enough for this step.
+    - To remove it, delete the agent, then check your solution no longer lists it.
+sources:
+  - title: Skills overview for agents (Microsoft Learn, page dated 2026-11-13)
+    url: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-overview
+  - title: Add and manage an uploaded skill (Microsoft Learn, page dated 2026-11-13)
+    url: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-add-existing
+  - title: Create a skill for an agent (Microsoft Learn, page dated 2026-11-13)
+    url: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-create
+  - title: Harnesses in Copilot Studio, skills and memory by harness (Microsoft Learn, page dated 2026-11-13)
+    url: https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview
+  - title: FAQ for the Microsoft Copilot harness, skills, child agents and upgrades (Microsoft Learn, page dated 2026-12-08)
+    url: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/faqs-copilot-harness
+  - title: Settings for Microsoft Copilot harness agents, Agent details (Microsoft Learn, page dated 2026-12-02)
+    url: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview
+  - title: Use the activity trace to debug your agent (Microsoft Learn, page dated 2026-06-23)
+    url: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-activity-trace
+---
+
+## Cowork skill or Copilot Studio skill?
+
+Both start from the same kind of file: a name, a description, then the steps. Where it lives decides who it helps.
+
+| Question | A Cowork skill | A Copilot Studio skill |
+|---|---|---|
+| Who uses it? | You, in your own Cowork. | Everyone who uses one agent. |
+| Where does it live? | In your OneDrive. | Inside the agent, in your solution. |
+| What do you need? | A Microsoft 365 Copilot licence, and Cowork turned on. | Copilot Studio, and Copilot Credits in the environment. |
+| Who can change it? | You. | The agent's makers. |
+| Best for | A job you repeat for yourself. | A job a whole team asks one agent to do. |
+
+Start in Cowork if the job is yours. Move it to an agent when other people need the same answer every time.
+Whether one file behaves the same in both places is TO VERIFY. We have not run the same file in both.
+
+## Practise it without a tenant
+
+Write a skill in the [Skill Starter](../../skill-starter/). It checks the top block for you, with no account.

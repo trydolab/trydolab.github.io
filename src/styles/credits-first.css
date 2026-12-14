@@ -1,0 +1,45 @@
+/* The credits warning at the top of /journeys/autonomous-agent/ (src/components/journeys/CreditsFirst.astro).
+   Only the path page loads this file. The whole box ends inside the first screen, phone included. */
+.bb-credits-first {
+  border: 3px solid var(--bb-orange);
+  border-inline-start-width: 10px;
+  border-radius: var(--bb-radius-sm);
+  background: var(--bb-warn-bg);
+  margin-block: 0.25rem 1rem;
+  padding: 0.6rem 0.9rem;
+  line-height: 1.4;
+}
+.bb-credits-first h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+.bb-credits-first p,
+.bb-credits-first ul {
+  margin: 0.25rem 0;
+}
+.bb-credits-first ul {
+  padding-inline-start: 1.1rem;
+}
+.bb-credits-first li + li {
+  margin-top: 0.2rem;
+}
+/* A phone shows the header, the page menu, the title and Reading tools first, so the box is set a little smaller. */
+@media (max-width: 49.99rem) {
+  .bb-credits-first {
+    font-size: 0.95rem;
+    line-height: 1.35;
+    padding: 0.45rem 0.65rem;
+    border-width: 2px;
+    border-inline-start-width: 6px;
+  }
+  .bb-credits-first h2 {
+    font-size: 1rem;
+  }
+  .bb-credits-first ul {
+    padding-inline-start: 1rem;
+  }
+  .bb-credits-first li + li {
+    margin-top: 0.1rem;
+  }
+}

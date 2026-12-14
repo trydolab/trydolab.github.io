@@ -1,0 +1,30 @@
+---
+import { existsSync } from 'node:fs';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { YOU_SAID } from '../../data/you-said.mjs';
+import { REPO_URL } from '../../data/site';
+import { problemUrl } from '../../lib/feedback.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// A row links to its review only when the review ships in this copy. The public copy leaves the reviews out.
+const rows = YOU_SAID.map((r) => ({ ...r, linked: existsSync(r.source) }));
+---
+
+<StarlightPage frontmatter={{ title: 'You said, we did', description: 'Real problems testers found in the labs, and what we changed.' }}>
+  <p>Testers tried every lab like a beginner. They told us where they got stuck. Here is what we fixed.</p>
+  <p>{rows.some((r) => r.linked) && 'Each row links to the review it came from. '}We add new rows once a month.</p>
+  <ul class="bb-yswd">
+    {rows.map((r) => (
+      <li>
+        <p class="bb-yswd-where">{r.where}</p>
+        <p><strong>You said:</strong> {r.said}</p>
+        <p><strong>We did:</strong> {r.did}</p>
+        {r.linked && <p class="bb-yswd-src"><a href={`${REPO_URL}/blob/main/${r.source}`} rel="noopener">Read the review<span class="bb-visually-hidden"> for: {r.said}</span></a></p>}
+      </li>
+    ))}
+  </ul>
+  <h2>Found something?</h2>
+  <p>
+    <a href={problemUrl(REPO_URL)} rel="noopener">Report a problem</a> or vote at the bottom of any page.
+    Your votes stay on your device. See <a href={`${base}/feedback/`}>your feedback</a>.
+  </p>
+</StarlightPage>

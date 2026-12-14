@@ -1,0 +1,97 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import '../../styles/coach.css';
+import '../../styles/autonomous-lab.css';
+import '../../styles/autonomous.css';
+import { OUTCOMES, SORTER_EMAILS, TRIGGER, AUTONOMOUS_SETUP } from '../../data/autonomous.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const order = Object.keys(OUTCOMES) as (keyof typeof OUTCOMES)[];
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+const count = WORDS[SORTER_EMAILS.length] ?? String(SORTER_EMAILS.length);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Which emails would start it?',
+    description: `A sorting game for an email-started agent. ${SORTER_EMAILS.length} made-up emails, one narrow trigger. No sign-in, nothing stored.`,
+    tableOfContents: false,
+  }}
+>
+  <p class="bb-lead">{count} made-up emails reach the Bright Bikes test inbox. Which ones start the agent?</p>
+  <p class="cc-finish"><strong>Finish line:</strong> you sort all {count.toLowerCase()}, and you can say why a filter alone is not a safety check.</p>
+
+  <section class="bb-sorter-rules" aria-labelledby="sorter-rules-title">
+    <h2 id="sorter-rules-title">The good design, in three checks</h2>
+    <ol>
+      <li><strong>The trigger</strong> listens to the {TRIGGER.folder} folder for <code>{TRIGGER.tag}</code> in the subject, from <code>{TRIGGER.sender}</code> only. That is you. The words must match exactly. It skips replies, forwards and automatic replies: subjects that start with <code>{TRIGGER.skips.join(' ')}</code></li>
+      <li><strong>The sender check</strong> in the workflow checks the sender again. It is a second gate.</li>
+      <li><strong>The claim</strong> writes the message id and a content key to a table that rejects a copy. A copy ends the run, before the agent.</li>
+    </ol>
+    <p>Only an email that passes all three reaches the agent. Each answer is one of these:</p>
+    <ul class="bb-sorter-key">{order.map((k) => <li>{OUTCOMES[k]}</li>)}</ul>
+  </section>
+
+  <ol class="bb-sorter" data-sorter>
+    {SORTER_EMAILS.map((e) => (
+      <li class="bb-sorter-card" data-sorter-card={e.id} data-answer={e.outcome}>
+        <fieldset>
+          <legend><span class="bb-sorter-id">{e.id}</span> {e.subject}</legend>
+          <p class="bb-sorter-meta"><span>From: {e.from}</span> <span>Folder: {e.folder}</span></p>
+          <div class="bb-sorter-choices">
+            {order.map((k) => (
+              <label><input type="radio" name={`sorter-${e.id}`} value={k} data-sorter-choice /> {OUTCOMES[k]}</label>
+            ))}
+          </div>
+          <p class="bb-sorter-feedback" data-sorter-feedback aria-live="polite" hidden></p>
+          <details class="bb-details-box" data-sorter-answer>
+            <summary>Show the answer</summary>
+            <p><strong>{OUTCOMES[e.outcome as keyof typeof OUTCOMES]}.</strong> {e.why}</p>
+          </details>
+        </fieldset>
+      </li>
+    ))}
+  </ol>
+
+  <p class="bb-sorter-score" data-sorter-score aria-live="polite" hidden></p>
+
+  <section aria-labelledby="sorter-keep-title">
+    <h2 id="sorter-keep-title">What to keep</h2>
+    <ul>
+      <li>A subject filter is coarse. Anyone can type the tag. So the trigger checks the sender too.</li>
+      <li>Replies carry the tag. Skip RE:, FW: and automatic replies, and never send tagged mail, or one run can start the next.</li>
+      <li>A resend gets a new message id. Claim a content key too, before the agent.</li>
+      <li>A hostile email can pass every filter. The agent must refuse, and it has no send tool.</li>
+    </ul>
+    <p class="cc-private"><strong>Private by design.</strong> This game runs only in this browser. Nothing is saved or sent.</p>
+    <p><a href={`${base}/labs/autonomous-guardrails/`}>Go to the guardrails lab</a> · <a href={`${base}/autonomous/safety-card/`}>Keep the safety card</a> · <a href={`${base}/labs/${AUTONOMOUS_SETUP}/`}>Path setup</a></p>
+  </section>
+</StarlightPage>
+
+<script>
+  import { OUTCOMES, SORTER_EMAILS, sorterScore } from '../../data/autonomous.mjs';
+
+  const answers: Record<string, string> = {};
+  const score = document.querySelector<HTMLElement>('[data-sorter-score]');
+  for (const card of document.querySelectorAll<HTMLElement>('[data-sorter-card]')) {
+    const id = card.dataset.sorterCard!;
+    const right = card.dataset.answer!;
+    const feedback = card.querySelector<HTMLElement>('[data-sorter-feedback]')!;
+    const email = SORTER_EMAILS.find((e) => e.id === id)!;
+    card.addEventListener('change', (ev) => {
+      const input = ev.target as HTMLInputElement;
+      if (!input.matches('[data-sorter-choice]')) return;
+      answers[id] = input.value;
+      const ok = input.value === right;
+      card.dataset.result = ok ? 'right' : 'wrong';
+      feedback.hidden = false;
+      feedback.textContent = `${ok ? 'Right.' : `Not quite. ${OUTCOMES[right as keyof typeof OUTCOMES]}.`} ${email.why}`;
+      const done = Object.keys(answers).length;
+      if (score) {
+        score.hidden = false;
+        score.textContent = `${sorterScore(answers)} of ${done} right so far. ${SORTER_EMAILS.length - done} to go.`;
+        if (done === SORTER_EMAILS.length) score.textContent = `You sorted all ${done}. ${sorterScore(answers)} right.`;
+      }
+    });
+  }
+</script>

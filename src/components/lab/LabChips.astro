@@ -1,0 +1,23 @@
+---
+// The facts a learner checks first, as one row of chips under the lab title.
+// The full details stay in "Lab details" further down.
+import JourneyIcon from '../journeys/JourneyIcon.astro';
+import { LEVEL_NEEDS, TIER_INFO } from '../../data/access';
+import { displayDay } from '../../lib/dates';
+
+interface Props {
+  lab: any;
+}
+const { lab } = Astro.props;
+const need = TIER_INFO[LEVEL_NEEDS[lab.level].floor].name;
+// The first sentence of the floor estimate, so the chip stays short. "Lab details" has the rest.
+const credits = String(lab.credits_estimate.floor).split(/(?<=\.)\s+/)[0].replace(/\.$/, '');
+---
+
+<ul class="bb-lab-chips not-content" aria-label="About this lab" data-lab-chips>
+  <li><JourneyIcon name="clock" size={18} />{lab.duration} minutes</li>
+  <li><JourneyIcon name="level" size={18} />Level {lab.level}</li>
+  <li data-lab-needs><JourneyIcon name="key" size={18} />Floor path needs {need}</li>
+  <li data-lab-credits>Credits: {credits}</li>
+  <li>Checked <time datetime={lab.last_verified.toISOString().slice(0, 10)}>{displayDay(lab.last_verified, { year: true, utc: true })}</time></li>
+</ul>

@@ -1,0 +1,52 @@
+---
+import { TIER_INFO, VERDICTS } from '../data/access';
+interface Props { id?: string }
+const { id = 'access' } = Astro.props;
+const extras = (['cowork', 'studio', 'dev'] as const).map((t) => ({ t, ...TIER_INFO[t] }));
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (l: string) => (l.startsWith('/') ? base + l : l);
+---
+
+<form class="bb-access" id={id} data-access-switch aria-labelledby={`${id}-legend`}>
+  <fieldset disabled>
+    <legend id={`${id}-legend`}>What can you use today?</legend>
+    <p class="bb-access-help">Pick the answer that fits. You get a plain verdict. Paths you cannot do yet fold away.</p>
+    <p class="bb-access-quick">
+      <button type="button" class="bb-btn bb-access-none" data-access-none aria-pressed="false" disabled>I do not know, or no Copilot</button>
+      <button type="button" class="bb-btn bb-access-chat" data-access-chat aria-pressed="false" disabled>I have Chat only</button>
+    </p>
+    <p class="bb-access-or">Or tick what else you have:</p>
+    <div class="bb-access-opts">
+      <span class="bb-access-opt bb-access-always">No account? <small>Practice here</small></span>
+      {extras.map((x) => (
+        <label class="bb-access-opt">
+          <input type="checkbox" name="tier" value={x.t} />
+          <span>{x.name}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="bb-verdicts" data-access-verdicts aria-live="polite">
+    <p class="bb-eyebrow">What you can try today</p>
+    {VERDICTS.map((v) => (
+      <div class="bb-verdict" data-verdict={v.id}>
+        <p class="bb-verdict-title"><strong>{v.title}</strong> {v.text}</p>
+        <p class="bb-verdict-links">
+          {v.links.map((l, i) => (
+            <>{i > 0 && ' · '}<a href={href(l.href)}>{l.text}</a></>
+          ))}
+        </p>
+      </div>
+    ))}
+  </div>
+  <p class="bb-access-foot">
+    <span data-access-status role="status">Not sure yet? You can practise now with no account.</span>
+    <button type="button" class="bb-btn bb-btn-quiet bb-access-clear" data-access-clear disabled>Show every path</button>
+  </p>
+  <noscript><p>Turn on JavaScript to filter paths. You can still read every lab.</p></noscript>
+</form>
+
+<script>
+  import { startAccessSwitch } from '../scripts/access';
+  for (const f of document.querySelectorAll<HTMLFormElement>('[data-access-switch]')) startAccessSwitch(f);
+</script>

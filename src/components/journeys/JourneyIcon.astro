@@ -1,0 +1,27 @@
+---
+// Small line icons drawn for this site. Generic shapes only: no product logos or icons.
+// They use currentColor, so light and dark mode need nothing extra. Always decorative (aria-hidden).
+interface Props {
+  name: 'chat' | 'search' | 'puzzle' | 'gear' | 'bolt' | 'map' | 'clock' | 'steps' | 'level' | 'key' | 'soon' | 'arrow' | 'back' | 'check';
+  size?: number;
+}
+const { name, size = 24 } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  chat: 'M4 5h16v10H9l-5 4z M8 9h8 M8 12h5',
+  search: 'M10.5 4a6.5 6.5 0 1 1 0 13a6.5 6.5 0 0 1 0-13z M15.5 15.5 20 20 M8 9h5 M8 12h4',
+  puzzle: 'M5 8h3a2 2 0 1 1 4 0h3v3a2 2 0 1 1 0 4v3h-3a2 2 0 1 0-4 0H5v-3a2 2 0 1 0 0-4z',
+  gear: 'M12 8.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 0 1 0-7z M12 3v2.5 M12 18.5V21 M3 12h2.5 M18.5 12H21 M5.6 5.6l1.8 1.8 M16.6 16.6l1.8 1.8 M5.6 18.4l1.8-1.8 M16.6 7.4l1.8-1.8',
+  bolt: 'M13 3 5 13.5h6L10 21l9-11.5h-6z',
+  map: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z M9 4v14 M15 6v14',
+  clock: 'M12 4a8 8 0 1 1 0 16a8 8 0 0 1 0-16z M12 8v4.5l3 2',
+  steps: 'M5 6h2 M10 6h9 M5 12h2 M10 12h9 M5 18h2 M10 18h9',
+  level: 'M5 19v-4 M10 19v-8 M15 19V8 M20 19V5',
+  key: 'M8 10a4 4 0 1 1 0 .1z M11.5 12H20 M17 12v3 M20 12v2',
+  soon: 'M12 4a8 8 0 1 1 0 16a8 8 0 0 1 0-16z M8 12h.01 M12 12h.01 M16 12h.01',
+  arrow: 'M5 12h13 M13 7l5 5-5 5',
+  back: 'M19 12H6 M11 7l-5 5 5 5',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+};
+---
+
+<svg class={`bb-icon bb-icon-${name}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={paths[name]} /></svg>

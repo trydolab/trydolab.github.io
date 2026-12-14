@@ -1,0 +1,11 @@
+---
+import PathAlias from '../../components/journeys/PathAlias.astro';
+import { JOURNEYS } from '../../data/journeys.ts';
+
+export function getStaticPaths() {
+  return JOURNEYS.map((j) => ({ params: { id: j.id }, props: { title: j.title } }));
+}
+const { title } = Astro.props;
+---
+
+<PathAlias to={`/journeys/${Astro.params.id}/`} title={title} />

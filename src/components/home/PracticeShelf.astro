@@ -1,0 +1,15 @@
+---
+// Home shelf: one signed-out practice per level that needs a work account.
+import PracticeCard from '../practice/PracticeCard.astro';
+import { PRACTICES } from '../../data/practices.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="bb-wrap px-home" id="practice-shelf" aria-labelledby="practice-shelf-title" data-practice-shelf>
+  <h2 id="practice-shelf-title">Practise every level without signing in</h2>
+  <p>No work account yet? Each level has a short practice. Made-up data. Nothing is sent. You can try the short version on its own. It does not tick the full lab.</p>
+  <div class="px-shelf">
+    {PRACTICES.map((p) => <PracticeCard practice={p} as="h3" />)}
+  </div>
+  <p><a href={`${base}/practice/`}>See all four practices</a>.</p>
+</section>

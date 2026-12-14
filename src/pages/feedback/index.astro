@@ -1,0 +1,42 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { REPO_URL } from '../../data/site';
+import { DISCUSSIONS_URL, READ_NOTE } from '../../data/brand.mjs';
+import { problemUrl, suggestUrl } from '../../lib/feedback.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<StarlightPage frontmatter={{ title: 'Your feedback', description: 'See the votes you gave on this device. Save them as a file or clear them.' }}>
+  <p><strong>Your votes stay on this device.</strong> We never see them unless you send them to us.</p>
+  <p>Each "Was this helpful?" answer is saved in this browser only. Here you can see them, save them as a file, or clear them.</p>
+
+  <div class="bb-fb-summary" data-fb-summary>
+    <p data-fb-nojs>Turn on JavaScript to see your saved votes. You can still report a problem below.</p>
+    <p role="status" data-fb-status></p>
+    <p class="bb-fb-total" data-fb-total tabindex="-1"></p>
+    <p data-fb-empty hidden>You have not voted yet. Look for "Was this page helpful?" at the bottom of any page.</p>
+    <table data-fb-list hidden>
+      <caption class="bb-visually-hidden">Your votes by page</caption>
+      <thead><tr><th scope="col">Page</th><th scope="col">Yes</th><th scope="col">No</th><th scope="col">Last vote</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="bb-feedback-actions" data-fb-controls hidden>
+      <span><button type="button" class="bb-btn" data-fb-export>Save my votes as a file</button><br /><small data-file-hint>A text record of your votes. Keep it private or review it before sharing.</small></span>
+      <button type="button" class="bb-btn bb-btn-quiet" data-fb-clear>Clear my votes</button>
+    </p>
+  </div>
+
+  <h2>Tell us more</h2>
+  <p>A vote tells us that something is wrong. Words tell us how to fix it.</p>
+  <ul>
+    <li><a href={problemUrl(REPO_URL)} rel="noopener">Report a problem</a> on GitHub.</li>
+    <li><a href={suggestUrl(REPO_URL, { page: `${base}/feedback/` })} rel="noopener">Suggest an improvement</a>.</li>
+    <li>To share your votes, save the file and attach it to an issue.</li>
+    {DISCUSSIONS_URL && <li><a href={DISCUSSIONS_URL} rel="noopener">Ask a question in Discussions</a>.</li>}
+  </ul>
+  <p>GitHub shows your user name on anything you post. To stay anonymous, keep your votes here.</p>
+
+  <h2>What happens next</h2>
+  <p>{READ_NOTE}</p>
+  <p>See <a href={`${base}/you-said-we-did/`}>what we changed after feedback</a> and the <a href={`${base}/roadmap/`}>roadmap</a>.</p>
+</StarlightPage>

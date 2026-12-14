@@ -1,0 +1,29 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { parseChangelog, codeSpans } from '../../lib/changelog.mjs';
+import raw from '../../../CHANGELOG.md?raw';
+const { intro, releases } = parseChangelog(raw);
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+
+<StarlightPage
+  frontmatter={{ title: 'Changelog', description: 'What changed in the labs, newest first.' }}
+  headings={releases.map((r) => ({ depth: 2, slug: slug(r.title), text: r.title }))}
+>
+  {/* A history page. It mentions almost every word, so it ranks below learner pages in search. */}
+  <div data-pagefind-weight="0.2">
+  {intro.map((p) => <p>{codeSpans(p).map((s) => (s.code ? <code>{s.text}</code> : s.text))}</p>)}
+  {releases.map((r) => (
+    <section aria-labelledby={slug(r.title)}>
+      <h2 id={slug(r.title)}>{r.title}</h2>
+      {r.notes.map((n) => <p>{codeSpans(n).map((s) => (s.code ? <code>{s.text}</code> : s.text))}</p>)}
+      {r.groups.map((g) => (
+        <>
+          <h3>{g.title}</h3>
+          <ul>{g.items.map((i) => <li>{codeSpans(i).map((s) => (s.code ? <code>{s.text}</code> : s.text))}</li>)}</ul>
+        </>
+      ))}
+    </section>
+  ))}
+  </div>
+</StarlightPage>

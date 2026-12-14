@@ -1,0 +1,24 @@
+---
+// Free helpers. Each one runs only in this browser. Nothing is sent anywhere.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import '../../styles/journeys.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const TOOLS = [
+  { href: '/prompt-coach/', title: 'Prompt Coach', line: 'Paste a prompt for an email or a meeting. See what is missing. Get a better version to edit.' },
+  { href: '/prompts/', title: 'Prompt library', line: 'Ready prompts for the labs. Fill in your details once, then copy with one click.' },
+  { href: '/briefing-builder/', title: 'Daily Briefing Builder', line: 'Answer five short questions. Get three prompts you can use every day.' },
+  { href: '/skill-worth/', title: 'Skill Worth Calculator', line: 'Is a skill worth building for your task? Do one small sum with your own numbers.' },
+  { href: '/skill-starter/', title: 'Skill Starter', line: 'Fill in a few boxes. Get a clear, safe skill file, with a checker and fixes.' },
+  { href: '/self-check/', title: 'Check your log', line: 'Check your practice log file. It is read in this browser, never uploaded.' },
+  { href: '/pilot-card/', title: 'Pilot decision card', line: 'Plan one small pilot on a single page, with a person check and a trick-email test.' },
+];
+---
+
+<StarlightPage frontmatter={{ title: 'Free tools', description: 'Seven free helpers for prompts, skills and pilots. Each one runs only in your browser. Nothing is sent.' }}>
+  <p class="jr-page-who">Seven small helpers. Each one runs only in this browser. Nothing is sent anywhere.</p>
+  <ul class="jr-next-list not-content" data-tools-list>
+    {TOOLS.map((t) => <li><a href={`${base}${t.href}`}><strong>{t.title}</strong></a>. {t.line}</li>)}
+  </ul>
+  <p>Want practice with made-up emails instead? See <a href={`${base}/practice/`}>practice with no sign-in</a>.</p>
+</StarlightPage>

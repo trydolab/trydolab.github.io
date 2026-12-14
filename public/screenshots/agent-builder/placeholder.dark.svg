@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#10262a"/>
+  <rect x="0" y="0" width="260" height="720" fill="#21424a"/>
+  <rect x="24" y="96" width="200" height="52" rx="10" fill="#2a4b51"/>
+  <rect x="24" y="170" width="200" height="22" rx="6" fill="#2a4b51"/>
+  <rect x="24" y="206" width="160" height="22" rx="6" fill="#2a4b51"/>
+  <rect x="24" y="242" width="180" height="22" rx="6" fill="#2a4b51"/>
+  <rect x="290" y="40" width="140" height="48" rx="10" fill="#2a4b51"/>
+  <rect x="440" y="40" width="140" height="48" rx="10" fill="#2a4b51"/>
+  <rect x="1110" y="24" width="150" height="48" rx="10" fill="#2a4b51"/>
+  <rect x="290" y="130" width="560" height="60" rx="10" fill="#18363b" stroke="#cfe7e3" stroke-width="3"/>
+  <rect x="290" y="210" width="560" height="60" rx="10" fill="#18363b" stroke="#cfe7e3" stroke-width="3"/>
+  <rect x="290" y="290" width="560" height="130" rx="10" fill="#18363b" stroke="#cfe7e3" stroke-width="3"/>
+  <rect x="290" y="440" width="560" height="110" rx="10" fill="#18363b" stroke="#cfe7e3" stroke-width="3"/>
+  <rect x="290" y="570" width="560" height="44" rx="10" fill="#2a4b51"/>
+  <rect x="290" y="630" width="560" height="44" rx="10" fill="#2a4b51"/>
+  <rect x="900" y="110" width="360" height="560" rx="16" fill="#18363b" stroke="#cfe7e3" stroke-width="3"/>
+  <rect x="930" y="150" width="240" height="60" rx="12" fill="#2a4b51"/>
+  <rect x="990" y="240" width="240" height="140" rx="12" fill="#21424a"/>
+  <rect x="930" y="420" width="200" height="36" rx="8" fill="#2a4b51"/>
+  <rect x="930" y="600" width="300" height="44" rx="10" fill="#21424a" stroke="#cfe7e3" stroke-width="2"/>
+  <rect x="300" y="300" width="540" height="110" rx="12" fill="#10262a" opacity="0.92"/>
+  <text x="570" y="350" text-anchor="middle" fill="#eef6f4" font-family="system-ui, sans-serif" font-size="40" font-weight="700">Real screenshot coming</text>
+  <text x="570" y="392" text-anchor="middle" fill="#eef6f4" font-family="system-ui, sans-serif" font-size="24">This is not a real product screen.</text>
+</svg>

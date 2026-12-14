@@ -1,0 +1,8 @@
+{
+  "customerNames": [
+    "Fujitsu",
+    "Isaac Fielder",
+    "Project Cedar"
+  ],
+  "note": "Names that must never appear in learner content. Extend this list when a real name is found. Scanned in src/, pack/, tests/, .github/ and the root README and CHANGELOG."
+}

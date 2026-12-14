@@ -1,0 +1,13 @@
+item_code,item,category,price,who_may_order,limit_per_person,note
+LAP-14,Standard laptop (14-inch),Equipment,850,Any staff member,1 every 3 years,Comes with a charger and a bag.
+DCK-01,Docking station,Equipment,140,Any staff member,1,Works with the standard laptop.
+MON-24,24-inch screen,Equipment,160,Any staff member,2,The usual desk screen.
+MON-32,32-inch screen,Equipment,420,Design team only,1,Other teams get the 24-inch screen.
+CHR-01,Office chair,Equipment,230,Any staff member,1,Ask the desk if you need a special chair.
+KBD-01,Keyboard,Equipment,35,Any staff member,1,
+MSE-01,Mouse,Equipment,20,Any staff member,1,
+HDS-01,Headset,Equipment,75,Any staff member,1,For calls. One spare cushion set is included.
+SW-DRAW,Drawing software (one year),Software,120,Design team only,1,The desk renews it each year.
+ACC-SHARE,Access to a shared folder,Access,0,Any staff member,No limit,The folder owner must agree. The desk lead always checks access requests.
+SUP-PEN,Pens (box of 10),Supplies,4,Any staff member,2 boxes a month,
+SUP-NOTE,Notebooks (pack of 5),Supplies,9,Any staff member,1 pack a month,

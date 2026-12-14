@@ -1,0 +1,21 @@
+---
+// The last page of a path says what comes next. Labs that are not built yet show as names, never as broken links.
+type End = { title: string; text: string; links: { slug: string; label: string; path: string }[] };
+const { end, all } = Astro.props as { end: End; all: { slug: string; title: string }[] };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="bb-path-end" aria-labelledby="path-end-title" data-path-end>
+  <h2 id="path-end-title">{end.title}</h2>
+  <p>{end.text}</p>
+  <ul>
+    {end.links.map((l) => {
+      const lab = all.find((a) => a.slug === l.slug);
+      return lab ? (
+        <li data-path-end-link={l.slug} data-ready="true"><a href={`${base}/labs/${lab.slug}/`}>{lab.title}</a>, on the {l.path}.</li>
+      ) : (
+        <li data-path-end-link={l.slug} data-ready="false">{l.label}, on the {l.path}. Coming soon.</li>
+      );
+    })}
+  </ul>
+</section>

@@ -1,0 +1,98 @@
+---
+// The credits warning for the autonomous path (owner-directed, 2026-12-13).
+// "top": two lines right under the finish line, on every page of the path (critic fix 1).
+// "full": the box at the top of the setup mission. "short": one line on every other page of the path.
+// "step": the box right before a step that lets real email start runs.
+// "banner": one line above the finish card on every stage: autonomous page. The contract audit allows it there, and
+// nowhere else, before the finish line (scripts/audit/checks.mjs, beforeFinishFindings).
+// "path": the box at the top of the path page /journeys/autonomous-agent/, inside the first screen (owner requirement,
+// trunk #72). It reuses the warning's own words: no copy of the text lives anywhere else.
+// Plain HTML: it reads the same with JavaScript off. The repeated boxes (top, short, step) stay out of the search index,
+// so nine copies of the same words do not push beginner pages down; the full box on A0 is indexed.
+import { CREDITS_WARNING as W, MEASURED, ESTIMATE, PER_EMAIL, AUTONOMOUS_SETUP, CONTROLS, PRICE, pathWarningPoints } from '../../data/autonomous.mjs';
+import '../../styles/autonomous-lab.css';
+interface Props { variant?: 'banner' | 'top' | 'full' | 'short' | 'step' | 'path' }
+const { variant = 'full' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const calc = `${base}/autonomous/credits/`;
+const setup = `${base}/labs/${AUTONOMOUS_SETUP}/#credits-warning`;
+// The path variant's three bullets come from pathWarningPoints() in autonomous.mjs (needles in PATH_NEEDLES), the one
+// source it shares with the trunk's CSS-free CreditsFirst on the path page.
+const pathPoints = variant === 'path' ? pathWarningPoints() : [];
+// The calculator ships with the autonomous path; until it is built, the path box links nothing that is missing.
+const hasCalc = Object.keys(import.meta.glob('../../pages/autonomous/credits.astro')).length > 0;
+---
+
+{variant === 'banner' && (
+  <p class="bb-credits-banner" data-credits-warning="banner" data-pagefind-ignore>
+    <span class="bb-credits-banner-long" data-banner-text>{W.banner.lead}<a href={calc} data-credits-calc-link>{W.banner.link}</a>{W.banner.tail}</span>
+    <span class="bb-credits-banner-short" data-banner-text><a href={calc} data-credits-calc-link>{W.banner.short.link}</a>{W.banner.short.tail}</span>
+  </p>
+)}
+{variant === 'top' && (
+  <div class="bb-credits-top" role="note" aria-label="Credits: read this first" data-credits-warning="top" data-pagefind-ignore>
+    <p><strong>If you only read one thing:</strong> {W.oneThing}</p>
+    <p>{W.hundred} <a href={calc}>Work out yours</a>.</p>
+  </div>
+)}
+{variant === 'full' && (
+  <aside class="bb-credits-warn" id="credits-warning" aria-labelledby="credits-warning-title" data-credits-warning="full">
+    <h2 id="credits-warning-title">{W.title}</h2>
+    <p class="bb-credits-one"><strong>If you only read one thing:</strong> {W.oneThing}</p>
+    <ul>{W.points.map((p) => <li>{p}</li>)}</ul>
+    <p><strong>{W.path}</strong></p>
+    <p class="bb-credits-basis">
+      {ESTIMATE.label}: {ESTIMATE.parts.answer} for the agent's answer, {ESTIMATE.parts.action} for its tool call and about {ESTIMATE.parts.flowActions} for the tool flow.
+      {ESTIMATE.note}; the real numbers come after 15 December 2026.
+      {MEASURED.label}: about {MEASURED.workflowAbout} credits for the workflow run, plus about {MEASURED.agentAbout} or
+      more for the agent, on {MEASURED.dateWords}. Observed once each. The run page says its estimate is for planning.
+      Learn sources: <a href={PRICE.source} rel="noopener">the list price</a>, <a href={CONTROLS.learn.licence} rel="noopener">what a licence covers</a>{' and '}<a href={CONTROLS.learn.agentLimit} rel="noopener">what an agent limit stops</a>.
+    </p>
+    <p><a href={calc} data-credits-calc-link>Work out your own number with the credit calculator</a>. It needs no sign-in.</p>
+  </aside>
+)}
+{variant === 'short' && (
+  <p class="bb-credits-warn bb-credits-warn-short" data-credits-warning="short" data-pagefind-ignore>
+    <strong>Careful with credits.</strong> Every matching email starts a run, and each run uses credits.
+    One email is {PER_EMAIL}. <a href={setup}>Read the credits warning</a>{' or '}<a href={calc}>use the credit calculator</a>.
+  </p>
+)}
+{variant === 'step' && (
+  <div class="bb-credits-warn bb-credits-warn-step" role="note" aria-label="Credits warning" data-credits-warning="step" data-pagefind-ignore>
+    <p><strong>Before you switch it on.</strong> {W.step}</p>
+    <p><strong>If you only read one thing:</strong> {W.oneThing}</p>
+    <p>{W.hundred} {CONTROLS.short} <a href={calc}>Check your number</a>.</p>
+  </div>
+)}
+{variant === 'path' && (
+  <aside class="bb-credits-warn bb-credits-warn-path" aria-labelledby="credits-path-title" data-credits-warning="path">
+    <h2 id="credits-path-title">{W.title}</h2>
+    <p class="bb-credits-one"><strong>If you only read one thing:</strong> {W.oneThing}</p>
+    <ul>{pathPoints.map((p) => <li>{p}</li>)}</ul>
+    {hasCalc && <p><a href={calc} data-credits-calc-link>Work out your own number with the credit calculator</a>. It needs no sign-in.</p>}
+  </aside>
+)}
+
+<style>
+  /* The path box sits at the top of /journeys/autonomous-agent/ and must end inside the first screen, phone included. */
+  .bb-credits-warn-path {
+    margin-block: 0.25rem 1rem;
+    padding: 0.6rem 0.9rem;
+    line-height: 1.4;
+  }
+  .bb-credits-warn-path h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.1rem;
+    line-height: 1.3;
+  }
+  .bb-credits-warn-path p,
+  .bb-credits-warn-path ul {
+    margin: 0.25rem 0;
+  }
+  .bb-credits-warn-path ul {
+    padding-inline-start: 1.1rem;
+  }
+  .bb-credits-warn-path li + li {
+    margin-top: 0.2rem;
+  }
+</style>

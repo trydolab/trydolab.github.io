@@ -1,0 +1,91 @@
+---
+// "Pick up where you left off." Remembers the last step you read on this lab, in this browser only.
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+---
+
+<div class="bb-resume" data-resume={slug} hidden>
+  <p class="bb-resume-text" data-resume-text>Welcome back.</p>
+  <p class="bb-resume-actions">
+    <a class="bb-btn" href="#" data-resume-go>Jump back in</a>
+    <button type="button" class="bb-btn bb-btn-quiet" data-resume-close>Start from the top</button>
+  </p>
+</div>
+
+<style>
+  .bb-resume {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-block: 1rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--bb-ink);
+    border-left-width: 0.6rem;
+    border-left-color: var(--bb-yellow);
+    border-radius: var(--bb-radius-sm);
+    background: var(--bb-card);
+  }
+  :root[data-theme='dark'] .bb-resume { border-color: var(--bb-line); border-left-color: var(--bb-yellow); }
+  .bb-resume[hidden] { display: none; }
+  .bb-resume p { margin: 0; }
+  .bb-resume-text { font-weight: 700; }
+  .bb-resume-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .bb-resume-actions > * { margin: 0; }
+  .bb-resume-actions a.bb-btn { display: inline-flex; align-items: center; text-decoration: none; }
+</style>
+
+<script>
+  import { labOf, load, update } from '../../scripts/progress';
+
+  const box = document.querySelector<HTMLElement>('[data-resume]');
+  if (box) {
+    const slug = box.dataset.resume!;
+    const p = load();
+    if (p.settings?.quiet) document.documentElement.dataset.quiet = '';
+    const at = labOf(p, slug).at;
+    const target = at ? document.getElementById(at) : null;
+    const m = at?.match(/^exercise-(\d+)-step-(\d+)$/);
+    if (target && m && at !== 'exercise-1-step-1' && !location.hash) {
+      box.querySelector('[data-resume-text]')!.textContent = `Welcome back. Last time you were on exercise ${m[1]}, step ${m[2]}.`;
+      const go = box.querySelector<HTMLAnchorElement>('[data-resume-go]')!;
+      go.href = `#${at}`;
+      go.append(Object.assign(document.createElement('span'), { className: 'bb-visually-hidden', textContent: ` at exercise ${m[1]}, step ${m[2]}` }));
+      box.hidden = false;
+      const close = () => (box.hidden = true);
+      go.addEventListener('click', () => {
+        close();
+        target.setAttribute('tabindex', '-1');
+        requestAnimationFrame(() => target.focus({ preventScroll: true }));
+      });
+      box.querySelector('[data-resume-close]')!.addEventListener('click', () => {
+        close();
+        const top = document.querySelector<HTMLElement>('#_top');
+        top?.setAttribute('tabindex', '-1');
+        top?.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+    }
+
+    // Save the step in the middle of the screen. Reading is not "learning" for the weekly rhythm.
+    let timer = 0;
+    let seen = '';
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) seen = (e.target as HTMLElement).id;
+          else if (e.target.id === seen) seen = '';
+        }
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          if (seen && seen !== labOf(load(), slug).at) update((q) => (labOf(q, slug).at = seen), false);
+        }, 800);
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    for (const li of document.querySelectorAll<HTMLElement>('.bb-steps > li[id]')) io.observe(li);
+  }
+</script>

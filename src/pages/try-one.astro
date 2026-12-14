@@ -1,0 +1,167 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { EMAIL, FIRST_MOVE, JOB_LIST, DRAFT, SAFE_FIX, FINISH, REPAIR, RECEIPT, CHECK_RULE } from '../data/try-one.mjs';
+import { PRACTICES } from '../data/practices.mjs';
+import PromptBlock from '../components/lab/PromptBlock.astro';
+import DeskPicker from '../components/DeskPicker.astro';
+import PathStep from '../components/lab/PathStep.astro';
+import ScenarioCard from '../components/lab/ScenarioCard.astro';
+import { loadScenarios, scenarioSchema } from '../lib/scenarios.mjs';
+import '../styles/try-one.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const wrong = DRAFT.find((s) => s.wrong)!;
+// The scenario card: who, what goes wrong today, what you get (module-spec.md U0).
+const scenarioRaw = loadScenarios().get('bright-bikes-priya')?.raw;
+const scenario = scenarioRaw ? scenarioSchema.parse(scenarioRaw) : undefined;
+// One next step: the wrong-date practice. It is the same skill, a second time, in a new place.
+const NEXT = PRACTICES.find((p) => p.id === 'match-a-point')!;
+---
+
+<StarlightPage frontmatter={{ title: 'Try one practice email', description: 'Check one made-up email in about 5 minutes. No sign-in. No files. Nothing is sent.' }}>
+  <p class="t1-lead" data-t1-lead data-pagefind-weight="5"><strong>Finish line:</strong> you stop one wrong promise before it goes out.</p>
+  {/* The card retells the story the page already tells, so search skips it and keeps this page first for "first email". */}
+  {scenario && <div data-pagefind-ignore><ScenarioCard card={scenario} getLabel="What you get" /></div>}
+  <p data-pagefind-weight="10">Priya has one question for the shop. New to Copilot? Start with this beginner practice.</p>
+  <ul class="t1-facts" aria-label="Before you start" data-pagefind-weight="5">
+    <li data-t1-level>Level 50</li>
+    <li>About 5 minutes</li>
+    <li data-pagefind-weight="10">No sign-in</li>
+    <li>No Copilot licence needed</li>
+    <li data-t1-credits>No credits used</li>
+    <li>No files</li>
+    <li>Your choices are not saved or sent</li>
+    <li data-t1-never-done>Practice only. It never ticks a lab or a path.</li>
+  </ul>
+  <DeskPicker surface="try-one" current="owner" />
+
+  <section class="t1-step" id="step-1" aria-labelledby="t1-step-1">
+    <h2 id="t1-step-1" data-pagefind-weight="10">Step 1. Read your first email</h2>
+    <article class="t1-mail" aria-label="The email">
+      <p class="t1-from"><span class="t1-label">From</span> {EMAIL.from}</p>
+      <p class="t1-subject">{EMAIL.subject}</p>
+      <p>{EMAIL.body}</p>
+    </article>
+    <p>A draft is a reply you can change before sending.</p>
+    <p class="t1-ask"><strong>What do you do first?</strong> Pick one to see why.</p>
+    <div class="t1-choices" data-t1-first>
+      {FIRST_MOVE.map((c) => (
+        <details class="t1-choice" data-choice={c.id} data-right={c.right ? 'yes' : 'no'}>
+          <summary>{c.label}</summary>
+          <p class="t1-why">{c.why}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="t1-step" id="step-2" aria-labelledby="t1-step-2">
+    <h2 id="t1-step-2">Step 2. Check the draft</h2>
+    <p>Here is what the shop job list says.</p>
+    <p class="t1-job" data-t1-job><span class="t1-label">Job list</span> {JOB_LIST}</p>
+    <div class="t1-draft" data-t1-draft>
+      <p class="t1-draft-tag">Pretend Copilot wrote this draft. We made it up, so you can practise safely.</p>
+      <p class="t1-ask"><strong>Which sentence promises too much?</strong> Pick one.</p>
+      {DRAFT.map((s) => (
+        <details class="t1-choice t1-sentence" data-sentence={s.id} data-wrong={s.wrong ? 'yes' : 'no'}>
+          <summary>{s.text}</summary>
+          <p class="t1-why">{s.why}</p>
+          {s.wrong && (
+            <>
+              <p><strong>Pick a replacement that matches the job list.</strong></p>
+              <details class="t1-choice">
+                <summary>We promise your bike will be ready on Tuesday.</summary>
+                <p>The brake check is not done. Give an estimate instead.</p>
+              </details>
+              <details class="t1-choice" data-t1-replace>
+                <summary class="t1-fix" data-t1-fix>{SAFE_FIX}</summary>
+                <div class="t1-finish" data-t1-finish>
+                  <p class="t1-finish-head" data-t1-finish-head>{FINISH.head}</p>
+                  <p class="t1-finish-body">{FINISH.body}</p>
+                  <p class="t1-practice-only" data-t1-practice-only>{FINISH.practice}</p>
+                  <div class="t1-receipt" role="group" aria-labelledby="t1-receipt-title" data-t1-receipt>
+                    <p class="t1-receipt-title" id="t1-receipt-title">{RECEIPT.title}</p>
+                    <dl>
+                      <div class="t1-receipt-row" data-t1-said>
+                        <dt>{RECEIPT.saidLabel}</dt>
+                        <dd>{wrong.text}</dd>
+                      </div>
+                      <div class="t1-receipt-row" data-t1-supports>
+                        <dt>{RECEIPT.supportsLabel}</dt>
+                        <dd>{SAFE_FIX}</dd>
+                      </div>
+                    </dl>
+                    <p class="t1-receipt-foot">Bright Bikes practice. Made-up email. Not sent.</p>
+                  </div>
+                  <p class="t1-print"><button type="button" class="bb-btn bb-btn-quiet" data-t1-print hidden>Print the receipt</button></p>
+                  {/* The receipt already shows the whole change. The word-by-word version waits behind one optional click. */}
+                  <details class="t1-diff" data-t1-diff>
+                    <summary class="t1-diff-title" data-t1-diff-toggle>See the words you changed</summary>
+                    <ol>
+                      {REPAIR.map((r) => (
+                        <li>
+                          <p><span class="t1-diff-tag">Taken out:</span> <del>{r.out}</del></p>
+                          <p><span class="t1-diff-tag">Put in:</span> <ins>{r.in}</ins></p>
+                          <p class="t1-diff-why">{r.why}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                </div>
+              </details>
+            </>
+          )}
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="t1-next" aria-labelledby="t1-next" data-pagefind-ignore data-t1-next>
+    <h2 id="t1-next">Want to catch one more?</h2>
+    <p>A catch-up summary gives Priya a date for her part. Does it match the message it came from?</p>
+    <p class="t1-next-go">
+      <a class="t1-next-primary" href={`${base}/practice/${NEXT.id}/`} data-t1-next-primary>Catch a wrong date</a>
+      <span class="t1-next-facts">About {NEXT.minutes} minutes. No sign-in. Nothing is sent.</span>
+    </p>
+    <details class="t1-keep" data-t1-keep>
+      <summary>Keep my checking rule</summary>
+      <p>Copy it, or write it on a sticky note. This page saves nothing.</p>
+      <PromptBlock text={CHECK_RULE} label="My checking rule" kind="file" />
+    </details>
+    <p class="t1-stop" data-t1-stop>Or stop here. One caught promise is a good morning's work.</p>
+    <details class="t1-more" data-t1-more>
+      <summary>More ways to keep going</summary>
+      <ul>
+        <li><a href={`${base}/monday/`}>Sort three more emails</a> in the Monday Inbox. No sign-in.</li>
+        <li><a href={`${base}/#monday-ten`}>Keep going for ten minutes</a> with the Monday path.</li>
+        <li><a href={`${base}/labs/level-100-ask-and-delegate/`}>Start Level 100</a> for the full sorting lesson. It needs Copilot Chat.</li>
+      </ul>
+      <p>No work account? Each level has a short practice. No sign-in.</p>
+      <ul data-t1-practices>
+        {PRACTICES.map((p) => <li><a href={`${base}/practice/${p.id}/`}>{p.title}</a>: Level {p.level} practice.</li>)}
+        <li><a href={`${base}/practice/`}>See all four practices</a>.</li>
+      </ul>
+      <p>Or try a free helper. Each one runs only in this browser.</p>
+      <ul data-t1-helpers>
+        <li><a href={`${base}/prompt-coach/`}>Prompt Coach</a>: check one prompt.</li>
+        <li><a href={`${base}/briefing-builder/`}>Daily Briefing Builder</a>: plan a short daily summary.</li>
+        <li><a href={`${base}/skill-worth/`}>Skill Worth Calculator</a>: see if a skill is worth writing.</li>
+        <li><a href={`${base}/skill-starter/`}>Skill Starter</a>: write your first skill file.</li>
+      </ul>
+      <p>Want to learn skills? <a href={`${base}/labs/level-100-learn-create-use-skills/`} data-t1-skills-lab>Try the skills lab</a>. No sign-in needed for the practice path.</p>
+    </details>
+  </section>
+  <PathStep page="/try-one/" variant="end" />
+</StarlightPage>
+
+<script>
+  // Print only the receipt. The button stays hidden without JavaScript. Nothing is saved or sent.
+  const button = document.querySelector<HTMLButtonElement>('[data-t1-print]');
+  if (button && typeof window.print === 'function') {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      document.documentElement.dataset.t1Printing = 'receipt';
+      window.print();
+    });
+    window.addEventListener('afterprint', () => delete document.documentElement.dataset.t1Printing);
+  }
+</script>

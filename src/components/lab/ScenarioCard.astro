@@ -1,0 +1,22 @@
+---
+// The scenario card (site-ia.md E6, step 1): who, what goes wrong today, what you build.
+// Cards live in src/data/scenarios/<id>.yml. `moment` is this step's place in the story.
+interface Props {
+  card: { title: string; who: string; today: string; build: string };
+  moment?: string;
+  /** "What you build" on build paths. A Use page builds nothing, so it says "What you get". */
+  getLabel?: string;
+}
+const { card, moment, getLabel = 'What you build' } = Astro.props;
+---
+
+<section class="bb-scenario-card" aria-labelledby="scenario-title" data-scenario-card>
+  <p class="bb-eyebrow">The scenario</p>
+  <h2 id="scenario-title">{card.title}</h2>
+  <dl class="bb-scenario-rows">
+    <div><dt>Who</dt><dd>{card.who}</dd></div>
+    <div><dt>What goes wrong today</dt><dd>{card.today}</dd></div>
+    <div><dt>{getLabel}</dt><dd>{card.build}</dd></div>
+  </dl>
+  {moment && <p class="bb-scenario-moment"><strong>In this step.</strong> {moment}</p>}
+</section>

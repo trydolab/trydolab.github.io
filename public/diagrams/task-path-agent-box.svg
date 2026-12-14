@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="t d">
+  <title id="t">The agent inside the solution box</title>
+  <desc id="d">The Request Desk Helper solution is a box. The agent sits inside it. Its schema name starts with rqd_ and a lock shows it is fixed once the agent is made.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #17373d; }
+    .box { fill: #fffaee; stroke: #1b4148; stroke-width: 4; }
+    .agent { fill: #ffffff; stroke: #1b4148; stroke-width: 4; }
+    .tag { fill: #a24d0d; }
+    .tagtext { fill: #ffffff; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f2f7f7; }
+      .box { fill: #14272b; stroke: #cfe6e9; }
+      .agent { fill: #1d3439; stroke: #cfe6e9; }
+      .tag { fill: #f0a868; }
+      .tagtext { fill: #14272b; }
+    }
+  </style>
+  <rect class="box" x="40" y="30" width="880" height="240" rx="20"/>
+  <text x="70" y="70" font-size="24" font-weight="700">Solution: Request Desk Helper</text>
+  <text x="70" y="100" font-size="18">Publisher: Request Desk Team, prefix rqd</text>
+  <rect class="agent" x="300" y="125" width="380" height="120" rx="16"/>
+  <text x="490" y="170" font-size="24" font-weight="700" text-anchor="middle">Agent: Request Desk Helper</text>
+  <rect class="tag" x="360" y="190" width="260" height="38" rx="8"/>
+  <text class="tagtext" x="490" y="216" font-size="20" text-anchor="middle">Schema name: rqd_...</text>
+  <rect x="712" y="178" width="44" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="4" style="stroke:#a24d0d"/>
+  <path d="M720 178v-12a14 14 0 0 1 28 0v12" fill="none" stroke-width="4" style="stroke:#a24d0d"/>
+  <text x="780" y="204" font-size="18">fixed once made</text>
+</svg>

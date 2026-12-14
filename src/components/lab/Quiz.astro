@@ -1,0 +1,38 @@
+---
+import Question from './Question.astro';
+import Character from './Character.astro';
+
+interface Props {
+  slug: string;
+  quiz: { pass_percent: number; questions: any[] };
+  /** The level's host. Left out on the Cowork path, which has no bike-shop host. */
+  host?: 'Bea' | 'Max' | 'Mia' | 'Dani';
+  /** The end quiz has one name everywhere: "Check yourself" (contract v2, critic fix 9). */
+  title?: string;
+}
+const { slug, quiz, host, title } = Astro.props;
+---
+
+<section class="bb-quizbox" id="quiz" aria-labelledby="quiz-title" data-quiz data-slug={slug} data-pass={quiz.pass_percent} data-total={quiz.questions.length}>
+  <div class="bb-quizbox-head">
+    {host && <Character name={host} size={72} />}
+    <div>
+      <p class="bb-eyebrow">About 1 minute</p>
+      <h2 id="quiz-title">{title ?? 'Check yourself'}</h2>
+      <p>{quiz.questions.length} short questions. You get an answer after each one. Your score stays in this browser.</p>
+    </div>
+  </div>
+
+  {quiz.questions.map((q, i) => (
+    <Question id={`${slug}-quiz-${i + 1}`} number={i + 1} question={q.question} type={q.type} options={q.options} />
+  ))}
+
+  <div class="bb-score" data-score hidden>
+    <p class="bb-score-line" data-score-line role="status" aria-live="polite"></p>
+    <p class="bb-score-review" data-score-review hidden></p>
+    <p class="bb-score-exercises" data-score-exercises hidden></p>
+    <p class="bb-score-best" data-score-best></p>
+    <p class="bb-score-links" data-score-links hidden><a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/trophies/`}>See your trophy shelf</a></p>
+    <button type="button" class="bb-btn" data-quiz-reset>Try the quiz again</button>
+  </div>
+</section>

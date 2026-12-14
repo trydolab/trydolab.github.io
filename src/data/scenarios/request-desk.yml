@@ -1,0 +1,5 @@
+id: request-desk
+title: The Request Desk Helper
+who: A small operations desk for a 60-person office team. Staff ask it for laptops, chairs, software and folder access.
+today: Requests arrive by chat and get lost. Nobody checks the price or the rules until it is too late.
+build: An agent that checks a request against the catalogue and logs it. It asks the desk lead before anything big.

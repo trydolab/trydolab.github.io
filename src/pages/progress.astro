@@ -1,0 +1,86 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import { isDraft, requiredExerciseIds } from '../lib/lab-schema.mjs';
+import { inbox, TRAPS } from '../data/inbox';
+import { LEVEL_NEEDS } from '../data/access';
+import { pathOffLadder } from '../lib/glance.mjs';
+import { journeySite, trackSteps } from '../lib/journeys-site.ts';
+import { withJourney } from '../lib/journeys.ts';
+import WhatsNew from '../components/WhatsNew.astro';
+import '../styles/glance.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const labs = (await getCollection('labs'))
+  .map((l) => l.data)
+  .filter((l) => !l.sample && !isDraft(l) && l.status !== 'retired')
+  // Pages off the core ladder carry their path, so glance keeps them out of the next step and levels done
+  // (pathOffLadder in src/lib/glance.mjs). Every Cowork page has a floor that needs no Cowork (paper, the Skill Starter or the
+  // pack), so its floor is Chat.
+  .map((l) => ({ slug: l.slug, level: l.level, title: l.title, floor: l.stage === 'extension' ? 'chat' : LEVEL_NEEDS[l.level]?.floor ?? 'chat', exercises: requiredExerciseIds(l).length, required: requiredExerciseIds(l), ...(pathOffLadder(l) ? { path: pathOffLadder(l) } : {}) }));
+const facts = { labs, inboxSize: inbox().length, trapsRight: TRAPS.map((t) => t.right) };
+// The same ready steps the home cards read, so "Your next best step" continues the same path (parity critic row 16).
+const { views, exercises } = await journeySite();
+const pathFacts = views.filter((v) => v.start).map((v) => {
+  const steps = trackSteps(v).map((s) => ({ ...s, href: withJourney(s.href, v.journey.id) }));
+  return { id: v.journey.id, title: v.journey.title, total: v.ready.length, steps, exercises: Object.fromEntries(steps.filter((s) => s.lab).map((s) => [s.lab, exercises[s.lab!] ?? 0])) };
+});
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Your progress at a glance',
+    description: 'See your levels, badges, rhythm and time saved on one page. Saved only in this browser.',
+    tableOfContents: false,
+  }}
+>
+  <p class="bb-lead">One page. What you did, and the next best step.</p>
+  <p>It reads what this browser saved. Nothing is sent anywhere.</p>
+  <p class="bb-nojs-note" data-glance-nojs>Turn on JavaScript to see your progress. Your saved work stays safe.</p>
+
+  <WhatsNew />
+
+  <div class="gl" data-glance data-facts={JSON.stringify(facts)} data-paths={JSON.stringify(pathFacts)} data-base={base} hidden>
+    <section class="gl-next" aria-labelledby="gl-next-title">
+      <h2 id="gl-next-title">Your next best step</h2>
+      <p class="gl-next-text" data-next-text></p>
+      <p class="gl-next-why" data-next-why></p>
+      <p><a class="bb-btn" data-next-link href={`${base}/labs/`}>Go</a></p>
+    </section>
+
+    <h2 id="gl-sum-title">At a glance</h2>
+    <dl class="gl-stats" aria-labelledby="gl-sum-title">
+      <div><dt>Levels done</dt><dd data-stat="levels"></dd></div>
+      <div><dt>Badges won</dt><dd data-stat="badges"></dd></div>
+      <div><dt>Days in a row</dt><dd data-stat="streak"></dd></div>
+      <div><dt>Weekly rhythm</dt><dd data-stat="rhythm"></dd></div>
+      <div><dt>Practice inbox, by hand</dt><dd data-stat="sort"></dd></div>
+      <div><dt>Time back a week</dt><dd data-stat="saved"></dd></div>
+    </dl>
+    <p class="gl-honest" data-saved-note></p>
+
+    <h2 id="gl-labs-title">Your labs</h2>
+    <ul class="gl-labs" data-labs aria-labelledby="gl-labs-title"></ul>
+
+    <h2 id="gl-badges-title">Your badges</h2>
+    <ul class="gl-badges" data-badges aria-labelledby="gl-badges-title"></ul>
+
+    <h2 id="gl-did-title">What you really did</h2>
+    <p>Plain words, not points. A "Corrected on review" note means you checked again and fixed it.</p>
+    <ul class="gl-badges" data-did aria-labelledby="gl-did-title"></ul>
+
+    <h2>Keep it safe</h2>
+    <p>
+      Your progress lives in this browser only. To keep a copy, use <a href={`${base}/trophies/#backup-title`}>save to a file on the trophy shelf</a>.
+    </p>
+    <p>
+      Want a friendly race? <a href={`${base}/colleague/`}>Make a colleague challenge</a> from your results.
+    </p>
+  </div>
+</StarlightPage>
+
+<script>
+  import { startGlance } from '../scripts/glance';
+  const box = document.querySelector<HTMLElement>('[data-glance]');
+  if (box) startGlance(box);
+</script>

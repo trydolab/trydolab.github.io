@@ -1,0 +1,5 @@
+id: bb-triage-build
+title: Build the helper by hand
+who: Max runs Bright Bikes, a small bike shop. He checks every reply before it goes out.
+today: Quotes, invoices, complaints and vague emails pile up. Sorting them by hand eats his morning.
+build: An agent that sorts one email and drafts a reply, with a read-only check tool. A separate flow asks Max first.

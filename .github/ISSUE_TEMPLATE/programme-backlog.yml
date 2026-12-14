@@ -1,0 +1,31 @@
+name: Programme backlog item
+description: For maintainers. Work for the programme, not a learner problem.
+title: "[backlog] "
+labels: ["programme", "backlog", "status:triage"]
+body:
+  - type: textarea
+    id: item
+    attributes:
+      label: What needs doing?
+    validations:
+      required: true
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase
+      options:
+        - 0 Resolve
+        - 1 Foundations
+        - 2 Signature features
+        - 3 Level 50 and 100
+        - 4 Level 200
+        - 5 Level 300
+        - 6 Costume proof
+        - 7 End-to-end and pilot
+        - 8 Launch
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: How will we know it is done?

@@ -1,0 +1,23 @@
+---
+// A quick "I have Chat only" button. It uses the same saved choice as the access switch.
+interface Props {
+  /** Lab pages link to the full switch. The home page has the full switch further down. */
+  link?: string;
+}
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { link = `${base}/labs/#access` } = Astro.props;
+---
+
+<div class="bb-chat-only" data-chat-only-box hidden>
+  <p class="bb-chat-only-row">
+    <span>Only have Copilot Chat?</span>
+    <button type="button" class="bb-btn bb-btn-quiet" data-chat-only aria-pressed="false">I have Chat only</button>
+  </p>
+  <p class="bb-chat-only-status" role="status" data-chat-only-status></p>
+</div>
+<p class="bb-access-link">We'll show the activities that fit <a href={link}>your tools</a>.</p>
+
+<script>
+  import { startChatOnly } from '../scripts/access';
+  for (const box of document.querySelectorAll<HTMLElement>('[data-chat-only-box]')) startChatOnly(box);
+</script>

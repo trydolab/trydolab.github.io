@@ -1,0 +1,54 @@
+---
+// One path card, calm (critic-front-door.md, fixes 5 and 10): name, two short lines, one quiet line with the time, level
+// and step count (parity critic row 2), one access chip and exactly one button. Only the first path keeps a label
+// ("Start here"). Stages and the step list live on the path page. With saved progress in this browser,
+// a small script turns "Start path" into "Continue: step N of M".
+import JourneyIcon from './JourneyIcon.astro';
+import { STAGES } from '../../data/journeys.ts';
+import { formatMinutes, levelText, withJourney } from '../../lib/journeys.ts';
+import type { JourneyView } from '../../lib/journeys.ts';
+import { trackSteps } from '../../lib/journeys-site.ts';
+
+interface Props {
+  view: JourneyView;
+  exercises: Record<string, number>;
+  /** Heading level for the card title. */
+  level?: 2 | 3 | 4;
+  /** On the journeys overview, a second, quieter link to the journey page. */
+  pageLink?: boolean;
+}
+const { view, exercises, level = 3, pageLink = false } = Astro.props;
+const { journey: j, ready, soon, minutes, start } = view;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const H = `h${level}` as 'h2' | 'h3' | 'h4';
+const page = `${base}/journeys/${j.id}/`;
+const startHref = start ? `${base}${withJourney(start.href, j.id)}` : null;
+const steps = trackSteps(view);
+const labCounts = Object.fromEntries(steps.filter((s) => s.lab).map((s) => [s.lab, exercises[s.lab!] ?? 0]));
+const titleId = `jr-card-${j.id}`;
+---
+
+<article class:list={['jr-card', `jr-group-${j.group}`, { 'jr-card-soon': !start }]} aria-labelledby={titleId} data-journey-card={j.id}
+  data-steps={JSON.stringify(steps.map((s) => ({ ...s, href: `${base}${withJourney(s.href, j.id)}` })))} data-exercises={JSON.stringify(labCounts)} data-total={ready.length} data-page={page}>
+  {j.stage === 'use' && <p class="jr-card-stage" data-journey-stage={j.stage} data-pagefind-ignore>{STAGES[j.stage]}</p>}
+  {j.stage !== 'use' && !start && <p class="jr-card-stage jr-card-stage-soon" data-journey-soon data-pagefind-ignore>Coming soon</p>}
+  <div class="jr-card-head">
+    <span class="jr-card-icon"><JourneyIcon name={j.icon} size={26} /></span>
+    <H class="jr-card-title" id={titleId}>{j.title}</H>
+  </div>
+  {/* The first path's lines carry the no-sign-in first win, so search weighs them like the old "New here?" link (weight 10). */}
+  <p class="jr-card-lines" data-pagefind-weight={j.stage === 'use' ? '10' : undefined}>{j.lines[0]} {j.lines[1]}</p>
+  {/* Parity critic row 2: the four facts a person chooses by (time, level, steps, access) on the card itself. One quiet
+      line, not a link, so the card still has one chip and one button. */}
+  {start && <p class="jr-card-meta" data-journey-meta data-pagefind-ignore>{formatMinutes(minutes)} · {levelText(j.levels)} · {ready.length} {ready.length === 1 ? 'step' : 'steps'}</p>}
+  <p class="jr-card-access" data-access-chip data-pagefind-weight={j.stage === 'use' ? '10' : undefined}><JourneyIcon name="key" size={18} /><span>{j.accessChip}</span></p>
+  <p class="jr-card-status" data-journey-status hidden></p>
+  <p class="jr-card-action" data-pagefind-ignore>
+    {startHref ? (
+      <a class="bb-button primary jr-start" href={startHref} data-journey-start><span data-journey-label>Start path</span><span class="bb-visually-hidden">: {j.title}</span> <JourneyIcon name="arrow" size={20} /></a>
+    ) : (
+      <a class="bb-button primary jr-start jr-plan" href={page} data-journey-plan><span>See the path</span><span class="bb-visually-hidden">: {j.title}</span> <JourneyIcon name="arrow" size={20} /></a>
+    )}
+  </p>
+  {pageLink && startHref && <p class="jr-card-more"><a href={page} data-journey-page-link>See all the steps<span class="bb-visually-hidden"> in {j.title}</span></a></p>}
+</article>

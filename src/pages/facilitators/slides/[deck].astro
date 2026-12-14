@@ -1,0 +1,40 @@
+---
+// A full-screen slide deck. Not a Starlight page, so it can fill the screen and print one slide a page.
+import { DECK_SCRIPT, DL, THEME_SCRIPT, allDecks, renderDeck } from '../../../lib/facilitators.mjs';
+import slidesCss from '../../../styles/slides.css?raw';
+
+export function getStaticPaths() {
+  return allDecks().map((deck) => ({ params: { deck: deck.id }, props: { deck } }));
+}
+
+const { deck } = Astro.props as { deck: any };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{deck.title} - DoLab</title>
+    <meta name="description" content={`Slides with speaker notes for ${deck.short}. Use the arrow keys. Print to save as PDF.`} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <script is:inline set:html={THEME_SCRIPT} />
+    <style is:inline set:html={slidesCss}></style>
+  </head>
+  <body class="deck-page">
+    <a class="deck-skip" href="#slide-1">Skip to the first slide</a>
+    <main class="deck">
+      <header class="deck-head">
+        <h1>{deck.title}</h1>
+        <p>
+          <a href={`${base}/${deck.guide}`}>Back to the guide</a>. <a href={`${base}/${DL}/slides-${deck.id}.html`} download>Download these slides</a>.
+          <br /><span data-file-hint>Open the slide file in your browser. Print to save as PDF.</span>
+        </p>
+      </header>
+      <Fragment set:html={renderDeck(deck)} />
+    </main>
+    <script is:inline set:html={DECK_SCRIPT} />
+  </body>
+</html>

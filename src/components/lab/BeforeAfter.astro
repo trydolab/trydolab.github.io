@@ -1,0 +1,68 @@
+---
+// Before and after, on one real job. The table reads without JavaScript. With JavaScript, two
+// boxes work out the learner's own difference. Nothing is saved or sent.
+import { BEFORE_AFTER } from '../../data/before-after.mjs';
+interface Props {
+  slug: string;
+}
+const card = (BEFORE_AFTER as Record<string, (typeof BEFORE_AFTER)['level-50-see-it']>)[Astro.props.slug];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+{card && (
+  <section class="bb-before-after" aria-labelledby="before-after-title" data-before-after data-pagefind-ignore>
+    <h3 id="before-after-title">{card.title}</h3>
+    <p>{card.lead}</p>
+    <div class="bb-table-wrap">
+      <table class="bb-ba-table">
+        <caption class="bb-visually-hidden">{card.job}</caption>
+        <thead><tr><th scope="col">The same job</th><th scope="col">{card.before.label}</th><th scope="col">{card.after.label}</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What you did</th><td>{card.before.how}</td><td>{card.after.how}</td></tr>
+          <tr><th scope="row">Your time</th><td>Write it down, in minutes.</td><td>Write it down, in minutes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bb-ba-form" role="group" aria-label="Work out your own difference" data-ba-form hidden>
+      <p><label for="ba-before">{card.before.label}, in minutes</label> <input id="ba-before" type="number" inputmode="decimal" min="0" step="any" placeholder="for example 1.5" data-ba-before /></p>
+      <p><label for="ba-after">{card.after.label}, in minutes</label> <input id="ba-after" type="number" inputmode="decimal" min="0" step="any" placeholder="for example 1.5" data-ba-after /></p>
+      <p><input id="ba-right" type="checkbox" data-ba-right /> <label for="ba-right">I checked it. Copilot's answer was right.</label></p>
+      <p class="bb-ba-out" role="status" data-ba-out>Type both times in minutes first.</p>
+      <p class="bb-ba-note">This box saves nothing. Close the page and it is gone.</p>
+    </div>
+    <p class="bb-ba-rule" data-ba-rule><strong>{card.rule}</strong></p>
+    <p data-ba-ours>{card.ours}</p>
+    <p data-ba-skill>{card.skill.text} <a href={`${base}${card.skill.href}`}>{card.skill.link}</a>.</p>
+  </section>
+)}
+
+<script>
+  import { beforeAfterResult } from '../../data/before-after.mjs';
+  const form = document.querySelector<HTMLElement>('[data-ba-form]');
+  if (form) {
+    form.hidden = false;
+    const before = form.querySelector<HTMLInputElement>('[data-ba-before]')!;
+    const after = form.querySelector<HTMLInputElement>('[data-ba-after]')!;
+    const right = form.querySelector<HTMLInputElement>('[data-ba-right]')!;
+    const out = form.querySelector<HTMLElement>('[data-ba-out]')!;
+    const show = () => (out.textContent = beforeAfterResult(before.value, after.value, right.checked));
+    for (const el of [before, after, right]) el.addEventListener('input', show);
+  }
+</script>
+
+<style>
+  .bb-before-after {
+    margin-block: 1.5rem;
+    padding: 1rem 1.2rem;
+    border: 2px solid var(--bb-line);
+    border-inline-start: 6px solid var(--bb-yellow-deep);
+    border-radius: var(--bb-radius-sm);
+    background: var(--bb-card);
+  }
+  .bb-before-after h3 { margin-top: 0; }
+  .bb-ba-table { margin: 0.5rem 0; }
+  .bb-ba-form p { margin: 0.4rem 0; }
+  .bb-ba-form input[type='number'] { width: 9.5rem; max-width: 100%; box-sizing: border-box; }
+  .bb-ba-out { font-weight: 700; }
+  .bb-ba-note { font-size: 0.9rem; }
+</style>

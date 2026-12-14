@@ -1,0 +1,21 @@
+---
+// "Do I need a solution?" The biggest setup question, answered before anyone builds the wrong thing.
+// Facts: Agent Builder agents use no Dataverse storage and copy to Copilot Studio for workflows (Microsoft Learn).
+// Your own Cowork skills are saved in your OneDrive (see src/data/skills.mjs and its source).
+interface Props {
+  level?: 2 | 3;
+}
+const { level = 2 } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+---
+
+<section class="jr-solution not-content" aria-labelledby="jr-solution-title" data-solution-card>
+  <H id="jr-solution-title">Do I need a solution?</H>
+  <p>A solution is a box that holds the parts of a project. The parts then move together. It is a Power Platform idea.</p>
+  <ul>
+    <li><strong>An Agent Builder agent?</strong> No. It lives in Microsoft 365 Copilot, not in a Power Platform environment.</li>
+    <li><strong>A Cowork skill?</strong> No. Your own skills are saved in your OneDrive.</li>
+    <li><strong>A Copilot Studio agent or workflow?</strong> Yes. Make your own publisher and a solution first. Then build inside it.</li>
+  </ul>
+  <p>Not sure? If you opened Copilot Studio to make it, it needs a solution.</p>
+</section>

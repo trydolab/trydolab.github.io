@@ -1,0 +1,5 @@
+id: bb-triage-pipeline
+title: A conveyor belt with a gate
+who: More shops want the helper. Each release must go dev, then test, then live, the same way.
+today: Releases depend on one person's import rights. Nobody checks the package before it moves.
+build: A pipeline plan and a deployment identity that is not a person. A gate that fails closed.

@@ -1,0 +1,54 @@
+---
+import { LEVEL_NAMES } from '../../lib/lab-schema.mjs';
+import DateStamp from './DateStamp.astro';
+import CreditsChip from './CreditsChip.astro';
+import PreviewBadge from './PreviewBadge.astro';
+import { practiceForLab } from '../../data/practices.mjs';
+
+interface Props {
+  lab: any;
+  /** v2 pages show level, time, credits, products and the date as chips, so the table keeps only the rest. */
+  compact?: boolean;
+  /** Journey pages fold the table into one closed box; its heading stays the summary (critic-front-door.md). */
+  fold?: boolean;
+}
+const { lab, compact = false, fold = false } = Astro.props;
+// Folded: a closed details box whose summary is the heading. Not folded: the same parts, no box.
+const Box = fold ? 'details' : 'div';
+const Head = fold ? 'summary' : 'div';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const levelName = (LEVEL_NAMES as Record<number, string>)[lab.level];
+// A first win is a decision, not a download. Labs with a signed-out practice offer it before any setup.
+const FIRST_DECISION: Record<string, string> = {
+  'sample-table': 'Can you spot the one sorted email in the wrong place?',
+  'match-a-point': 'Does the date in a catch-up match the message it came from?',
+  'approver-chair': 'Would you let this reply leave the shop?',
+  'broken-total': 'Would you trust a time-saved total before you check its rows?',
+  'spot-the-made-up-answer': 'Can you tell a sourced answer from a made-up one?',
+};
+const practice = lab.sample ? undefined : practiceForLab(lab.slug);
+// A lab with no starter pack (a v2 page with its own scenario) offers no pack download. "Skip ahead"
+// means the Bright Bikes pack page; a path with its own pack offers that pack in Before you start.
+const hasPack = lab.starter_pack === 'bright-bikes';
+---
+
+<section class:list={['bb-details', { 'bb-details-folded': fold }]} aria-labelledby="lab-details-title">
+  <Box class="bb-details-box-v2" data-lab-details-fold={fold ? '' : undefined}>
+  <Head class="bb-details-head"><h2 id="lab-details-title" class="bb-section-title">Lab details</h2></Head>
+  <table>
+    <caption class="bb-visually-hidden">Lab details</caption>
+    <tbody>
+      {!compact && <tr><th scope="row">Level</th><td><span class="bb-bib bb-bib-sm" aria-hidden="true">{lab.level}</span> Level {lab.level}: {levelName}</td></tr>}
+      <tr><th scope="row">Who it is for</th><td>{lab.persona}</td></tr>
+      {!compact && <tr><th scope="row">Time</th><td>{lab.duration} minutes</td></tr>}
+      {!compact && <tr><th scope="row">Finish line</th><td>{lab.promise}</td></tr>}
+      <tr><th scope="row">First win</th><td data-first-win>{lab.level === 50 && !lab.sample ? <>Decide which email needs a person <a href="#first-decision-title">in the first practice</a>. No files needed.</> : practice ? <><span class="bb-first-win-ask" data-first-win-practice><strong>Before any setup:</strong> {FIRST_DECISION[practice.id]} <a href={`${base}/practice/${practice.id}/`}>Try it in a {practice.minutes}-minute practice</a>. No sign-in. It does not tick this lab.</span> <span class="bb-first-win-lab">In the full lab, your first win comes within {lab.first_win_minutes} minutes.{hasPack && <> You can <a href={`${base}/download-pack/`}>download the starter pack</a> and skip ahead.</>}</span></> : <>Within {lab.first_win_minutes} minutes.{hasPack && <> You can <a href={`${base}/download-pack/`}>download the starter pack</a> and skip ahead.</>}</>}</td></tr>
+      {!compact && <tr><th scope="row">Credits</th><td><CreditsChip floor={lab.credits_estimate.floor} ceiling={lab.credits_estimate.ceiling} /></td></tr>}
+      {compact && lab.credits_estimate.ceiling && <tr><th scope="row">Credits</th><td><CreditsChip floor={lab.credits_estimate.floor} ceiling={lab.credits_estimate.ceiling} /></td></tr>}
+      {!compact && <tr><th scope="row">Products</th><td>{lab.products.join(', ')}</td></tr>}
+      {/* Mission pages show the date once, in the chips ("Not walked yet" on a draft). */}
+      {!compact && <tr><th scope="row">Checked on</th><td><DateStamp date={lab.last_verified} surface={lab.verified_on.surface} />{lab.preview && <> <PreviewBadge /></>}</td></tr>}
+    </tbody>
+  </table>
+  </Box>
+</section>

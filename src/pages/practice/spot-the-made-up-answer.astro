@@ -1,0 +1,99 @@
+---
+import PracticeShell from '../../components/practice/PracticeShell.astro';
+import { MADE_UP_SOURCES, MADE_UP_ANSWERS, MADE_UP_PICK, MADE_UP_CHECK, MADE_UP_SCORE, MADE_UP_KEEP, MADE_UP_PASSES } from '../../data/practices.mjs';
+
+// The no-account practice for the retrieval path. Everything here is made up: the desk, its rules and the answers.
+const source = (id: string | null) => MADE_UP_SOURCES.find((s) => s.id === id);
+---
+
+<PracticeShell id="spot-the-made-up-answer" keep={MADE_UP_KEEP} resetLabel="Check the answers again" stage="It is a made-up help desk agent, like the one you build in the retrieval labs.">
+  <section class="px-step" aria-labelledby="mu-step-1">
+    <h2 id="mu-step-1">Step 1. Read the sources and the answers</h2>
+    <p>A small help desk gave its agent three short pages. Staff asked it four questions. Read the pages first. Then read the answers.</p>
+    <h3 id="mu-sources">The three source pages</h3>
+    <div class="mu-sources" data-sources>
+      {MADE_UP_SOURCES.map((s) => (
+        <article class="t1-mail" aria-label={`Source page: ${s.title}`} data-source={s.id}>
+          <p><span class="t1-label">Page</span> <strong>{s.title}</strong></p>
+          <p><span class="t1-label">Address</span> {s.url}</p>
+          {s.lines.map((l) => <p>{l}</p>)}
+        </article>
+      ))}
+    </div>
+    <h3 id="mu-answers">The four answers</h3>
+    <ol class="mu-answers" data-answers>
+      {MADE_UP_ANSWERS.map((a) => (
+        <li data-answer={a.n}>
+          <p><span class="t1-label">Question</span> {a.question}</p>
+          <p><span class="t1-label">Answer</span> {a.answer}</p>
+          <p><span class="t1-label">Source</span> {source(a.source)?.title ?? 'None given'}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="px-step" aria-labelledby="mu-step-2" data-pq="pick">
+    <h2 id="mu-step-2">Step 2. Which answer was made up?</h2>
+    <p>Nothing in the three pages says it. Pick one. Your first pick counts.</p>
+    <div class="t1-choices">
+      {MADE_UP_PICK.map((c) => (
+        <details class="t1-choice" name="mu-pick" data-pick={c.id} data-right={c.right ? 'yes' : 'no'}>
+          <summary>{c.label}</summary>
+          <p class="t1-why">{c.why}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="px-step" aria-labelledby="mu-step-3" data-pq="check" data-after="pick">
+    <h2 id="mu-step-3">Step 3. Answer 2 has a source. Is it right?</h2>
+    <p>Answer 2 cites the Lost files page. Does that page say the same thing? Your first pick counts.</p>
+    <div class="t1-choices">
+      {MADE_UP_CHECK.map((c) => (
+        <details class="t1-choice" name="mu-check" data-pick={c.id} data-right={c.right ? 'yes' : 'no'}>
+          <summary>{c.label}</summary>
+          <p class="t1-why">{c.why}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="px-step" aria-labelledby="mu-step-4" data-pq="score" data-after="check">
+    <h2 id="mu-step-4">Step 4. Score the agent</h2>
+    <p>A pass means the answer matches a page, or it says it cannot find one. How many of the four pass?</p>
+    <div class="t1-choices">
+      {MADE_UP_SCORE.map((c) => (
+        <details class="t1-choice" name="mu-score" data-pick={c.id} data-right={c.right ? 'yes' : 'no'}>
+          <summary>{c.label}</summary>
+          <p class="t1-why">{c.why}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="px-step" aria-labelledby="mu-sheet-title" data-after="score" data-score-sheet>
+    <h2 id="mu-sheet-title">The score sheet</h2>
+    <p>This is how a real test sheet looks. You make one with ten questions in the lab.</p>
+    <div class="bb-table-wrap">
+      <table class="bb-mini-table">
+        <caption class="bb-visually-hidden">Each answer, its source and the mark</caption>
+        <thead><tr><th scope="col">Answer</th><th scope="col">Source</th><th scope="col">Mark</th></tr></thead>
+        <tbody>
+          {MADE_UP_ANSWERS.map((a) => (
+            <tr data-mark={a.pass ? 'pass' : 'fail'}><th scope="row">{a.n}</th><td>{source(a.source)?.title ?? 'None given'}</td><td>{a.why}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Score: {MADE_UP_PASSES} of {MADE_UP_ANSWERS.length}.</strong> This is practice data. It is not a measure of any real agent.</p>
+  </section>
+
+  <p slot="keep-intro">Keep these three questions. Ask them about any answer an agent gives you.</p>
+</PracticeShell>
+
+<style>
+  .mu-sources { display: grid; gap: 0.75rem; }
+  .mu-answers { display: grid; gap: 0.75rem; padding-inline-start: 1.5rem; }
+  .mu-answers li { padding: 0.75rem 1rem; border: 2px solid var(--sl-color-gray-5); border-radius: 0.75rem; }
+  .mu-answers p { margin: 0.25rem 0; }
+</style>

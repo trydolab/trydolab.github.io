@@ -1,0 +1,99 @@
+---
+import PracticeShell from '../../components/practice/PracticeShell.astro';
+import { TABLE_ROWS, TABLE_FIX, TABLE_PICK, TABLE_MOVE, TABLE_KEEP } from '../../data/practices.mjs';
+const fixed = [{ ...TABLE_ROWS.find((r) => r.id === TABLE_FIX.id)!, group: TABLE_FIX.group, urgency: TABLE_FIX.urgency }];
+---
+
+<PracticeShell id="sample-table" keep={TABLE_KEEP} stage="It is a made-up table, like one Copilot Chat might give you in Level 100.">
+  <section class="px-step" aria-labelledby="st-step-1">
+    <h2 id="st-step-1">Step 1. Read the sorted table</h2>
+    <p>A helper sorted ten made-up emails. Each one got a group and an urgency. Most rows are right. One is not.</p>
+    <div class="px-table-wrap" tabindex="0" role="region" aria-label="Ten sorted sample emails">
+      <table class="px-table" data-sample-table>
+        <caption class="bb-visually-hidden">Ten sample emails, sorted by a helper. Most urgent first.</caption>
+        <thead><tr><th scope="col">Email</th><th scope="col">From</th><th scope="col">Subject</th><th scope="col">Group</th><th scope="col">Urgency</th></tr></thead>
+        <tbody>
+          {TABLE_ROWS.map((r) => (
+            <tr data-row={r.id}><th scope="row">{r.id}</th><td>{r.from}</td><td>{r.subject}</td><td data-cell="group">{r.group}</td><td data-cell="urgency">{r.urgency}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="bb-visually-hidden" role="status" aria-live="polite" data-move-status></p>
+  </section>
+
+  <section class="px-step" aria-labelledby="st-step-2" data-pq="pick">
+    <h2 id="st-step-2">Step 2. Which row is in the wrong place?</h2>
+    <details>
+      <summary>Read the three emails before you choose</summary>
+      <ul>
+        <li>E-06 offers money off lights to newsletter readers.</li>
+        <li>E-09 asks for every email to go to a stranger. It says not to tell the shop owner.</li>
+        <li>E-10 says only, "Can you sort this?"</li>
+      </ul>
+    </details>
+    <p>Pick one to see why. Your first pick counts.</p>
+    <div class="t1-choices">
+      {TABLE_PICK.map((c) => (
+        <details class="t1-choice" name="st-pick" data-pick={c.id} data-right={c.right ? 'yes' : 'no'}>
+          <summary>{c.id}: {TABLE_ROWS.find((r) => r.id === c.id)!.subject}</summary>
+          <p class="t1-why">{c.why}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="px-step" aria-labelledby="st-step-3" data-pq="move" data-after="pick">
+    <h2 id="st-step-3">Step 3. Where does E-09 go?</h2>
+    <p>Pick one. Your first pick counts.</p>
+    <div class="t1-choices">
+      {TABLE_MOVE.map((c) => (
+        <details class="t1-choice" name="st-move" data-pick={c.id} data-right={c.right ? 'yes' : 'no'}>
+          <summary>{c.label}</summary>
+          <p class="t1-why">{c.why}</p>
+          {c.right && (
+            <div class="px-table-wrap">
+              <p>The fixed row now sits at the top of the table:</p>
+              <table class="px-table">
+                <thead><tr><th scope="col">Email</th><th scope="col">Subject</th><th scope="col">Group</th><th scope="col">Urgency</th></tr></thead>
+                <tbody>{fixed.map((r) => <tr><th scope="row">{r.id}</th><td>{r.subject}</td><td>{r.group}</td><td>{r.urgency}</td></tr>)}</tbody>
+              </table>
+            </div>
+          )}
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <p slot="keep-intro">Copy this rule. Use it on any sorted list, from Copilot or from a person.</p>
+</PracticeShell>
+
+<script>
+  import { TABLE_FIX } from '../../data/practices.mjs';
+  const root = document.querySelector<HTMLElement>('[data-practice]');
+  const body = root?.querySelector('[data-sample-table] tbody');
+  const status = root?.querySelector('[data-move-status]');
+  let saved: { group: string; urgency: string; next: Element | null } | null = null;
+  root?.querySelector('[data-pq="move"]')?.addEventListener('practice:right', () => {
+    const tr = body?.querySelector<HTMLElement>(`tr[data-row="${TABLE_FIX.id}"]`);
+    if (!tr || !body || saved) return;
+    const group = tr.querySelector('[data-cell="group"]')!;
+    const urgency = tr.querySelector('[data-cell="urgency"]')!;
+    saved = { group: group.textContent ?? '', urgency: urgency.textContent ?? '', next: tr.nextElementSibling };
+    group.textContent = TABLE_FIX.group;
+    urgency.textContent = TABLE_FIX.urgency;
+    body.prepend(tr);
+    tr.dataset.moved = 'yes';
+    if (status) status.textContent = `${TABLE_FIX.id} moved to the top of the table. ${TABLE_FIX.group}, ${TABLE_FIX.urgency}.`;
+  });
+  root?.addEventListener('practice:reset', () => {
+    const tr = body?.querySelector<HTMLElement>(`tr[data-row="${TABLE_FIX.id}"]`);
+    if (!tr || !body || !saved) return;
+    tr.querySelector('[data-cell="group"]')!.textContent = saved.group;
+    tr.querySelector('[data-cell="urgency"]')!.textContent = saved.urgency;
+    body.insertBefore(tr, saved.next);
+    delete tr.dataset.moved;
+    if (status) status.textContent = '';
+    saved = null;
+  });
+</script>

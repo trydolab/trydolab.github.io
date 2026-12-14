@@ -1,0 +1,184 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import '../../styles/coach.css';
+import '../../styles/autonomous-lab.css';
+import '../../styles/autonomous.css';
+import CreditsWarning from '../../components/lab/CreditsWarning.astro';
+import { MEASURED, ESTIMATE, PRESETS, AUTONOMOUS_SETUP, PRICE, PATH_BUDGET, CONTROLS, CREDITS_WARNING } from '../../data/autonomous.mjs';
+import { DAYS_PER_MONTH, DAYS_PER_WEEK, MAX_COST, MAX_EMAILS, MAX_PRICE, formatCredits, tableRows } from '../../lib/credit-calc.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tables = PRESETS.map((p) => ({ ...p, rows: tableRows(p.cost) }));
+const pathEmails = PATH_BUDGET.emails.reduce((n, r) => n + r.emails, 0);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Credit calculator for an autonomous agent',
+    description: "How many credits could an email-started agent use? Multiply your matching emails by the cost of one email: our design's estimate or the newer designer's measured number. Nothing is stored or sent.",
+    tableOfContents: false,
+  }}
+>
+  <p class="bb-lead">How many credits could an agent that starts on new email use? Do one small sum.</p>
+  <p class="cc-finish"><strong>Finish line:</strong> a credits number for a day, a week and a month, for your own email count.</p>
+
+  <CreditsWarning variant="top" />
+  <CreditsWarning variant="short" />
+
+  <section class="bb-calc" aria-labelledby="calc-basis-title">
+    <h2 id="calc-basis-title">Where the numbers come from</h2>
+    <p data-calc-estimate-basis>
+      <strong>{ESTIMATE.label}.</strong> On the standard route the cloud flows use no Copilot Credits. One triaged email is one agent turn:
+      {ESTIMATE.parts.answer} credits for its answer, {ESTIMATE.parts.action} for its tool call and about {ESTIMATE.parts.flowActions} for the tool flow's steps.
+      That is about <strong>{ESTIMATE.perEmail} credits</strong>. {ESTIMATE.note}. A run stopped at a check, or refused as a copy, never calls the agent.
+      <a href={CONTROLS.learn.licence} rel="noopener">Learn: billing rates</a>.
+    </p>
+    <p>
+      <strong>{MEASURED.label}.</strong> We ran the triage helper on the newer workflow designer in a demo tenant on {MEASURED.dateWords}, in separate single runs.
+      A workflow run showed about {MEASURED.workflowAbout} estimated credits. An agent chat turn showed about {MEASURED.agentAbout}, and more a few minutes later.
+      Added by hand, one email cost about <strong>{MEASURED.range} credits</strong>.
+    </p>
+    <ul>
+      <li>Three workflow run pages showed {MEASURED.workflowRuns.join(', ')} estimated credits. Observed once each; no picture was kept.</li>
+      <li>Two agent turns showed {MEASURED.agentTurns.join(' and ')} credits. Observed once each; no picture was kept.</li>
+      <li>The run page says its estimate is for planning. Monitor showed no runs the same day, so check it the next day.</li>
+      <li>Your agent, your prompt and your emails will differ. Change the cost below to your own measured number.</li>
+    </ul>
+  </section>
+
+  <section class="bb-calc" aria-labelledby="calc-money-title" data-calc-money-basis>
+    <h2 id="calc-money-title">In money, and for the whole path</h2>
+    <ul>
+      <li data-calc-price-line>{PRICE.line} <a href={PRICE.source} rel="noopener">Learn: pay-as-you-go meters</a>.</li>
+      <li>100 matching emails a day is about $8 to $60 a day at that list price.</li>
+      <li data-calc-licence>{CONTROLS.licence} <a href={CONTROLS.learn.licence} rel="noopener">Learn: billing rates</a>.</li>
+    </ul>
+    <p data-calc-path><strong>{CREDITS_WARNING.path}</strong> At the list price, that is {PATH_BUDGET.money}.</p>
+    <div class="bb-table-wrap">
+      <table class="bb-calc-table" data-calc-path-table>
+        <caption>Test emails that reach the agent, if you do every ceiling</caption>
+        <thead><tr><th scope="col">Lab</th><th scope="col">Emails</th><th scope="col">Note</th></tr></thead>
+        <tbody>
+          {PATH_BUDGET.emails.map((r) => <tr><th scope="row">{r.lab}</th><td>{r.emails}</td><td>{r.note}</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="bb-calc-label">{pathEmails} emails at {ESTIMATE.perEmail} (our design, estimated) is {formatCredits(PATH_BUDGET.low)}. If a run costs what the newer designer did, {pathEmails + 1} at {MEASURED.high} is {formatCredits(PATH_BUDGET.high)}. Building and testing with AI are not measured.</p>
+  </section>
+
+  {tables.map((p) => (
+    <section class="bb-calc" aria-labelledby={`calc-table-${p.id}-title`} data-calc-table-section={p.id}>
+      <h2 id={`calc-table-${p.id}-title`}>The table: {p.label}</h2>
+      <p class="bb-calc-label" data-calc-label>{p.note}. A week is {DAYS_PER_WEEK} days. A month is {DAYS_PER_MONTH} days.</p>
+      <div class="bb-table-wrap">
+        <table class="bb-calc-table" data-calc-table={p.id}>
+          <caption>Credits at {p.cost} credits for each matching email</caption>
+          <thead>
+            <tr><th scope="col">Matching emails a day</th><th scope="col">Credits a day</th><th scope="col">Credits a week</th><th scope="col">Credits a month</th></tr>
+          </thead>
+          <tbody>
+            {p.rows.map((r) => (
+              <tr data-calc-row={r.emails}>
+                <th scope="row">{formatCredits(r.emails)}</th>
+                <td>{formatCredits(r.day)}</td>
+                <td>{formatCredits(r.week)}</td>
+                <td>{formatCredits(r.month)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+
+  <section class="bb-calc" aria-labelledby="calc-own-title">
+    <h2 id="calc-own-title">Your own number</h2>
+    <p class="bb-nojs-note" data-calc-nojs>Turn on JavaScript to type your own numbers. The table above works without it.</p>
+    <form class="bb-calc-form" data-calc-form hidden>
+      <fieldset class="bb-calc-presets">
+        <legend>Start from</legend>
+        {PRESETS.map((p, i) => (
+          <label><input type="radio" name="preset" value={String(p.cost)} data-calc-preset={p.id} data-label={p.label} checked={i === 0} /> {p.label}</label>
+        ))}
+      </fieldset>
+      <p>
+        <label for="calc-emails">Matching emails a day</label>
+        <input id="calc-emails" name="emails" type="number" inputmode="numeric" min="0" max={MAX_EMAILS} step="1" value="10" data-calc-emails />
+      </p>
+      <p>
+        <label for="calc-cost">Credits for one email</label>
+        <input id="calc-cost" name="cost" type="number" inputmode="decimal" min="0" max={MAX_COST} step="0.01" value={ESTIMATE.perEmail} data-calc-cost aria-describedby="calc-cost-hint" />
+        <span class="bb-calc-hint" id="calc-cost-hint">Starts at {ESTIMATE.perEmail}, our design's estimate. Pick the newer designer for {MEASURED.perEmail}. Use your own measured number if you have one.</span>
+      </p>
+      <p>
+        <label for="calc-price">Price of one credit (optional)</label>
+        <input id="calc-price" name="price" type="number" inputmode="decimal" min="0" max={MAX_PRICE} step="0.001" value="" data-calc-price aria-describedby="calc-price-hint" />
+        <span class="bb-calc-hint" id="calc-price-hint">Empty by default. Learn's pay-as-you-go list price is 0.01 a credit. Your agreement may differ.</span>
+      </p>
+      <div class="bb-calc-result" aria-live="polite" data-calc-result>
+        <p class="bb-calc-label" data-calc-result-label>{ESTIMATE.label}</p>
+        <dl class="bb-calc-out">
+          <div><dt>A day</dt><dd data-calc-out="day">-</dd></div>
+          <div><dt>A week</dt><dd data-calc-out="week">-</dd></div>
+          <div><dt>A month</dt><dd data-calc-out="month">-</dd></div>
+        </dl>
+        <dl class="bb-calc-out" data-calc-money hidden>
+          <div><dt>Money a day</dt><dd data-calc-money-out="day">-</dd></div>
+          <div><dt>Money a week</dt><dd data-calc-money-out="week">-</dd></div>
+          <div><dt>Money a month</dt><dd data-calc-money-out="month">-</dd></div>
+        </dl>
+        <p class="bb-calc-error" data-calc-error hidden>Type a number from 0 up to {formatCredits(MAX_EMAILS)} emails, and a cost from 0 up to {formatCredits(MAX_COST)}.</p>
+      </div>
+    </form>
+    <p class="cc-private"><strong>Private by design.</strong> This sum runs only in this browser. Nothing is saved, and nothing is sent anywhere.</p>
+  </section>
+
+  <section class="bb-calc" aria-labelledby="calc-next-title">
+    <h2 id="calc-next-title">What to do with the number</h2>
+    <ul>
+      <li>Big number? Narrow the trigger first: a subject tag, and your own address as the sender.</li>
+      <li>Test with one or two emails. Then switch the trigger off.</li>
+      <li>{CONTROLS.short} <a href={CONTROLS.learn.agentLimit} rel="noopener">Learn: agent limits</a>.</li>
+      <li>{CONTROLS.fence} {CONTROLS.fenceNote} <a href={CONTROLS.learn.overage} rel="noopener">Learn: overage options</a>.</li>
+      <li>Going past a test? Rerun this sum with your real email count, and get that budget signed first.</li>
+    </ul>
+    <p><a href={`${base}/labs/${AUTONOMOUS_SETUP}/`}>Back to the autonomous path setup</a></p>
+  </section>
+</StarlightPage>
+
+<script>
+  import { creditEstimate, formatCredits, moneyEstimate, formatMoney } from '../../lib/credit-calc.mjs';
+
+  const form = document.querySelector<HTMLFormElement>('[data-calc-form]');
+  const note = document.querySelector<HTMLElement>('[data-calc-nojs]');
+  if (form) {
+    form.hidden = false;
+    if (note) note.hidden = true;
+    const emails = form.querySelector<HTMLInputElement>('[data-calc-emails]')!;
+    const cost = form.querySelector<HTMLInputElement>('[data-calc-cost]')!;
+    const price = form.querySelector<HTMLInputElement>('[data-calc-price]')!;
+    const money = form.querySelector<HTMLElement>('[data-calc-money]')!;
+    const error = form.querySelector<HTMLElement>('[data-calc-error]')!;
+    const out = (k: string) => form.querySelector<HTMLElement>(`[data-calc-out="${k}"]`)!;
+    const label = form.querySelector<HTMLElement>('[data-calc-result-label]')!;
+    const presets = [...form.querySelectorAll<HTMLInputElement>('[data-calc-preset]')];
+    // A preset fills in the cost. Typing your own cost clears the preset, so the label never claims a source it does not have.
+    for (const p of presets) p.addEventListener('change', () => { if (p.checked) { cost.value = p.value; label.textContent = p.dataset.label ?? ''; update(); } });
+    cost.addEventListener('input', () => {
+      const match = presets.find((p) => p.value === cost.value.trim());
+      for (const p of presets) p.checked = p === match;
+      label.textContent = match?.dataset.label ?? 'Your own number';
+    });
+    const update = () => {
+      const r = creditEstimate(emails.value, cost.value);
+      error.hidden = !!r;
+      for (const k of ['day', 'week', 'month'] as const) out(k).textContent = r ? formatCredits(r[k]) : '-';
+      const m = price.value.trim() === '' ? null : moneyEstimate(r, price.value);
+      money.hidden = !m;
+      for (const k of ['day', 'week', 'month'] as const) form.querySelector<HTMLElement>(`[data-calc-money-out="${k}"]`)!.textContent = m ? formatMoney(m[k]) : '-';
+    };
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    update();
+  }
+</script>

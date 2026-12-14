@@ -1,0 +1,24 @@
+---
+// A friendly bike-shop character. Decorative: the name is always written next to it.
+interface Props {
+  name: 'Bea' | 'Max' | 'Mia' | 'Dani';
+  size?: number;
+}
+const { name, size = 64 } = Astro.props;
+const looks = {
+  Bea: { helmet: '#ffc933', skin: '#f2c9a0', hair: '#7a4a2a' },
+  Max: { helmet: '#0b6b73', skin: '#c68a5e', hair: '#2b1d14' },
+  Mia: { helmet: '#c2410c', skin: '#e9b98f', hair: '#1f1a17' },
+  Dani: { helmet: '#2ec4a6', skin: '#8d5a3b', hair: '#14100e' },
+}[name];
+---
+
+<svg class="bb-char" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <circle cx="32" cy="32" r="30" fill="#fffbf2" stroke="#12202a" stroke-width="3" />
+  <circle cx="32" cy="36" r="15" fill={looks.skin} stroke="#12202a" stroke-width="2.5" />
+  <path d="M15 33c0-12 8-19 17-19s17 7 17 19c-6-5-11-6-17-6s-11 1-17 6Z" fill={looks.helmet} stroke="#12202a" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M22 22l3 5M32 18v7M42 22l-3 5" stroke="#12202a" stroke-width="2" stroke-linecap="round" opacity=".45" />
+  <circle cx="26.5" cy="37" r="2" fill="#12202a" />
+  <circle cx="37.5" cy="37" r="2" fill="#12202a" />
+  <path d="M26 43c2 3 10 3 12 0" fill="none" stroke="#12202a" stroke-width="2.5" stroke-linecap="round" />
+</svg>

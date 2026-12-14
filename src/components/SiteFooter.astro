@@ -1,0 +1,78 @@
+---
+// Footer on every page: "Was this page helpful?", links, privacy, disclaimer and licence.
+import Helpful from './Helpful.astro';
+import JourneyBar from './journeys/JourneyBar.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import { REPO_URL } from '../data/site';
+import { DISCLAIMER, DISCUSSIONS_URL, LICENCE_NOTE, READ_NOTE, SITE_NAME } from '../data/brand.mjs';
+import { problemUrl, suggestUrl } from '../lib/feedback.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const page = Astro.url.pathname;
+const u = (p: string) => `${base}${p}`;
+---
+
+<footer class="bb-footer">
+  <JourneyBar position="end" />
+  <Helpful />
+
+  <div class="bb-footer-cols">
+    <nav aria-labelledby="bb-foot-learn">
+      <h2 id="bb-foot-learn">Learn</h2>
+      <ul>
+        <li><a href={u('/how-to-use/')}>Start here</a></li>
+        <li><a href={u('/labs/')}>All labs</a></li>
+        <li><a href={u('/download-pack/')}>Download the sample pack</a></li>
+        <li><a href={u('/glossary/')}>Glossary</a></li>
+      </ul>
+    </nav>
+    <nav aria-labelledby="bb-foot-improve">
+      <h2 id="bb-foot-improve">Help us improve</h2>
+      <ul>
+        <li><a href={problemUrl(REPO_URL)} rel="noopener">Report a problem</a></li>
+        <li><a href={suggestUrl(REPO_URL, { page })} rel="noopener">Suggest an improvement</a></li>
+        <li><a href={u('/feedback/')}>Your feedback on this device</a></li>
+        <li><a href={u('/you-said-we-did/')}>You said, we did</a></li>
+        {DISCUSSIONS_URL && <li><a href={DISCUSSIONS_URL} rel="noopener">Discussions</a></li>}
+      </ul>
+    </nav>
+    <nav aria-labelledby="bb-foot-project">
+      <h2 id="bb-foot-project">Project</h2>
+      <ul>
+        <li><a href={u('/roadmap/')}>Roadmap</a></li>
+        <li><a href={u('/changelog/')}>Changelog</a></li>
+        <li><a href={`${REPO_URL}/blob/main/CONTRIBUTING.md`} rel="noopener">Contributing</a></li>
+        <li><a href={u('/privacy/')}>Privacy</a></li>
+        <li><a href={u('/accessibility/')}>Accessibility</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Phones on pages with no menu have no theme picker in the header. -->
+  <div class="bb-footer-theme print:hidden"><ThemeSelect /></div>
+
+  <div class="bb-footer-legal">
+    <p>
+      <strong>Unofficial draft. Not yet released.</strong>{' '}
+      Start with made-up mail. No sign-in is needed for practice.
+      Product names and menus change. Each lab shows the date it was last checked.
+    </p>
+    <p>
+      <strong>Privacy:</strong> no tracking, no cookies and no analytics.
+      Your progress and votes stay in this browser's local storage. <a href={u('/privacy/')}>Read the privacy page</a>.
+    </p>
+    <p><strong>Replies:</strong> {READ_NOTE}</p>
+    <p>{DISCLAIMER} <span class="bb-tbc">(Draft wording, to confirm.)</span></p>
+    <p>{LICENCE_NOTE} &copy; {SITE_NAME} contributors.</p>
+  </div>
+</footer>
+
+<script>
+  import '../scripts/feedback';
+  // Starlight's search button has the label "Search" but shows "Search Ctrl K".
+  // Make the spoken name contain the visible words (WCAG 2.5.3).
+  for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-open-modal]')) {
+    const visible = (b.textContent ?? '').replace(/\s+/g, ' ').trim();
+    if (visible) b.setAttribute('aria-label', visible);
+  }
+</script>

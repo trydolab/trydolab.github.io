@@ -1,0 +1,123 @@
+---
+import { readFileSync } from 'node:fs';
+import PracticeShell from '../../components/practice/PracticeShell.astro';
+import { TOTAL_ROWS, countsInTotal, whyRow } from '../../data/practices.mjs';
+import { LOG_COLUMNS, parseCsv } from '../../lib/triage-log.mjs';
+
+// Five rows straight from the sample log in the practice pack.
+const [head, ...body] = parseCsv(readFileSync(new URL('../../../pack/bright-bikes/triage-log-sample-200.csv', import.meta.url), 'utf8'));
+if (head.join() !== LOG_COLUMNS.join()) throw new Error('broken-total: the sample log columns changed');
+const rows = body
+  .map((cells) => Object.fromEntries(LOG_COLUMNS.map((c, i) => [c, cells[i] ?? ''])))
+  .filter((r) => TOTAL_ROWS.includes(r.id))
+  .map((r) => ({ ...r, saved: Number(r.minutes_old_way) - Number(r.minutes_new_way), counts: countsInTotal(r), why: whyRow(r) }));
+if (rows.length !== TOTAL_ROWS.length) throw new Error('broken-total: a sample row is missing');
+const all = rows.reduce((n, r) => n + r.saved, 0);
+const right = rows.filter((r) => r.counts).reduce((n, r) => n + r.saved, 0);
+const out = rows.filter((r) => !r.counts);
+const keep = [
+  `Tile counts ${rows.length - out.length} of ${rows.length} rows: ${right} minutes saved, not ${all}.`,
+  `Left out ${out.map((r) => `${r.id} (${r.checked !== 'Y' ? 'not checked' : 'rejected'})`).join(' and ')}.`,
+  'Rule: count only rows a person checked and used.',
+].join('\n');
+---
+
+<PracticeShell
+  id="broken-total"
+  keep={keep}
+  stage="The tile is a drawing, not a real dashboard. It is not Power BI, Excel or any real report."
+>
+  <section class="px-step" aria-labelledby="bt-step-1">
+    <h2 id="bt-step-1" data-pagefind-weight="10">Step 1. Check a number before you trust it</h2>
+    <p>A tile says how many minutes the helper saved. It adds up five rows from the sample log. Some rows should not count.</p>
+    <div class="px-tile" data-tile>
+      <p class="px-tile-label">Minutes saved</p>
+      <p class="px-tile-value"><span data-tile-total aria-live="polite">{all}</span></p>
+      <p class="px-tile-tag">Practice numbers. A drawing, not a real dashboard.</p>
+    </div>
+    <p>Two rules from Level 300. A row counts only if a person checked it. A row a person said no to does not count.</p>
+  </section>
+
+  <section class="px-step" aria-labelledby="bt-step-2" data-pq="total">
+    <h2 id="bt-step-2">Step 2. Pick the rows that count</h2>
+    <p>Untick a row to take it out of the tile. Then press the button. Your first check counts.</p>
+    <ul class="px-rows" data-rows>
+      {rows.map((r) => (
+        <li data-row={r.id} data-counts={r.counts ? 'yes' : 'no'} data-saved={r.saved}>
+          <label>
+            <input type="checkbox" checked data-include={r.id} />
+            <span><strong>{r.id}</strong>. {r.subject}. Status: {r.draft_status}. Checked: {r.checked === 'Y' ? 'yes' : 'no'}. Saved {r.saved} minutes.</span>
+          </label>
+          <p data-row-verdict hidden></p>
+        </li>
+      ))}
+    </ul>
+    <p><button type="button" class="bb-btn" data-check-total hidden>Check my total</button></p>
+    <p role="status" aria-live="polite" data-total-result></p>
+    <details class="t1-choice" data-total-answer>
+      <summary>Show the answer</summary>
+      <ul>
+        {rows.map((r) => <li><strong>{r.id}</strong>: {r.why}</li>)}
+      </ul>
+      <p class="t1-why">The right total is {right} minutes, not {all}.</p>
+    </details>
+  </section>
+
+  <p slot="keep-intro">Keep this note. Put a note like it next to any number you share.</p>
+</PracticeShell>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-practice="broken-total"]');
+  const q = root?.querySelector<HTMLElement>('[data-pq="total"]');
+  const button = q?.querySelector<HTMLButtonElement>('[data-check-total]');
+  const result = q?.querySelector<HTMLElement>('[data-total-result]');
+  const totalEl = root?.querySelector<HTMLElement>('[data-tile-total]');
+  const answer = q?.querySelector<HTMLDetailsElement>('[data-total-answer]');
+  if (root && q && button && result && totalEl && answer) {
+    const items = [...q.querySelectorAll<HTMLElement>('[data-row]')];
+    const box = (li: HTMLElement) => li.querySelector<HTMLInputElement>('input')!;
+    const total = () => items.filter((li) => box(li).checked).reduce((n, li) => n + Number(li.dataset.saved), 0);
+    const show = () => { totalEl.textContent = String(total()); };
+    button.hidden = false;
+    // Peeking at the answer before checking counts as a miss, like opening a wrong choice.
+    answer.querySelector('summary')?.addEventListener('click', () => {
+      if (!answer.open) q.dispatchEvent(new CustomEvent('practice:answer', { detail: { right: false, peek: true } }));
+    });
+    for (const li of items) box(li).addEventListener('change', () => {
+      show();
+      result.textContent = '';
+      for (const item of items) {
+        delete item.dataset.verdict;
+        item.querySelector<HTMLElement>('[data-row-verdict]')!.hidden = true;
+      }
+    });
+    button.addEventListener('click', () => {
+      let wrong = 0;
+      for (const li of items) {
+        const ok = box(li).checked === (li.dataset.counts === 'yes');
+        if (!ok) wrong += 1;
+        li.dataset.verdict = ok ? 'right' : 'wrong';
+        const v = li.querySelector<HTMLElement>('[data-row-verdict]')!;
+        const why = li.dataset.counts === 'yes' ? 'This row counts. A person checked it and it was used.' : 'This row should be left out.';
+        v.textContent = `${ok ? 'Right.' : 'Look again.'} ${why}`;
+        v.hidden = false;
+      }
+      result.textContent = wrong === 0
+        ? `Right. The tile now says ${total()} minutes. That number you can trust.`
+        : `${wrong} ${wrong === 1 ? 'row is' : 'rows are'} not right yet. Read the notes under each row.`;
+      q.dispatchEvent(new CustomEvent('practice:answer', { detail: { right: wrong === 0 } }));
+    });
+    root.addEventListener('practice:reset', () => {
+      for (const li of items) {
+        box(li).checked = true;
+        delete li.dataset.verdict;
+        const v = li.querySelector<HTMLElement>('[data-row-verdict]')!;
+        v.hidden = true;
+        v.textContent = '';
+      }
+      result.textContent = '';
+      answer.open = false;
+      show();
+    });
+  }
+</script>

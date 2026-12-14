@@ -1,0 +1,86 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import { isDraft, requiredExerciseIds } from '../lib/lab-schema.mjs';
+import { inbox, TRAPS } from '../data/inbox';
+import { LEVEL_NEEDS } from '../data/access';
+import '../styles/glance.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const labs = (await getCollection('labs'))
+  .map((l) => l.data)
+  .filter((l) => !l.sample && !isDraft(l) && l.status !== 'retired')
+  .map((l) => ({ slug: l.slug, level: l.level, title: l.title, floor: LEVEL_NEEDS[l.level]?.floor ?? 'chat', exercises: requiredExerciseIds(l).length, required: requiredExerciseIds(l) }));
+const inboxSize = inbox().length;
+const facts = { labs, inboxSize, trapsRight: TRAPS.map((t) => t.right) };
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Try it with a colleague',
+    description: 'Print a one-page challenge from your own practice results. Names are optional and never saved.',
+    tableOfContents: false,
+  }}
+>
+  <p class="bb-lead">Print one page. Hand it to a colleague. See who sorts the inbox best.</p>
+  <p>The page is made from your own results in this browser. Nothing is sent anywhere.</p>
+  <p class="bb-nojs-note" data-co-nojs>Without JavaScript you get a blank challenge. Print it and fill it in by pen.</p>
+
+  <form class="co-form" data-co-form data-facts={JSON.stringify(facts)} hidden>
+    <h2 id="co-names-title">1. Add names, if you like</h2>
+    <p>Names are optional. They stay on this page only. They are never saved.</p>
+    <div class="co-names">
+      <p>
+        <label for="co-me">Your first name</label>
+        <input id="co-me" name="me" type="text" maxlength="40" autocomplete="off" />
+      </p>
+      <p>
+        <label for="co-them">Your colleague's first name</label>
+        <input id="co-them" name="them" type="text" maxlength="40" autocomplete="off" />
+      </p>
+    </div>
+    <h2>2. Print it</h2>
+    <p>Check the card below. Then print it or save it as a PDF.</p>
+    <p class="co-actions">
+      <button type="button" class="bb-btn" data-co-print>Print the challenge</button>
+    </p>
+    <p role="status" data-co-status></p>
+  </form>
+
+  <article class="co-card" data-co-card aria-labelledby="co-title" tabindex="-1">
+    <p class="co-kicker">Bright Bikes practice challenge</p>
+    <h2 id="co-title" class="co-title" data-co-title>Can you beat me?</h2>
+    <p class="co-from" data-co-from>From a colleague</p>
+
+    <h3>My results</h3>
+    <ul class="co-lines" data-co-lines>
+      <li>My time for {inboxSize} practice emails: ____________</li>
+      <li>Traps I spotted: ____ of {TRAPS.length}</li>
+    </ul>
+
+    <h3>Your turn</h3>
+    <ol class="co-steps">
+      <li>Open the practice inbox on the DoLab site. Its page is <span class="co-path">{`${base}/simulator/`}</span>.</li>
+      <li>Sort the {inboxSize} made-up emails by hand. The page times you.</li>
+      <li>Spot the {TRAPS.length} traps. Write your scores below.</li>
+    </ol>
+
+    <div class="co-boxes">
+      <p><span>Your time <span class="co-target" data-co-target></span></span><span class="co-box"></span></p>
+      <p><span>Traps you spotted</span><span class="co-box">&nbsp;&nbsp;&nbsp;of {TRAPS.length}</span></p>
+      <p><span>Who won?</span><span class="co-box"></span></p>
+    </div>
+
+    <p class="co-rules">
+      Made-up shop. Made-up emails. Fast but wrong does not count. A person checks every reply before it goes.
+    </p>
+  </article>
+
+  <p>See all your numbers on <a href={`${base}/progress/`}>your progress page</a>.</p>
+</StarlightPage>
+
+<script>
+  import { startColleague } from '../scripts/colleague';
+  const form = document.querySelector<HTMLFormElement>('[data-co-form]');
+  if (form) startColleague(form);
+</script>

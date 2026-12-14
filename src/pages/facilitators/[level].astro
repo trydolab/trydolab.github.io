@@ -1,0 +1,164 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Checklist from '../../components/facilitators/Checklist.astro';
+import FileHint from '../../components/FileHint.astro';
+import RunSheet from '../../components/facilitators/RunSheet.astro';
+import { DL, KIT_ZIP, LENGTHS, allGuides, common, inline } from '../../lib/facilitators.mjs';
+import '../../styles/facilitators.css';
+
+export function getStaticPaths() {
+  return allGuides().map((guide) => ({ params: { level: guide.id }, props: { guide } }));
+}
+
+const { guide: g } = Astro.props as { guide: any };
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dl = `${base}/${DL}`;
+const lab = g.lab;
+const stuckGroups = [...new Set(g.stuck.map((s: any) => s.where))].map((where) => ({ where, items: g.stuck.filter((s: any) => s.where === where) }));
+---
+
+<StarlightPage
+  frontmatter={{
+    title: `${g.title}: facilitator guide`,
+    description: `Run Level ${g.level} with a group in 60, 90 or 120 minutes. Prep, run sheet, what to say, answer keys and clean-up.`,
+  }}
+>
+  {/* Facilitator guides rank below learner pages in search. Level 200 and 300 guides rank lowest. */}
+  <div data-pagefind-weight={g.level >= 200 ? '0.05' : '0.3'}>
+  <p class="fk-lead">{g.goal}</p>
+  <p><strong>Who it is for:</strong> {g.who} {g.groupSize}</p>
+  <p class="fk-meta">The full lab takes about {lab.duration} minutes on your own. <a href={`${base}/labs/${lab.slug}/`}>Open the lab</a> and <a href={`${base}/download-pack/`}>get the Bright Bikes practice pack</a>.</p>
+
+  <div class="fk-actions">
+    <a class="bb-btn" href={`${base}/facilitators/slides/${g.id}/`}>Open the slides</a>
+    <span><a class="bb-btn bb-btn-quiet" href={`${dl}/guide-${g.id}.md`} download>Download this guide</a><FileHint file="guide.md" /></span>
+    <a class="bb-btn bb-btn-quiet" href={`${base}/facilitators/workshop-pack/`}>Build a workshop pack</a>
+    <button type="button" class="bb-btn bb-btn-quiet fk-js-only" data-fk-print hidden>Print this guide</button>
+  </div>
+
+  <h2 id="before">Before the day</h2>
+  <p>Tick each one off. Your ticks stay in this browser only.</p>
+  <Checklist id={`${g.id}-prep`} label={`Prep checklist for Level ${g.level}`} items={[...common.prep, ...g.prep]} />
+
+  <h2 id="floor-ceiling">Floor and ceiling</h2>
+  <p>Everyone can do the floor. The ceiling is optional and needs more access.</p>
+  <div class="fk-pair">
+    <section class="fk-box fk-box-floor" aria-labelledby="floor-h">
+      <h3 id="floor-h">Floor: everyone</h3>
+      <p>{lab.setup.floor.summary}</p>
+      <ul>{lab.setup.floor.needs.map((n: string) => <li>{n}</li>)}</ul>
+    </section>
+    {
+      lab.setup.ceiling && (
+        <section class="fk-box fk-box-ceiling" aria-labelledby="ceiling-h">
+          <h3 id="ceiling-h">Ceiling: optional</h3>
+          <p>{lab.setup.ceiling.summary}</p>
+          <ul>{lab.setup.ceiling.needs.map((n: string) => <li>{n}</li>)}</ul>
+          <p><strong>Ceiling prep, only if you use it:</strong></p>
+          <Checklist id={`${g.id}-ceiling`} label={`Ceiling prep for Level ${g.level}`} items={g.ceilingPrep} />
+        </section>
+      )
+    }
+  </div>
+
+  <h3 id="credits">Credits and licences</h3>
+  <ul>
+    <li><strong>Floor:</strong> {lab.credits_estimate.floor}</li>
+    {lab.credits_estimate.ceiling && <li><strong>Ceiling:</strong> {lab.credits_estimate.ceiling}</li>}
+    {lab.setup.own_account.map((n: string) => <li>{n}</li>)}
+  </ul>
+
+  <section class="fk-box fk-box-warn" aria-labelledby="no-licence">
+    <h3 id="no-licence">Someone has no Copilot licence</h3>
+    <ul>{common.noLicence.map((n: string) => <li>{n}</li>)}</ul>
+    <p><a href={`${base}/simulator/`}>Open the Inbox simulator</a>. It needs no account and no credits.</p>
+  </section>
+
+  <h2 id="safety">Safety rules to read out</h2>
+  <ol>{common.safety.map((n: string) => <li>{n}</li>)}</ol>
+
+  <h2 id="run-sheet">Run sheet</h2>
+  <p>Pick your session length. The blocks move to fit. The start times are minutes from the start.</p>
+  <fieldset class="fk-picker" data-fk-picker hidden>
+    <legend>How long is your session?</legend>
+    <div class="fk-picker-row">
+      {
+        LENGTHS.map((len: number) => (
+          <label>
+            <input type="radio" name="fk-length" value={String(len)} checked={len === 90} />
+            {len} minutes
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <div class="fk-actions fk-js-only" hidden>
+    <span><a class="bb-btn bb-btn-quiet" href={`${dl}/run-sheet-${g.id}-90.md`} data-fk-len-link={`${dl}/run-sheet-${g.id}-{len}.md`} download>Download the <span data-fk-len-label>90 minutes</span> run sheet</a><FileHint file="run-sheet.md" /></span>
+  </div>
+  <p class="bb-nojs-note" data-fk-nojs>All three lengths are shown below. With JavaScript on, you can pick one.</p>
+  {LENGTHS.map((len: number) => <RunSheet guide={g} len={len} />)}
+
+  <h2 id="stuck">Where people get stuck</h2>
+  <p>These come from the lab's Oops boxes and from our test runs.</p>
+  {
+    stuckGroups.map((grp: any) => (
+      <>
+        <h3>{grp.where}</h3>
+        <ul class="fk-stuck">
+          {grp.items.map((s: any) => (
+            <li>
+              <p><strong>{s.problem}</strong></p>
+              <p>{s.fix}</p>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+
+  <h2 id="answers">Answer keys</h2>
+  <p>Keep these hidden from the room until people have had a go.</p>
+  <details class="fk-answers">
+    <summary>Show the answers for Level {g.level}</summary>
+    <dl>
+      {
+        g.answers.map((a: any) => (
+          <>
+            <dt>{a.where}: <Fragment set:html={inline(a.q)} /></dt>
+            <dd><strong>Answer:</strong> <Fragment set:html={inline(a.a)} /> {a.why && <span class="fk-meta"><Fragment set:html={inline(a.why)} /></span>}</dd>
+          </>
+        ))
+      }
+    </dl>
+  </details>
+  {g.answerKeys.length ? (
+    <>
+      <p>Pack answer files:</p>
+      <ul>{g.answerKeys.map((f: string) => <li><a href={`${dl}/${f}`} download>{f}</a><FileHint file={f} /></li>)}</ul>
+    </>
+  ) : <p>No pack answer files. The answers are on the lab page.</p>}
+
+  <h2 id="clean-up">Clean-up</h2>
+  <Checklist id={`${g.id}-cleanup`} label={`Clean-up checklist for Level ${g.level}`} items={g.cleanup} />
+
+  <h2 id="exit-poll">Exit poll</h2>
+  <p>Five quick questions. No names. <a href={`${dl}/exit-poll-${g.id}.md`} download>Download the printable poll</a><FileHint file="poll.md" /></p>
+  <ol>
+    {
+      g.poll.map((p: any) => (
+        <li>
+          {p.q}
+          {p.a.length > 0 && <span class="fk-meta"> Choices: {p.a.join(', ')}.</span>}
+        </li>
+      ))
+    }
+  </ol>
+
+  <p class="fk-meta fk-noprint">Want everything at once? <a href={`${base}/downloads/${KIT_ZIP}`} download>Download the whole facilitator kit</a><FileHint file={KIT_ZIP} /></p>
+  </div>
+</StarlightPage>
+
+<script>
+  import { startFacilitatorPage } from '../../scripts/facilitators';
+  startFacilitatorPage();
+</script>

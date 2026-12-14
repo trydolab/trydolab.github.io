@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import { levels } from '../../data/levels';
+import { LEVEL_START } from '../../data/level-starts.mjs';
+import { LEVEL_NEEDS } from '../../data/access';
+import { hasDrawings } from '../../lib/lab-schema.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const labs = await getCollection('labs', ({ data }) => !data.sample && data.status !== 'retired');
+---
+
+<section class="bb-wrap bb-ladder-section" aria-labelledby="ladder-title">
+  <p class="bb-eyebrow">Prefer levels?</p>
+  <h2 id="ladder-title">Or pick by level</h2>
+  <p class="bb-lead">Each level stands on its own. You never need to finish the one before.</p>
+
+  <div class="bb-thread" data-thread>
+    <p class="bb-thread-head" id="thread-title"><strong>One person, four calls.</strong> Try these short practices without signing in. The full labs below need different tools.</p>
+    <ol class="bb-thread-list" aria-labelledby="thread-title">
+      <li><a href={`${base}/try-one/`}>Notice a promise</a> in one email.</li>
+      <li><a href={`${base}/practice/match-a-point/`}>Keep a checking rule</a> for dates.</li>
+      <li><a href={`${base}/practice/approver-chair/`}>Approve a reply</a>, or stop it.</li>
+      <li><a href={`${base}/practice/broken-total/`}>Defend a number</a> on a dashboard.</li>
+    </ol>
+  </div>
+  <ol class="bb-ladder">
+    {levels.map((lv) => {
+      const lab = (labs.find(({ data }) => data.slug === LEVEL_START[lv.level]) ?? labs.find(({ data }) => data.level === lv.level))?.data;
+      return (
+      <li class={`bb-rung bb-rung-${lv.level}`}>
+        <span class="bb-bib" aria-hidden="true">{lv.level}</span>
+        <h3>Level {lv.level}: {lv.name}</h3>
+        <p class="bb-rung-who">{lv.who}. {lv.time}.</p>
+        <dl>
+          <dt>Floor</dt>
+          <dd data-needs={LEVEL_NEEDS[lv.level].floor}><span>{lv.floor}</span></dd>
+          <dt>Ceiling</dt>
+          <dd data-needs={LEVEL_NEEDS[lv.level].ceiling}><span>{lv.ceiling}</span></dd>
+          <dt>You make</dt>
+          <dd>{lv.artifact}</dd>
+        </dl>
+        <p class="bb-rung-foot">
+          {lab ? (
+            <>{(lab.placeholder || hasDrawings(lab)) && <span class="bb-badge">Draft</span>} <a href={`${base}/labs/${lab.slug}/`}>Start Level {lv.level}</a></>
+          ) : (
+            <><span class="bb-badge">Planned</span> <a href={`${base}/labs/#level-${lv.level}`}>See Level {lv.level}</a></>
+          )}
+        </p>
+      </li>
+      );
+    })}
+  </ol>
+</section>

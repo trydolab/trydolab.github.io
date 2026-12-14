@@ -1,0 +1,165 @@
+---
+import PromptBlock from './PromptBlock.astro';
+import PackFileText from './PackFileText.astro';
+import Reveal from './Reveal.astro';
+import Question from './Question.astro';
+import CheckResult from './CheckResult.astro';
+import Stuck from './Stuck.astro';
+import StepHelp from './StepHelp.astro';
+import Screenshot from './Screenshot.astro';
+import SeeCard from './SeeCard.astro';
+import CreditsWarning from './CreditsWarning.astro';
+import StepCompare from './StepCompare.astro';
+import { expand, loadLabels } from '../../lib/labels.mjs';
+import { displayDay } from '../../lib/dates';
+import Helpful from '../Helpful.astro';
+import { reportStepUrl, REPO_URL } from '../../data/site';
+import { suggestUrl } from '../../lib/feedback.mjs';
+import { markTerms, parseGlossary, stepTerms } from '../../lib/glossary.mjs';
+import glossaryMd from '../../content/docs/glossary.md?raw';
+import { chatSwitch, packFilesIn, webAddress } from '../../lib/step-help.mjs';
+import PracticeCard from '../practice/PracticeCard.astro';
+import { practiceFor } from '../../data/practices.mjs';
+
+const packRaw = import.meta.glob('/pack/bright-bikes/**/*.{eml,csv,md}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const packFiles: Record<string, string> = Object.fromEntries(Object.entries(packRaw).map(([k, v]) => [k.replace('/pack/bright-bikes/', ''), v]));
+packFiles['triage-log.xlsx'] = '';
+
+interface Props {
+  exercise: any;
+  index: number;
+  slug: string;
+  labTitle: string;
+  lastVerified: string;
+  pageUrl: string;
+  pack: string;
+  /** Words already explained earlier in this lab. Shared by every exercise, so each word is explained once. */
+  seenTerms?: Set<string>;
+  /** A path page's no-account practice, offered in the stuck box instead of the inbox email. */
+  noAccess?: { href: string; text: string };
+  /** Every real lab (not a sample) shows a placeholder product picture as a quiet "Picture coming" slot (parity fix 3). */
+  quietPlaceholders?: boolean;
+}
+const { exercise, index, slug, labTitle, lastVerified, pageUrl, pack, seenTerms = new Set<string>(), noAccess, quietPlaceholders = false } = Astro.props;
+const labels = loadLabels();
+const x = (t: string) => expand(t, labels);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const terms = stepTerms(parseGlossary(glossaryMd));
+const n = index + 1;
+const id = `exercise-${n}`;
+const practice = practiceFor(slug, n);
+// Two answers: put them in a fixed but mixed order so the right one is not always first.
+const flip = [...id, ...slug].reduce((s, c) => s + c.charCodeAt(0), 0) % 2 === 1;
+const c = exercise.check;
+const options = flip
+  ? [{ text: c.incorrect.answer, correct: false, why: c.incorrect.why }, { text: c.correct.answer, correct: true, why: c.correct.why }]
+  : [{ text: c.correct.answer, correct: true, why: c.correct.why }, { text: c.incorrect.answer, correct: false, why: c.incorrect.why }];
+---
+
+<section class="bb-exercise" id={id} aria-labelledby={`${id}-title`} data-exercise={id} data-optional={exercise.optional ? '' : undefined}>
+  <header class="bb-exercise-head">
+    <span class="bb-bib" aria-hidden="true">{n}</span>
+    <div>
+      <h2 id={`${id}-title`}>{x(exercise.verb)}: {x(exercise.title)}</h2>
+      <p class="bb-exercise-meta">
+        <span class="bb-chip"><span class="bb-chip-label">Time</span> {exercise.minutes} min</span>
+        <span class="bb-chip"><span class="bb-chip-label">Tool</span> {x(exercise.tool)}</span>
+        {exercise.optional && <span class="bb-chip" data-optional-chip>Optional. It does not block "done".</span>}
+      </p>
+    </div>
+  </header>
+
+  <p class="bb-outcome"><strong>You will:</strong> {x(exercise.outcome)}</p>
+  {practice && <PracticeCard practice={practice} lead="No work account yet? Practise this first. No sign-in." />}
+
+  <ol class="bb-steps">
+    {exercise.steps.map((s: any, j: number) => {
+      const stepId = `${id}-step-${j + 1}`;
+      const segs = markTerms(s.instruction, terms, seenTerms, x);
+      const newWords = segs.filter((seg: any) => seg.term).map((seg: any) => seg.term);
+      const files = packFilesIn(s.instruction, packFiles);
+      const host = webAddress(s.help);
+      const chat = chatSwitch(s.instruction);
+      // Numbered markers "(1)" in the text match the numbered boxes on the picture (E12).
+      // A quiet "Picture coming" slot has no boxes, so its markers are left out of the text.
+      const quiet = quietPlaceholders && !!s.screenshot?.placeholder && /^Placeholder picture/.test(s.screenshot?.alt ?? '');
+      const marked = !quiet && !!s.screenshot?.highlight?.marks?.length;
+      const withMarkers = (t: string) => (quiet ? t.replace(/ ?\(\d\)/g, '') : marked ? t.split(/\((\d)\)/).map((part: string, k: number) => (k % 2 ? <span class="bb-marker" data-marker={part}><span class="bb-visually-hidden">marker </span>{part}</span> : part)) : t);
+      return (
+        <li id={stepId}>
+          {s.caution === 'credits' && <CreditsWarning variant="step" />}
+          <p class="bb-step-text">{segs.map((seg: any, k: number) =>
+            seg.term ? (
+              <button type="button" class="bb-term" popovertarget={`${stepId}-term-${k}`} aria-label={`${seg.text}, what it means`}>{seg.text}</button>
+            ) : withMarkers(seg.text))}</p>
+          {segs.map((seg: any, k: number) => seg.term && (
+            <span class="bb-term-pop" id={`${stepId}-term-${k}`} popover><strong>{seg.term.word}:</strong> {seg.term.plain} <a href={`${base}/glossary/`}>All the words</a></span>
+          ))}
+          {newWords.length > 0 && (
+            <p class="bb-newword">{newWords.map((t: any) => <span><strong>New word: {t.word}.</strong> {t.plain}</span>)}</p>
+          )}
+          {chat && <p class="bb-step-where" data-chat={chat.kind}><strong>{chat.kind === 'new' ? 'New chat:' : 'Same chat:'}</strong> {chat.text}</p>}
+          {s.link && <p class="bb-step-where" data-step-link><strong>Open:</strong> <a href={`${base}${s.link.href}`}>{x(s.link.text)}</a></p>}
+          {host && <p class="bb-step-where"><strong>Web address:</strong> <a href={`https://${host}`} rel="noopener">{host}</a></p>}
+          {s.prompt && <PromptBlock text={s.prompt} />}
+          {files.map((file: any) => (
+            <div class="bb-step-file">
+              <p><strong>What is {file.name}?</strong> {file.kind}</p>
+              {file.text && (
+                <details class="bb-help bb-file-here">
+                  <summary>No file open? Read {file.name} here</summary>
+                  {/\.md$/.test(file.name)
+                    ? <PackFileText text={file.text} name={file.name} />
+                    : <PromptBlock text={file.text} label={`Practice text: ${file.name}`} kind="file" />}
+                </details>
+              )}
+            </div>
+          ))}
+          {s.screenshot && <Screenshot shot={s.screenshot} quiet={quiet} />}
+          {s.compare && <StepCompare compare={s.compare} id={`${stepId}-compare`} quiet={quietPlaceholders} />}
+          {s.see && <SeeCard see={s.see} pack={pack} lastVerified={lastVerified} />}
+          {/* Parity row 8: how this step differs on the Microsoft Copilot harness, from Learn only, folded. */}
+          {s.harness_note && (
+            <details class="bb-help bb-harness-note" data-harness-note>
+              <summary>On the {x('{{ui:microsoft-copilot-harness}}')}</summary>
+              <p>{x(s.harness_note.text)} <a href={s.harness_note.source} rel="noopener" data-harness-note-source>From Microsoft Learn, {displayDay(s.harness_note.learn_date, { year: true, utc: true })}</a>.</p>
+            </details>
+          )}
+          {/* One "Help" button per step (critic-front-door.md; coordinator fold): click-by-click help, "Stuck?",
+              "Did this step help?" and "Suggest an improvement" open from it, so the steps sit close together. */}
+          <details class="bb-step-fold" data-step-fold={stepId}>
+            <summary>Help<span class="bb-visually-hidden"> with step {n}.{j + 1}</span></summary>
+            <div class="bb-step-fold-body">
+              {s.help && (
+                <details class="bb-help">
+                  <summary>Click-by-click help</summary>
+                  <p>{x(s.help)}</p>
+                </details>
+              )}
+              <StepHelp step={s} stuck={exercise.stuck} stepNumber={j + 1} labTitle={labTitle}
+                reportUrl={reportStepUrl({ slug, stepId, pageUrl, lastVerified })} stepId={stepId} noAccess={noAccess} />
+              <div class="bb-report bb-step-tools">
+                <Helpful step={stepId} label={`exercise ${n}, step ${j + 1}`} />
+                <p class="bb-step-links">
+                  <a href={suggestUrl(REPO_URL, { page: Astro.url.pathname, step: stepId })} rel="noopener" data-suggest-step>
+                    Suggest an improvement<span class="bb-visually-hidden"> ({stepId})</span>
+                  </a>
+                </p>
+              </div>
+            </div>
+          </details>
+        </li>
+      );
+    })}
+  </ol>
+
+  <CheckResult text={x(exercise.result_check)} exercise={id} />
+  <Reveal text={x(exercise.reveal)} />
+
+  <div class="bb-quiz" data-check-q={id}>
+    <p class="bb-eyebrow">Knowledge check</p>
+    <Question id={`${slug}-${id}-check`} question={c.question} type="single" options={options} />
+  </div>
+
+  <Stuck items={exercise.stuck} labTitle={labTitle} exerciseNumber={n} exerciseTitle={exercise.title} noAccess={noAccess} />
+</section>

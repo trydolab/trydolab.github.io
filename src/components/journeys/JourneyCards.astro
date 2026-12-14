@@ -1,0 +1,69 @@
+---
+// The path cards in their two groups: where the thing you make lives decides what you must set up.
+import JourneyCard from './JourneyCard.astro';
+import { GROUPS } from '../../data/journeys.ts';
+import { journeySite } from '../../lib/journeys-site.ts';
+
+interface Props {
+  groupLevel?: 2 | 3;
+  cardLevel?: 3 | 4;
+  /** Add a quieter "See all the steps" link to each ready card. */
+  pageLinks?: boolean;
+}
+const { groupLevel = 2, cardLevel = 3, pageLinks = false } = Astro.props;
+const { views, exercises } = await journeySite();
+const G = `h${groupLevel}` as 'h2' | 'h3';
+---
+
+<div class="jr-groups not-content" data-journey-cards>
+  {GROUPS.map((g) => (
+    <section class={`jr-group jr-group-${g.id}`} aria-labelledby={`jr-group-${g.id}`} data-journey-group={g.id}>
+      <div class="jr-group-head">
+        <G id={`jr-group-${g.id}`}>{g.heading}</G>
+        <p>{g.line}</p>
+      </div>
+      <ul class="jr-cards">
+        {views.filter((v) => v.journey.group === g.id).map((v) => (
+          <li><JourneyCard view={v} exercises={exercises} level={cardLevel} pageLink={pageLinks} /></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<script>
+  // Saved progress in this browser turns "Start path" into "Continue: step N of M". Nothing is written.
+  import { load } from '../../scripts/progress';
+  import { journeyProgress } from '../../lib/journey-progress';
+  import type { TrackStep } from '../../lib/journey-progress';
+
+  const progress = load();
+  for (const card of document.querySelectorAll<HTMLElement>('[data-journey-card]')) {
+    const start = card.querySelector<HTMLAnchorElement>('[data-journey-start]');
+    const status = card.querySelector<HTMLElement>('[data-journey-status]');
+    if (!start || !status) continue;
+    let steps: TrackStep[];
+    let exercises: Record<string, number>;
+    try {
+      steps = JSON.parse(card.dataset.steps ?? '[]');
+      exercises = JSON.parse(card.dataset.exercises ?? '{}');
+    } catch {
+      continue;
+    }
+    const result = journeyProgress(steps, progress, exercises);
+    if (!result.started) continue;
+    const label = start.querySelector<HTMLElement>('[data-journey-label]');
+    const total = Number(card.dataset.total);
+    if (result.done) {
+      status.textContent = 'Done: every ready step. Quiz marks are on the path page.';
+      if (label) label.textContent = 'See what is next';
+      start.href = `${card.dataset.page}#where-next`;
+    } else if (result.next) {
+      status.textContent = 'In progress in this browser.';
+      if (label) label.textContent = `Continue: step ${result.next.n} of ${total}`;
+      start.href = result.next.href;
+    }
+    card.dataset.journeyState = result.done ? 'done' : 'in-progress';
+    status.hidden = false;
+  }
+</script>

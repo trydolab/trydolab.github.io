@@ -1,0 +1,23 @@
+---
+// Freshness chip: the date, the surface, and a word (not only a colour) for how fresh it is.
+import { FRESH_GREEN_DAYS, FRESH_RED_DAYS } from '../../data/site';
+import { displayDay } from '../../lib/dates';
+
+interface Props {
+  date: Date;
+  surface: string;
+}
+const { date, surface } = Astro.props;
+const iso = date.toISOString().slice(0, 10);
+const human = displayDay(date, { year: true, utc: true });
+const age = Math.floor((Date.now() - date.getTime()) / 864e5);
+const state = age > FRESH_RED_DAYS ? 'stale' : age > FRESH_GREEN_DAYS ? 'aging' : 'fresh';
+const word = { fresh: 'Fresh', aging: 'Check soon', stale: 'May be out of date' }[state];
+---
+
+<span class="bb-chip bb-chip-date bb-fresh" data-fresh data-date={iso} data-green={FRESH_GREEN_DAYS} data-red={FRESH_RED_DAYS} data-state={state}>
+  <span class="bb-chip-label">Verified</span>
+  <time datetime={iso}>{human}</time>
+  <span>on {surface}.</span>
+  <strong data-fresh-word>{word}</strong>
+</span>

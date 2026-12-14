@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#14272b"/>
+  <rect x="260" y="160" width="760" height="400" rx="24" fill="#1d3439" stroke="#cfe6e9" stroke-width="8"/>
+  <path d="M260 244h760" stroke="#cfe6e9" stroke-width="8"/>
+  <circle cx="314" cy="202" r="13" fill="#f0a868"/>
+  <circle cx="356" cy="202" r="13" fill="#f0a868"/>
+  <circle cx="398" cy="202" r="13" fill="#f0a868"/>
+  <text x="640" y="380" text-anchor="middle" fill="#f2f7f7" font-family="system-ui, sans-serif" font-size="54">Real screen coming</text>
+  <text x="640" y="444" text-anchor="middle" fill="#f2f7f7" font-family="system-ui, sans-serif" font-size="30">This is not a product screen. Read the step and the caption.</text>
+</svg>

@@ -1,0 +1,40 @@
+---
+// A short before-and-after box under a step's picture. The step's own picture is the "before". The "after" picture is
+// a quiet "Picture coming" slot until it is captured. Plain HTML: it reads the same with JavaScript off.
+import Screenshot from './Screenshot.astro';
+import { expand, loadLabels } from '../../lib/labels.mjs';
+import { isPlaceholderAlt } from '../../lib/placeholder-note.mjs';
+interface Side { label: string; says: string; quote?: string }
+interface Props {
+  compare: { title: string; lines: string[]; before: Side; after: Side & { screenshot: any } };
+  id: string;
+  /** On a real mission page, a placeholder picture is a quiet text slot. */
+  quiet?: boolean;
+}
+const { compare, id, quiet = false } = Astro.props;
+const labels = loadLabels();
+const x = (t: string) => expand(t, labels);
+const shot = compare.after.screenshot;
+const comingQuiet = quiet && !!shot.placeholder && isPlaceholderAlt(shot.alt ?? '');
+---
+
+<div class="bb-compare" role="group" aria-labelledby={`${id}-title`} data-step-compare>
+  <p class="bb-compare-title" id={`${id}-title`}><strong>{x(compare.title)}</strong></p>
+  <ul>{compare.lines.map((l) => <li>{x(l)}</li>)}</ul>
+  <div class="bb-compare-pair">
+    {[compare.before, compare.after].map((side, k) => (
+      <div class="bb-compare-side" data-compare-side={k ? 'after' : 'before'}>
+        <p><strong>{x(side.label)}</strong> {x(side.says)}</p>
+        {side.quote && <blockquote>{side.quote}</blockquote>}
+        {k === 1 && <Screenshot shot={shot} quiet={comingQuiet} />}
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .bb-compare { margin: 0.8rem 0; padding: 0.6rem 0.9rem; border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); }
+  .bb-compare p, .bb-compare ul { margin: 0.3rem 0; }
+  .bb-compare-pair { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .bb-compare blockquote { margin: 0.3rem 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+</style>

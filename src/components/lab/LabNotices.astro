@@ -1,0 +1,55 @@
+---
+// Notices at the top of a lab: report link, drawing and draft banners, progress line, resume,
+// retired and stale banners. Pre-v2 pages show them above the finish line; mission pages show
+// them just below it, so the finish line is on the first screen (tester L-a).
+import LabResume from './LabResume.astro';
+import RideBar from './RideBar.astro';
+import { FRESH_RED_DAYS, reportStepUrl } from '../../data/site';
+
+interface Props {
+  lab: any;
+  pageUrl: string;
+  lastVerified: string;
+  drawings: number;
+}
+const { lab, pageUrl, lastVerified, drawings } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="bb-site-notes-top" data-site-notes-top>
+  <p class="bb-lab-issue" data-site-note>
+    Something wrong or out of date?
+    <a href={reportStepUrl({ slug: lab.slug, stepId: 'whole-lab', pageUrl, lastVerified })} rel="noopener" data-report-lab>Report an issue with this lab</a>.
+  </p>
+  {!lab.sample && !lab.placeholder && drawings > 0 && (
+    <div class="bb-banner" role="note" data-banner="drawings" data-site-note>
+      <strong>Real screenshots coming.</strong> {drawings} {drawings === 1 ? 'step shows a drawing' : 'steps show a drawing'}, not a real screenshot. The words in each drawing are the real words on screen.
+    </div>
+  )}
+</div>
+
+{lab.sample ? (
+  <div class="bb-banner" role="note" data-banner="sample">
+    <strong>Placeholder lab.</strong> This page only tests the lab template. Its steps are not a real lesson and its facts are not verified.
+  </div>
+) : lab.placeholder && (
+  <div class="bb-banner" role="note" data-banner="draft">
+    {lab.exercises.some((e: any) => e.steps.some((s: any) => s.screenshot?.placeholder))
+      ? <><strong>Draft lab.</strong> {lab.stage ? 'Not walked live yet. ' : ''}Some pictures are still placeholders. We will add real ones before this lab is final.</>
+      : <><strong>Draft lab.</strong> Nobody has walked it as a real lesson yet. Its facts come from Microsoft Learn.</>}
+  </div>
+)}
+
+<p class="bb-summary" data-summary hidden></p>
+<LabResume slug={lab.slug} />
+<RideBar />
+
+{lab.status === 'retired' && (
+  <div class="bb-banner" role="note">
+    <strong>This lab is retired.</strong>
+    {lab.successor ? <> Try <a href={`${base}/labs/${lab.successor}/`}>the newer lab</a> instead.</> : <> It has no replacement yet.</>}
+  </div>
+)}
+<div class="bb-banner bb-stale-banner" role="note" data-stale-banner hidden>
+  <strong>This page may be out of date.</strong> It was last checked more than {FRESH_RED_DAYS} days ago. Menus may look different. Use "Report this step" if something is wrong.
+</div>

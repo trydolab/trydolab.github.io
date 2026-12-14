@@ -1,0 +1,61 @@
+---
+import PracticeShell from '../../components/practice/PracticeShell.astro';
+import { APPROVER, APPROVER_CHOICES } from '../../data/practices.mjs';
+import { LOG_COLUMNS, toCsv } from '../../lib/triage-log.mjs';
+
+const asRow = (r: Record<string, string>) => LOG_COLUMNS.map((c) => r[c] ?? '');
+const keep = toCsv([LOG_COLUMNS, ...APPROVER.map((d) => asRow(d.choices[d.right as 'yes' | 'change' | 'no'].row))]).trim();
+---
+
+<PracticeShell
+  id="approver-chair"
+  keep={keep}
+  stage="It is a simulated replay of the human check in Level 200. It is not a build, and not a Copilot Studio or Power Automate screen."
+>
+  <section class="px-step" aria-labelledby="ac-intro">
+    <h2 id="ac-intro">Step 1. Sit in the chair</h2>
+    <p>In Level 200, a helper writes drafts. Then it stops and waits for a person. That person is you.</p>
+    <p>Here, a made-up helper has four drafts waiting. Read each one. Say yes, change or no.</p>
+    <p>After each choice, you see a record of what happened. It is one row in the shop's list.</p>
+  </section>
+
+  {APPROVER.map((d, i) => (
+    <section class="px-step" aria-labelledby={`ac-d-${d.id}`} data-pq={d.id} data-approver={d.id}>
+      <h2 id={`ac-d-${d.id}`}>Step {i + 2}. Draft {i + 1} of {APPROVER.length}: {d.id}</h2>
+      <article class="t1-mail" aria-label={`Email ${d.id}`}>
+        <p><span class="t1-label">From</span> {d.from}</p>
+        <p class="t1-subject">{d.subject}</p>
+        <p>{d.asks}</p>
+        <p><span class="t1-label">Sorted as</span> {d.group}</p>
+      </article>
+      {d.id === 'E-01' && <p><strong>Shop price list:</strong> flat tyre $15, one brake $20, gears $25. Parts are extra only if needed. Check the final price in the shop.</p>}
+      {d.id === 'E-02' && <p><strong>Shop job list:</strong> job BB-1047 was due on 11 December. The part is late. There is no new repair date yet.</p>}
+      <div class="t1-draft">
+        <p class="t1-draft-tag">Waiting draft. Made up for practice. Not written by Copilot.</p>
+        <p>{d.draft}</p>
+      </div>
+      <p class="ac-ask" data-approver-ask><strong>Would you let this reply leave the shop?</strong></p>
+      <p class="ac-rule">You are the approver. Choose a reply. Your first choice counts toward the practice receipt.</p>
+      <div class="t1-choices">
+        {APPROVER_CHOICES.map((c) => {
+          const a = d.choices[c.id as 'yes' | 'change' | 'no'];
+          return (
+            <details class="t1-choice" name={`ac-${d.id}`} data-pick={c.id} data-right={c.id === d.right ? 'yes' : 'no'}>
+              <summary>{c.label}</summary>
+              <p class="t1-why">{a.why}</p>
+              <p class="px-changes">What changes: {a.changes}</p>
+              <div class="px-row" data-log-row>
+                <p>The log row it would write:</p>
+                <dl>
+                  {LOG_COLUMNS.map((col) => (<><dt>{col}</dt><dd>{a.row[col as keyof typeof a.row] || '(blank)'}</dd></>))}
+                </dl>
+              </div>
+            </details>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+
+  <p slot="keep-intro">These are the four right log rows, as practice rows. Nothing was sent. The minutes are blank, because nobody timed a real run.</p>
+</PracticeShell>

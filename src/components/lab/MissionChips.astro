@@ -1,0 +1,49 @@
+---
+import StageChip from './StageChip.astro';
+import DateStamp from './DateStamp.astro';
+import HarnessChip from './HarnessChip.astro';
+import PreviewBadge from './PreviewBadge.astro';
+import { HARNESS_CHOICE, INFRA_VALUE_NAMES } from '../../data/mission.mjs';
+import { expand, loadLabels } from '../../lib/labels.mjs';
+import { isDraft } from '../../lib/lab-schema.mjs';
+// The metadata chips (site-ia.md E6, step 2): path, stage, level, time, credits, harness,
+// products, access, last verified. Shown only on pages written to contract v2.
+interface Props {
+  lab: any;
+  /** Path names by id, from src/data/journeys.ts or the design draft. */
+  paths: { id: string; title: string }[];
+}
+const { lab, paths } = Astro.props;
+const labels = loadLabels();
+const x = (t: string) => expand(t, labels);
+const access = lab.access ? x(lab.access) : lab.infrastructure ? `Licence: ${(INFRA_VALUE_NAMES as Record<string, string>)[lab.infrastructure.licence].toLowerCase()}` : undefined;
+const showChoice = lab.harness && lab.harness !== 'none';
+// A draft (a sample, or a v2 placeholder) has never been walked, so it shows no "Last verified" date.
+const walked = !isDraft(lab);
+---
+
+<section class="bb-mission-meta" aria-label="About this step" data-mission-chips>
+  <ul class="bb-chip-list">
+    {paths.length > 0 && <li><span class="bb-chip bb-chip-path" data-paths={paths.map((p) => p.id).join(' ')}><span class="bb-chip-label">{paths.length === 1 ? 'Path' : 'Paths'}</span> {paths.map((p) => p.title).join(', ')}</span></li>}
+    {lab.stage && <li><StageChip stage={lab.stage} /></li>}
+    <li><span class="bb-chip"><span class="bb-chip-label">Level</span> {lab.level}</span></li>
+    <li><span class="bb-chip"><span class="bb-chip-label">Time</span> {lab.duration} min</span></li>
+    <li><span class="bb-chip bb-chip-credits-v2"><span class="bb-chip-label">Credits</span> {lab.credits_estimate.floor}</span></li>
+    {lab.harness && lab.harness !== 'none' && <li><HarnessChip harness={lab.harness} /></li>}
+    <li><span class="bb-chip"><span class="bb-chip-label">Products</span> {lab.products.join(', ')}</span></li>
+    {access && <li><span class="bb-chip" data-access><span class="bb-chip-label">Access</span> {access}</span></li>}
+    {walked ? (
+      <li data-last-verified><DateStamp date={lab.last_verified} surface={lab.verified_on.surface} /></li>
+    ) : (
+      <li><span class="bb-chip" data-not-walked><span class="bb-chip-label">Checked</span> Not walked yet</span></li>
+    )}
+    {lab.preview && <li><PreviewBadge /></li>}
+  </ul>
+  {showChoice && (
+    <details class="bb-details-box bb-harness-choice" data-harness-choice>
+      <summary>How to choose a harness</summary>
+      <ul>{HARNESS_CHOICE.lines.map((l) => <li>{x(l)}</li>)}</ul>
+      <p><a href={HARNESS_CHOICE.source} rel="noopener">Compare the harnesses on Microsoft Learn</a></p>
+    </details>
+  )}
+</section>

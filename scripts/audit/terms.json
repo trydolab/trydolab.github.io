@@ -1,0 +1,42 @@
+[
+  {
+    "id": "github-copilot-harness",
+    "pattern": "GitHub Copilot harness",
+    "use": "Microsoft Copilot harness (formerly GitHub Copilot harness)",
+    "source": "https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview",
+    "note": "Learn uses 'Microsoft Copilot harness'. The rename from 'GitHub Copilot harness' is documented in Agent Academy (https://github.com/microsoft/agent-academy). The old name may still show in the Studio UI. Only the glossary and the UI-label manifest (label-drift notes) may use it.",
+    "allowedIn": ["src/content/docs/glossary.md", "src/data/ui-labels.yml"]
+  },
+  {
+    "id": "power-virtual-agents",
+    "pattern": "Power Virtual Agents",
+    "use": "Copilot Studio",
+    "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-agent-inventory",
+    "note": "Learn calls V1 agents 'Classic bots or Power Virtual Agents'. New labs say Copilot Studio.",
+    "allowedIn": ["src/content/docs/glossary.md"]
+  },
+  {
+    "id": "m365-copilot-chat",
+    "pattern": "(?:Microsoft 365|M365) Copilot Chat",
+    "use": "Copilot Chat",
+    "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+    "note": "Learn uses 'Copilot Chat'. Older pages said 'Microsoft 365 Copilot Chat'.",
+    "allowedIn": ["src/content/docs/glossary.md"]
+  },
+  {
+    "id": "common-data-service",
+    "pattern": "Common Data Service",
+    "use": "Microsoft Dataverse",
+    "source": "https://learn.microsoft.com/dynamics365/human-resources/hr-whats-new-2021-01-28#terminology-updates-for-microsoft-dataverse",
+    "note": "Renamed to Dataverse in November 2020.",
+    "allowedIn": ["src/content/docs/glossary.md"]
+  },
+  {
+    "id": "power-apps-developer-plan",
+    "pattern": "Power Apps Developer Plan",
+    "use": "A trial or standard environment (do not teach the Developer Plan)",
+    "source": "https://learn.microsoft.com/power-platform/important-changes-coming#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan",
+    "note": "Unmanaged developer environments are suspended from 15 Dec 2026 and deleted from 15 Jan 2027.",
+    "allowedIn": ["src/content/docs/glossary.md"]
+  }
+]

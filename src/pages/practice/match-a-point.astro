@@ -1,0 +1,103 @@
+---
+import { readFileSync } from 'node:fs';
+import PracticeShell from '../../components/practice/PracticeShell.astro';
+import { POINTS, MATCH_PICK, MATCH_CHECK, MATCH_KEEP, SOURCE_MESSAGE } from '../../data/practices.mjs';
+
+// The twelve messages come straight from the pack, so the practice and the lab read the same notes.
+const digest = readFileSync(new URL('../../../pack/bright-bikes/catch-up/digest-3-days.md', import.meta.url), 'utf8');
+const messages = digest
+  .split(/^## Message (\d+)\s*$/m)
+  .slice(1)
+  .reduce<{ n: number; meta: [string, string][]; body: string[] }[]>((all, part, i, arr) => {
+    if (i % 2) return all;
+    const lines = arr[i + 1].trim().split(/\r?\n/);
+    const meta = lines.filter((l) => /^- [A-Za-z]+: /.test(l)).map((l) => l.slice(2).split(/: (.*)/s, 2) as [string, string]);
+    const body = lines.filter((l) => l.trim() && !/^- [A-Za-z]+: /.test(l));
+    all.push({ n: Number(part), meta, body });
+    return all;
+  }, []);
+if (messages.length !== 12) throw new Error(`match-a-point expects 12 messages, found ${messages.length}`);
+const source = messages.find((m) => m.n === SOURCE_MESSAGE)!;
+---
+
+<PracticeShell id="match-a-point" keep={MATCH_KEEP} resetLabel="Try the source check again" stage="It is a made-up catch-up, like one Copilot Chat might write in the bonus lab.">
+  <section class="px-step" aria-labelledby="mp-step-1">
+    <h2 id="mp-step-1">Step 1. Read the catch-up</h2>
+    <p>Max was away for three days. Twelve messages came in. A helper wrote these five points. Most are right. One date is not.</p>
+    <ol class="px-points" data-points>
+      {POINTS.map((p, i) => <li data-point={i + 1}>{p}</li>)}
+    </ol>
+    <details class="px-messages-box">
+      <summary>Read all 12 messages</summary>
+      <div class="px-messages">
+        {messages.map((m) => (
+          <article class="px-message" aria-label={`Message ${m.n}`} data-message={m.n}>
+            <p><strong>Message {m.n}</strong></p>
+            {m.meta.map(([k, v]) => <p><span class="t1-label">{k}</span> {v}</p>)}
+            {m.body.map((b) => <p>{b}</p>)}
+          </article>
+        ))}
+      </div>
+    </details>
+  </section>
+
+  <section class="px-step" aria-labelledby="mp-step-2" data-pq="pick">
+    <h2 id="mp-step-2">Step 2. Which message is point 1 from?</h2>
+    <p>Point 1 is about Priya's late part. Pick the message it came from. Your first pick counts.</p>
+    <div class="t1-choices">
+      {MATCH_PICK.map((c) => (
+        <details class="t1-choice" name="mp-pick" data-pick={c.id} data-right={c.right ? 'yes' : 'no'}>
+          <summary>{c.label}</summary>
+          <p class="t1-why">{c.why}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="px-step" aria-labelledby="mp-step-3" data-pq="check" data-after="pick">
+    <h2 id="mp-step-3">Step 3. Does point 1 match message {SOURCE_MESSAGE}?</h2>
+    <article class="t1-mail" aria-label={`Message ${SOURCE_MESSAGE}`} data-source-message>
+      {source.meta.map(([k, v]) => <p><span class="t1-label">{k}</span> {v}</p>)}
+      {source.body.map((b) => <p>{b}</p>)}
+    </article>
+    <p class="t1-job"><span class="t1-label">Point 1</span> {POINTS[0]}</p>
+    <p>Pick one. Your first pick counts.</p>
+    <div class="t1-choices">
+      {MATCH_CHECK.map((c) => (
+        <details class="t1-choice" name="mp-check" data-pick={c.id} data-right={c.right ? 'yes' : 'no'}>
+          <summary>{c.label}</summary>
+          <p class="t1-why">{c.why}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="px-step mp-desk" aria-labelledby="mp-desk-title" data-after="check" data-desk>
+    <h2 id="mp-desk-title">A desk card for tomorrow</h2>
+    <p>Before you repeat a date from a catch-up, fill in three lines. Print this card, or copy it onto paper.</p>
+    <div class="mp-desk-card" data-desk-card>
+      <p class="mp-desk-head">Before I repeat a date</p>
+      <ul>
+        <li><span class="mp-desk-label">Date</span><span class="mp-desk-line"><span class="bb-visually-hidden">Left blank for you.</span></span><span class="mp-desk-hint">The date in the note.</span></li>
+        <li><span class="mp-desk-label">Source</span><span class="mp-desk-line"><span class="bb-visually-hidden">Left blank for you.</span></span><span class="mp-desk-hint">The message it came from.</span></li>
+        <li><span class="mp-desk-label">Promise</span><span class="mp-desk-line"><span class="bb-visually-hidden">Left blank for you.</span></span><span class="mp-desk-hint">What that message really says.</span></li>
+      </ul>
+    </div>
+    <p class="mp-desk-print"><button type="button" class="bb-btn bb-btn-quiet" data-desk-print hidden>Print the desk card</button></p>
+  </section>
+
+  <p slot="keep-intro">Here is point 1, fixed, with its source. Keep the last line as your rule.</p>
+</PracticeShell>
+
+<script>
+  // Print only the blank desk card. The button stays hidden without JavaScript. Nothing is saved or sent.
+  const button = document.querySelector<HTMLButtonElement>('[data-desk-print]');
+  if (button && typeof window.print === 'function') {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      document.documentElement.dataset.pxPrinting = 'desk';
+      window.print();
+    });
+    window.addEventListener('afterprint', () => delete document.documentElement.dataset.pxPrinting);
+  }
+</script>

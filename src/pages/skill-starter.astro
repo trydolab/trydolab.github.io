@@ -1,0 +1,230 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import SkillsLabLink from '../components/skills/SkillsLabLink.astro';
+import { STARTERS, DEFAULT_NEVER, LIMITS, FIELD_MAX, PARTS, CHECKS, SAFETY, buildSkill, lintFields } from '../lib/skill-starter.mjs';
+import { SKILL_LIMITS_TEXT } from '../data/skills.mjs';
+import '../styles/coach.css';
+import '../styles/skills.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const starters = STARTERS.map((s) => {
+  const l = lintFields(s.fields);
+  return { ...s, score: l.score, strong: l.strong, risky: l.risky };
+});
+const strong = STARTERS.find((s) => s.id === 'strong')!;
+const hiddenStarter = starters.find((s) => s.id === 'hidden')!;
+const hiddenTitle = hiddenStarter.title.split(':')[0];
+const hiddenScore = hiddenStarter.score;
+const strongFile = buildSkill(strong.fields);
+const fields = [
+  { id: 'examples', label: 'Example requests, one on each line', hint: 'Three or more things a person might ask. For example: write the supplier summary.', rows: 3 },
+  { id: 'purpose', label: 'What is it for?', hint: 'One line. For example: sort new shop emails so I see what needs me first.', rows: 2 },
+  { id: 'notfor', label: 'When not to use it, one on each line', hint: 'Jobs it must leave alone. For example: not for paying a bill.', rows: 2 },
+  { id: 'steps', label: 'Steps, one on each line', hint: 'Three to eight short steps. Say them in order.', rows: 5 },
+  { id: 'rules', label: 'Rules, one on each line', hint: 'How it should do the job. For example: keep each draft under 80 words.', rows: 3 },
+  { id: 'never', label: 'Guardrails: what it must never do, one on each line', hint: 'Safe lines are filled in for you. Keep them.', rows: 5, value: DEFAULT_NEVER.join('\n') },
+  { id: 'output', label: 'What should the answer look like?', hint: 'A list, a table or a draft. Say how long. Give flagged items their own part.', rows: 2 },
+  { id: 'sample', label: 'Example of the finished answer', hint: 'Short and made up. Use Supplier A, not real names.', rows: 4 },
+  { id: 'odd', label: 'What if the input is odd?', hint: 'For example: if an email is empty, say so and stop.', rows: 2 },
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Skill Starter',
+    description: 'Turn a task you repeat into a clear, safe SKILL.md file for Cowork. A checker helps you fix it. It all stays on your device.',
+    tableOfContents: false,
+  }}
+>
+  <p class="cc-finish"><strong>Finish line:</strong> one strong, safe SKILL.md file you can test in Cowork.</p>
+
+  <p class="bb-lead">A skill is like a recipe for a job you repeat. Fill in the boxes to make a text file called SKILL.md.</p>
+
+  <p class="cc-private">
+    <strong>Private by design.</strong> The checker uses simple rules, not AI. It runs only in this browser. Nothing you type is sent anywhere.
+    Our score is for practice, not proof of safety. Read each line before using the file in Cowork.
+  </p>
+
+  <p class="pr-hint">
+    Not sure a skill is worth it? Check first with the <a href={`${base}/skill-worth/`}>Skill Worth Calculator</a>.
+  </p>
+
+  <p class="bb-nojs-note" data-starter-nojs>
+    Turn on JavaScript to build and check your own skill. You can still read a strong example file below.
+  </p>
+
+  <section class="ss-app" data-starter hidden aria-labelledby="ss-app-title">
+    <h2 id="ss-app-title">Write your skill</h2>
+    <div class="cc-samples">
+      <label for="ss-starter">Or start with an example</label>
+      <select id="ss-starter" data-starter-pick>
+        <option value="">Pick an example</option>
+        {starters.map((s) => <option value={s.id}>{`${s.title} (${s.score} of 100)`}</option>)}
+      </select>
+    </div>
+
+    <form class="ss-form" data-form novalidate>
+      <div class="ss-field">
+        <label for="ss-name">Skill name</label>
+        <input id="ss-name" class="ss-input" name="name" type="text" maxlength="120" autocomplete="off" spellcheck="false" aria-describedby="ss-name-hint ss-name-out" placeholder="sort-shop-inbox" />
+        <p class="pr-hint" id="ss-name-hint">Small words joined by dashes. Up to {LIMITS.nameMax} characters.</p>
+        <p class="ss-count" id="ss-name-out" data-name-out></p>
+      </div>
+      <fieldset class="ss-who" data-who>
+        <legend>Who is this draft for?</legend>
+        <label><input type="radio" name="who" value="me" checked /> <span>Only me</span></label>
+        <label><input type="radio" name="who" value="team" /> <span>My team</span></label>
+        <p class="pr-hint">This note does not share the file or change who can open it.</p>
+        <div data-maint hidden>
+          <label for="ss-maint" class="ss-maint-label">Who keeps it up to date?</label>
+          <input id="ss-maint" class="ss-input" name="maintainer" type="text" maxlength="80" autocomplete="off" aria-describedby="ss-maint-hint" />
+          <p class="pr-hint" id="ss-maint-hint">Use a made-up name here, like Sam.</p>
+        </div>
+      </fieldset>
+      <div class="ss-field ss-full">
+        <label for="ss-when">Description: what it does and when to use it</label>
+        <textarea id="ss-when" class="ss-text" name="when" rows="3" maxlength={FIELD_MAX} aria-describedby="ss-when-hint ss-when-count"></textarea>
+        <p class="pr-hint" id="ss-when-hint">Cowork reads this first. Say what it does. Add a "Use when" sentence, 4 or 5 phrases in quotes, and end with "Do NOT use for".</p>
+        <p class="ss-count" id="ss-when-count" data-when-count>0 of {LIMITS.descMax.toLocaleString('en')} characters.</p>
+      </div>
+      {fields.map((f) => (
+        <div class="ss-field">
+          <label for={`ss-${f.id}`}>{f.label}</label>
+          <textarea id={`ss-${f.id}`} class="ss-text" name={f.id} rows={f.rows} maxlength={FIELD_MAX} aria-describedby={`ss-${f.id}-hint`}>{f.value ?? ''}</textarea>
+          <p class="pr-hint" id={`ss-${f.id}-hint`}>{f.hint}</p>
+        </div>
+      ))}
+    </form>
+
+    <div class="cc-actions">
+      <button type="button" class="bb-btn" data-save>Save my skill</button>
+      <button type="button" class="bb-btn bb-btn-quiet" data-copy>Copy SKILL.md</button>
+      <span class="ss-dl"><button type="button" class="bb-btn bb-btn-quiet" data-download>Download SKILL.md</button><br /><small data-file-hint>A text file with your skill. Open it in a text editor, or paste it into Copilot.</small></span>
+      <label class="bb-btn bb-btn-quiet ss-file">
+        <input type="file" accept=".md,text/markdown,text/plain" data-open />
+        <span>Open a SKILL.md file</span>
+      </label>
+      <button type="button" class="bb-btn bb-btn-quiet" data-clear>Clear</button>
+    </div>
+    <p class="cc-status" role="status" data-status></p>
+
+    <div class="ss-results" data-results>
+      <section aria-labelledby="ss-score-title">
+        <h3 id="ss-score-title">What the checker noticed</h3>
+        <p class="ss-noticed" data-checker-notice>
+          It looks for four plain things, like a clear "Use when" line.
+          It uses the same four areas and bands as Cowork's report.
+          But it is a practice score from simple rules, not Cowork's report.
+          It cannot tell if your steps are right for your shop.
+        </p>
+        <p class="ss-noticed" data-cowork-bar>
+          <strong>Cowork's own check is stricter.</strong>{' '}
+          In our tests it scored our supplier skill 40, then 64. It needs 70. It reads the description first.
+          So our badge looks there too. It needs 4 or more phrases in quotes and a "Do NOT use for" line.
+        </p>
+        <p class="ss-noticed ss-noticed-limit" data-checker-limit>
+          <strong>A high number is not a safety check.</strong>{' '}
+          Pick the "{hiddenTitle}" example. It scores {hiddenScore} of 100, and it is still not safe.
+        </p>
+        <p class="ss-score-line"><span class="ss-score-num" data-score>0</span><span class="cc-score-of"> of 100</span></p>
+        <p class="cc-level" data-band>Empty so far</p>
+        <p class="cc-level-line" data-band-line>Fill in the boxes to start.</p>
+        <ul class="ss-bars">
+          {Object.entries(PARTS).map(([id, label]) => (
+            <li data-part={id}>
+              <span>{label}</span><span data-part-score>0 of 25</span>
+              <span class="ss-bar" aria-hidden="true"><span></span></span>
+            </li>
+          ))}
+        </ul>
+        <p class="cc-live bb-visually-hidden" aria-live="polite" data-live></p>
+      </section>
+
+      <section aria-labelledby="ss-safe-title">
+        <h3 id="ss-safe-title">Is it safe?</h3>
+        <ul class="cc-check-list" data-safety>
+          {Object.entries(SAFETY).map(([id, s]) => (
+            <li class="cc-check" data-check="ok" data-safety-id={id}><span class="cc-check-icon"></span><span>{s.ok}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="ss-wide" aria-labelledby="ss-checks-title">
+        <h3 id="ss-checks-title" tabindex="-1">Make it clear</h3>
+        <p class="pr-hint">Each fix adds a line. You can edit it after.</p>
+        <ul class="cc-check-list" data-checks>
+          {Object.entries(CHECKS).map(([id, c]) => (
+            <li class="cc-check" data-check="idle" data-check-id={id}><span class="cc-check-icon"></span><span>{c.miss}</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="ss-wide" aria-labelledby="ss-preview-title">
+        <h3 id="ss-preview-title">Your SKILL.md</h3>
+        <p class="pr-hint" data-size>Empty so far.</p>
+        <pre class="ss-preview" data-preview tabindex="0" role="region" aria-label="Your SKILL.md file"></pre>
+      </section>
+    </div>
+
+    <section class="sk-badge" data-badge hidden aria-labelledby="ss-badge-title">
+      <span class="sk-badge-stamp" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h14l8 8v28H14zM28 6v8h8M19 22h12M19 28h12M19 34h7" /></svg>
+      </span>
+      <div>
+        <h2 id="ss-badge-title">Badge won: Skill writer</h2>
+        <p>You saved a strong, safe skill file. <a href={`${base}/trophies/`}>See it on your trophy shelf</a>.</p>
+      </div>
+    </section>
+
+    <section class="ss-saved" aria-labelledby="ss-saved-title">
+      <h2 id="ss-saved-title">My saved skills</h2>
+      <p class="pr-hint">Up to 5 skills. Saved in this browser only. Download a file to keep it.</p>
+      <p data-drafts-empty>Nothing saved yet. Save a strong, safe skill to win a badge.</p>
+      <ol class="ss-drafts" data-drafts></ol>
+    </section>
+  </section>
+
+  <section aria-labelledby="ss-use-title">
+    <h2 id="ss-use-title">Use it in Cowork</h2>
+    <p>Use Cowork on a computer. Custom skills do not work in the Cowork mobile app.</p>
+    <ol class="ss-use">
+      <li>Download your SKILL.md file from this page.</li>
+      <li>Open OneDrive. Go to <span class="ss-path">Documents, then Cowork, then skills</span>. Make any missing folders.</li>
+      <li>Inside skills, make a folder with your skill name. Add SKILL.md to it.</li>
+      <li>Start a new Cowork conversation. Type a phrase from your description.</li>
+      <li>Check what Cowork did. Fix the file and try again if needed.</li>
+    </ol>
+    <p class="pr-hint">No Cowork? Paste the skill text into Copilot Chat with a made-up task. That tries the steps, but it does not install the skill.</p>
+    <p class="pr-hint"><strong>TO VERIFY:</strong> The exact screen in your account may differ. These steps were checked against <a href="https://learn.microsoft.com/copilot/cowork/use-cowork#cowork-skills">Microsoft Learn</a>, not in a live account.</p>
+    <p class="pr-hint">{SKILL_LIMITS_TEXT} Only add skills from people you trust.</p>
+    <SkillsLabLink lead="See each step on screen in" />
+  </section>
+
+  <section aria-labelledby="ss-example-title">
+    <h2 id="ss-example-title">A strong example</h2>
+    <p>This file scores {starters.find((s) => s.id === 'strong')!.score} of 100. Bright Bikes is a made-up shop.</p>
+    <pre class="ss-preview" tabindex="0" role="region" aria-label="A strong example SKILL.md">{strongFile}</pre>
+  </section>
+
+  <details class="bb-stuck cc-stuck">
+    <summary>Stuck? Help me</summary>
+    <dl>
+      <dt>The score will not go up.</dt>
+      <dd>Look at Make it clear. Press the first fix button. Then edit the words.</dd>
+      <dt>It says it is not safe.</dt>
+      <dd>Read Is it safe. Take out passwords, hidden text and outside addresses.</dd>
+      <dt>I do not know what to write.</dt>
+      <dd>Pick the strong example. Change it to fit your task.</dd>
+      <dt>Copy does not work.</dt>
+      <dd>The text gets selected instead. Press Ctrl and C to copy it.</dd>
+    </dl>
+  </details>
+
+  <p class="cc-next">
+    Next: check the time it saves in the <a href={`${base}/skill-worth/`}>Skill Worth Calculator</a>, or browse the <a href={`${base}/prompts/`}>prompt library</a>.
+  </p>
+</StarlightPage>
+
+<script>
+  import('../scripts/skill-starter').then((m) => m.startStarter());
+</script>

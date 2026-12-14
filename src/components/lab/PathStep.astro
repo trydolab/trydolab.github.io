@@ -1,0 +1,62 @@
+---
+// "Use Copilot every day, step 2 of 4": the path, the step, previous and next, and the whole list.
+// Server-rendered, so it works without JavaScript. Phase 16's journey bar replaces it on the pages
+// that bar covers; until then this is how a learner knows where they are (site-ia.md S5).
+import { journeyIndex } from '../../lib/journey-index.mjs';
+import { pathPosition } from '../../lib/path-step.mjs';
+
+interface Props {
+  /** A lab slug, or a page address such as "/try-one/". */
+  slug?: string;
+  page?: string;
+  /** "top" sits above the finish line. "end" is the short version at the bottom of a page. */
+  variant?: 'top' | 'end';
+}
+const { slug, page, variant = 'top' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const journeysTs = import.meta.glob('/src/data/journeys.ts', { eager: true });
+const journeysDraft = import.meta.glob('/docs/design/journeys-draft.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const tsModule = Object.values(journeysTs)[0];
+const draft = Object.values(journeysDraft)[0];
+const pos = pathPosition(journeyIndex(tsModule ? { tsModule } : { draft }), slug ? { slug } : { page }, base);
+const kindNote = (s: { kind: string; optional: boolean; comingSoon: boolean }) =>
+  s.comingSoon ? 'Coming soon' : s.kind === 'practice' ? 'Practice, never counts as done' : s.optional ? 'Optional' : '';
+---
+
+{pos && variant === 'top' && (
+  <nav class="bb-pathstep not-content" aria-label="Where you are in this path" data-path-step data-journey={pos.journey.id} data-pagefind-ignore>
+    <p class="bb-pathstep-where">
+      <span class="bb-pathstep-path">{pos.journey.title}</span>
+      <span class="bb-pathstep-n" data-path-n>Step {pos.n} of {pos.total}</span>
+      <span class="bb-visually-hidden">:</span>
+      <span class="bb-pathstep-title">{pos.step.title}</span>
+      {pos.step.kind === 'practice' && <span class="bb-pathstep-tag" data-path-practice>Practice</span>}
+    </p>
+    <ul class="bb-pathstep-links">
+      {pos.prev?.href && <li><a href={pos.prev.href} rel="prev" data-path-prev><span aria-hidden="true">&larr;</span> Previous<span class="bb-pathstep-ttl">: {pos.prev.title}</span></a></li>}
+      {pos.next?.href && <li><a href={pos.next.href} rel="next" data-path-next>Next<span class="bb-pathstep-ttl">: {pos.next.title}</span> <span aria-hidden="true">&rarr;</span></a></li>}
+      <li>
+        <details class="bb-pathstep-all" data-path-all>
+          <summary>All {pos.total} steps</summary>
+          <ol>
+            {pos.steps.map((s) => (
+              <li aria-current={s.current ? 'step' : undefined} data-path-item={s.id}>
+                {s.current ? <strong>{s.title} (you are here)</strong> : s.href ? <a href={s.href}>{s.title}</a> : <span>{s.title}</span>}
+                {kindNote(s) && <span class="bb-pathstep-note"> {kindNote(s)}.</span>}
+              </li>
+            ))}
+          </ol>
+        </details>
+      </li>
+    </ul>
+  </nav>
+)}
+{pos && variant === 'end' && pos.next?.href && (
+  <nav class="bb-pathstep bb-pathstep-end not-content" aria-label="Next step in this path" data-path-end>
+    <p class="bb-pathstep-where">
+      <span class="bb-pathstep-path">{pos.journey.title}</span>
+      <span class="bb-pathstep-n" data-path-end-n>You are on step {pos.n} of {pos.total}</span>
+    </p>
+    <p><a href={pos.next.href} data-path-end-next>Next, step {pos.n + 1}: {pos.next.title} <span aria-hidden="true">&rarr;</span></a></p>
+  </nav>
+)}

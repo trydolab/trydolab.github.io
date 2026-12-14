@@ -1,0 +1,37 @@
+---
+// Labels in a fix are written as {{ui:id}}, the same as in StepHelp, so expand them here too.
+import { expand, loadLabels } from '../../lib/labels.mjs';
+
+interface Props {
+  items: { problem: string; fix: string }[];
+  labTitle: string;
+  exerciseNumber: number;
+  exerciseTitle: string;
+  /** A path page's own no-account practice. Without it, the stuck box offers the first email practice. */
+  noAccess?: { href: string; text: string };
+}
+const { items, labTitle, exerciseNumber, exerciseTitle, noAccess } = Astro.props;
+const labels = loadLabels();
+const x = (t: string) => expand(t, labels);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const note = `Hi! I am stuck on the lab "${labTitle}", exercise ${exerciseNumber} (${exerciseTitle}). This is what I see: [write it here]. Can you help? Please do not share passwords or real customer data.`;
+---
+
+<details class="bb-stuck">
+  <summary>Stuck? Try these</summary>
+  <dl>
+    <dt>Can't open Copilot?</dt>
+    <dd data-stuck-practice>{noAccess ? <a href={noAccess.href}>{noAccess.text}</a> : <a href={`${base}/try-one/`}>Do this practice example instead</a>}. Nobody signs in.</dd>
+    {items.map((i) => (
+      <>
+        <dt>{x(i.problem)}</dt>
+        <dd>{x(i.fix)}</dd>
+      </>
+    ))}
+  </dl>
+  <div class="bb-stuck-share" data-share-wrap hidden>
+    <p>Still stuck? Ask a friend. This makes a short note you can paste into a chat.</p>
+    <button type="button" class="bb-btn bb-btn-quiet" data-share data-note={note}>Make a help note</button>
+    <span class="bb-visually-hidden" role="status" aria-live="polite" data-share-status></span>
+  </div>
+</details>

@@ -1,0 +1,40 @@
+{
+  "name": "dolab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DoLab: learn Copilot by doing. Hands-on labs for Microsoft 365 Copilot, Cowork, Agent Builder and Copilot Studio.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "pack": "node scripts/gen-sample-log.mjs && node scripts/build-pack.mjs && node scripts/build-facilitator-kit.mjs",
+    "manifest": "node scripts/screenshots-manifest.mjs",
+    "screens:report": "node scripts/screenshot-report.mjs",
+    "audit": "node scripts/audit/index.mjs",
+    "urls": "node scripts/check-urls.mjs",
+    "check:lenses": "node scripts/check-lens-answers.mjs",
+    "check:base": "node scripts/check-base.mjs",
+    "build": "npm run pack && astro build",
+    "preview": "astro preview",
+    "test": "playwright test",
+    "test:unit": "node --test scripts/audit/tests",
+    "check": "npm run audit && npm run test:unit && npm run build && npm run urls && npm test"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "fflate": "^0.8.3",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
+    "yaml": "^2.9.1"
+  }
+}

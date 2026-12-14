@@ -1,0 +1,227 @@
+---
+// One journey: what it is, who it is for, what you need (and do not need), the steps in order, and where next.
+// Coming-soon steps are shown in place, never as links, and never counted. Progress comes from this browser only.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import JourneyIcon from '../../components/journeys/JourneyIcon.astro';
+import SolutionCard from '../../components/journeys/SolutionCard.astro';
+import MondayTen from '../../components/home/MondayTen.astro';
+import { ACCESS, GROUPS, INFRA, JOURNEYS, NEED_ROWS, NEED_WORDS } from '../../data/journeys.ts';
+import { companionsOf, formatMinutes, journeyPaths, levelText, notNeeded, withJourney } from '../../lib/journeys.ts';
+import { journeySite, trackSteps } from '../../lib/journeys-site.ts';
+import { HARNESS_CHOICE, HARNESS_WHY } from '../../data/mission.mjs';
+import { expand, loadLabels } from '../../lib/labels.mjs';
+import '../../styles/journeys.css';
+// The credits warning at the top of the autonomous path (CreditsFirst, rendered by PageTitle) is styled here only.
+import '../../styles/credits-first.css';
+
+export function getStaticPaths() {
+  return JOURNEYS.map((j) => ({ params: { id: j.id } }));
+}
+
+const { id } = Astro.params;
+const { views, exercises } = await journeySite();
+const view = views.find((v) => v.journey.id === id)!;
+const { journey: j, ready, soon, minutes, optionalMinutes, start } = view;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const group = GROUPS.find((g) => g.id === j.group)!;
+const go = (href: string) => `${base}${withJourney(href, j.id)}`;
+const steps = trackSteps(view).map((s) => ({ ...s, href: go(s.href) }));
+const labCounts = Object.fromEntries(ready.filter((s) => s.lab).map((s) => [s.lab, exercises[s.lab!] ?? 0]));
+const KIND: Record<string, string> = { practice: 'Practice, no sign-in', lab: 'Lab', setup: 'Setup', foundation: 'Foundation', decision: 'Decision' };
+const skip = notNeeded(j).map((r) => r.label.replace(/^A(n?) /, 'a$1 '));
+// Pages that are part of this path keep ?journey=. A lab offered while the path is coming soon is not part of it.
+const inPath = new Set(journeyPaths(view));
+const open = (page: string) => (inPath.has(page) ? go(page) : `${base}${page}`);
+const practiseNow = companionsOf(j).filter((c) => c.kind !== 'lab');
+const labsNow = companionsOf(j).filter((c) => c.kind === 'lab');
+const askIt = j.access.filter((a) => a !== 'no-sign-in' && a !== 'read-only').map((a) => ACCESS[a].label);
+const words = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+const needsOf = (infra?: (keyof typeof INFRA)[]) => (infra?.length ? words(infra.map((i) => INFRA[i])) : '');
+const before = j.before ? JOURNEYS.find((x) => x.id === j.before!.journey) : undefined;
+const titleOf = (jid: string) => JOURNEYS.find((x) => x.id === jid)!.title;
+const headings = [
+  { depth: 2, slug: 'what-you-need', text: 'What you need' },
+  { depth: 2, slug: 'steps', text: 'The steps' },
+  { depth: 2, slug: 'cant-open', text: "Can't open it yet?" },
+  ...(before ? [{ depth: 2, slug: 'before', text: 'Do this path first' }] : []),
+  { depth: 2, slug: 'jr-solution-title', text: 'Do I need a solution?' },
+  { depth: 2, slug: 'where-next', text: 'Where this path leads' },
+];
+---
+
+<StarlightPage frontmatter={{ title: j.title, description: `${j.lines[0]} ${j.lines[1]} ${j.who}` }} headings={headings}>
+  <div class={`jr-page jr-group-${j.group}`} data-journey-page={j.id} data-steps={JSON.stringify(steps)} data-exercises={JSON.stringify(labCounts)} data-total={ready.length}>
+    <nav class="jr-crumbs not-content" aria-label="Breadcrumb">
+      <ol><li><a href={`${base}/`}>Home</a></li><li><a href={`${base}/journeys/`}>Paths</a></li><li><span aria-current="page">{j.title}</span></li></ol>
+    </nav>
+    <p class="jr-page-who">{j.lines[0]} {j.lines[1]}</p>
+    <p>{j.who} <strong>{group.heading}.</strong> {group.line}</p>
+    <ul class="jr-meta not-content" aria-label="About this path">
+      {start ? <li data-journey-time={minutes}><JourneyIcon name="clock" size={18} /><span>{formatMinutes(minutes)}{optionalMinutes > 0 && <span class="jr-meta-more">, plus {formatMinutes(optionalMinutes).replace('About ', 'about ')} optional</span>}</span></li> : <li class="jr-meta-soon"><JourneyIcon name="soon" size={18} />Coming soon</li>}
+      <li><JourneyIcon name="level" size={18} />{levelText(j.levels)}</li>
+      <li data-journey-steps={ready.length}><JourneyIcon name="steps" size={18} /><span>{ready.length} {ready.length === 1 ? 'step' : 'steps'} ready{soon.length > 0 && <span class="jr-meta-more">, {soon.length} coming soon</span>}</span></li>
+      <li data-access-chip><JourneyIcon name="key" size={18} /><span>{j.accessChip}</span></li>
+    </ul>
+    <div class="jr-page-start not-content">
+      {start ? (
+        <a class="bb-button primary" href={go(start.href)} data-journey-start><span data-journey-label>Start with step {start.n}</span> <JourneyIcon name="arrow" size={20} /></a>
+      ) : (
+        <p data-journey-soon><strong>Coming soon.</strong> No step is ready yet. You can practise the skills now, below.</p>
+      )}
+      <p class="jr-page-status" data-journey-status hidden></p>
+    </div>
+
+    <h2 id="what-you-need">What you need</h2>
+    <ul class="jr-access-explain not-content" data-pagefind-ignore>
+      {j.access.map((a) => (
+        <li data-access={a}><strong>{ACCESS[a].label}.</strong> {ACCESS[a].explain}{ACCESS[a].href && <> <a href={ACCESS[a].href} rel="noopener">Read more on Microsoft Learn</a>.</>}</li>
+      ))}
+    </ul>
+    {skip.length > 0 && <p class="jr-not-needed" data-not-needed><strong>What you do NOT need:</strong> {skip.slice(0, -1).join(', ')}{skip.length > 1 ? ' or ' : ''}{skip.at(-1)}.</p>}
+    {/* Critic fix 8: a reading path builds nothing, so "Optional" parts would read as wrong advice. One line instead. */}
+    {j.stage === 'foundations' ? (
+      <p class="jr-read-only" data-read-only><strong>You can read every step with no account.</strong> You build nothing on this path, so it needs no environment, solution or publisher.</p>
+    ) : (
+    <table class="jr-needs" data-needs-table data-pagefind-ignore>
+      <caption class="bb-visually-hidden">What this path needs, part by part</caption>
+      <thead><tr><th scope="col">Part</th><th scope="col">For this path</th></tr></thead>
+      <tbody>
+        {NEED_ROWS.map((r) => (
+          <tr data-need-row={r.id} data-need={j.needs[r.id]}>
+            <th scope="row">{r.label}<span class="jr-need-explain">{r.explain}</span></th>
+            <td><span class={`jr-need jr-need-${j.needs[r.id]}`}>{NEED_WORDS[j.needs[r.id]]}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    )}
+    {j.id === 'task-agent' && (
+      <p class="jr-harness-why" data-harness-why><strong>{HARNESS_WHY.lead}</strong> {expand(HARNESS_WHY.text, loadLabels())} <a href={HARNESS_CHOICE.source} rel="noopener">{HARNESS_WHY.link}</a>. <a href={go('/labs/studio-agent-skill/')} data-harness-try>{expand(HARNESS_WHY.tryIt, loadLabels())}</a>.</p>
+    )}
+
+    <h2 id="steps">The steps</h2>
+    <p>{ready.length} {ready.length === 1 ? 'step is' : 'steps are'} ready. {soon.length > 0 ? `${soon.length} ${soon.length === 1 ? 'is' : 'are'} coming soon. They are not links yet, and they do not count in the time.` : 'Every step is ready.'} Optional steps never stop you finishing.</p>
+    <ol class="jr-steps not-content" aria-label="Steps in order" data-pagefind-ignore>
+      {view.items.map((s) => s.n !== null ? (
+        <li class="jr-step" data-step={s.id} data-step-n={s.n}>
+          <span class="jr-step-num" aria-hidden="true">{s.n}</span>
+          <p class="jr-step-title"><a href={go(s.href)}><span class="bb-visually-hidden">Step {s.n}: </span>{s.title}</a></p>
+          <p class="jr-step-facts">
+            <span>{KIND[s.kind]}</span><span>About {s.minutes} minutes</span><span>Level {s.level}</span>
+            {s.further && <span class="jr-tag" data-further>Go further</span>}
+            {s.optional && <span class="jr-tag">Optional</span>}
+            <span class="jr-step-state" data-step-state hidden></span>
+          </p>
+          {s.infra?.length ? <p class="jr-step-needs" data-step-needs>You need: {needsOf(s.infra)}.</p> : null}
+          {s.with && (
+            <p class="jr-step-with">No sign-in yet? Try {s.with.map((c, i) => <>{i > 0 && (i === s.with!.length - 1 ? ' or ' : ', ')}<a href={go(c.page)} data-with={c.page}>{c.title}</a><span data-practised hidden> (practised)</span></>)}.</p>
+          )}
+        </li>
+      ) : (
+        <li class="jr-step jr-step-soon" data-step={s.id} data-soon>
+          <span class="jr-step-num" aria-hidden="true">Soon</span>
+          <p class="jr-step-title"><span class="bb-visually-hidden">Coming soon: </span>{s.title}</p>
+          <p class="jr-step-facts"><span class="jr-tag">Coming soon</span>{s.optional && <span class="jr-tag">Optional</span>}<span>Level {s.level}</span></p>
+          <p class="jr-step-with">When it is ready, you will have this: {s.soon}</p>
+          {s.infra?.length ? <p class="jr-step-needs" data-step-needs>You will need: {needsOf(s.infra)}.</p> : null}
+          {s.with && <p class="jr-step-with">Practise now: {s.with.map((c, i) => <>{i > 0 && ', '}<a href={go(c.page)} data-with={c.page}>{c.title}</a><span data-practised hidden> (practised)</span></>)}.</p>}
+        </li>
+      ))}
+    </ol>
+
+    {j.id === 'use-copilot' && <div data-pagefind-ignore><MondayTen /></div>}
+
+    <h2 id="cant-open">Can't open it yet?</h2>
+    <div class="jr-cant not-content" data-cant-open data-pagefind-ignore>
+      {j.access.includes('no-sign-in') && start && <p>Step 1 needs no sign-in. You can start it now.</p>}
+      {practiseNow.length > 0 && (
+        <>
+          <p>{ready.length ? 'Practise with no sign-in. Each one uses made-up data and sends nothing. A practice never ticks a lab.' : 'These are ready now, with no sign-in.'}</p>
+          <ul data-practise-now>
+            {practiseNow.map((c) => <li><a href={open(c.page)}>{c.title}</a>, about {c.minutes} minutes.</li>)}
+          </ul>
+        </>
+      )}
+      {labsNow.map((c) => (
+        <p data-lab-now>Ready today: <a href={open(c.page)}>{c.title}</a>, about {formatMinutes(c.minutes).replace('About ', '')}. It is not a step in this path, so it does not count here.</p>
+      ))}
+      {askIt.length > 0 && <p data-ask-it><strong>What to ask your IT team for:</strong> {words(askIt)}.</p>}
+    </div>
+    {before && (
+      <>
+        <h2 id="before">Do this path first</h2>
+        <p><a href={`${base}/journeys/${before.id}/`}>{before.title}</a>. {j.before!.why}</p>
+      </>
+    )}
+
+    <div data-pagefind-ignore><SolutionCard /></div>
+
+    <h2 id="where-next">Where this path leads</h2>
+    {j.next.length ? (
+      <ul class="jr-next-list not-content" data-where-next data-pagefind-ignore>
+        {j.next.map((n) => <li><a href={`${base}/journeys/${n.journey}/`}><strong>{titleOf(n.journey)}</strong></a>. Go there when this is true: {n.signal}</li>)}
+      </ul>
+    ) : (
+      <p data-where-next>This is a good place to stop. Each path stands on its own.</p>
+    )}
+    <p><a href={`${base}/journeys/`}>See all paths</a></p>
+  </div>
+</StarlightPage>
+
+<script>
+  // Status for each step, from this browser's saved progress. The only thing written is the path you start or continue.
+  import { load } from '../../scripts/progress';
+  import { journeyProgress } from '../../lib/journey-progress';
+  import { rememberJourney } from '../../lib/journey-key';
+  import type { TrackStep } from '../../lib/journey-progress';
+
+  const page = document.querySelector<HTMLElement>('[data-journey-page]');
+  if (page) {
+    // Starting or continuing from here remembers this path, so the path bar can stay on it. Nothing else is written.
+    for (const a of page.querySelectorAll('[data-journey-start], .jr-steps [data-step-n] .jr-step-title a')) {
+      a.addEventListener('click', () => rememberJourney(page.dataset.journeyPage!));
+    }
+    const progress = load();
+    let steps: TrackStep[] = [];
+    let exercises: Record<string, number> = {};
+    try {
+      steps = JSON.parse(page.dataset.steps ?? '[]');
+      exercises = JSON.parse(page.dataset.exercises ?? '{}');
+    } catch {
+      steps = [];
+    }
+    const result = journeyProgress(steps, progress, exercises);
+    for (const s of steps) {
+      const box = page.querySelector<HTMLElement>(`[data-step="${s.id}"] [data-step-state]`);
+      const st = result.states[s.id];
+      if (!box || !st) continue;
+      if (st.state === 'untracked') box.textContent = 'Practice: it saves nothing';
+      else if (st.state === 'done') box.textContent = `Exercises done: all ${st.exercises} ticked${st.quizPassed ? '. Quiz passed' : ''}`;
+      else if (st.state === 'in-progress') box.textContent = st.ticks > 0 ? `Opened: ${st.ticks} of ${st.exercises} exercises ticked${st.quizPassed ? '. Quiz passed' : ''}` : st.quizPassed ? 'Quiz passed. The exercises are not done yet' : 'Opened';
+      else box.textContent = 'Not started';
+      box.dataset.state = st.state;
+      box.hidden = false;
+    }
+    for (const link of page.querySelectorAll<HTMLElement>('[data-with^="/practice/"]')) {
+      const practice = link.dataset.with!.split('/')[2];
+      const mark = link.nextElementSibling as HTMLElement | null;
+      if (mark?.hasAttribute('data-practised') && progress.practice?.[practice]) mark.hidden = false;
+    }
+    const start = page.querySelector<HTMLAnchorElement>('[data-journey-start]');
+    const label = start?.querySelector<HTMLElement>('[data-journey-label]');
+    const status = page.querySelector<HTMLElement>('[data-journey-status]');
+    if (start && label && status && result.started) {
+      if (result.done) {
+        label.textContent = 'See where next';
+        start.href = '#where-next';
+        status.textContent = 'You finished every ready step in this browser.';
+      } else if (result.next) {
+        label.textContent = `Continue: step ${result.next.n} of ${steps.length}`;
+        start.href = result.next.href;
+        status.textContent = 'You started this path in this browser.';
+        page.querySelector(`[data-step="${result.next.id}"]`)?.classList.add('jr-step-next');
+      }
+      status.hidden = false;
+    }
+  }
+</script>

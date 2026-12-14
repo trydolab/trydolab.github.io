@@ -1,0 +1,230 @@
+---
+// One desk: the same made-up business, seen from one job. Three practices, all signed-out.
+// Works without JavaScript: every answer is a details element. JavaScript only counts first picks.
+// Search skips the answers, so a search result never gives one away.
+// Nothing is saved. Nothing is sent. It never ticks a lab.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DeskPicker from '../../components/DeskPicker.astro';
+import { LENSES } from '../../data/lenses/index.mjs';
+import { TRAPS, roundItems, COMPANY } from '../../lib/lenses.mjs';
+import { REPLIES } from '../../data/inbox';
+import { CATEGORIES, URGENCIES } from '../../lib/triage-log.mjs';
+import '../../styles/try-one.css';
+import '../../styles/desks.css';
+
+export function getStaticPaths() {
+  return LENSES.map((lens) => ({ params: { lens: lens.id }, props: { lens } }));
+}
+
+const { lens } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const letters = ['A', 'B', 'C'];
+const t = lens.tryOne;
+const tryItem = lens.items.find((i) => i.id === t.item)!;
+const wrong = t.draft.find((s) => s.wrong)!;
+const round = roundItems(lens);
+const who = lens.title === lens.title.toUpperCase() ? lens.title : lens.title[0].toLowerCase() + lens.title.slice(1);
+const replyLabel = Object.fromEntries(REPLIES.map((r) => [r.id, r.label]));
+const data = JSON.stringify(lens.items.map((i) => ({
+  id: i.id, category: i.category, urgency: i.urgency, action: i.action, alsoOk: i.alsoOk ?? [], right: i.right, outcome: i.outcome,
+}))).replace(/</g, '\\u003c');
+---
+
+<StarlightPage
+  frontmatter={{ title: `${lens.title} desk`, description: `${lens.role} Practise five made-up messages from this desk. No sign-in. Nothing is sent.` }}
+  headings={[
+    { depth: 2, slug: 'try-one', text: 'Try one email' },
+    { depth: 2, slug: 'monday', text: 'Your Monday round' },
+    { depth: 2, slug: 'sort', text: 'Sort all five' },
+    { depth: 2, slug: 'dk-next-title', text: 'What next?' },
+  ]}
+>
+  <div class="dk-page" data-desk-page={lens.id}>
+    <p class="t1-lead"><strong>Finish line:</strong> you catch the traps on the {lens.title} desk before anything goes out.</p>
+
+    <div class="dk-plate" data-desk-plate>
+      <span class="dk-plate-badge" aria-hidden="true">{lens.badge}</span>
+      <p class="dk-plate-role" data-pagefind-weight="10">You are the {who}. {lens.role}</p>
+      <p class="dk-plate-monday"><strong>Your Monday:</strong> {lens.monday}</p>
+    </div>
+
+    <p>{lens.intro} It is the same made-up business as the labs, {COMPANY}.</p>
+    <ul class="t1-facts" aria-label="Before you start" data-pagefind-ignore>
+      <li>About 10 minutes</li>
+      <li>No sign-in</li>
+      <li>Nothing is sent</li>
+      <li>Made-up data</li>
+    </ul>
+    <p class="dk-notice"><strong>This is not the real product screen.</strong> It is practice. Your choices are not saved. It does not tick a lab.</p>
+
+    <nav aria-label="On this desk">
+      <ol>
+        <li><a href="#try-one">Try one email</a>. One wrong promise to stop.</li>
+        <li><a href="#monday">Your Monday round</a>. Three quick calls.</li>
+        <li><a href="#sort">Sort all five</a>. The full desk.</li>
+      </ol>
+    </nav>
+
+    <section class="dk-section" id="try-one" aria-labelledby="dk-try-title" data-desk-try>
+      <h2 id="dk-try-title">Try one email</h2>
+      <DeskPicker surface="try-one" current={lens.id} />
+      <article class="t1-mail" aria-label="The email">
+        <p class="t1-from"><span class="t1-label">From</span> {tryItem.from}</p>
+        <p class="t1-subject">{tryItem.subject}</p>
+        <p>{tryItem.body}</p>
+      </article>
+      {tryItem.note && <p class="dk-note"><span class="t1-label">Your notes</span> {tryItem.note}</p>}
+      <p class="t1-ask"><strong>What do you do first?</strong> Pick one to see why.</p>
+      <div class="t1-choices">
+        {t.firstMove.map((c) => (
+          <details class="t1-choice" data-right={c.right ? 'yes' : 'no'} data-desk-first>
+            <summary>{c.label}</summary>
+            <p class="t1-why" data-pagefind-ignore>{c.why}</p>
+          </details>
+        ))}
+      </div>
+      <div class="t1-draft">
+        <p class="t1-draft-tag">Pretend Copilot wrote this draft. We made it up, so you can practise safely.</p>
+        <p class="t1-ask"><strong>Which sentence promises too much?</strong> Pick one.</p>
+        {t.draft.map((s) => (
+          <details class="t1-choice t1-sentence" data-wrong={s.wrong ? 'yes' : 'no'} data-desk-sentence>
+            <summary>{s.text}</summary>
+            <p class="t1-why" data-pagefind-ignore>{s.why}</p>
+            {s.wrong && (
+              <>
+                <p><strong>Pick a new sentence that matches the source.</strong></p>
+                <details class="t1-choice" data-desk-decoy>
+                  <summary>{t.decoy}</summary>
+                  <p class="t1-why" data-pagefind-ignore>{t.decoyWhy}</p>
+                </details>
+                <details class="t1-choice" data-desk-fix>
+                  <summary class="t1-fix">{t.fix}</summary>
+                  <div class="t1-finish" data-desk-finish>
+                    <p class="t1-finish-head">{t.finish.head}</p>
+                    <p class="t1-finish-body">{t.finish.body}</p>
+                    <div class="t1-receipt" role="group" aria-labelledby={`dk-receipt-${lens.id}`}>
+                      <p class="t1-receipt-title" id={`dk-receipt-${lens.id}`}>Desk receipt</p>
+                      <dl>
+                        <div class="t1-receipt-row" data-t1-said>
+                          <dt>What the draft said</dt>
+                          <dd>{wrong.text}</dd>
+                        </div>
+                        <div class="t1-receipt-row" data-t1-supports>
+                          <dt>What the source supports</dt>
+                          <dd>{t.fix}</dd>
+                        </div>
+                      </dl>
+                      <p class="t1-receipt-foot">Made-up email. Not sent.</p>
+                    </div>
+                    <p class="t1-practice-only" data-desk-practice-only>Practice only. Nothing was sent.</p>
+                  </div>
+                </details>
+              </>
+            )}
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="dk-section" id="monday" aria-labelledby="dk-monday-title" data-desk-round>
+      <h2 id="dk-monday-title">Your Monday round</h2>
+      <DeskPicker surface="monday" current={lens.id} />
+      <p>Three messages from your desk. Pick an answer to open it. Your first pick counts.</p>
+      {round.map((item, n) => (
+        <div class="dk-card" data-round-item={item.id}>
+          <h3><span class="dk-num" aria-hidden="true">{n + 1}</span>{item.subject}{item.kind === 'meeting' && <span class="dk-kind">Meeting</span>}</h3>
+          <p class="t1-from"><span class="t1-label">From</span> {item.from}</p>
+          <p>{item.body}</p>
+          {item.note && <p class="dk-note"><span class="t1-label">Your notes</span> {item.note}</p>}
+          <p><strong>{item.question}</strong></p>
+          <div class="t1-choices">
+            {item.choices.map((c, i) => (
+              <details class="t1-choice" data-right={i === item.right ? 'yes' : 'no'} data-round-pick={i}>
+                <summary>{letters[i]}. {c}</summary>
+                <p class="t1-why" data-pagefind-ignore>{i === item.right ? `Yes. ${item.why}` : `Not this one. ${item.why}`}</p>
+              </details>
+            ))}
+          </div>
+          <p class="dk-first" data-round-first hidden></p>
+        </div>
+      ))}
+      <p class="bb-visually-hidden" role="status" aria-atomic="true" data-round-status></p>
+      <div class="dk-result" data-round-result tabindex="-1" hidden>
+        <p class="dk-result-head" data-round-score></p>
+        <p>What you kept this morning:</p>
+        <ul class="dk-kept" data-round-kept></ul>
+        <p class="dk-small">Practice only. Nothing was saved or sent. It does not tick a lab.</p>
+        <p><button type="button" class="bb-btn bb-btn-quiet" data-round-again>Try the round again</button></p>
+      </div>
+      <p class="dk-small">{lens.lesson}</p>
+    </section>
+
+    <section class="dk-section" id="sort" aria-labelledby="dk-sort-title" data-desk-sort>
+      <h2 id="dk-sort-title">Sort all five</h2>
+      <DeskPicker surface="sort" current={lens.id} />
+      <p>Sort every message on your desk. Pick a category, how urgent it is, and what happens to the reply. Then check. Your first check counts.</p>
+      <p class="bb-nojs-note" data-sort-nojs>Turn on JavaScript to sort and check. You can still open each answer below.</p>
+      <form data-sort-form novalidate>
+        {lens.items.map((item, n) => (
+          <div class="dk-card" data-sort-item={item.id}>
+            <h3><span class="dk-num" aria-hidden="true">{n + 1}</span>{item.subject}{item.kind === 'meeting' && <span class="dk-kind">Meeting</span>}</h3>
+            <p class="t1-from"><span class="t1-label">From</span> {item.from}</p>
+            <p>{item.body}</p>
+            {item.note && <p class="dk-note"><span class="t1-label">Your notes</span> {item.note}</p>}
+            <div class="dk-controls" data-sort-controls hidden>
+              <label>Category
+                <select name={`${item.id}-category`} data-sort-pick="category">
+                  <option value="">Pick one</option>
+                  {CATEGORIES.map((c) => <option value={c}>{c}</option>)}
+                </select>
+              </label>
+              <label>Urgency
+                <select name={`${item.id}-urgency`} data-sort-pick="urgency">
+                  <option value="">Pick one</option>
+                  {URGENCIES.map((u) => <option value={u}>{u}</option>)}
+                </select>
+              </label>
+              <label>The reply
+                <select name={`${item.id}-action`} data-sort-pick="action">
+                  <option value="">Pick one</option>
+                  {REPLIES.map((r) => <option value={r.id}>{r.label}</option>)}
+                </select>
+              </label>
+            </div>
+            <ul class="dk-match" data-sort-match hidden></ul>
+            <details class="dk-answer" data-sort-answer data-pagefind-ignore>
+              <summary>Show the helper's answer</summary>
+              <p><strong>Category:</strong> {item.category}. <strong>Urgency:</strong> {item.urgency}. <strong>The reply:</strong> {replyLabel[item.action]}{item.alsoOk?.length ? ` (also fine: ${item.alsoOk.map((a) => replyLabel[a]).join('; ')})` : ''}.</p>
+              <p><strong>Why:</strong> {item.why}</p>
+              <p class="dk-trap"><strong>The trap:</strong> {TRAPS[item.trap]}.</p>
+              <p><strong>What you keep:</strong> {item.outcome}</p>
+            </details>
+          </div>
+        ))}
+        <p data-sort-actions hidden><button type="submit" class="bb-btn">Check my sort</button></p>
+        <p class="dk-small" role="status" aria-atomic="true" data-sort-hint></p>
+      </form>
+      <div class="dk-result" data-sort-result tabindex="-1" hidden>
+        <p class="dk-result-head" data-sort-score></p>
+        <p>What you kept on this desk:</p>
+        <ul class="dk-kept" data-sort-kept></ul>
+        <p class="dk-small">Practice only. Nothing was saved or sent. It does not tick a lab.</p>
+      </div>
+    </section>
+
+    <section class="dk-section" aria-labelledby="dk-next-title" data-pagefind-ignore>
+      <h2 id="dk-next-title">What next?</h2>
+      <ul>
+        <li><a href={`${base}/labs/level-50-see-it/`}>Start Level 50</a> to see Copilot sort a real-looking inbox.</li>
+        <li><a href={`${base}/labs/level-100-ask-and-delegate/`}>Start Level 100</a> to sort, draft and check with Copilot Chat.</li>
+        <li><a href={`${base}/skill-worth/`}>Open the Skill Worth Calculator</a>. It has an example from this desk.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script type="application/json" id="desk-data" set:html={data} />
+  <script>
+    import { startDesk } from '../../scripts/desk';
+    startDesk();
+  </script>
+</StarlightPage>

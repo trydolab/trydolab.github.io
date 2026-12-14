@@ -1,0 +1,22 @@
+---
+// A small card that offers one signed-out practice. Used in labs, the fold box, home and the practice list.
+import '../../styles/practice.css';
+interface Props {
+  practice: { id: string; title: string; level: number; minutes: number; short: string };
+  /** A short line above the card, such as "No work account yet?" */
+  lead?: string;
+  /** Heading level for the title. Cards on the practice list use h2. */
+  as?: 'h2' | 'h3' | 'p';
+}
+const { practice, lead, as: Tag = 'p' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="px-card" data-practice-card={practice.id}>
+  {lead && <p class="px-card-lead">{lead}</p>}
+  <p class="px-card-tags"><span class="px-badge">Practice</span> <span>Level {practice.level}</span></p>
+  <Tag class="px-card-title">{practice.title}</Tag>
+  <p>{practice.short}</p>
+  <p class="px-card-facts">About {practice.minutes} minutes. No sign-in. Nothing is sent.</p>
+  <p class="px-card-go"><a href={`${base}/practice/${practice.id}/`} data-practice-link={practice.id}>Try the practice: {practice.title}</a></p>
+</div>

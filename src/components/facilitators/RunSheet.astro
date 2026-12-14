@@ -1,0 +1,60 @@
+---
+// One run sheet for one session length, shown as a list of timed cards.
+import { clock, finishLine, finishWarning, inline, runSheet } from '../../lib/facilitators.mjs';
+interface Props {
+  guide: any;
+  len: number;
+  /** Set on the workshop pack page, where a level and length picker shows one sheet at a time. */
+  preview?: boolean;
+}
+const { guide, len, preview = false } = Astro.props;
+const rs = runSheet(guide, len);
+const fin = finishLine(guide, len);
+const id = `run-${guide.id}-${len}`;
+const short = guide.title.replace(/:.*/, '');
+---
+
+<section
+  class="fk-runsheet"
+  aria-labelledby={id}
+  data-fk-len={preview ? undefined : String(len)}
+  data-fk-sheet-preview={preview ? '' : undefined}
+  data-level={preview ? guide.id : undefined}
+  data-length={preview ? String(len) : undefined}
+  hidden={preview}
+>
+  <h3 id={id}>{short}: {len} minutes</h3>
+  <p class="fk-finish"><strong>Finish line at {len} minutes:</strong> {fin.text}</p>
+  {fin.changed && <p class="fk-finish-warn">{finishWarning(guide, len)}</p>}
+  <ol class="fk-run">
+    {
+      rs.blocks.map((b: any) => (
+        <li>
+          <article class="fk-block" aria-label={`${b.title}, starts at ${clock(b.start)}`}>
+            <p class="fk-time">
+              {clock(b.start)}
+              <span>{b.length} min</span>
+            </p>
+            <div class="fk-block-body">
+              <h4>{b.title}</h4>
+              <p>
+                <strong>Do:</strong> <Fragment set:html={inline(b.do)} />
+              </p>
+              <p class="fk-say">
+                <strong>Say:</strong> <Fragment set:html={inline(b.say)} />
+              </p>
+            </div>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="fk-meta">Total: {rs.total} minutes.</p>
+  {
+    rs.cut.length > 0 && (
+      <p class="fk-cut">
+        <strong>Cut at this length:</strong> {rs.cut.map((b: any) => `${b.title}. ${b.cut ?? ''}`).join(' ')}
+      </p>
+    )
+  }
+</section>

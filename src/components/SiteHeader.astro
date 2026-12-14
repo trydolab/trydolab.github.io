@@ -1,0 +1,34 @@
+---
+// Site header: the name, four places to go, search and the theme. Nothing else.
+// The four places: Paths, Practice, Tools and Facilitators. "Report a problem" lives in every footer.
+// On phones and narrow screens the four places sit on a second row, so they are always one tap away.
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname;
+const PLACES = [
+  { label: 'Paths', href: '/journeys/', also: ['/journeys/'] },
+  { label: 'Practice', href: '/practice/', also: ['/practice/', '/try-one/', '/monday/', '/simulator/', '/desks/'] },
+  { label: 'Tools', href: '/tools/', also: ['/tools/', '/prompt-coach/', '/prompts/', '/briefing-builder/', '/skill-worth/', '/skill-starter/', '/self-check/', '/pilot-card/'] },
+  { label: 'Facilitators', href: '/facilitators/', also: ['/facilitators/'] },
+].map((p) => {
+  const href = `${base}${p.href}`;
+  const inside = p.also.some((a) => path.startsWith(`${base}${a}`));
+  return { ...p, href, current: path === href ? ('page' as const) : inside ? ('true' as const) : undefined };
+});
+---
+
+<div class="bb-header">
+  <div class="bb-header-top">
+    <div class="title-wrapper sl-flex"><SiteTitle /></div>
+    <nav class="bb-places print:hidden" aria-label="Main">
+      <ul>
+        {PLACES.map((p) => <li><a href={p.href} aria-current={p.current}>{p.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="bb-header-search sl-flex print:hidden"><Search /></div>
+    <div class="bb-header-theme print:hidden"><ThemeSelect /></div>
+  </div>
+</div>

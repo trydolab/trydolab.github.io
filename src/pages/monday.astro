@@ -1,0 +1,134 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Character from '../components/lab/Character.astro';
+import DeskPicker from '../components/DeskPicker.astro';
+import { MONDAY } from '../data/monday.mjs';
+import '../styles/monday.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const letters = ['A', 'B', 'C'];
+// The page reads this JSON, so the scenarios are not inside the JavaScript bundle.
+const data = JSON.stringify(MONDAY.map(({ id, title, intro, lesson, emails }) => ({
+  id, title, intro, lesson,
+  emails: emails.map(({ from, subject, body, category, question, choices, right, why }) => ({ from, subject, body, category, question, choices, right, why })),
+}))).replace(/</g, '\\u003c');
+---
+
+<StarlightPage frontmatter={{ title: 'Monday Inbox', description: 'A 3-minute inbox puzzle. A new one every week. No sign-in.' }}>
+  <p class="mi-lead" data-pagefind-weight="10"><strong>Finish line:</strong> practise how to sort email. Try three short messages in about 3 minutes.</p>
+  <p>Everyone gets the same set in the same week. It all happens in this browser. Nothing is sent anywhere.</p>
+  <DeskPicker surface="monday" current="owner" />
+
+  <section class="mi-card" data-monday aria-labelledby="mi-title" hidden>
+    <header class="mi-head">
+      <Character name="Bea" size={56} />
+      <div>
+        <p class="mi-kicker" data-week>This week</p>
+        <h2 id="mi-title" data-title>Monday Inbox</h2>
+        <p class="mi-intro" data-intro></p>
+      </div>
+      <div class="mi-clock" data-clock>
+        <div id="mi-timer" class="mi-timer" data-timer role="timer" aria-label="Time left. There is no penalty.">
+          <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+            <circle class="mi-timer-track" cx="22" cy="22" r="19" />
+            <circle class="mi-timer-fill" cx="22" cy="22" r="19" data-timer-ring />
+          </svg>
+          <span data-timer-text>3:00</span>
+        </div>
+        <button type="button" class="bb-rt-btn" data-timer-toggle aria-controls="mi-timer" aria-expanded="true">Hide timer</button>
+      </div>
+    </header>
+
+    <ol class="mi-dots" aria-label="Your progress" data-dots>
+      <li data-dot>Email 1</li>
+      <li data-dot>Email 2</li>
+      <li data-dot>Email 3</li>
+    </ol>
+
+    <div class="mi-stage" data-stage>
+      <article class="mi-mail" data-mail aria-labelledby="mi-subject">
+        <p class="mi-from"><span class="mi-label">From</span> <span data-from></span></p>
+        <h3 class="mi-subject" id="mi-subject" data-subject tabindex="-1"></h3>
+        <p class="mi-body" data-body></p>
+      </article>
+      <fieldset class="mi-choices" data-choices>
+        <legend data-question></legend>
+        <div class="mi-options" data-options></div>
+      </fieldset>
+      <div class="mi-feedback" data-feedback role="status" aria-live="polite"></div>
+      <p class="mi-next-row"><button type="button" class="bb-btn" data-next hidden>Next email</button></p>
+    </div>
+
+    <div class="mi-done" data-done hidden>
+      <p class="mi-score" data-score tabindex="-1"></p>
+      <p class="mi-lesson" data-lesson></p>
+      <h3>Your recent inbox rounds</h3>
+      <ol class="mi-weeks" data-weeks aria-label="The last 8 weeks"></ol>
+      <p class="mi-run" data-run></p>
+      <p class="mi-small">Come back for another set whenever it suits you. Any day of the week works.</p>
+      <div class="mi-actions">
+        <button type="button" class="bb-btn" data-card-make>Make my result card</button>
+        <button type="button" class="bb-btn bb-btn-quiet" data-again>Play this set again</button>
+        <button type="button" class="bb-btn bb-btn-quiet" data-last>Open last week's three emails</button>
+      </div>
+      <div class="mi-share" data-share hidden>
+        <label class="mi-name">Your name on the card (optional)
+          <input type="text" maxlength="40" autocomplete="off" data-card-name />
+        </label>
+        <p class="mi-small" data-card-lead></p>
+        <p class="mi-small">Your name stays in this browser. The card is made here and never uploaded.</p>
+        <img class="mi-card-img" data-card-img alt="" width="1200" height="630" />
+        <p class="mi-actions"><span><a class="bb-btn" data-card-download download="monday-inbox.png">Download the card</a><br /><small data-file-hint>A picture of this round. Open it to see your result.</small></span></p>
+        <button type="button" class="bb-btn bb-btn-quiet" data-card-print>Print the card</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="mi-practice-note" data-practice hidden>This is practice. It does not change your rhythm.</p>
+
+  <section class="mi-archive" data-archive aria-labelledby="mi-all">
+    <h2 id="mi-all">All the Monday sets</h2>
+    <p>Each set has 3 emails. Read one, pick an answer, then open the answer to check.</p>
+    {MONDAY.map((s) => (
+      <details class="mi-set">
+        <summary>{s.title}</summary>
+        <p>{s.intro}</p>
+        {s.emails.map((e) => (
+          <div class="mi-set-mail">
+            <p class="mi-from"><span class="mi-label">From</span> {e.from}</p>
+            <p class="mi-set-subject">{e.subject}</p>
+            <p>{e.body}</p>
+            <p><strong>{e.question}</strong></p>
+            <ol class="mi-set-choices" type="A">
+              {e.choices.map((c) => <li>{c}</li>)}
+            </ol>
+            <details class="mi-set-answer">
+              <summary>Show the answer</summary>
+              <p>Best answer: {letters[e.right]}. {e.why}</p>
+            </details>
+          </div>
+        ))}
+        <p class="mi-lesson">{s.lesson}</p>
+      </details>
+    ))}
+  </section>
+
+  <section class="mi-check" data-real-check aria-labelledby="mi-check-title">
+    <h2 id="mi-check-title">One check for your next real message</h2>
+    <p>Next time a real email gives a date or says "ready", ask three things.</p>
+    <ol class="mi-check-list">
+      <li><strong>Date.</strong> What date does it give?</li>
+      <li><strong>Source.</strong> Which message did it come from?</li>
+      <li><strong>Promise.</strong> What does that message really say?</li>
+    </ol>
+    <p>Want it on paper? <a href={`${base}/practice/match-a-point/`}>The source check practice</a> ends with a desk card you can print.</p>
+    <p>Doing the same task every week? <a href={`${base}/skill-worth/`}>The Skill Worth Calculator</a> checks if a skill is worth it. Sometimes the honest answer is "Do not build it".</p>
+    <p class="mi-small">This checklist saves nothing. Use it when it helps.</p>
+  </section>
+
+  <script type="application/json" id="monday-data" set:html={data} />
+  <script>
+    import { startMonday } from '../scripts/monday';
+    startMonday();
+  </script>
+</StarlightPage>

@@ -1,0 +1,75 @@
+---
+// "What you should see" card. Shown when a step has no real screenshot.
+// A file card shows the real start of a file from the starter pack.
+// A drawing shows only verified on-screen words. It is never a real screenshot.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { expand, loadLabels } from '../../lib/labels.mjs';
+import { displayDay } from '../../lib/dates';
+
+interface Props {
+  see: { kind: 'file' | 'drawing' | 'page'; says: string; screen?: string; labels?: string[]; file?: string; lines?: number; start?: number; link?: { href: string; text: string } };
+  pack: string;
+  lastVerified: string;
+}
+const { see, pack, lastVerified } = Astro.props;
+const labels = loadLabels();
+const x = (t: string) => expand(t, labels);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+let excerpt = '';
+let more = 0;
+let skipped = 0;
+if (see.kind === 'file' && see.file) {
+  const path = join(process.cwd(), 'pack', pack, see.file);
+  if (!existsSync(path)) throw new Error(`See card: pack file not found: ${path}`);
+  const all = statSync(path).isDirectory()
+    ? readdirSync(path).sort()
+    : readFileSync(path, 'utf8').replace(/\r\n/g, '\n').replace(/\n+$/, '').split('\n');
+  const n = see.lines ?? 12;
+  skipped = Math.min((see.start ?? 1) - 1, all.length - 1);
+  excerpt = all.slice(skipped, skipped + n).join('\n');
+  more = Math.max(0, all.length - skipped - n);
+}
+const isFolder = see.kind === 'file' && see.file?.endsWith('/');
+const human = displayDay(new Date(lastVerified), { year: true, utc: true });
+---
+
+{see.kind === 'page' ? (
+  <figure class="bb-see bb-see-page" data-see="page">
+    <p class="bb-shot-label">{see.link ? 'A free tool on this site' : 'On this page'}</p>
+    <p class="bb-see-says">{x(see.says)}</p>
+    {see.link && <p class="bb-see-link"><a class="bb-btn" href={`${base}${see.link.href}`} data-see-link style="white-space: normal; max-width: 100%; text-align: center; overflow-wrap: anywhere; padding-inline: 0.8rem;">{see.link.text}</a></p>}
+    <figcaption>{see.link ? 'It runs in this browser, even on a phone. No sign-in. Nothing you type is sent.' : 'This step is about this page, not a product screen. No screenshot is needed.'}</figcaption>
+  </figure>
+) : see.kind === 'file' ? (
+  <figure class="bb-see bb-see-file" data-see="file">
+    <p class="bb-shot-label">What you should see</p>
+    <p class="bb-see-says">{x(see.says)}</p>
+    <div class="bb-see-file-box">
+      <p class="bb-see-file-name">{isFolder ? 'Folder' : 'File'}: <code>{pack}/{see.file}</code></p>
+      <pre tabindex="0">{excerpt}</pre>
+    </div>
+    <figcaption>
+      This is the real {isFolder ? 'list of files' : skipped > 0 ? `text from line ${skipped + 1} of the file` : 'start of the file'} from the pack.
+      {more > 0 && <> {more} more {more === 1 ? 'line is' : 'lines are'} not shown.</>}
+    </figcaption>
+  </figure>
+) : (
+  <figure class="bb-see bb-see-drawing" data-see="drawing">
+    <p class="bb-shot-label">
+      What you should see <span class="bb-badge bb-badge-coming" data-coming>Real screenshot coming</span>
+    </p>
+    <p class="bb-see-says">{x(see.says)}</p>
+    <div class="bb-mock" role="group" aria-label={`Drawing of ${x(see.screen ?? '')}. Not a real screenshot.`}>
+      <p class="bb-mock-bar"><span class="bb-mock-dots" aria-hidden="true"><span></span><span></span><span></span></span>{x(see.screen ?? '')}</p>
+      <ol class="bb-mock-labels">
+        {(see.labels ?? []).map((l) => (
+          <li><span class="bb-mock-chip">{x(l)}</span></li>
+        ))}
+      </ol>
+      <p class="bb-mock-stamp">Drawing, not a real screenshot</p>
+    </div>
+    <figcaption>Look for the words in the boxes. We checked them on <time datetime={lastVerified}>{human}</time>. The screen may have changed since then.</figcaption>
+  </figure>
+)}

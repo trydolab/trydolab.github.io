@@ -1,0 +1,21 @@
+---
+import { expand, loadLabels } from '../../lib/labels.mjs';
+// "Verify" (site-ia.md E6, step 8): the exact thing to look for, one line per exercise.
+// It reuses each exercise's "Did it work?" line, so the two never disagree.
+interface Props {
+  exercises: { verb: string; title: string; result_check: string }[];
+}
+const { exercises } = Astro.props;
+const labels = loadLabels();
+const x = (t: string) => expand(t, labels);
+---
+
+<section class="bb-verify" aria-labelledby="verify-title" data-mission-verify>
+  <h2 id="verify-title">Verify</h2>
+  <p>Prove it worked. Look for each of these.</p>
+  <ul>
+    {exercises.map((e, i) => (
+      <li><a href={`#exercise-${i + 1}-title`}>{x(e.verb)}: {x(e.title)}</a>. {x(e.result_check)}</li>
+    ))}
+  </ul>
+</section>

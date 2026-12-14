@@ -1,0 +1,91 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { CATEGORIES, DRAFT_STATUSES, FROM_ROLES, LOG_COLUMNS, URGENCIES } from '../lib/triage-log.mjs';
+import '../styles/self-check.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const guide: Record<string, [string, string]> = {
+  id: ['A row number with T and 4 digits.', 'T-0001'],
+  received: ['When the email came in.', '2026-12-07T08:10Z'],
+  from_role: [`Who sent it: ${FROM_ROLES.join(', ')}.`, 'Customer'],
+  subject: ['The subject. It starts with [Bright Bikes].', '[Bright Bikes] Is my bike ready?'],
+  category: ['One of the 10 groups.', CATEGORIES[1]],
+  urgency: [`${URGENCIES.join(', ')}.`, 'Normal'],
+  draft_status: [`${DRAFT_STATUSES.join(', ')}.`, 'Draft'],
+  minutes_old_way: ['Whole minutes it took by hand. Blank is fine until you time it.', '4'],
+  minutes_new_way: ['Whole minutes with a helper. Blank is fine for now.', '1'],
+  checked: ['Y if a person checked it. N if not.', 'Y'],
+  notes: ['Anything you want to remember. Can be blank.', 'Asked Max'],
+};
+---
+
+<StarlightPage frontmatter={{ title: 'Check your triage log', description: 'Drop in your triage-log.csv. Get friendly help with every column. Nothing is uploaded.', tableOfContents: false }}>
+  <p class="sc-lead">
+    Drop in the triage-log.csv from the <a href={`${base}/simulator/`}>practice inbox</a>. We check it right here, in this
+    browser. Nothing is uploaded.
+  </p>
+
+  <p class="bb-nojs-note" data-sc-nojs>The checker needs JavaScript. The column guide below works without it.</p>
+
+  <section class="sc-in" data-sc-in hidden aria-labelledby="sc-in-title">
+    <h2 id="sc-in-title" class="bb-visually-hidden">Give us your log</h2>
+    <div class="sc-drop" data-drop>
+      <input id="sc-file" class="bb-visually-hidden" type="file" accept=".csv,text/csv,text/plain" data-sc-file />
+      <label for="sc-file" class="sc-drop-label">
+        <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6h16l8 8v28H13zM29 6v8h8M25 36V22M19 28l6-6 6 6" /></svg>
+        <span class="sc-drop-big">Drop your CSV here</span>
+        <span class="sc-drop-small">or <span class="sc-drop-pick">choose a file</span></span>
+      </label>
+    </div>
+
+    <details class="sc-paste">
+      <summary>Or paste the text instead</summary>
+      <label for="sc-text">Paste the whole file, first row included.</label>
+      <textarea id="sc-text" rows="6" spellcheck="false" data-sc-text></textarea>
+      <p><button type="button" class="bb-btn" data-sc-check>Check what I pasted</button></p>
+    </details>
+
+    <p class="sc-samples">
+      <span>No log yet? Try one of ours:</span>
+      <button type="button" class="bb-btn bb-btn-quiet" data-sample="good">A good log</button>
+      <button type="button" class="bb-btn bb-btn-quiet" data-sample="bad">A log with mistakes</button>
+    </p>
+  </section>
+
+  <section class="sc-out" data-sc-out data-state="" data-base={base} hidden aria-labelledby="sc-out-title">
+    <h2 id="sc-out-title" tabindex="-1" data-sc-head>Your result</h2>
+    <p class="sc-summary" data-sc-summary></p>
+    <div data-sc-group="problems" hidden>
+      <h3>Fix these</h3>
+      <ol class="sc-list"></ol>
+    </div>
+    <div data-sc-group="flags" hidden>
+      <h3>Look at this habit</h3>
+      <ul class="sc-list"></ul>
+    </div>
+    <div data-sc-group="notes" hidden>
+      <h3>Good to know</h3>
+      <ul class="sc-list"></ul>
+    </div>
+    <p class="sc-next" data-sc-next></p>
+  </section>
+  <p class="bb-visually-hidden" role="status" data-sc-live></p>
+
+  <h2 id="guide">What each column needs</h2>
+  <p>The first row must name these 11 columns, in this order. Add one row per email, or one row for the whole batch if your lab says to do that.</p>
+  <div class="sc-guide-wrap" role="region" aria-labelledby="guide" tabindex="0">
+    <table class="sc-guide">
+      <thead><tr><th scope="col">Column</th><th scope="col">What goes in it</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        {LOG_COLUMNS.map((c) => (
+          <tr><th scope="row"><code>{c}</code></th><td>{guide[c][0]}</td><td><code>{guide[c][1]}</code></td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</StarlightPage>
+
+<script>
+  import { startSelfCheck } from '../scripts/self-check';
+  startSelfCheck();
+</script>

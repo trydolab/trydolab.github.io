@@ -1,0 +1,59 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import '../../styles/coach.css';
+import '../../styles/autonomous-lab.css';
+import '../../styles/autonomous.css';
+import { SAFETY_CARD, MEASURED, CREDITS_WARNING, AUTONOMOUS_SETUP } from '../../data/autonomous.mjs';
+import { formatCredits } from '../../lib/credit-calc.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Autonomous agent safety card',
+    description: 'One page to keep and print: what to check before you switch an email-started agent on, while it runs, and how to stop it.',
+    tableOfContents: false,
+  }}
+>
+  <p class="bb-lead">One page to keep next to your keyboard. Every line is a yes or a no. A no means stop and fix it.</p>
+
+  <article class="bb-safety-card" data-safety-card aria-labelledby="safety-card-title">
+    <header>
+      <p class="bb-eyebrow">Keep this card</p>
+      <h2 id="safety-card-title">Before an agent works on its own</h2>
+      <p class="bb-safety-one"><strong>If you only read one thing:</strong> {CREDITS_WARNING.oneThing}</p>
+    </header>
+    <div class="bb-safety-grid">
+      {SAFETY_CARD.map((s, i) => (
+        <section aria-labelledby={`safety-${i}`}>
+          <h3 id={`safety-${i}`}>{s.heading}</h3>
+          <ul class="bb-safety-list">{s.lines.map((l) => <li><span class="bb-safety-box" aria-hidden="true"></span> {l}</li>)}</ul>
+        </section>
+      ))}
+    </div>
+    <footer>
+      <p>
+        Credits: one email cost about {MEASURED.range} credits in our tests on {MEASURED.dateWords}, from separate single runs.
+        100 matching emails a day would be about {formatCredits(MEASURED.low * 100)} to {formatCredits(MEASURED.high * 100)} credits a day.
+      </p>
+      <p>Made-up Bright Bikes example. Check your own tenant, licence and admin rules.</p>
+    </footer>
+  </article>
+
+  <p class="bb-safety-actions">
+    <button type="button" class="bb-btn" data-safety-print hidden>Print this card</button>
+    <span data-safety-print-hint>To print, use your browser's Print command.</span>
+  </p>
+  <p><a href={`${base}/autonomous/credits/`}>Credit calculator</a> · <a href={`${base}/autonomous/which-emails/`}>Which emails would start it?</a> · <a href={`${base}/labs/${AUTONOMOUS_SETUP}/`}>Path setup</a></p>
+</StarlightPage>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-safety-print]');
+  const hint = document.querySelector<HTMLElement>('[data-safety-print-hint]');
+  if (btn) {
+    btn.hidden = false;
+    if (hint) hint.hidden = true;
+    btn.addEventListener('click', () => window.print());
+  }
+</script>

@@ -1,0 +1,37 @@
+---
+// "Pick your desk": the same practice, seen from another job. Plain links, so it works without JavaScript.
+// The desk lives in the address only. Nothing is saved in the browser.
+import { LENSES, OWNER, SURFACES, deskHref } from '../data/lenses/index.mjs';
+import '../styles/desks.css';
+
+interface Props {
+  /** Which practice this picker sits on: try-one, monday or sort. */
+  surface: 'try-one' | 'monday' | 'sort';
+  /** The desk the learner is on now. */
+  current: string;
+}
+const { surface, current } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const desks = [OWNER, ...LENSES];
+const id = `desk-pick-${surface}`;
+---
+
+<nav class="dk-pick" aria-labelledby={id} data-desk-picker={surface} data-pagefind-ignore>
+  <p class="dk-pick-title" id={id}><strong>Pick your desk:</strong> {SURFACES[surface].label} <span class="dk-optional">(optional)</span></p>
+  <p class="dk-pick-hint">Same practice, seen from another job. The link opens your desk. It does not save your desk choice.</p>
+  <ul class="dk-pick-list">
+    {desks.map((d) => (
+      <li>
+        <a
+          class="dk-pick-link"
+          href={deskHref(base, d.id, surface)}
+          data-desk={d.id}
+          aria-current={d.id === current ? 'page' : undefined}
+        >
+          <span class="dk-pick-name">{d.title}</span>
+          <span class="dk-pick-role">{d.role}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

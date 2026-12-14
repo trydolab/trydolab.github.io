@@ -1,0 +1,52 @@
+---
+// One question with instant feedback. Used for the per-exercise check and the end-of-lab quiz.
+// Without JavaScript the answers sit in a "Show the answers" box, so reading still works.
+import { expand, loadLabels } from '../../lib/labels.mjs';
+interface Option {
+  text: string;
+  correct: boolean;
+  why: string;
+}
+interface Props {
+  id: string;
+  question: string;
+  type: 'single' | 'multiple';
+  options: Option[];
+  number?: number;
+}
+const { id, question: rawQuestion, type, options: rawOptions, number } = Astro.props;
+// Labels go in as {{ui:id}} (the audit's raw-label rule covers checks and the quiz), so expand them here.
+const labels = loadLabels();
+const question = expand(rawQuestion, labels);
+const options = rawOptions.map((o) => ({ ...o, text: expand(o.text, labels), why: expand(o.why, labels) }));
+const hint = type === 'single' ? 'Pick one answer.' : 'Pick every answer that is right.';
+---
+
+<fieldset class="bb-q" id={`${id}-q`} tabindex="-1" data-q data-type={type} data-correct={options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0).join(',')}>
+  <legend>{number && <span class="bb-q-num">Question {number}.</span>} {question}</legend>
+  <p class="bb-q-hint">{hint}</p>
+  <ul class="bb-q-options">
+    {options.map((o, i) => (
+      <li data-option={i}>
+        <label>
+          <input type={type === 'single' ? 'radio' : 'checkbox'} name={id} value={i} />
+          <span>{o.text}</span>
+        </label>
+        <p class="bb-q-why" data-why hidden><strong data-verdict></strong> {o.why}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="bb-q-actions" data-actions hidden>
+    <button type="button" class="bb-btn" data-check>Check my answer</button>
+    <button type="button" class="bb-btn bb-btn-quiet" data-retry hidden>Try again</button>
+  </div>
+  <p class="bb-q-result" role="status" aria-live="polite" tabindex="-1" data-result></p>
+  <details class="bb-q-nojs" data-nojs>
+    <summary>Show the answers</summary>
+    <ul>
+      {options.map((o) => (
+        <li><strong>{o.correct ? 'Right.' : 'Not right.'}</strong> {o.text} {o.why}</li>
+      ))}
+    </ul>
+  </details>
+</fieldset>

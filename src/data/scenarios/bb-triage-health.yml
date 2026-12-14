@@ -1,0 +1,5 @@
+id: bb-triage-health
+title: The health check
+who: Before the helper goes near real mail, an architect reviews the whole solution once.
+today: It passed a static check, so people think it is safe. Nobody has tested how it behaves.
+build: A filled 20-line health check, with positive and negative tests for the safety lines.

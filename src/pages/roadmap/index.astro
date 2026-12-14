@@ -1,0 +1,53 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { REPO_URL } from '../../data/site';
+import { suggestUrl } from '../../lib/feedback.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const lanes = [
+  {
+    title: 'Now',
+    note: 'We are working on these.',
+    items: [
+      'Test every lab with real beginners and fix what they trip on.',
+      'Swap the last placeholder pictures for real ones.',
+      'Make the header, lab cards and feedback tools clearer.',
+    ],
+  },
+  {
+    title: 'Next',
+    note: 'We plan to do these soon.',
+    items: [
+      'Run small pilots. Quote time saved only from those real runs.',
+      'Confirm the name, the publisher, the licence and the legal wording.',
+      'Check each lab against the live product again.',
+    ],
+  },
+  {
+    title: 'Later',
+    note: 'Good ideas that need more work first.',
+    items: [
+      'More levels built from the same template, for other kinds of work.',
+      'A guide for people who run the labs with a group.',
+      'Earned certificates that check your real work.',
+    ],
+  },
+];
+---
+
+<StarlightPage frontmatter={{ title: 'Roadmap', description: 'What we are working on now, next and later.' }}>
+  <p>This is a plan, not a promise. Dates are not fixed. Nothing here is released yet.</p>
+  <div class="bb-roadmap">
+    {lanes.map((l) => (
+      <section aria-labelledby={`lane-${l.title.toLowerCase()}`}>
+        <h2 id={`lane-${l.title.toLowerCase()}`}>{l.title}</h2>
+        <p>{l.note}</p>
+        <ul>{l.items.map((i) => <li>{i}</li>)}</ul>
+      </section>
+    ))}
+  </div>
+  <h2>Shape what comes next</h2>
+  <p>
+    Got an idea? <a href={suggestUrl(REPO_URL, { page: `${base}/roadmap/` })} rel="noopener">Suggest an improvement</a>.
+    See the <a href={`${base}/changelog/`}>changelog</a> for what already changed.
+  </p>
+</StarlightPage>

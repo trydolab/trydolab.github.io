@@ -1,0 +1,26 @@
+---
+// A checklist that saves ticks in this browser. Works as plain checkboxes without JavaScript.
+interface Props {
+  id: string;
+  items: string[];
+  label: string;
+}
+const { id, items, label } = Astro.props;
+---
+
+<ul class="fk-list" data-fk-list={id} aria-label={label}>
+  {
+    items.map((item, i) => (
+      <li>
+        <label>
+          <input type="checkbox" value={String(i)} name={`${id}-${i}`} />
+          <span>{item}</span>
+        </label>
+      </li>
+    ))
+  }
+</ul>
+<div class="fk-list-foot fk-js-only" hidden>
+  <p class="fk-meta" data-fk-status={id} role="status"></p>
+  <button type="button" class="bb-btn bb-btn-quiet" data-fk-reset={id}>Clear ticks</button>
+</div>

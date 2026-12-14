@@ -1,0 +1,99 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import FileHint from '../../components/FileHint.astro';
+import { DL, clock, inline, manager15 as m } from '../../lib/facilitators.mjs';
+import '../../styles/facilitators.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dl = `${base}/${DL}`;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Manager 15: safe to try',
+    description: 'A 15-minute team session. The manager goes first, the team tries AI on practice mail, and you agree how to try safely.',
+  }}
+>
+  <div data-pagefind-weight="0.3">
+  <p class="fk-lead">{m.goal}</p>
+  <p><strong>Who it is for:</strong> {m.who}</p>
+
+  <div class="fk-actions">
+    <a class="bb-btn" href={`${base}/facilitators/slides/manager-15/`}>Open the slides</a>
+    <span><a class="bb-btn bb-btn-quiet" href={`${dl}/manager-15.md`} download>Download the session guide</a><FileHint file="manager-15.md" /></span>
+  </div>
+
+  <h2 id="needs">What you need</h2>
+  <ul>{m.needs.map((n: string) => <li>{n}</li>)}</ul>
+  <p>No account for someone? The <a href={`${base}/simulator/`}>Inbox simulator</a> works for everyone.</p>
+
+  <h2 id="agenda">The 15 minutes</h2>
+  <ol class="fk-run">
+    {
+      m.agenda.map((a: any) => (
+        <li>
+          <article class="fk-block" aria-label={`${a.title}, starts at ${clock(a.start)}`}>
+            <p class="fk-time">
+              {clock(a.start)}
+              <span>{a.minutes} min</span>
+            </p>
+            <div class="fk-block-body">
+              <h3>{a.title}</h3>
+              <p><strong>Do:</strong> {a.do}</p>
+              {a.start === 5 && (
+                <>
+                  <ol>{m.practice.map((step: string) => <li>{step}</li>)}</ol>
+                  <p><a href={`${base}/simulator/#traps`}>Jump to the trap cards</a>. You do not need to sort all ten emails.</p>
+                </>
+              )}
+              <p class="fk-say"><strong>Say:</strong> {a.say}</p>
+            </div>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2 id="why">Why managers go first</h2>
+  <p>A big Microsoft survey looked at how teams use AI. Here is what it found.</p>
+  <ul class="fk-quote">{m.evidence.points.map((p: string) => <li>{p}</li>)}</ul>
+  <section class="fk-box fk-box-warn" aria-labelledby="careful">
+    <h3 id="careful">Be careful with these numbers</h3>
+    <ul>{m.evidence.caveats.map((c: string) => <li>{c}</li>)}</ul>
+  </section>
+  <p class="fk-meta">Source: <a href={m.evidence.url}>{m.evidence.source}</a></p>
+
+  <h2 id="challenge">Try it with your team</h2>
+  <p>A one-page challenge to hand out at the end.</p>
+  <div class="fk-actions">
+    <button type="button" class="bb-btn bb-btn-quiet fk-js-only" data-fk-print="fk-challenge" hidden>Print the challenge</button>
+    <span><a class="bb-btn bb-btn-quiet" href={`${dl}/team-challenge.md`} download>Download the challenge</a><FileHint file="team-challenge.md" /></span>
+  </div>
+  <section class="fk-sheet" id="fk-challenge" aria-labelledby="challenge-h">
+    <h3 id="challenge-h">{m.challenge.title}</h3>
+    <p>{m.challenge.intro}</p>
+    <ol>{m.challenge.days.map((d: any) => <li><strong>{d.day}:</strong> <Fragment set:html={inline(d.task)} /></li>)}</ol>
+    <p><strong>Next week, share:</strong></p>
+    <ul>{m.challenge.share.map((s: string) => <li>{s}</li>)}</ul>
+    <p>{m.challenge.noLicence}</p>
+  </section>
+
+  <h2 id="charter">Safe-to-try charter</h2>
+  <p>Read it together. Change any line that does not fit your team.</p>
+  <div class="fk-actions">
+    <button type="button" class="bb-btn bb-btn-quiet fk-js-only" data-fk-print="fk-charter" hidden>Print the charter</button>
+    <span><a class="bb-btn bb-btn-quiet" href={`${dl}/safe-to-try-charter.md`} download>Download the charter</a><FileHint file="safe-to-try-charter.md" /></span>
+  </div>
+  <section class="fk-sheet" id="fk-charter" aria-labelledby="charter-h">
+    <h3 id="charter-h">{m.charter.title}</h3>
+    <p>{m.charter.intro}</p>
+    <ol>{m.charter.rules.map((r: string) => <li>{r}</li>)}</ol>
+    <p>{m.charter.signoff}</p>
+  </section>
+  </div>
+</StarlightPage>
+
+<script>
+  import { startFacilitatorPage } from '../../scripts/facilitators';
+  startFacilitatorPage();
+</script>

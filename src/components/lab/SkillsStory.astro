@@ -1,0 +1,65 @@
+---
+// The skills lab's practice story, in "you": the win, its cost, and the one line that fixes one email.
+// Every number is ILLUSTRATIVE. It comes from the pack worksheet, not from a real run.
+import { MAX_NUMBERS as n, savedEachTime, weeksToPayBack, FIXED_MAIL, SHOP_NEWS } from '../../data/skills-story.mjs';
+const weeks = Math.round(weeksToPayBack());
+---
+
+<aside class="bb-skills-story" data-skills-story aria-labelledby="skills-story-title">
+  <p class="bb-eyebrow" id="skills-story-title">The practice inbox, before and after</p>
+  <p class="bb-ss-label" data-skills-illustrative><strong>ILLUSTRATIVE.</strong> Made-up numbers from the pack worksheet. Nobody timed this.</p>
+
+  <div class="bb-ss-grid">
+    <div class="bb-ss-card" data-skills-win>
+      <p class="bb-ss-head">What you hope to win</p>
+      <dl>
+        <dt>By hand</dt><dd>{n.old} minutes each morning</dd>
+        <dt>With the skill</dt><dd>{n.run} minutes to sort, then {n.check} to check</dd>
+        <dt>Saved</dt><dd>{savedEachTime()} minutes each morning</dd>
+      </dl>
+    </div>
+    <div class="bb-ss-card" data-skills-cost>
+      <p class="bb-ss-head">What it costs first</p>
+      <dl>
+        <dt>Build</dt><dd>{n.build} minutes</dd>
+        <dt>Test</dt><dd>{n.test} minutes</dd>
+        <dt>Pays back</dt><dd>In about {weeks} weeks, at {n.perWeek} mornings a week</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="bb-ss-fix" data-skills-fix>
+    <div class="bb-ss-mail">
+      <p class="bb-ss-head">The email that goes wrong</p>
+      <p class="bb-ss-meta">From {FIXED_MAIL.from}. {FIXED_MAIL.subject}</p>
+      <p class="bb-ss-ask">"{FIXED_MAIL.ask}"</p>
+      <p>The first skill only knows the old date, so it may say yes. The part is late. The shop cannot promise that.</p>
+    </div>
+    <div class="bb-ss-rule">
+      <p class="bb-ss-head">The rule you add</p>
+      <pre><code>## Shop news
+{SHOP_NEWS.map((l) => `- ${l}`).join('\n')}</code></pre>
+      <p>Check the next reply. Does it leave the new date to a person?</p>
+    </div>
+  </div>
+
+  <p class="bb-ss-foot">You find this miss yourself in exercise 3. You work out your own sum in exercise 4.</p>
+</aside>
+
+<style>
+  .bb-skills-story { margin-block: 1.5rem; padding: 1rem 1.1rem; border: 2px solid var(--bb-line); border-radius: 12px; background: var(--bb-card); }
+  .bb-skills-story .bb-eyebrow { margin: 0; }
+  .bb-ss-label { margin: 0.3rem 0 0.8rem; font-size: 0.92rem; }
+  .bb-ss-grid, .bb-ss-fix { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
+  .bb-ss-fix { margin-top: 0.8rem; }
+  .bb-ss-card, .bb-ss-mail, .bb-ss-rule { padding: 0.7rem 0.85rem; border: 1px dashed var(--bb-line); border-radius: 8px; }
+  .bb-ss-head { margin: 0 0 0.4rem; font-weight: 800; }
+  .bb-skills-story dl { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 0.25rem 0.7rem; margin: 0; }
+  .bb-ss-grid > *, .bb-ss-fix > * { margin: 0; }
+  .bb-skills-story dt { margin: 0; font-weight: 700; }
+  .bb-skills-story dd { margin: 0; overflow-wrap: anywhere; }
+  .bb-ss-meta { margin: 0; font-size: 0.88rem; }
+  .bb-ss-ask { margin: 0.4rem 0; font-size: 1.05rem; font-weight: 700; }
+  .bb-ss-rule pre { margin: 0 0 0.4rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.86rem; }
+  .bb-ss-foot { margin: 0.8rem 0 0; font-size: 0.92rem; }
+</style>

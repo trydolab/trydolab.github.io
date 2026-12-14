@@ -1,0 +1,66 @@
+/* Triage log self-check. Page-scoped. Loads before theme.css, so rules use .sl-markdown-content for weight. */
+.sl-markdown-content :is(.sc-in, .sc-out, .sc-out > div, .sc-drop, .sc-paste) > * { margin-top: 0; }
+.sl-markdown-content .sc-lead { font-size: 1.15rem; }
+
+.sl-markdown-content .sc-in { display: grid; gap: 1rem; margin-block: 1.5rem; }
+/* The checker shows only once its script runs. Without JavaScript the column guide below still works. */
+.sl-markdown-content .sc-in[hidden] { display: none; }
+.sc-drop { position: relative; }
+.sl-markdown-content .sc-drop-label {
+  display: grid; justify-items: center; gap: 0.35rem; padding: 2rem 1rem; text-align: center; cursor: pointer;
+  border: 3px dashed var(--bb-line); border-radius: var(--bb-radius); background: var(--bb-card);
+  transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+}
+.sc-drop-label svg { color: var(--bb-yellow-deep); }
+:root[data-theme='dark'] .sc-drop-label svg { color: var(--bb-yellow); }
+.sc-drop-big { font-family: var(--bb-font-display); font-weight: 800; font-size: 1.4rem; }
+.sc-drop-small { color: var(--sl-color-gray-3); }
+.sc-drop-pick { font-weight: 700; color: var(--sl-color-text-accent); text-decoration: underline; text-underline-offset: 3px; }
+.sc-drop:hover .sc-drop-label, .sc-drop.is-over .sc-drop-label { border-color: var(--bb-yellow-deep); background: var(--bb-chip-bg); }
+.sc-drop.is-over .sc-drop-label { transform: scale(1.01); border-style: solid; }
+.sc-drop:has(input:focus-visible) .sc-drop-label { outline: 3px solid var(--bb-orange); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .sl-markdown-content .sc-drop-label { transition: none; } .sc-drop.is-over .sc-drop-label { transform: none; } }
+
+.sl-markdown-content .sc-paste { border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); padding: 0.5rem 1rem; background: var(--bb-card); }
+.sl-markdown-content .sc-paste summary { cursor: pointer; font-weight: 700; min-height: 2.25rem; display: flex; align-items: center; }
+.sl-markdown-content .sc-paste summary:focus-visible { outline: 3px solid var(--bb-orange); outline-offset: 2px; }
+.sl-markdown-content .sc-paste label { display: block; margin-top: 0.6rem; }
+.sc-paste textarea {
+  display: block; width: 100%; margin-top: 0.4rem; padding: 0.6rem 0.8rem; font: 0.85rem/1.5 var(--sl-font-mono); resize: vertical;
+  border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); background: var(--bb-paper); color: var(--sl-color-white);
+}
+.sc-paste textarea:focus-visible { outline: 3px solid var(--bb-orange); outline-offset: 2px; }
+.sl-markdown-content .sc-samples { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0; }
+.sl-markdown-content .sc-samples > * { margin: 0; }
+.sl-markdown-content .sc-samples > span { flex-basis: 100%; }
+@media (min-width: 40rem) { .sl-markdown-content .sc-samples > span { flex-basis: auto; } }
+
+/* The result card */
+.sl-markdown-content .sc-out {
+  margin-block: 1.5rem; padding: 1.2rem 1.4rem; border: 3px solid var(--bb-ink); border-radius: var(--bb-radius);
+  background: var(--bb-card); box-shadow: 6px 6px 0 var(--bb-orange);
+}
+:root[data-theme='dark'] .sl-markdown-content .sc-out { border-color: var(--bb-line); }
+.sl-markdown-content .sc-out[data-state='pass'] { box-shadow: 6px 6px 0 var(--bb-good); }
+.sl-markdown-content .sc-out[data-state='flag'] { box-shadow: 6px 6px 0 var(--bb-yellow-deep); }
+.sl-markdown-content .sc-out h2 { margin: 0 0 0.3rem; display: flex; align-items: center; gap: 0.6rem; }
+.sl-markdown-content .sc-out h2::after { display: none; }
+.sl-markdown-content .sc-out h2::before {
+  content: '!'; flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%;
+  background: var(--bb-orange); color: #fff; font-size: 1.2rem;
+}
+.sl-markdown-content .sc-out[data-state='pass'] h2::before { content: '✓'; background: var(--bb-good); color: var(--sl-color-black); }
+.sl-markdown-content .sc-out[data-state='flag'] h2::before { content: '✓'; background: var(--bb-yellow); color: var(--bb-ink); }
+.sl-markdown-content .sc-out h2:focus { outline: none; }
+.sl-markdown-content .sc-out h2:focus-visible { outline: 3px solid var(--bb-orange); outline-offset: 3px; }
+.sl-markdown-content .sc-out h3 { font-size: 1.05rem; margin-top: 1rem; }
+.sl-markdown-content .sc-list { margin: 0.4rem 0 0; padding-inline-start: 1.4rem; }
+.sl-markdown-content .sc-list li + li { margin-top: 0.35rem; }
+.sl-markdown-content .sc-next { margin-top: 1rem; font-weight: 700; }
+
+.sl-markdown-content .sc-guide-wrap { overflow-x: auto; }
+.sl-markdown-content .sc-guide-wrap:focus-visible { outline: 3px solid var(--bb-orange); outline-offset: 2px; }
+.sl-markdown-content .sc-guide { margin: 0; min-width: 34rem; }
+.sl-markdown-content .sc-guide td:first-child code { white-space: nowrap; }
+.sl-markdown-content .sc-guide :is(th, td):nth-child(2) { min-width: 12rem; }
+.sl-markdown-content .sc-guide td:nth-child(3) { min-width: 9rem; }
