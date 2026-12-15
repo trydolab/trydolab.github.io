@@ -74,7 +74,6 @@ next: foundations-solution-health
 promise: You will have a timed stop, a fixed version in test and a run book.
 scenario: Monday goes wrong. The helper drafts odd replies after a supplier changed their emails. Stop it. Go back to the last good build. Make sure it cannot run up a bill.
 preview: true
-placeholder: true
 journeys:
   - autonomous-agent
 stage: autonomous

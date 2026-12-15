@@ -72,7 +72,6 @@ next: null
 promise: You will have a filled 20-line health check, with two tests on each safety line.
 scenario: Before the helper goes near real mail, you review the whole solution once.
 preview: true
-placeholder: true
 journeys:
   - autonomous-agent
   - architect-tour

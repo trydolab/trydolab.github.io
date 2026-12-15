@@ -929,10 +929,14 @@ screenshots:
   - id: autonomous-setup-import/exercise-1-step-4
     lab: autonomous-setup-import
     step: exercise-1-step-4
-    kind: file
+    kind: screenshot
+    captured_at: 2026-12-14
     surface: Copilot Studio, Power Apps solutions and Power Automate (not walked on
       screen yet)
-    file: bright-bikes/starter/import-checklist.md
+    placeholder: false
+    dark_status: real
+    light: /screenshots/autonomous-setup-import/asi-manage-copilot-credits.light.webp
+    dark: /screenshots/autonomous-setup-import/asi-manage-copilot-credits.dark.webp
   - id: autonomous-setup-import/exercise-2-step-1
     lab: autonomous-setup-import
     step: exercise-2-step-1

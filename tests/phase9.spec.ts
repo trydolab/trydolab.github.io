@@ -114,7 +114,7 @@ test.describe('Your progress at a glance', () => {
     await expect(page.locator('[data-next-text]')).toHaveText(/^Start with .+\.$/);
     await expect(page.locator('[data-next-link]')).toHaveAttribute('href', /\/try-one\/$/);
     // S7: Levels 200 and 300 are contract v2 drafts, left off progress until walked (isDraft).
-    await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 3'); // Levels 50, 100 and 300: A3 left draft (waves 13a, 13b, #72); Level 200 is still a draft.
+    await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 4'); // Levels 50 to 300: A3 left draft in waves 13a and 13b, and A0b (Level 200) in wave 13e (#72).
     await expect(page.locator('[data-stat="badges"]')).toHaveText('0');
     await expect(page.locator('[data-stat="saved"]')).toHaveText('Not measured yet');
     // Released labs only: U1 and the two Level 100 labs, the seven retrieval labs (capture waves 1 and 3, #89), the
@@ -122,9 +122,10 @@ test.describe('Your progress at a glance', () => {
     // come after the core labs and never set the next step (src/lib/glance.mjs).
     // Capture wave 8b released the skills lab (C1), and capture wave 12 released T5 and T6 (every product step a real,
     // outlined pair): 15 + 1 + 2. Capture waves 13a and 13b outlined the last T0 to T4 pictures and replaced A3's
-    // drawing, so T0, T1, T2, T3, T4 and A3 left draft too: 18 + 6. Off the ladder, they never set the next step either.
-    // Drafts stay off this list: the Level 200 rewrite (S7) and the foundation steps.
-    await expect(page.locator('[data-labs] li')).toHaveCount(24);
+    // drawing, so T0, T1, T2, T3, T4 and A3 left draft too: 18 + 6. Waves 13c to 13g finished A1, A4, F6, F12 and A0b
+    // (Level 200): 24 + 5. A0 1.4 reuses the capacity picture, so A0 left draft too: 29 + 1. Off the ladder, the path pages
+    // never set the next step either. Drafts stay off this list: the foundation steps.
+    await expect(page.locator('[data-labs] li')).toHaveCount(30);
     await shot(page, info.project.name, 'progress-new');
     expect(await stored(page)).toBeNull();
   });
@@ -133,7 +134,7 @@ test.describe('Your progress at a glance', () => {
     await seed(page, BUSY);
     await glancePage(page);
     // S7: Levels 200 and 300 are contract v2 drafts, left off progress until walked (isDraft).
-    await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 3'); // Levels 50, 100 and 300: A3 left draft (waves 13a, 13b, #72); Level 200 is still a draft.
+    await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 4'); // Levels 50 to 300: A3 left draft in waves 13a and 13b, and A0b (Level 200) in wave 13e (#72).
     await expect(page.locator('[data-stat="badges"]')).toHaveText('2');
     await expect(page.locator('[data-stat="sort"]')).toHaveText('4 min 5 s for 10 emails');
     await expect(page.locator('[data-stat="saved"]')).toHaveText('40 min (practice)');
@@ -161,9 +162,9 @@ test.describe('Your progress at a glance', () => {
     });
     await glancePage(page);
     await expect(page.locator('[data-next-link]')).toHaveAttribute('href', /\/simulator\/#traps$/);
-    // S7: the Level 200 lab is a v2 draft now, so it is not listed at all, and Chat only never meets it here. (The
-    // released Level 200 Cowork pages are listed.)
-    await expect(page.locator('[data-labs] li', { hasText: 'Build the Bright Bikes helper yourself' })).toHaveCount(0);
+    // Capture wave 13e released the Level 200 lab (#72), so it is listed now. On Chat only it says it needs more than
+    // you have, and the next step skipped it (above).
+    await expect(page.locator('[data-labs] li', { hasText: 'Build the Bright Bikes helper yourself' })).toContainText('Needs more than you said you have.');
     // A Cowork path page has a floor with no Cowork, so it stays open on Chat only.
     await expect(page.locator('[data-labs] li', { hasText: 'Give Cowork standing rules' })).not.toContainText('Needs more than you said you have.');
   });

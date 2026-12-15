@@ -46,7 +46,7 @@ test('recover just the bad notes; the exported dates round-trip without credit',
   expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k)!), key)).toEqual(good);
   await page.goto(`${BASE}/progress/`);
   // S7: Levels 200 and 300 are contract v2 drafts, left off progress until walked (isDraft).
-  await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 3'); // Levels 50, 100 and 300: A3 left draft (waves 13a, 13b, #72); Level 200 is still a draft.
+  await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 4'); // Levels 50 to 300: A3 left draft in waves 13a and 13b, and A0b (Level 200) in wave 13e (#72).
   await page.goBack();
   await expect(text).toContainText('Corrected on review');
 });

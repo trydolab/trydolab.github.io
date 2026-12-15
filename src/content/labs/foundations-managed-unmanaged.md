@@ -70,7 +70,6 @@ next: foundations-pipelines
 promise: You will know which box goes where. The helper ships to test as a sealed box, switched off.
 scenario: The helper works in dev. Now a second person wants to try it in test.
 preview: true
-placeholder: true
 journeys:
   - autonomous-agent
   - architect-tour

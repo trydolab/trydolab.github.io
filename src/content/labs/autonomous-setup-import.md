@@ -60,6 +60,7 @@ ui_labels:
   - pp-this-device
   - sr-all-runs
   - sr-flow-enabled
+  - sr-manage-copilot-credits
   - sr-reestablish-connections
   - sr-turn-off
   - sr-turn-on
@@ -73,7 +74,6 @@ next: level-200-build-a-helper
 promise: You will have two environments and the starter in test. It runs once by itself, then goes off again.
 scenario: The helper moves out of a practice space and into a proper test environment.
 preview: true
-placeholder: true
 journeys:
   - autonomous-agent
 stage: autonomous
@@ -145,14 +145,23 @@ exercises:
           says: Part 1 has a row for dev and a row for test. Tick both checks on each row.
           start: 6
           lines: 7
-      - instruction: Ask your admin for a fixed credit allocation for the test environment. Ask them to clear {{ui:pp-draw-from-tenant}}, with no pay-as-you-go plan.
-        help: If you forget the switch, that allocation is your fence. When it runs out, building and testing stop too. An agent limit turns off the agent, not the workflow that calls it.
-        see:
-          kind: file
-          file: starter/import-checklist.md
-          says: The fence line under part 1. Tick it when your admin says yes.
-          start: 13
-          lines: 1
+      - instruction: Ask your admin for a fixed credit allocation for the test environment (1). Ask them to clear {{ui:pp-draw-from-tenant}}, in the test environment's own panel. No pay-as-you-go plan either.
+        help: Your admin sets it in the admin center, under {{ui:sr-manage-copilot-credits}}. The list shows each environment's allocation; {{ui:pp-draw-from-tenant}} is not in it. Then tick the fence line under part 1 of the import checklist. If you forget the switch, that allocation is your fence. When it runs out, building and testing stop too. An agent limit turns off the agent, not the workflow that calls it.
+        screenshot:
+          light: /screenshots/autonomous-setup-import/asi-manage-copilot-credits.light.webp
+          dark: /screenshots/autonomous-setup-import/asi-manage-copilot-credits.dark.webp
+          alt: The admin center Manage capacity panel. The BB-TEST Task Test row, Within capacity, allocated 2000, is outlined. Other environment names are blacked out.
+          captured: 2026-12-14
+          caption: Test reads Within capacity, allocated 2000.
+          highlight:
+            mode: burned
+            marks:
+              - n: 1
+                box:
+                  x: 782
+                  y: 563
+                  width: 1128
+                  height: 48
     result_check: You have two named environments. Neither is Default, and neither holds real customer mail.
     reveal: Two rooms keep things calm. You build in one and try it in the other. Real mail never comes near either.
     check:

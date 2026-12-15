@@ -93,7 +93,6 @@ next: autonomous-guardrails
 promise: You will build a helper. It sorts a Bright Bikes email, drafts a reply and waits for your yes.
 scenario: "Max wants to see every part of his helper, not only import it. You build it by hand, in your own solution. It has a check tool, the agent and a flow that asks him first. It never sends a reply to a customer."
 preview: true
-placeholder: true
 journeys:
   - autonomous-agent
 stage: autonomous

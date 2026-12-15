@@ -69,7 +69,6 @@ next: level-300-measure-and-scale
 promise: You will let one tagged email to yourself start the helper, then switch it off again.
 scenario: Nobody should paste emails in by hand. A new tagged email should start the work.
 preview: true
-placeholder: true
 journeys:
   - autonomous-agent
 stage: autonomous
