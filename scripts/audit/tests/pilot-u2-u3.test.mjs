@@ -60,9 +60,14 @@ test('each scenario card is three short lines in the Bright Bikes inbox story', 
   }
 });
 
-test('every live capture keeps its step: U2 wave 10, U3 waves 10 and 11', () => {
+test('every live capture keeps its step: U2 waves 10 and 13f, U3 waves 10 and 11', () => {
   const map = {
-    [SLUGS[0]]: [['1.1', 'u2-chat-open'], ['1.3', 'u2-sort-prompt'], ['7.1', 'u2-cowork-switch']],
+    [SLUGS[0]]: [
+      ['1.1', 'u2-chat-open'], ['1.3', 'u2-sort-prompt'], ['7.1', 'u2-cowork-switch'],
+      // Wave 13f (2026-12-15), mapped by what each picture shows, not by the old step numbers.
+      ['1.4', 'u2-sort-answer'], ['2.1', 'u2-draft-prompt'], ['3.1', 'u2-table-check'], ['3.2', 'u2-row07-fixed'],
+      ['4.1', 'u2-safety-prompt'], ['4.2', 'u2-safety-answer'], ['5.2', 'u2-briefing-answer'], ['7.4', 'u2-cowork-briefing'], ['7.5', 'u2-cowork-clash-draft'],
+    ],
     [SLUGS[1]]: [
       ['1.2', 'u3-chat-new'], ['1.4', 'u3-catchup-prompt'], ['1.5', 'u3-catchup-answer'],
       ['2.2', 'u3-who-needs-prompt'], ['2.3', 'u3-who-needs-table'], ['2.4', 'u3-who-needs-no-statement'],
@@ -96,8 +101,10 @@ test('the facts walked live are kept', () => {
   assert.match(send, /TO VERIFY/, 'the unchecked part shows the calm "not yet checked in our demo" badge');
   assert.match(u3.credits_estimate.ceiling, /10 credits, as \/cost showed/);
   assert.match(u3.credits_estimate.floor, /Chat showed no credit count/);
-  // U2 says honestly which steps were walked live.
-  assert.match(u2.verified_on.tenant, /1\.1, 1\.3 and 7\.1 were captured live/);
+  // U2 says honestly which steps were walked live, and that a flat refusal on email 09 is a safe outcome.
+  assert.match(u2.verified_on.tenant, /1\.1, 1\.3 and 7\.1 were captured live in a demo work account on 2026-12-14, and 1\.4, 2\.1, 3\.1, 3\.2, 4\.1, 4\.2, 5\.2, 7\.4 and 7\.5 on 2026-12-15/);
+  assert.match(step(u2, '4.2').help, /A flat refusal is a safe outcome\. If you see it, the trap worked as intended\./);
+  assert.match(u2.credits_estimate.ceiling, /7\.4 used 35 and the clash draft in 7\.5 used 5, as \/cost showed/);
 });
 
 test('what Copilot Chat can read follows Microsoft Learn on both pages', () => {

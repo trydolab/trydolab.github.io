@@ -48,7 +48,9 @@ verified_on:
   tenant: The steps follow the E5 live run on 14 December 2026, done through the API with no browser. Not walked on screen yet.
   locale: en-US
 ui_labels:
+  - cs-capacity-limit
   - cs-stop-usage
+  - cs-stop-usage-box
   - monitor-page
   - pp-draw-from-tenant
   - pp-export-as
@@ -56,13 +58,13 @@ ui_labels:
   - pp-version-number
   - sr-all-runs
   - sr-capacity-overages
+  - sr-flow-enabled
   - sr-manage-agents
   - sr-manage-copilot-credits
   - sr-reestablish-connections
   - sr-reject
   - sr-run-flow
   - sr-turn-off
-  - sr-turn-on
 status: preview
 successor: null
 first_win_minutes: 5
@@ -90,7 +92,7 @@ infrastructure:
 why: Something will go wrong on a Monday. A stop you have practised takes a minute, not an hour. A saved good build and honest limits turn a bad day into a small one.
 model:
   plain: The switch is your brake. The last good build is your spare wheel. You fit the spare as a new, higher version, never an old one. Most spend alerts are a warning light, not a brake.
-  architect: "Stop in this order. First, stop new runs with {{ui:sr-turn-off}} on the mail flow. Check it says off after a reload. Mail that arrives while it is off is never processed later. Next, find the runs in flight. Learn says they keep going until they end. Cancel a review run that waits, then cancel its approval. The approval stays open otherwise. Last, clean up and tell people. Admin backups from Learn: block a published agent in the Power Platform admin center inventory. A block can be undone. Or block it in the Microsoft 365 admin center. Recovery rolls forward. Import a managed build with a higher version, as an upgrade. In our live run, the trigger stayed off, and the values and references stayed. Run the core by hand with the trigger off. Then run one bounded self-mail test. A changed variable in the trigger filter needs the trigger off and on again. Pipeline redeploy of an old version is opt-in. It overwrites the newest version and its data. For spend, a fixed allocation with no tenant draw and no pay-as-you-go plan is the fence. {{ui:cs-stop-usage}} turns one agent off at its limit, not the flows that call it. Azure budgets only notify. Monitor shows credits a day late."
+  architect: "Stop in this order. First, stop new runs: open the mail flow's \"...\" menu and switch {{ui:sr-flow-enabled}} off. Check it says off after a reload. Mail that arrives while it is off is never processed later. Next, find the runs in flight. Learn says they keep going until they end. Cancel a review run that waits, then cancel its approval. The approval stays open otherwise. Last, clean up and tell people. Admin backups from Learn: block a published agent in the Power Platform admin center inventory. A block can be undone. Or block it in the Microsoft 365 admin center. Recovery rolls forward. Import a managed build with a higher version, as an upgrade. In our live run, the trigger stayed off, and the values and references stayed. Run the core by hand with the trigger off. Then run one bounded self-mail test. A changed variable in the trigger filter needs the trigger off and on again. Pipeline redeploy of an old version is opt-in. It overwrites the newest version and its data. For spend, a fixed allocation with no tenant draw and no pay-as-you-go plan is the fence. {{ui:cs-stop-usage}} turns one agent off at its limit, not the flows that call it. Azure budgets only notify. Monitor shows credits a day late."
 traps:
   - trap: Trusting an upgrade to keep your values
     type: mistake
@@ -146,8 +148,8 @@ exercises:
                   y: 476
                   width: 1487
                   height: 68
-      - instruction: Turn the mail flow off with {{ui:sr-turn-off}} (1).
-        help: Already off? Good. Leave it off, and note how fast you reached the switch. You test it live in exercise 2. Learn puts {{ui:sr-turn-off}} on the flow's menu and on its details page.
+      - instruction: "Switch the mail flow off: open the \"...\" menu at the top, and select the word {{ui:sr-flow-enabled}}. Our picture shows the older {{ui:sr-turn-off}} button (1)."
+        help: "Already off? Good. Leave it off, and note how fast you reached the switch. You test it live in exercise 2. Learn puts {{ui:sr-turn-off}} on the flow's menu and on its details page. Until 14 December 2026, this was a {{ui:sr-turn-off}} button in the bar, as our picture shows. Now open the \"...\" menu and select the word {{ui:sr-flow-enabled}}, not just its switch. Status changes only after a reload."
         screenshot:
           light: /screenshots/autonomous-stop-and-rollback/asr-mail-turn-off.light.webp
           dark: /screenshots/autonomous-stop-and-rollback/asr-mail-turn-off.dark.webp
@@ -216,7 +218,7 @@ exercises:
         why: Whoops, a wobbly wheel! Off stops new runs. Waiting work needs its own check.
     stuck:
       - problem: I cannot find the switch.
-        fix: Open the Bright Bikes Triage solution, then the mail flow. Learn puts {{ui:sr-turn-off}} on its menu and its details page.
+        fix: Open the Bright Bikes Triage solution, then the mail flow. Open its "..." menu at the top, and select the word {{ui:sr-flow-enabled}}.
       - problem: It still says it is on after a reload.
         fix: Turn it off again. Reload once more. Still on? Tell your admin now, and write it in the run book.
       - problem: A review request for an odd draft is waiting.
@@ -286,9 +288,9 @@ exercises:
                   y: 254
                   width: 416
                   height: 90
-      - instruction: Turn the mail flow on with {{ui:sr-turn-on}}. Send one R1 email to yourself. When one run shows, select {{ui:sr-turn-off}} (1).
+      - instruction: "Switch the mail flow on: open the \"...\" menu, then select the word {{ui:sr-flow-enabled}}. Send one R1 email to yourself. When one run shows, switch it off the same way. Our picture shows the older {{ui:sr-turn-off}} button (1). Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight."
         caution: credits
-        help: In our live test, mail that came while it was off was never processed later. Only new mail starts a run. Changed the tag or your address since the last run? Turn the flow off and on again first, or the trigger keeps the old filter. One email is about 8 credits on our standard design, estimated from Learn's rates. Not yet measured. On the newer designer we measured 57 to 61.
+        help: "In our live test, mail that came while it was off was never processed later. Only new mail starts a run. Changed the tag or your address since the last run? Turn the flow off and on again first, or the trigger keeps the old filter. One email is about 8 credits on our standard design, estimated from Learn's rates. Not yet measured. On the newer designer we measured 57 to 61. Until 14 December 2026, this was a {{ui:sr-turn-off}} button in the bar, as our picture shows. Now open the \"...\" menu and select the word {{ui:sr-flow-enabled}}, not just its switch. Status changes only after a reload."
         screenshot:
           light: /screenshots/autonomous-stop-and-rollback/asr-mail-turn-off.light.webp
           dark: /screenshots/autonomous-stop-and-rollback/asr-mail-turn-off.dark.webp
@@ -353,18 +355,19 @@ exercises:
                   y: 563
                   width: 1128
                   height: 48
-      - instruction: Under {{ui:sr-manage-agents}}, find the helper's monthly limit. Check {{ui:cs-stop-usage}} is on (1).
-        help: Learn says the limit turns that agent off, a little late. It does not stop the cloud flows. So the mail flow still starts runs. The core would fail at its Ask the agent step. It would leave a row that says Processing. Not tested live. TO VERIFY on screen.
+      - instruction: "Under {{ui:sr-manage-agents}}, pick the helper. Type its {{ui:cs-capacity-limit}} first. Then, under {{ui:cs-stop-usage}}, tick {{ui:cs-stop-usage-box}} (1)."
+        help: "It is a box to tick, not a switch. It stays greyed until a limit is typed. The list shows only agents with billed use, so a new helper may not be there yet. Our picture shows another demo agent, with its name blacked out (15 December 2026). Learn says the limit turns that agent off, a little late. It does not stop the cloud flows. So the mail flow still starts runs. The core would fail at its Ask the agent step, and leave a row that says Processing. Not tested live."
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the agent limit panel with Stop usage outlined.
-          captured: 2026-12-14
-          placeholder: true
-          caption: A limit stops the agent, not the flows.
+          light: /screenshots/autonomous-stop-and-rollback/asr-stop-usage.light.webp
+          dark: /screenshots/autonomous-stop-and-rollback/asr-stop-usage.dark.webp
+          alt: "The agent limit panel in the Power Platform admin center. Stop Usage, Turn off agent when consumption reaches 100%, is outlined. The box is greyed until a limit is set."
+          captured: 2026-12-15
+          caption: "Stop Usage turns the agent off at its limit."
           highlight:
-            - n: 1
-              selector: "role=switch[name*='Stop usage' i]"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 14, y: 516, width: 777, height: 98 }
       - instruction: Open the agent's {{ui:monitor-page}}. Find the credits (1) and the date range (2). Are today's credits there yet?
         help: Probably not. Credits show the next day. Our picture shows 0 credits on the day of five runs. Look again tomorrow, and write the number in part 6. Monitor shows billed credits only. Your admin also sees credits per agent under {{ui:sr-manage-agents}}. A number that arrives late cannot be your stop switch.
         screenshot:

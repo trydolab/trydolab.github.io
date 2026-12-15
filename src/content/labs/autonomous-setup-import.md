@@ -56,8 +56,10 @@ ui_labels:
   - pp-draw-from-tenant
   - pp-import-a-solution
   - pp-import-solution
+  - pp-show-dependencies
   - pp-this-device
   - sr-all-runs
+  - sr-flow-enabled
   - sr-reestablish-connections
   - sr-turn-off
   - sr-turn-on
@@ -264,7 +266,7 @@ exercises:
                   width: 1045
                   height: 335
       - instruction: On the next page, set the three values (1). Then finish the import.
-        help: Set the subject tag to [Bright Bikes TEST]. Set the approver to your own address. Set the log location to your test environment's address. Did the import fail? Select {{ui:pp-download-log-file}} and read the first error. A missing connection or a missing role is the usual cause. Fix that one thing, then try again. In E5 the import took under three minutes.
+        help: Set the subject tag to [Bright Bikes TEST]. Set the approver to your own address. Set the log location to your test environment's address. Did the import fail? Select {{ui:pp-show-dependencies}}, then {{ui:pp-download-log-file}}. The log names the missing part. A missing connection or a missing role is the usual cause. Fix that one thing, then try again. In E5 the import took under three minutes.
         screenshot:
           light: /screenshots/autonomous-setup-import/asi-import-variables.light.webp
           dark: /screenshots/autonomous-setup-import/asi-import-variables.dark.webp
@@ -343,18 +345,19 @@ exercises:
                   y: 997
                   width: 81
                   height: 48
-      - instruction: Reload the page. Check the status still says off (1).
+      - instruction: "Reload the page. Check the status still says off (1)."
         help: Off after a reload means it stayed off. A changed screen can hide a stale state.
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the status off again after a reload, outlined.
+          light: /screenshots/autonomous-setup-import/asi-mail-off-reload.light.webp
+          dark: /screenshots/autonomous-setup-import/asi-mail-off-reload.dark.webp
+          alt: "Bright Bikes - Triage mail details after a reload. Status Off is outlined. Owner names and the connection's account are blacked out."
           captured: 2026-12-14
-          placeholder: true
-          caption: Still off after a reload.
+          caption: "Off after a reload means it stayed off."
           highlight:
-            - n: 1
-              selector: "text=Off"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 1002, y: 290, width: 263, height: 76 }
       - instruction: Open the agent Bright Bikes - Inbox helper. Check {{ui:tools}} lists one tool, Bright Bikes - Check triage, and nothing that sends mail (1).
         help: A tool that sends email does not belong here. Remove it. Replies stay drafts.
         screenshot:
@@ -417,55 +420,51 @@ exercises:
                   y: 416
                   width: 670
                   height: 144
-      - instruction: Turn the mail flow on with {{ui:sr-turn-on}} (1).
+      - instruction: "Switch the mail flow on: open the \"...\" menu at the top. Select the word {{ui:sr-flow-enabled}} (1). Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight."
         caution: credits
-        help: From now on, every new [Bright Bikes TEST] email from you starts a run. Send only one.
+        help: "From now on, every new [Bright Bikes TEST] email from you starts a run. Send only one. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-on}} button in the bar."
         screenshot:
-          light: /screenshots/autonomous-setup-import/asi-mail-turn-on.light.webp
-          dark: /screenshots/autonomous-setup-import/asi-mail-turn-on.dark.webp
-          alt: Bright Bikes - Triage mail details. {{ui:sr-turn-on}} in the command bar is outlined.
-          captured: 2026-12-14
-          caption: On, for one test email only.
+          light: /screenshots/autonomous-setup-import/asi-mail-turn-off.light.webp
+          dark: /screenshots/autonomous-setup-import/asi-mail-turn-off.dark.webp
+          alt: "Bright Bikes - Triage mail details. The \"...\" menu is open and its Enabled switch is outlined. Status reads On, as it does once you switch it on and reload."
+          captured: 2026-12-15
+          caption: "The Enabled switch sits under the \"...\" menu."
           highlight:
             mode: burned
             marks:
               - n: 1
-                box:
-                  x: 828
-                  y: 49
-                  width: 133
-                  height: 77
+                box: { x: 1598, y: 94, width: 243, height: 62 }
       - instruction: Send yourself one email. Use the subject [Bright Bikes TEST] Status of job BB-1047. Paste in the words of 02-status.eml.
         help: Send it only to your own address. In E5 the mail arrived in about a minute, and the run took about 10 seconds.
         see:
           kind: page
           says: One email, to yourself, with the exact tag in the subject.
-      - instruction: Wait two minutes. Check one run started (1), and the log has one row that says Needs review (2).
+      - instruction: "Wait two minutes. Check one run started (1). Then check the log has one row that says Needs review."
         help: The run waits for nobody. A person reviews the draft later, in a separate flow. Nothing was sent. In the log table, Status hides under +23 more. Open it to show Status.
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the mail flow's run history with one run as 1, and the log row as 2.
+          light: /screenshots/autonomous-setup-import/asi-mail-one-run.light.webp
+          dark: /screenshots/autonomous-setup-import/asi-mail-one-run.dark.webp
+          alt: "Triage mail 28-day run history. The one run, Succeeded, is outlined."
           captured: 2026-12-14
-          placeholder: true
-          caption: One email, one run, one row.
+          caption: "One email, one run."
           highlight:
-            - n: 1
-              selector: "role=row"
-            - n: 2
-              selector: "text=Needs review"
-      - instruction: Turn the flow off with {{ui:sr-turn-off}} (1). Reload. Check it still says off. Tick part 5 of the checklist.
-        help: Mail that arrives while it is off is never picked up later. That keeps a forgotten test safe.
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 103, y: 399, width: 1119, height: 66 }
+      - instruction: "Switch the flow off: open the \"...\" menu at the top. Select the word {{ui:sr-flow-enabled}} (1). Reload. Check Status still says Off. Tick part 5 of the checklist."
+        help: "Mail that arrives while it is off is never picked up later. That keeps a forgotten test safe. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-off}} button in the bar."
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the mail flow's details with Turn off outlined, and the status off.
-          captured: 2026-12-14
-          placeholder: true
-          caption: Off again, checked after a reload.
+          light: /screenshots/autonomous-setup-import/asi-mail-turn-off.light.webp
+          dark: /screenshots/autonomous-setup-import/asi-mail-turn-off.dark.webp
+          alt: "Bright Bikes - Triage mail details. The \"...\" menu is open and its Enabled switch is outlined. Status reads On, so this is the switch to turn off."
+          captured: 2026-12-15
+          caption: "Select the word Enabled, then reload."
           highlight:
-            - n: 1
-              selector: "text=Turn off"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 1598, y: 94, width: 243, height: 62 }
     result_check: The wrong sender was skipped with no agent call. One tagged email started one run and one Needs review row. The flow is off again.
     reveal: That was your helper working by itself, safely. The next labs show why each guard is there, and how to test them.
     check:

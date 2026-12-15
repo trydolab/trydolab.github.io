@@ -185,6 +185,27 @@ test('the switch-on steps on the path keep the credits warning, then switch it o
   }
 });
 
+// Capture waves 13c and 13d (#72, 2026-12-14 and 15): Power Automate's Turn on and Turn off left the command bar. The
+// "..." menu holds an Enabled switch. Every step that switches the mail flow on says so, and carries the safety line
+// (our demo flow was left on for 8 hours). No step asks for the old buttons; an older picture may still show one.
+const SAFETY_LINE = 'Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight.';
+test('every step that switches the mail flow on uses the Enabled switch and says to switch it off straight after', () => {
+  const on = [];
+  for (const f of readdirSync('src/content/labs').filter((x) => x.endsWith('.md'))) {
+    const d = labData(f.replace(/\.md$/, ''));
+    d.exercises.forEach((e, i) => e.steps.forEach((s, j) => {
+      const at = `${d.slug} ${i + 1}.${j + 1}`;
+      const asks = s.instruction.replace(/Our picture shows the older \{\{ui:sr-turn-o(?:n|ff)\}\} button/g, '');
+      assert.doesNotMatch(asks, /\{\{ui:sr-turn-o(?:n|ff)\}\}/, `${at} asks for the old Turn on or Turn off button`);
+      if (!isEnableStep(s.instruction) || !/mail flow|Triage mail|Switch the flow on/.test(s.instruction)) return;
+      on.push(at);
+      assert.ok(s.instruction.includes(SAFETY_LINE), `${at} carries the safety line`);
+      assert.match(s.instruction, /\{\{ui:sr-flow-enabled\}\}/, `${at} names the Enabled switch`);
+    }));
+  }
+  assert.deepEqual(on.sort(), ['autonomous-setup-import 5.2', 'autonomous-stop-and-rollback 2.5', 'autonomous-trigger 3.1', 'autonomous-trigger 4.1', 'foundations-solution-health 5.1', 'level-300-measure-and-scale 2.2']);
+});
+
 test('the release gate says "failed", never "blocker" (owner rule)', () => {
   const files = ['src/content/labs/foundations-pipelines.md', ...readdirSync('pack/bright-bikes/starter').filter((f) => f.startsWith('gate-')).map((f) => `pack/bright-bikes/starter/${f}`)];
   assert.ok(files.length >= 3, files.join(', '));
@@ -230,7 +251,8 @@ test('no paper go-live: A1 proves the gates live before any step lets real mail 
   const reply = sw.findIndex((t) => /RE:/.test(t));
   assert.ok(on >= 0 && reply > on, 'the live reply check comes after the real switch-on');
   assert.ok(!sw.slice(reply).some((t) => /\boff\b/i.test(t)), 'the flow is still on during the reply check');
-  assert.match(fm.exercises[4].steps[0].instruction, /sr-turn-off/, 'the Stop exercise switches it off first');
+  // Capture wave 13d (#72): the off control is now the Enabled switch under the "..." menu.
+  assert.match(fm.exercises[4].steps[0].instruction, /^Switch the mail flow off\b[\s\S]*\{\{ui:sr-flow-enabled\}\}/, 'the Stop exercise switches it off first');
   // The first step that switches the workflow on is the gate check, not the real test.
   const enables = fm.exercises.flatMap((e, i) => e.steps.filter((s) => isEnableStep(s.instruction)).map(() => e.verb));
   assert.equal(enables[0], 'Prove');

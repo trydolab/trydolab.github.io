@@ -288,7 +288,7 @@ exercises:
                   y: 1295
                   width: 253
                   height: 72
-      - instruction: Fill category, next_step and draft with the check lines below (1). Paste the line under each name into that output's expression box.
+      - instruction: "Fill category, next_step and draft with the check lines below (1). Paste the line under each name into that output's expression box."
         prompt: |-
           For category:
           if(contains(createArray('Quote','Status','Supplier delay','Escalate','Admin','Other','Finance check','Calendar','Safety','Needs clarification'),triggerBody()?['text']),triggerBody()?['text'],'Needs clarification')
@@ -296,17 +296,18 @@ exercises:
           if(and(contains(createArray('Quote','Status','Supplier delay','Escalate','Admin','Other','Finance check','Calendar','Safety','Needs clarification'),triggerBody()?['text']),contains(createArray('draft_reply','ask_question','human_only','refuse_and_flag','no_reply'),triggerBody()?['text_2'])),triggerBody()?['text_2'],'human_only')
           For draft:
           if(and(contains(createArray('Quote','Status','Supplier delay','Escalate','Admin','Other','Finance check','Calendar','Safety','Needs clarification'),triggerBody()?['text']),contains(createArray('draft_reply','ask_question'),triggerBody()?['text_2'])),triggerBody()?['text_3'],'')
-        help: Inside the flow, your inputs are called text, text_1, text_2 and text_3. TO VERIFY. They follow the order you added them. Anything not on a list becomes Needs clarification or human_only. The starter's tool also screens for hostile words.
+        help: "Inside the flow, your inputs are called text, text_1, text_2 and text_3. TO VERIFY. They follow the order you added them. Anything not on a list becomes Needs clarification or human_only. The starter's tool also screens for hostile words. Our picture shows the starter's flow, whose outputs come from compose steps. Your lines differ, but the idea is the same."
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the category output, with its expression box open and outlined.
-          captured: 2026-12-14
-          placeholder: true
-          caption: Anything not on the list becomes a safe answer.
+          light: /screenshots/level-200-build-a-helper/l200-output-expression.light.webp
+          dark: /screenshots/level-200-build-a-helper/l200-output-expression.dark.webp
+          alt: "Respond to the agent with its outputs, and the expression box open for one output. The starter's draft expression, an if() with fixed values, is outlined."
+          captured: 2026-12-15
+          caption: "Each output has a rule. Anything else gets a safe answer."
           highlight:
-            - n: 1
-              selector: "text=category"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 741, y: 159, width: 613, height: 425 }
       - instruction: Open the settings of {{ui:respond-to-the-agent}}. Check {{ui:asynchronous-response}} is off (1). Then save the flow.
         help: Learn says a tool must answer in real time, within 100 seconds. Ours answered in under a second in the live run.
         screenshot:
@@ -347,30 +348,32 @@ exercises:
     tool: Power Automate and Excel
     outcome: Build a separate review flow that asks you first. Get your practice log ready.
     steps:
-      - instruction: Open your solution, Bright Bikes Triage. Add a new {{ui:pp-connection-reference}} (1). Set {{ui:pp-cr-display-name}} to Bright Bikes - Approvals.
-        help: Pick the Approvals connector and your own connection. Make it first, so your flow uses this name. The starter has the same reference. Menu words here are TO VERIFY.
+      - instruction: "Open your solution, Bright Bikes Triage. Add a new {{ui:pp-connection-reference}}. Set {{ui:pp-cr-display-name}} (1) to Bright Bikes - Approvals."
+        help: "Pick the Approvals connector and your own connection. Make it first, so your flow uses this name. The starter has the same reference. Menu words here are TO VERIFY. The menu path is New, then More, then Connection Reference."
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the new connection reference form, with {{ui:pp-cr-display-name}} outlined.
-          captured: 2026-12-14
-          placeholder: true
-          caption: One reference for approvals, named like the starter's.
+          light: /screenshots/level-200-build-a-helper/l200-new-connection-reference.light.webp
+          dark: /screenshots/level-200-build-a-helper/l200-new-connection-reference.dark.webp
+          alt: "New Connection Reference in the Bright Bikes Triage solution. Display name, Bright Bikes - Approvals, is outlined. Name fills in as bb_BrightBikesApprovals."
+          captured: 2026-12-15
+          caption: "Name the reference before your flow uses it."
           highlight:
-            - n: 1
-              selector: "text=Display name"
-      - instruction: In the same solution, make a new instant cloud flow. Call it Bright Bikes - Review draft (1).
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 1497, y: 99, width: 411, height: 104 }
+      - instruction: "In the same solution, make a new instant cloud flow. Call it Bright Bikes - Review draft. Give it two text inputs (1)."
         help: Pick the trigger Manually trigger a flow. Use {{ui:add-an-input}} twice. Pick {{ui:text-type}}, and name them subject and draft. A person starts this flow. The agent never waits for it.
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the new flow's manual trigger, with the subject and draft inputs outlined.
-          captured: 2026-12-14
-          placeholder: true
-          caption: A person starts it, with the subject and the draft.
+          light: /screenshots/level-200-build-a-helper/l200-review-trigger-inputs.light.webp
+          dark: /screenshots/level-200-build-a-helper/l200-review-trigger-inputs.dark.webp
+          alt: "A new instant flow, Bright Bikes - Review draft, with Manually trigger a flow open. The subject and draft text inputs are outlined. Not saved."
+          captured: 2026-12-15
+          caption: "Two text inputs: subject and draft."
           highlight:
-            - n: 1
-              selector: "text=subject"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 592, y: 177, width: 663, height: 166 }
       - instruction: Add {{ui:sr-start-and-wait-approval}}. Set the approval type to Approve or Reject, first to respond (1). Use the Bright Bikes - Approvals reference (2).
         help: "In Title, type Bright Bikes review: then add the subject input. Leave the tag out of the subject, so a review email never starts a run later. In Assigned to, type your own address. The starter takes it from its Approver address variable. Put the draft input in Details. Those three field names are TO VERIFY. In the starter, this step is called Ask the approver."
         screenshot:
@@ -458,30 +461,39 @@ exercises:
                   y: 86
                   width: 132
                   height: 52
-      - instruction: Select {{ui:test-step-button}}. Pick the manual test. Type the values for email 01, then select {{ui:sr-run-flow}} (1).
-        help: Type Quote, Normal, draft_reply and a one-line draft. Then open the run. Check Quote and draft_reply came back. Learn says designer tests use no credits. Whether the panel asks for each input is TO VERIFY.
+      - instruction: "Select {{ui:test-step-button}}. Pick the manual test. Type the values for email 01, then select {{ui:sr-run-flow}} (1)."
+        help: Type Quote, Normal, draft_reply and a one-line draft. Then open the run. Check Quote and draft_reply came back. Learn says designer tests use no credits. The panel has one box per input, as our picture shows (15 December 2026).
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the test run panel with the four inputs filled, and {{ui:sr-run-flow}} outlined.
-          captured: 2026-12-14
-          placeholder: true
-          caption: Test the tool by hand, before any agent uses it.
+          light: /screenshots/level-200-build-a-helper/l200-test-run-panel.light.webp
+          dark: /screenshots/level-200-build-a-helper/l200-test-run-panel.dark.webp
+          alt: "The designer's Run flow panel for Bright Bikes - Check triage, with category Quote, priority Normal, nextaction draft_reply and a one-line draft. Run flow is outlined."
+          captured: 2026-12-15
+          caption: "Type the test values, then Run flow."
           highlight:
-            - n: 1
-              selector: "text=Run flow"
-      - instruction: Test once more. This time, type Repair quote as the category. Check the answer says Needs clarification and human_only (1).
-        help: That is the fail-safe working. In the live run, the agent really wrote free text like this. The descriptions did not list the exact values yet.
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 1429, y: 979, width: 135, height: 52 }
+      - instruction: "Test once more. This time, type Repair quote as the category. Check the category comes back Needs clarification (1). Then spot the difference in next_step."
+        help: "Spot the difference. With your check lines from step 2.3, next_step comes back human_only, with no draft. Our test on 15 December 2026 ran on the starter's flow. There, next_step stayed draft_reply and the draft was kept. The status says a person must look, but that flow still drafts. Nothing is sent either way: Review draft waits for a person's approval. That approval is what keeps it safe."
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the run's {{ui:respond-to-the-agent}} outputs, with Needs clarification outlined.
-          captured: 2026-12-14
-          placeholder: true
-          caption: Free text turns into a safe answer.
+          light: /screenshots/level-200-build-a-helper/l200-needs-clarification.light.webp
+          dark: /screenshots/level-200-build-a-helper/l200-needs-clarification.dark.webp
+          alt: "Run results for Respond to the agent after a test with category Repair quote. The category output, Needs clarification, is outlined."
+          captured: 2026-12-15
+          caption: "A made-up category comes back as Needs clarification."
           highlight:
-            - n: 1
-              selector: "text=Needs clarification"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 55, y: 531, width: 389, height: 58 }
+        stretch:
+          title: Make the flow match its status
+          intro: "Optional. Not yet checked in our demo, TO VERIFY. Try it in dev only."
+          challenges:
+            - ask: In Check triage, route Needs clarification to human_only, with an empty draft.
+            - ask: Run the Repair quote test again. Check next_step now says human_only, and no draft comes back.
+          end: Then publish the flow again, so the agent uses the new version.
       - instruction: Open Bright Bikes - Review draft. Start a run by hand. Fill in a subject and a draft, then select {{ui:sr-run-flow}} (1).
         help: Type a subject with no tag, like Quote for a new chain. Paste a short draft for email 01. The run now waits for you. That is the human check working. Our picture shows the starter's review flow. It asks for a message ID instead.
         screenshot:

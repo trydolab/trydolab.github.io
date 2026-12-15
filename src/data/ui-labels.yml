@@ -1835,13 +1835,32 @@ labels:
     learn_date: 2026-12-02
     note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
   - id: cs-stop-usage
-    text: "Stop usage"
-    surface: "Power Platform admin center"
-    verified: false
-    learn_checked_on: 2026-12-13
+    text: "Stop Usage"
+    surface: "Power Platform admin center, Licensing, Copilot Studio, Manage Agents, an agent's panel"
+    verified: true
+    verified_on: 2026-12-15
+    seen_in: "public/screenshots/autonomous-stop-and-rollback/asr-stop-usage (capture-pass wave 13g, 2026-12-15)"
     source: https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness
     learn_date: 2026-10-28
-    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+    note: "Wave 13g (2026-12-15): a heading over a checkbox, under Notification and throttling thresholds. The box is greyed until a limit is typed. Manage Agents lists only agents with billed use."
+  - id: cs-stop-usage-box
+    text: "Turn off agent when consumption reaches 100%"
+    surface: "Power Platform admin center, an agent's panel, under Stop Usage"
+    verified: true
+    verified_on: 2026-12-15
+    seen_in: "public/screenshots/autonomous-stop-and-rollback/asr-stop-usage (capture-pass wave 13g, 2026-12-15)"
+    source: https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness
+    learn_date: 2026-10-28
+    note: "A checkbox, not a switch. Greyed until a Copilot Credits limit is typed."
+  - id: cs-capacity-limit
+    text: "Capacity limit"
+    surface: "Power Platform admin center, an agent's panel under Manage Agents"
+    verified: true
+    verified_on: 2026-12-15
+    seen_in: "docs/findings/capture-pass/manifest.md (wave 13g, 2026-12-15, the agent limit panel)"
+    source: https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness
+    learn_date: 2026-10-28
+    note: "The first field in the panel. Type it before Stop Usage can be ticked."
   - id: pp-new-solution
     text: "New solution"
     surface: "Power Apps solutions"
@@ -2114,14 +2133,33 @@ labels:
     stage_gate: task
     note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
   - id: pp-download-log-file
-    text: "Download Log File"
-    surface: "Power Apps solutions"
-    verified: false
-    learn_checked_on: 2026-12-13
+    text: "Download log"
+    surface: "Power Apps solutions, Import a solution, the Missing dependencies dialog"
+    verified: true
+    verified_on: 2026-12-15
+    seen_in: "public/screenshots/foundations-managed-unmanaged/fmu-download-log (capture-pass wave 13g, 2026-12-15)"
     source: https://learn.microsoft.com/power-apps/maker/data-platform/import-update-export-solutions
     learn_date: 2026-05-08
     stage_gate: task
-    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+    note: "Wave 13g (2026-12-15): Learn says Download Log File; the screen says Download log, in Missing dependencies (from Show dependencies), not on a failed-import page."
+  - id: pp-show-dependencies
+    text: "Show dependencies"
+    surface: "Power Apps solutions, Import a solution, the red failure bar"
+    verified: true
+    verified_on: 2026-12-15
+    seen_in: "docs/findings/capture-pass/manifest.md (wave 13g, 2026-12-15, fmu-import-failed)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/import-update-export-solutions
+    learn_date: 2026-05-08
+    stage_gate: task
+  - id: pp-missing-dependencies
+    text: "Missing dependencies"
+    surface: "Power Apps solutions, Import a solution, the dialog Show dependencies opens"
+    verified: true
+    verified_on: 2026-12-15
+    seen_in: "public/screenshots/foundations-managed-unmanaged/fmu-download-log (capture-pass wave 13g, 2026-12-15)"
+    source: https://learn.microsoft.com/power-apps/maker/data-platform/import-update-export-solutions
+    learn_date: 2026-05-08
+    stage_gate: task
   - id: pp-stage-for-upgrade
     text: "Stage for Upgrade"
     surface: "Power Apps solutions"
@@ -2784,6 +2822,15 @@ labels:
     source: https://learn.microsoft.com/connectors/approvals/
     learn_date: 2026-12-14
     note: "Used in Bright Bikes - Review draft, with a 10-minute time-out. Capture wave 6 (2026-12-14) shows these words in the About of the card named Ask the approver."
+  - id: sr-flow-enabled
+    text: "Enabled"
+    surface: "Power Automate, flow details page, the ... menu at the top"
+    verified: true
+    verified_on: 2026-12-15
+    seen_in: "public/screenshots/autonomous-setup-import/asi-mail-turn-off (capture-pass wave 13d, 2026-12-15)"
+    source: https://learn.microsoft.com/power-automate/disable-flow
+    learn_date: 2026-12-14
+    note: "Capture waves 13c and 13d (2026-12-14 and 15): Turn on and Turn off left the command bar. The ... menu holds an Enabled switch. Selecting the word Enabled worked; the switch alone often did not. Status changes after a reload. Learn still says Turn on and Turn off."
   - id: sr-turn-off
     text: "Turn off"
     surface: "Power Automate, flow menu and details page"
@@ -2798,7 +2845,7 @@ labels:
     surface: "Power Automate, flow menu and details page"
     verified: true
     verified_on: 2026-12-14
-    seen_in: "public/screenshots/autonomous-setup-import/asi-mail-turn-on (capture-pass wave 6, 2026-12-14)"
+    seen_in: "docs/findings/capture-pass/manifest.md (wave 6, asi-mail-turn-on, 2026-12-14; replaced on screen by sr-flow-enabled in wave 13d)"
     source: https://learn.microsoft.com/power-automate/disable-flow
     learn_date: 2026-12-14
     note: "Capture wave 6 (2026-12-14): in the command bar of the flow details page. The button label changes only after a reload."
@@ -2854,7 +2901,7 @@ labels:
     seen_in: "docs/findings/capture-pass/labels.md (capture-pass wave 6, 2026-12-14, the admin center Copilot Studio page)"
     source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#manage-monthly-consumption-limits-for-copilot-studio-agents
     learn_date: 2026-12-14
-    note: "Capture wave 6 (2026-12-14) saw it listed on the Copilot Studio page of the admin center. It was not opened, so the monthly limit and Stop usage are not seen yet."
+    note: "Capture wave 6 (2026-12-14) saw it listed on the Copilot Studio page of the admin center. Wave 13g (2026-12-15) opened an agent's panel: Capacity limit, then Stop Usage with its checkbox. The list shows only agents with billed use."
   # Task path, capture wave 5 (2026-12-14, docs/findings/capture-pass/labels.md "Wave 5"). Seen on screen,
   # so verified, with the capture that showed each one. Non-seed ids: the seeded cs- and pp- labels stay
   # unverified until the seed itself is re-run.

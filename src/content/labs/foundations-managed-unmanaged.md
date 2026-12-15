@@ -50,12 +50,15 @@ ui_labels:
   - pp-export-as
   - pp-import-a-solution
   - pp-import-solution
+  - pp-missing-dependencies
   - pp-publish-all-changes
   - pp-run-solution-checker-on-export
   - pp-see-solution-layers
+  - pp-show-dependencies
   - pp-stage-for-upgrade
   - pp-this-device
   - pp-version-number
+  - sr-flow-enabled
   - sr-reestablish-connections
   - sr-turn-off
 status: preview
@@ -329,32 +332,32 @@ exercises:
                   y: 54
                   width: 183
                   height: 67
-      - instruction: Bind each connection reference to your own test connection (1). Set the three values for test (2).
+      - instruction: "Bind each connection reference to your own test connection (1). Then set the three values for test, on the next page."
         help: At {{ui:sr-reestablish-connections}}, the import picks your existing connections. Check each of the four references uses your test connection. Use the values from part 2. Is there an option under {{ui:pp-advanced-settings}} to turn flows on after import? Leave it clear. TO VERIFY on screen.
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the connections list as 1 and the environment variable boxes as 2, both outlined.
-          captured: 2026-12-13
-          placeholder: true
-          caption: Your own test connection on all four rows, and three values.
+          light: /screenshots/foundations-managed-unmanaged/fmu-import-connections.light.webp
+          dark: /screenshots/foundations-managed-unmanaged/fmu-import-connections.dark.webp
+          alt: "Import a solution, Connections. Each Bright Bikes reference has a green check. The four references are outlined."
+          captured: 2026-12-14
+          caption: "Each reference uses your own test connection."
           highlight:
-            - n: 1
-              selector: "[aria-label*='connection' i]"
-            - n: 2
-              selector: "[aria-label*='environment variable' i]"
-      - instruction: Finish the import. Did it fail? Select {{ui:pp-download-log-file}} (1) and read the first error. Done? Check the mail flow says off at once.
-        help: A missing connection or a missing role is the usual cause. Fix that one thing, then try again. A flow arrives in the state it was exported in. In our live run, the mail flow arrived off. The import also published the agent by itself. On? Turn it off now. Step 3 of the next exercise checks it again.
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 829, y: 384, width: 1045, height: 335 }
+      - instruction: "Finish the import. Did it fail? Select {{ui:pp-show-dependencies}}, then \"{{ui:pp-download-log-file}}\" (1). The log names the missing part. Add it to the solution, or import its own solution first. Done? Check the mail flow says off at once."
+        help: "A failed import shows a red bar: it failed due to missing dependencies. {{ui:pp-show-dependencies}} opens {{ui:pp-missing-dependencies}}, where {{ui:pp-download-log-file}} sits. Our picture comes from a made-up solution that needs a table that does not exist (15 December 2026). A missing connection or a missing role is the other usual cause. Fix that one thing, then try again. A flow arrives in the state it was exported in. In our live run, the mail flow arrived off. The import also published the agent by itself. On? Switch it off now. Step 3 of the next exercise checks it again."
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows a failed import with Download Log File outlined.
-          captured: 2026-12-13
-          placeholder: true
-          caption: The log file names the first thing to fix.
+          light: /screenshots/foundations-managed-unmanaged/fmu-download-log.light.webp
+          dark: /screenshots/foundations-managed-unmanaged/fmu-download-log.dark.webp
+          alt: "The Missing dependencies dialog for a test solution that needs a missing table, with Close and Download log. Download log is outlined."
+          captured: 2026-12-15
+          caption: "Download log saves the reasons the import failed."
           highlight:
-            - n: 1
-              selector: "role=button[name='Download Log File']"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 874, y: 984, width: 176, height: 52 }
     result_check: The import finished in test. Each of the four references uses your own test connection. Read back, the three values match part 2.
     reveal: This was a first install. Next time, the import offers Upgrade, {{ui:pp-stage-for-upgrade}} and Update. Upgrade is the default. It removes parts you dropped in dev.
     check:
@@ -412,18 +415,19 @@ exercises:
                   y: 800
                   width: 299
                   height: 58
-      - instruction: In test, open Bright Bikes - Triage mail. Check it says off (1). Reload the page and check again.
+      - instruction: "In test, open Bright Bikes - Triage mail. Check it says off (1). Reload the page and check again."
         help: It should be off, because you exported it off. Do not turn it on in this lab. Read the three values back too. An import can change them.
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the mail flow's details in test, with the status Off outlined.
+          light: /screenshots/foundations-managed-unmanaged/fmu-test-mail-off.light.webp
+          dark: /screenshots/foundations-managed-unmanaged/fmu-test-mail-off.dark.webp
+          alt: "The mail flow in test after a reload. Status Off is outlined."
           captured: 2026-12-14
-          placeholder: true
-          caption: Off in test, and still off after a reload.
+          caption: "Off in test, as you exported it."
           highlight:
-            - n: 1
-              selector: "text=Off"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 1002, y: 290, width: 263, height: 76 }
       - instruction: Fill part 3 of the post-import checklist. Sign-in, channels and sharing do not travel, so check each one.
         see:
           kind: file
@@ -443,7 +447,7 @@ exercises:
         why: Oops, a loose spoke! An unmanaged layer means a change made in test.
     stuck:
       - problem: The mail flow is on in test.
-        fix: Turn it off now with {{ui:sr-turn-off}}. Reload and check again. A flow keeps its exported state, so check it was off in dev too.
+        fix: Switch it off now. Open the "..." menu, and select the word {{ui:sr-flow-enabled}}. Reload and check again. A flow keeps its exported state, so check it was off in dev too.
       - problem: I cannot find the layers.
         fix: Open the menu on the mail flow's row. Then open Advanced. Write down what you see.
 quiz:

@@ -363,26 +363,29 @@ test.describe('What you should see cards', () => {
   });
 
   test('on a Use page a file card is compact: one header line, the lines, and the rest folded', async ({ page }) => {
-    await page.goto(L100);
-    // U2 2.1 names price-list.md and its card shows it: one header line, the lines, and no second "What is" block.
-    const step = page.locator('#exercise-2-step-1');
+    // Capture wave 13f (#72) put a real picture on U2 2.1, so the check moves to U3 5.2. It still shows a file card,
+    // and its words name a second pack file, which keeps its own "What is" block.
+    await page.goto(`${BASE}/labs/level-100-catch-up-and-follow-up/`);
+    const step = page.locator('#exercise-5-step-2');
     const card = step.locator('figure[data-see-compact]');
-    await expect(card.locator('figcaption')).toContainText('What you should see: The labour prices.');
+    await expect(card.locator('figcaption')).toContainText('Message 4 has the real date.');
     const head = card.locator('[data-see-more] > summary');
-    await expect(head.locator('code')).toHaveText('price-list.md');
+    await expect(head.locator('code')).toContainText('digest-3-days.md');
     await expect(head).toContainText('Read all');
     const box = (await head.boundingBox())!;
     expect(box.height, 'the header is one line').toBeLessThan(50);
-    await expect(card.locator('pre.bb-see-lines')).toContainText('| Basic service | $60 |');
+    const lines = readFileSync('pack/bright-bikes/catch-up/digest-3-days.md', 'utf8').split(/\r?\n/);
+    const shown = lines.slice(38).find((l) => l.trim().length > 3)!.trim();
+    await expect(card.locator('pre.bb-see-lines')).toContainText(shown);
     await expect(step.locator('.bb-step-file')).toHaveCount(1);
-    await expect(step.locator('.bb-step-file')).toContainText('house-style.md');
+    await expect(step.locator('.bb-step-file')).toContainText('practice-ai-summary.md');
     // The fold keeps what the old card said: what the file is, where the lines come from, and the whole file.
     const body = card.locator('.bb-see-more-body');
     await expect(body).toBeHidden();
     await head.click();
-    await expect(body).toContainText('What is price-list.md?');
-    await expect(body).toContainText('This is the real text from line 7 of the file from the pack.');
-    await expect(body).toContainText('Rear gear hanger');
+    await expect(body).toContainText('What is digest-3-days.md?');
+    await expect(body).toContainText('This is the real text from line 39 of the file from the pack.');
+    await expect(body).toContainText(lines.slice(0, 38).find((l) => l.trim().length > 10)!.trim().replace(/^#+\s*/, ''));
     // A page on another path keeps the full card.
     await page.goto(`${BASE}/labs/level-100-learn-create-use-skills/`);
     await expect(page.locator('figure[data-see="file"]').first()).toBeAttached();
@@ -462,12 +465,12 @@ test('Level 100 asks Cowork for drafts and lets only the learner send', async ({
 });
 
 test('a placeholder\'s "Picture coming" slot describes the picture, not a product screen', async ({ page }) => {
-  // Capture wave 6 and the trunk's picture reuse (#72) gave Level 300's Monitor steps real pictures, so this checks
-  // A0's open slots instead.
-  await page.goto(`${BASE}/labs/autonomous-setup-import/`);
+  // Capture wave 6 and the trunk's picture reuse (#72) gave Level 300's Monitor steps real pictures, and capture
+  // wave 13c gave A0's last two slots real pictures, so this checks F11's pipeline slots (the demo has no host).
+  await page.goto(`${BASE}/labs/foundations-pipelines/`);
   // Parity critic fix 3 (#72): a mission page shows a quiet "Picture coming" slot. Its note says what the picture will
   // show, never the words "Placeholder picture" (that line was garbled before).
-  for (const step of ['exercise-4-step-2', 'exercise-5-step-4']) {
+  for (const step of ['exercise-4-step-1', 'exercise-5-step-2']) {
     const figure = page.locator(`#${step} figure[data-shot]`);
     await expect(figure.locator('.bb-shot-label')).toHaveText('Picture coming');
     await expect(figure.locator('.bb-shot-note')).toHaveText(/^It will show .+\. We add real screenshots after our next live run\.$/);

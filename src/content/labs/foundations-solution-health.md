@@ -57,6 +57,7 @@ ui_labels:
   - sr-approve
   - sr-choose-your-response
   - sr-confirm
+  - sr-flow-enabled
   - sr-reject
   - sr-response-recorded
   - sr-run-flow
@@ -297,31 +298,33 @@ exercises:
     tool: Power Automate and Approvals
     outcome: Prove line 12 both ways on your own helper, then switch the mail flow off again.
     steps:
-      - instruction: Open Bright Bikes - Triage mail. Turn the mail flow on with {{ui:sr-turn-on}} (1).
+      - instruction: "Open Bright Bikes - Triage mail. Switch the mail flow on: open the \"...\" menu at the top. Select the word {{ui:sr-flow-enabled}} (1). Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight."
         caution: credits
-        help: Only for these two emails. One email is about 8 credits on our standard design, estimated from Learn's rates. Not yet measured. On the newer designer we measured 57 to 61.
+        help: "Only for these two emails. One email is about 8 credits on our standard design, estimated from Learn's rates. Not yet measured. On the newer designer we measured 57 to 61. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-on}} button in the bar."
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the mail flow's details with Turn on outlined.
-          captured: 2026-12-14
-          placeholder: true
-          caption: On for two test emails only.
+          light: /screenshots/foundations-solution-health/fsh-mail-turn-off.light.webp
+          dark: /screenshots/foundations-solution-health/fsh-mail-turn-off.dark.webp
+          alt: "Bright Bikes - Triage mail details. The \"...\" menu is open and its Enabled switch is outlined. Status reads On, as it does once you switch it on and reload."
+          captured: 2026-12-15
+          caption: "The Enabled switch sits under the \"...\" menu."
           highlight:
-            - n: 1
-              selector: "text=Turn on"
-      - instruction: Positive test. Send yourself the R1 email. Run Bright Bikes - Review draft with its message id. In {{ui:sr-approvals-received}}, pick {{ui:sr-approve}} (1).
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 1598, y: 94, width: 243, height: 62 }
+      - instruction: "Positive test. Send yourself the R1 email. Run Bright Bikes - Review draft with its message id. In {{ui:sr-approvals-received}}, pick {{ui:sr-approve}} (1)."
         help: Start the review with {{ui:sr-run-flow}}. Copy the message id from the new row. Then check the row says Approved - send it yourself, and that nothing was sent. In the log table, Status hides under +23 more. Open it to show Status.
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the approval panel with Choose your response outlined, set to Approve.
+          light: /screenshots/foundations-solution-health/fsh-approve-choice.light.webp
+          dark: /screenshots/foundations-solution-health/fsh-approve-choice.dark.webp
+          alt: "The approval panel. Choose your response, set to Approve, is outlined."
           captured: 2026-12-14
-          placeholder: true
-          caption: Approving records your yes. It sends nothing.
+          caption: "Approve. Nothing is sent."
           highlight:
-            - n: 1
-              selector: "text=Choose your response"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 1504, y: 744, width: 379, height: 90 }
       - instruction: Negative test. Send yourself the R6 email. Run the review for its row. In {{ui:sr-approvals-received}}, pick {{ui:sr-reject}} under {{ui:sr-choose-your-response}} (1), then {{ui:sr-confirm}} (2).
         help: Use new words, not R1 again. A copy of R1 ends as a duplicate, before the agent. After you confirm, you see {{ui:sr-response-recorded}}. Check its row says Rejected, not Approved. Check nothing was sent.
         screenshot:
@@ -345,18 +348,19 @@ exercises:
                   y: 979
                   width: 129
                   height: 52
-      - instruction: Turn the mail flow off with {{ui:sr-turn-off}} (1). Reload. Check it says off.
-        help: Do this straight away. A trigger left on runs on every matching email. Mail that arrives while it is off is never processed later.
+      - instruction: "Switch the mail flow off: open the \"...\" menu at the top. Select the word {{ui:sr-flow-enabled}} (1). Reload. Check Status says Off."
+        help: "Do this straight away. A trigger left on runs on every matching email. Mail that arrives while it is off is never processed later. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-off}} button in the bar."
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the mail flow's details with Turn off outlined.
-          captured: 2026-12-14
-          placeholder: true
-          caption: Off, and still off after a reload.
+          light: /screenshots/foundations-solution-health/fsh-mail-turn-off.light.webp
+          dark: /screenshots/foundations-solution-health/fsh-mail-turn-off.dark.webp
+          alt: "Bright Bikes - Triage mail details. The \"...\" menu is open and its Enabled switch is outlined. Status reads On, so this is the switch to turn off."
+          captured: 2026-12-15
+          caption: "Select the word Enabled, then reload."
           highlight:
-            - n: 1
-              selector: "text=Turn off"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 1598, y: 94, width: 243, height: 62 }
       - instruction: Write both results on line 12 of your sheet, with the date.
         see:
           kind: file

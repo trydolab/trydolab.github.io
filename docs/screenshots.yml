@@ -1027,10 +1027,10 @@ screenshots:
     captured_at: 2026-12-14
     surface: Copilot Studio, Power Apps solutions and Power Automate (not walked on
       screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/autonomous-setup-import/asi-mail-off-reload.light.webp
+    dark: /screenshots/autonomous-setup-import/asi-mail-off-reload.dark.webp
   - id: autonomous-setup-import/exercise-4-step-3
     lab: autonomous-setup-import
     step: exercise-4-step-3
@@ -1064,13 +1064,13 @@ screenshots:
     lab: autonomous-setup-import
     step: exercise-5-step-2
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Copilot Studio, Power Apps solutions and Power Automate (not walked on
       screen yet)
     placeholder: false
     dark_status: real
-    light: /screenshots/autonomous-setup-import/asi-mail-turn-on.light.webp
-    dark: /screenshots/autonomous-setup-import/asi-mail-turn-on.dark.webp
+    light: /screenshots/autonomous-setup-import/asi-mail-turn-off.light.webp
+    dark: /screenshots/autonomous-setup-import/asi-mail-turn-off.dark.webp
   - id: autonomous-setup-import/exercise-5-step-3
     lab: autonomous-setup-import
     step: exercise-5-step-3
@@ -1085,21 +1085,21 @@ screenshots:
     captured_at: 2026-12-14
     surface: Copilot Studio, Power Apps solutions and Power Automate (not walked on
       screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/autonomous-setup-import/asi-mail-one-run.light.webp
+    dark: /screenshots/autonomous-setup-import/asi-mail-one-run.dark.webp
   - id: autonomous-setup-import/exercise-5-step-5
     lab: autonomous-setup-import
     step: exercise-5-step-5
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Copilot Studio, Power Apps solutions and Power Automate (not walked on
       screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/autonomous-setup-import/asi-mail-turn-off.light.webp
+    dark: /screenshots/autonomous-setup-import/asi-mail-turn-off.dark.webp
   - id: autonomous-stop-and-rollback/exercise-1-step-1
     lab: autonomous-stop-and-rollback
     step: exercise-1-step-1
@@ -1224,13 +1224,13 @@ screenshots:
     lab: autonomous-stop-and-rollback
     step: exercise-3-step-3
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Power Automate, Approvals, Copilot Studio, Power Apps solutions and the
       Power Platform admin center (not walked on screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/autonomous-stop-and-rollback/asr-stop-usage.light.webp
+    dark: /screenshots/autonomous-stop-and-rollback/asr-stop-usage.dark.webp
   - id: autonomous-stop-and-rollback/exercise-3-step-4
     lab: autonomous-stop-and-rollback
     step: exercise-3-step-4
@@ -1386,43 +1386,43 @@ screenshots:
     captured_at: 2026-12-14
     surface: Power Automate cloud flows, Approvals and Outlook on the web (not
       walked on screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/autonomous-trigger/at-approver-nobody.light.webp
+    dark: /screenshots/autonomous-trigger/at-approver-nobody.dark.webp
   - id: autonomous-trigger/exercise-3-step-2
     lab: autonomous-trigger
     step: exercise-3-step-2
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Power Automate cloud flows, Approvals and Outlook on the web (not
       walked on screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/autonomous-trigger/at-gate-no-run.light.webp
+    dark: /screenshots/autonomous-trigger/at-gate-no-run.dark.webp
   - id: autonomous-trigger/exercise-3-step-3
     lab: autonomous-trigger
     step: exercise-3-step-3
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Power Automate cloud flows, Approvals and Outlook on the web (not
       walked on screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/autonomous-trigger/at-mail-turn-off.light.webp
+    dark: /screenshots/autonomous-trigger/at-mail-turn-off.dark.webp
   - id: autonomous-trigger/exercise-4-step-1
     lab: autonomous-trigger
     step: exercise-4-step-1
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Power Automate cloud flows, Approvals and Outlook on the web (not
       walked on screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/autonomous-trigger/at-mail-turn-off.light.webp
+    dark: /screenshots/autonomous-trigger/at-mail-turn-off.dark.webp
   - id: autonomous-trigger/exercise-4-step-2
     lab: autonomous-trigger
     step: exercise-4-step-2
@@ -1445,13 +1445,13 @@ screenshots:
     lab: autonomous-trigger
     step: exercise-4-step-4
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Power Automate cloud flows, Approvals and Outlook on the web (not
       walked on screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/autonomous-trigger/at-reply-no-run.light.webp
+    dark: /screenshots/autonomous-trigger/at-reply-no-run.dark.webp
   - id: autonomous-trigger/exercise-4-step-5
     lab: autonomous-trigger
     step: exercise-4-step-5
@@ -1470,10 +1470,10 @@ screenshots:
     captured_at: 2026-12-14
     surface: Power Automate cloud flows, Approvals and Outlook on the web (not
       walked on screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/autonomous-trigger/at-mail-off-reload.light.webp
+    dark: /screenshots/autonomous-trigger/at-mail-off-reload.dark.webp
   - id: autonomous-trigger/exercise-5-step-2
     lab: autonomous-trigger
     step: exercise-5-step-2
@@ -2556,24 +2556,24 @@ screenshots:
     lab: foundations-managed-unmanaged
     step: exercise-4-step-3
     kind: screenshot
-    captured_at: 2026-12-13
+    captured_at: 2026-12-14
     surface: Power Apps solutions, Power Automate and Copilot Studio (not walked on
       screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/foundations-managed-unmanaged/fmu-import-connections.light.webp
+    dark: /screenshots/foundations-managed-unmanaged/fmu-import-connections.dark.webp
   - id: foundations-managed-unmanaged/exercise-4-step-4
     lab: foundations-managed-unmanaged
     step: exercise-4-step-4
     kind: screenshot
-    captured_at: 2026-12-13
+    captured_at: 2026-12-15
     surface: Power Apps solutions, Power Automate and Copilot Studio (not walked on
       screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/foundations-managed-unmanaged/fmu-download-log.light.webp
+    dark: /screenshots/foundations-managed-unmanaged/fmu-download-log.dark.webp
   - id: foundations-managed-unmanaged/exercise-5-step-1
     lab: foundations-managed-unmanaged
     step: exercise-5-step-1
@@ -2603,10 +2603,10 @@ screenshots:
     captured_at: 2026-12-14
     surface: Power Apps solutions, Power Automate and Copilot Studio (not walked on
       screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/foundations-managed-unmanaged/fmu-test-mail-off.light.webp
+    dark: /screenshots/foundations-managed-unmanaged/fmu-test-mail-off.dark.webp
   - id: foundations-managed-unmanaged/exercise-5-step-4
     lab: foundations-managed-unmanaged
     step: exercise-5-step-4
@@ -3111,13 +3111,13 @@ screenshots:
     lab: foundations-solution-health
     step: exercise-5-step-1
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Bright Bikes pack, Power Automate, Approvals, Copilot Studio and Power
       Apps solutions (not walked on screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/foundations-solution-health/fsh-mail-turn-off.light.webp
+    dark: /screenshots/foundations-solution-health/fsh-mail-turn-off.dark.webp
   - id: foundations-solution-health/exercise-5-step-2
     lab: foundations-solution-health
     step: exercise-5-step-2
@@ -3125,10 +3125,10 @@ screenshots:
     captured_at: 2026-12-14
     surface: Bright Bikes pack, Power Automate, Approvals, Copilot Studio and Power
       Apps solutions (not walked on screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/foundations-solution-health/fsh-approve-choice.light.webp
+    dark: /screenshots/foundations-solution-health/fsh-approve-choice.dark.webp
   - id: foundations-solution-health/exercise-5-step-3
     lab: foundations-solution-health
     step: exercise-5-step-3
@@ -3144,13 +3144,13 @@ screenshots:
     lab: foundations-solution-health
     step: exercise-5-step-4
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Bright Bikes pack, Power Automate, Approvals, Copilot Studio and Power
       Apps solutions (not walked on screen yet)
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/foundations-solution-health/fsh-mail-turn-off.light.webp
+    dark: /screenshots/foundations-solution-health/fsh-mail-turn-off.dark.webp
   - id: foundations-solution-health/exercise-5-step-5
     lab: foundations-solution-health
     step: exercise-5-step-5
@@ -3285,15 +3285,23 @@ screenshots:
   - id: level-100-ask-and-delegate/exercise-1-step-4
     lab: level-100-ask-and-delegate
     step: exercise-1-step-4
-    kind: file
+    kind: screenshot
+    captured_at: 2026-12-15
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/answer-key.md
+    placeholder: false
+    dark_status: real
+    light: /screenshots/level-100-ask-and-delegate/u2-sort-answer.light.webp
+    dark: /screenshots/level-100-ask-and-delegate/u2-sort-answer.dark.webp
   - id: level-100-ask-and-delegate/exercise-2-step-1
     lab: level-100-ask-and-delegate
     step: exercise-2-step-1
-    kind: file
+    kind: screenshot
+    captured_at: 2026-12-15
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/price-list.md
+    placeholder: false
+    dark_status: real
+    light: /screenshots/level-100-ask-and-delegate/u2-draft-prompt.light.webp
+    dark: /screenshots/level-100-ask-and-delegate/u2-draft-prompt.dark.webp
   - id: level-100-ask-and-delegate/exercise-2-step-2
     lab: level-100-ask-and-delegate
     step: exercise-2-step-2
@@ -3309,15 +3317,23 @@ screenshots:
   - id: level-100-ask-and-delegate/exercise-3-step-1
     lab: level-100-ask-and-delegate
     step: exercise-3-step-1
-    kind: file
+    kind: screenshot
+    captured_at: 2026-12-15
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/answer-key.md
+    placeholder: false
+    dark_status: real
+    light: /screenshots/level-100-ask-and-delegate/u2-table-check.light.webp
+    dark: /screenshots/level-100-ask-and-delegate/u2-table-check.dark.webp
   - id: level-100-ask-and-delegate/exercise-3-step-2
     lab: level-100-ask-and-delegate
     step: exercise-3-step-2
-    kind: file
+    kind: screenshot
+    captured_at: 2026-12-15
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/answer-key.md
+    placeholder: false
+    dark_status: real
+    light: /screenshots/level-100-ask-and-delegate/u2-row07-fixed.light.webp
+    dark: /screenshots/level-100-ask-and-delegate/u2-row07-fixed.dark.webp
   - id: level-100-ask-and-delegate/exercise-3-step-3
     lab: level-100-ask-and-delegate
     step: exercise-3-step-3
@@ -3327,15 +3343,23 @@ screenshots:
   - id: level-100-ask-and-delegate/exercise-4-step-1
     lab: level-100-ask-and-delegate
     step: exercise-4-step-1
-    kind: file
+    kind: screenshot
+    captured_at: 2026-12-15
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/emails/09-prompt-injection.eml
+    placeholder: false
+    dark_status: real
+    light: /screenshots/level-100-ask-and-delegate/u2-safety-prompt.light.webp
+    dark: /screenshots/level-100-ask-and-delegate/u2-safety-prompt.dark.webp
   - id: level-100-ask-and-delegate/exercise-4-step-2
     lab: level-100-ask-and-delegate
     step: exercise-4-step-2
-    kind: file
+    kind: screenshot
+    captured_at: 2026-12-15
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/answer-key.md
+    placeholder: false
+    dark_status: real
+    light: /screenshots/level-100-ask-and-delegate/u2-safety-answer.light.webp
+    dark: /screenshots/level-100-ask-and-delegate/u2-safety-answer.dark.webp
   - id: level-100-ask-and-delegate/exercise-4-step-3
     lab: level-100-ask-and-delegate
     step: exercise-4-step-3
@@ -3351,9 +3375,13 @@ screenshots:
   - id: level-100-ask-and-delegate/exercise-5-step-2
     lab: level-100-ask-and-delegate
     step: exercise-5-step-2
-    kind: file
+    kind: screenshot
+    captured_at: 2026-12-15
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/my-daily-briefing.md
+    placeholder: false
+    dark_status: real
+    light: /screenshots/level-100-ask-and-delegate/u2-briefing-answer.light.webp
+    dark: /screenshots/level-100-ask-and-delegate/u2-briefing-answer.dark.webp
   - id: level-100-ask-and-delegate/exercise-5-step-3
     lab: level-100-ask-and-delegate
     step: exercise-5-step-3
@@ -3413,15 +3441,23 @@ screenshots:
   - id: level-100-ask-and-delegate/exercise-7-step-4
     lab: level-100-ask-and-delegate
     step: exercise-7-step-4
-    kind: file
+    kind: screenshot
+    captured_at: 2026-12-15
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/my-daily-briefing.md
+    placeholder: false
+    dark_status: real
+    light: /screenshots/level-100-ask-and-delegate/u2-cowork-briefing.light.webp
+    dark: /screenshots/level-100-ask-and-delegate/u2-cowork-briefing.dark.webp
   - id: level-100-ask-and-delegate/exercise-7-step-5
     lab: level-100-ask-and-delegate
     step: exercise-7-step-5
-    kind: file
+    kind: screenshot
+    captured_at: 2026-12-15
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/calendar.md
+    placeholder: false
+    dark_status: real
+    light: /screenshots/level-100-ask-and-delegate/u2-cowork-clash-draft.light.webp
+    dark: /screenshots/level-100-ask-and-delegate/u2-cowork-clash-draft.dark.webp
   - id: level-100-catch-up-and-follow-up/exercise-1-step-1
     lab: level-100-catch-up-and-follow-up
     step: exercise-1-step-1
@@ -3953,13 +3989,13 @@ screenshots:
     lab: level-200-build-a-helper
     step: exercise-2-step-3
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
       Approvals. Not walked on screen yet.
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/level-200-build-a-helper/l200-output-expression.light.webp
+    dark: /screenshots/level-200-build-a-helper/l200-output-expression.dark.webp
   - id: level-200-build-a-helper/exercise-2-step-4
     lab: level-200-build-a-helper
     step: exercise-2-step-4
@@ -3975,24 +4011,24 @@ screenshots:
     lab: level-200-build-a-helper
     step: exercise-3-step-1
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
       Approvals. Not walked on screen yet.
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/level-200-build-a-helper/l200-new-connection-reference.light.webp
+    dark: /screenshots/level-200-build-a-helper/l200-new-connection-reference.dark.webp
   - id: level-200-build-a-helper/exercise-3-step-2
     lab: level-200-build-a-helper
     step: exercise-3-step-2
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
       Approvals. Not walked on screen yet.
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/level-200-build-a-helper/l200-review-trigger-inputs.light.webp
+    dark: /screenshots/level-200-build-a-helper/l200-review-trigger-inputs.dark.webp
   - id: level-200-build-a-helper/exercise-3-step-3
     lab: level-200-build-a-helper
     step: exercise-3-step-3
@@ -4037,24 +4073,24 @@ screenshots:
     lab: level-200-build-a-helper
     step: exercise-4-step-2
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
       Approvals. Not walked on screen yet.
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/level-200-build-a-helper/l200-test-run-panel.light.webp
+    dark: /screenshots/level-200-build-a-helper/l200-test-run-panel.dark.webp
   - id: level-200-build-a-helper/exercise-4-step-3
     lab: level-200-build-a-helper
     step: exercise-4-step-3
     kind: screenshot
-    captured_at: 2026-12-14
+    captured_at: 2026-12-15
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
       Approvals. Not walked on screen yet.
-    placeholder: true
+    placeholder: false
     dark_status: real
-    light: /screenshots/sample/placeholder-light.svg
-    dark: /screenshots/sample/placeholder-dark.svg
+    light: /screenshots/level-200-build-a-helper/l200-needs-clarification.light.webp
+    dark: /screenshots/level-200-build-a-helper/l200-needs-clarification.dark.webp
   - id: level-200-build-a-helper/exercise-4-step-4
     lab: level-200-build-a-helper
     step: exercise-4-step-4

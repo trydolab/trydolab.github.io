@@ -53,6 +53,7 @@ ui_labels:
   - sr-choose-your-response
   - sr-concurrency-control
   - sr-confirm
+  - sr-flow-enabled
   - sr-manage-agents
   - sr-new-email-v3
   - sr-start-and-wait-approval
@@ -331,43 +332,46 @@ exercises:
     tool: Power Automate and Outlook
     outcome: See the sender gate stop real mail. No run starts.
     steps:
-      - instruction: Set the current value of Bright Bikes - Approver address to nobody@example.invalid (1). Then turn the mail flow on with {{ui:sr-turn-on}}.
+      - instruction: "Set the current value of Bright Bikes - Approver address to nobody@example.invalid (1). Then switch the mail flow on: open the \"...\" menu at the top, and select the word {{ui:sr-flow-enabled}}. Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight."
         caution: credits
-        help: In the managed test solution, this value is read-only. Learn says the value is an unmanaged part. So set it from the Default Solution, or at import with a deployment settings file. Change the value while the flow is off. The trigger only reads a new value when it is turned on again. This proves the gate on real mail.
+        help: "In the managed test solution, this value is read-only. Learn says the value is an unmanaged part. So set it from the Default Solution, or at import with a deployment settings file. Change the value while the flow is off. The trigger only reads a new value when it is turned on again. This proves the gate on real mail. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-on}} button in the bar."
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the approver address variable in the Default Solution, with its current value outlined, set to nobody@example.invalid.
+          light: /screenshots/autonomous-trigger/at-approver-nobody.light.webp
+          dark: /screenshots/autonomous-trigger/at-approver-nobody.dark.webp
+          alt: "Edit Bright Bikes - Approver address. The Current Value box, set to nobody@example.invalid, is outlined."
           captured: 2026-12-14
-          placeholder: true
-          caption: A sender nobody has, for one test.
+          caption: "The gate points at nobody, for this test only."
           highlight:
-            - n: 1
-              selector: "[aria-label*='value' i]"
-      - instruction: Send yourself one email with the subject [Bright Bikes TEST] Gate check. Wait two minutes. Check no run started (1).
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 1497, y: 632, width: 411, height: 188 }
+      - instruction: "Send yourself one email with the subject [Bright Bikes TEST] Gate check. Wait two minutes. Check no run started (1)."
         help: In E5 the trigger checked the mail and skipped it. It fired 0 runs. Write what you saw on your guardrail card.
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the mail flow's run history with no runs, outlined.
-          captured: 2026-12-14
-          placeholder: true
-          caption: The gate email started nothing.
+          light: /screenshots/autonomous-trigger/at-gate-no-run.light.webp
+          dark: /screenshots/autonomous-trigger/at-gate-no-run.dark.webp
+          alt: "The mail flow's 28-day run history after the Gate check email. Only the two earlier runs show, outlined. No new run."
+          captured: 2026-12-15
+          caption: "No new run after the Gate check email."
           highlight:
-            - n: 1
-              selector: "text=All runs"
-      - instruction: Turn the flow off with {{ui:sr-turn-off}} (1). Set the approver address back to your own address.
-        help: Change it the same way you did in step 1. Mail that arrives while it is off is never picked up later. Tick the live gate row on your guardrail card.
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 371, y: 219, width: 964, height: 261 }
+      - instruction: "Switch the flow off: open the \"...\" menu at the top. Select the word {{ui:sr-flow-enabled}} (1). Set the approver address back to your own address."
+        help: "Change it the same way you did in step 1. Mail that arrives while it is off is never picked up later. Tick the live gate row on your guardrail card. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-off}} button in the bar."
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the mail flow's details with Turn off outlined.
-          captured: 2026-12-14
-          placeholder: true
-          caption: Off again, before the real test.
+          light: /screenshots/autonomous-trigger/at-mail-turn-off.light.webp
+          dark: /screenshots/autonomous-trigger/at-mail-turn-off.dark.webp
+          alt: "Bright Bikes - Triage mail details. The \"...\" menu is open and its Enabled switch is outlined. Status reads On, so this is the switch to turn off."
+          captured: 2026-12-15
+          caption: "Select the word Enabled, then reload."
           highlight:
-            - n: 1
-              selector: "text=Turn off"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 1598, y: 94, width: 243, height: 62 }
     result_check: The gate email started no run. The flow is off, and the approver is you again.
     reveal: Paper shows what should happen. A live run shows what does. Now the real test can start.
     check:
@@ -387,19 +391,20 @@ exercises:
     tool: Power Automate and Outlook
     outcome: Let one tagged email to yourself start one run. See a reply skipped and a resend refused.
     steps:
-      - instruction: Turn the mail flow on with {{ui:sr-turn-on}} (1).
+      - instruction: "Switch the mail flow on: open the \"...\" menu at the top. Select the word {{ui:sr-flow-enabled}} (1). Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight."
         caution: credits
-        help: The live gate row on your guardrail card must be ticked first. A paper row cannot unlock this step. From now on, every new [Bright Bikes TEST] email from you starts a run. Send only one.
+        help: "The live gate row on your guardrail card must be ticked first. A paper row cannot unlock this step. From now on, every new [Bright Bikes TEST] email from you starts a run. Send only one. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-on}} button in the bar."
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the mail flow's details with Turn on outlined.
-          captured: 2026-12-14
-          placeholder: true
-          caption: On, for one test email only.
+          light: /screenshots/autonomous-trigger/at-mail-turn-off.light.webp
+          dark: /screenshots/autonomous-trigger/at-mail-turn-off.dark.webp
+          alt: "Bright Bikes - Triage mail details. The \"...\" menu is open and its Enabled switch is outlined. Status reads On, as it does once you switch it on and reload."
+          captured: 2026-12-15
+          caption: "The Enabled switch sits under the \"...\" menu."
           highlight:
-            - n: 1
-              selector: "text=Turn on"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 1598, y: 94, width: 243, height: 62 }
       - instruction: Send yourself one email. Use the subject [Bright Bikes TEST] Status of my bike. Paste in the words of 02-status.eml.
         help: Send it only to your own address. One email is enough.
         see:
@@ -422,18 +427,19 @@ exercises:
                   y: 399
                   width: 1119
                   height: 66
-      - instruction: Reply to that email, so its subject starts with RE:. Wait two minutes. Check no new run started (1).
+      - instruction: "Reply to that email, so its subject starts with RE:. Wait two minutes. Check no new run started (1)."
         help: This is the loop guard. The sender and the tag match now, so only the reply rule can stop it. A reply that started a run could start the next one. In E5 the reply started no run. Write the result on your guardrail card.
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the run history with still only one run after the reply, outlined.
-          captured: 2026-12-14
-          placeholder: true
-          caption: The reply started nothing.
+          light: /screenshots/autonomous-trigger/at-reply-no-run.light.webp
+          dark: /screenshots/autonomous-trigger/at-reply-no-run.dark.webp
+          alt: "The run history after the reply. The one run from the first email, 12 seconds, Succeeded, is outlined. The RE: reply added no run."
+          captured: 2026-12-15
+          caption: "The reply added no run."
           highlight:
-            - n: 1
-              selector: "text=All runs"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 371, y: 355, width: 964, height: 71 }
       - instruction: Send the same email again, as a new email. Find its run (2), above the first one (1). Check it ends as a duplicate, before the agent.
         help: A resend gets a new message id. The content key catches it. In E5 that run took under a second. Open the core run to see Claim the message refuse it. An agent call here means the claim failed. Turn the flow off and fix it.
         screenshot:
@@ -480,18 +486,19 @@ exercises:
     tool: Power Automate and Approvals
     outcome: Switch the trigger off, answer the review, check nothing is waiting, and clean up.
     steps:
-      - instruction: Turn the mail flow off with {{ui:sr-turn-off}} (1). Reload. Check it says off.
-        help: Mail that arrives while it is off is never picked up later. That keeps a stopped helper safe. For real use, check the inbox after any stop.
+      - instruction: "Switch the mail flow off: open the \"...\" menu at the top, and select the word {{ui:sr-flow-enabled}}. Reload. Check Status says Off (1)."
+        help: "Mail that arrives while it is off is never picked up later. That keeps a stopped helper safe. For real use, check the inbox after any stop. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-off}} button in the bar."
         screenshot:
-          light: /screenshots/sample/placeholder-light.svg
-          dark: /screenshots/sample/placeholder-dark.svg
-          alt: Placeholder picture. A real capture shows the mail flow's details with the status off after a reload, outlined.
+          light: /screenshots/autonomous-trigger/at-mail-off-reload.light.webp
+          dark: /screenshots/autonomous-trigger/at-mail-off-reload.dark.webp
+          alt: "Bright Bikes - Triage mail details after a reload. Status Off is outlined. Owner names and the connection's account are blacked out."
           captured: 2026-12-14
-          placeholder: true
-          caption: Off, and still off after a reload.
+          caption: "Off after a reload means it stayed off."
           highlight:
-            - n: 1
-              selector: "text=Off"
+            mode: burned
+            marks:
+              - n: 1
+                box: { x: 1002, y: 290, width: 263, height: 76 }
       - instruction: Run Bright Bikes - Review draft with the row's message id. In {{ui:sr-approvals-received}}, open it. Pick {{ui:sr-approve}} under {{ui:sr-choose-your-response}} (1), then {{ui:sr-confirm}}.
         help: The review flow is separate, so it works with the mail flow off. The row then says Approved - send it yourself. Nothing was sent. You send the reply yourself, if ever.
         screenshot:
@@ -565,7 +572,7 @@ exercises:
         why: Squeak, squeak! An agent limit does not stop the flow that calls it.
     stuck:
       - problem: I cannot find how to turn it off.
-        fix: Open the mail flow's details, or its menu in the solution. Look for {{ui:sr-turn-off}}.
+        fix: Open the mail flow's details. Open the "..." menu at the top, and select the word {{ui:sr-flow-enabled}}.
       - problem: The review never shows up.
         fix: Open Approvals, then Received. A review that waits 10 minutes with no answer records No answer.
       - problem: An approval is still open after I cancelled its run.

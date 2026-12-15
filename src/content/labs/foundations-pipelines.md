@@ -378,7 +378,7 @@ exercises:
                   width: 238
                   height: 58
       - instruction: Open the solution's pipelines page. On the test stage, select {{ui:pp-deploy-here}} (1).
-        help: Your admin sets up the pipeline host and its stages first. With no stages, this page says so. Our demo had no host, so this step has no picture yet.
+        help: Your admin sets up the pipeline host and its stages first. With no stages, this page says so. In our demo, Create new pipeline said "No environments found". That was even after Managed Environments was turned on for the target (15 December 2026). So the host setup needs an admin. Ask yours before this step. That is why it has no picture yet.
         screenshot:
           light: /screenshots/sample/placeholder-light.svg
           dark: /screenshots/sample/placeholder-dark.svg

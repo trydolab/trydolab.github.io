@@ -62,10 +62,10 @@ ui_labels:
   - sr-all-runs
   - sr-approvals-received
   - sr-approve
+  - sr-flow-enabled
   - sr-manage-agents
   - sr-reject
   - sr-turn-off
-  - sr-turn-on
 status: preview
 successor: null
 first_win_minutes: 3
@@ -186,7 +186,7 @@ exercises:
         see:
           kind: page
           says: Override rate first, then runs, failed runs and credits per run. No helper yet? Use the sample log.
-      - instruction: Open Bright Bikes - Triage mail. Select {{ui:sr-turn-on}} to switch the flow on. Reload. Check the status says on (2), and the button now says {{ui:sr-turn-off}} (1). Send yourself two [Bright Bikes TEST] emails.
+      - instruction: "Open Bright Bikes - Triage mail. Switch the flow on: open the \"...\" menu at the top, and select the word {{ui:sr-flow-enabled}}. Reload. Check the status says on (2). Our picture shows the older {{ui:sr-turn-off}} button (1). Send yourself two [Bright Bikes TEST] emails. Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight."
         caution: credits
         help: Two emails, only to yourself, with different words. The same words twice end as a duplicate. Mail arrives about a minute after you send it. Each email should add a row that says Needs review. In the log table, Status hides under +23 more. Open it to show Status. Start Bright Bikes - Review draft with the message ID of each row. Answer each in Approvals. {{ui:sr-approve}} one and {{ui:sr-reject}} the other, so your override rate has something to count.
         screenshot:
@@ -210,8 +210,8 @@ exercises:
                   y: 254
                   width: 163
                   height: 90
-      - instruction: As soon as both runs end, select {{ui:sr-turn-off}} (1). Reload. Check the status (2) now says off.
-        help: The window is over. Runs already going keep going until they end. Mail that arrives while the flow is off is never processed later. Our picture shows the flow still on, just before {{ui:sr-turn-off}}.
+      - instruction: "As soon as both runs end, switch the flow off: open the \"...\" menu, and select the word {{ui:sr-flow-enabled}}. Reload. Check the status (2) now says off. Our picture shows the older {{ui:sr-turn-off}} button (1)."
+        help: "The window is over. Runs already going keep going until they end. Mail that arrives while the flow is off is never processed later. Our picture shows the flow still on, just before {{ui:sr-turn-off}}. Until 14 December 2026, this was a {{ui:sr-turn-off}} button in the bar, as our picture shows. Now open the \"...\" menu and select the word {{ui:sr-flow-enabled}}, not just its switch. Status changes only after a reload."
         screenshot:
           light: /screenshots/level-300-measure-and-scale/l300-mail-on-turn-off.light.webp
           dark: /screenshots/level-300-measure-and-scale/l300-mail-on-turn-off.dark.webp
