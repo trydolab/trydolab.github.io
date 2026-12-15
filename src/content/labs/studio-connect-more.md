@@ -20,29 +20,28 @@ setup:
   own_account:
     - Learn says the Microsoft Learn MCP Server needs no sign-in and costs nothing. It reads public docs only.
     - Learn says data policies that cover connectors also cover MCP servers in Copilot Studio.
-    - Learn says test chat on the standard harness is not billed. We have not measured it.
-    - Does the MCP wizard make a custom connector? Does it join your solution? Both are TO VERIFY.
-    - The exact labels on the way are TO VERIFY.
+    - Learn says test chat on the standard harness is not billed. Our test pane showed no credit meter on 2026-12-14.
+    - On 2026-12-14 the MCP wizard made a custom connector in the agent's solution. It also added a connection reference with no display name.
 credits_estimate:
   floor: None in test chat, per Learn. The Learn MCP Server is free, per Learn. Not measured by us yet.
-# A placeholder date. A draft page shows "Not walked yet" until a person walks every step.
 last_verified: 2026-12-14
 verified_on:
-  surface: Copilot Studio (web), standard harness. Read from Learn only. No tenant run yet.
-  tenant: Not walked yet. No route proof has added an MCP server.
+  surface: Copilot Studio (web), standard harness
+  tenant: The Try steps were walked in capture pass wave 12 on 14 December 2026, in a demo environment. The agent was saved, not published again. The docs tool was switched off after.
   locale: en-US
 ui_labels:
   - add-a-tool
-  - cs-mcp-new-tool
-  - cs-mcp-model-context-protocol
+  - cs-add-new-mcp
   - cs-mcp-server-name
   - cs-mcp-server-description
   - cs-mcp-server-url
   - cs-mcp-create-new-connection
-  - cs-add-to-agent
-  - cs-mcp-allow-all
+  - cs-mcp-add
   - cs-test-your-agent
   - cs-ask-a-question
+  - cs-open-connection-manager
+  - cs-search-sources
+  - cs-mcp-tool-enabled
 status: preview
 successor: null
 first_win_minutes: 5
@@ -51,7 +50,6 @@ next: null
 promise: You can say when to add an MCP server, a second agent or the other harness. You know what each one costs in rules, credits and sign-in.
 scenario: The desk wants more. Answers from product docs, a second team's agent, a newer engine. You decide what to add, and what to leave for now.
 preview: true
-placeholder: true
 journeys:
   - task-agent
 stage: task
@@ -72,7 +70,7 @@ model:
   architect: >-
     Pick the smallest thing that does the job. One connector action for one known call. A flow for fixed steps under your rules. An MCP server when a trusted service offers many tools and keeps them current. A connected agent when a job needs its own team, settings or release.
 
-    Copilot Studio reaches an MCP server through a Power Platform connector. So a data policy that covers connectors covers the server too, per Learn. The server's tool names and descriptions steer your agent, and its owner can change them. Only add servers you trust. Turn off {{ui:cs-mcp-allow-all}} and keep only the tools you need; new tools then start off. A server signs in with none, an API key or OAuth 2.0. With OAuth, each user signs in as themselves. A child agent lives inside your agent, for one team, with no separate settings or release. A connected agent is a separate, published agent in the same environment, set to allow connections. Learn's rule of thumb: split past 30 to 40 choices, or when picks go wrong. Each hop adds time, testing and governance. You may need to share the connected agent with your users. The standard harness follows your topics and rules, and its test chat is not billed. The Microsoft Copilot harness reasons through longer work, with skills, memory and files. Building and testing there use credits. Admins govern it with roles, data policies, sharing controls and agent spend limits. Standard and Microsoft Copilot harness agents cannot call each other today. We teach the standard harness first because its route passed our dev-to-test proof on 2026-12-13. The modern workflow route did not. Its upgrade report said everything carried over. It had dropped a connection binding, a variable and the reply values, and publishing failed.
+    Copilot Studio reaches an MCP server through a Power Platform connector. So a data policy that covers connectors covers the server too, per Learn. The server's tool names and descriptions steer your agent, and its owner can change them. Only add servers you trust. Turn off the allow-all switch, the unlabelled one at the top of the tool list. Keep only the tools you need; new tools then start off. A server signs in with none, an API key or OAuth 2.0. With OAuth, each user signs in as themselves. The MCP wizard makes a custom connector, and it joins the agent's solution. It also adds a connection reference with no display name. Both move with the solution, and each environment sets its own connection at import. A child agent lives inside your agent, for one team, with no separate settings or release. A connected agent is a separate, published agent in the same environment, set to allow connections. Learn's rule of thumb: split past 30 to 40 choices, or when picks go wrong. Each hop adds time, testing and governance. You may need to share the connected agent with your users. The standard harness follows your topics and rules, and its test chat is not billed. The Microsoft Copilot harness reasons through longer work, with skills, memory and files. A skill did not travel in our solution export. Keep its file in source control, and upload it after each import. Building and testing there use credits. Admins govern it with roles, data policies, sharing controls and agent spend limits. Standard and Microsoft Copilot harness agents cannot call each other today. We teach the standard harness first because its route passed our dev-to-test proof on 2026-12-13. The modern workflow route did not. Its upgrade report said everything carried over. It had dropped a connection binding, a variable and the reply values, and publishing failed.
 traps:
   - trap: Adding an MCP server you do not trust.
     type: mistake
@@ -82,6 +80,10 @@ traps:
     type: skip
     breaks: New tools the server's owner adds switch on in your agent by themselves.
     fix: Turn off the allow-all switch. Learn says new tools then start off.
+  - trap: Taking the citations as proof the tool ran.
+    type: mistake
+    breaks: Our docs answer on 2026-12-14 showed no Learn citation, yet the trace showed the docs search ran. A citation alone proves neither way.
+    fix: Check the trace, not just the citations. The trace names the tool that ran.
   - trap: Splitting into many agents too early.
     type: mistake
     breaks: Each extra agent adds a hop, more tests and more to govern. Answers get slower.
@@ -94,7 +96,7 @@ traps:
     type: skip
     breaks: The MCP tool works in dev, then is blocked in test or on launch day.
     fix: Check the connector's policy group in every environment first. The data policy step shows how.
-keep: One written decision for MCP, a second agent and the harness. If you did the try-it, a read-only docs tool on your helper.
+keep: One written decision for MCP, a second agent and the harness. If you did the try-it, a read-only docs tool on your helper. Keep it off until you need it.
 scenario_id: request-desk
 starter_pack: request-desk
 exercises:
@@ -182,83 +184,104 @@ exercises:
     outcome: Add the Microsoft Learn MCP Server. Keep only the tools you need. See the agent call it.
     optional: true
     steps:
-      - instruction: Open the helper's tools page. Select {{ui:add-a-tool}}, then {{ui:cs-mcp-new-tool}}, then {{ui:cs-mcp-model-context-protocol}} (1).
-        help: Learn calls this the MCP onboarding wizard. Blocked or missing? A data policy may stop it. Ask IT.
+      - instruction: Open the helper's tools page. Select {{ui:add-a-tool}}, then the {{ui:cs-add-new-mcp}} tile (1).
+        help: Learn calls this the MCP onboarding wizard. Learn's steps name a New tool step; our screen had this tile instead. Searching the list for Microsoft Learn also finds Microsoft Learn Docs MCP Server, ready-made. We use the wizard, so you see each part. Blocked or missing? A data policy may stop it. Ask IT.
         screenshot:
-          light: /screenshots/task-path/placeholder.light.svg
-          dark: /screenshots/task-path/placeholder.dark.svg
-          alt: Placeholder picture. A real one will show the Add a tool dialog, with Model Context Protocol outlined.
+          light: /screenshots/studio-connect-more/t6-add-tool-mcp.light.webp
+          dark: /screenshots/studio-connect-more/t6-add-tool-mcp.dark.webp
+          alt: The Add tool dialog for Request Desk Helper. The {{ui:cs-add-new-mcp}} tile, beside Computer use, Workflows and Prompt, is outlined.
           captured: 2026-12-14
-          placeholder: true
-          caption: Model Context Protocol, under Create new.
+          caption: "{{ui:cs-add-new-mcp}}, in the Add tool dialog."
           highlight:
             mode: burned
             marks:
               - n: 1
-                selector: "text=Model Context Protocol"
+                box:
+                  x: 1261
+                  y: 265
+                  width: 312
+                  height: 95
       - instruction: Fill {{ui:cs-mcp-server-name}}, {{ui:cs-mcp-server-description}} and {{ui:cs-mcp-server-url}} from the box (1). Keep authentication at none.
         prompt: |-
           Server name: Microsoft Learn Docs
           Server description: Searches Microsoft's public product docs. Use it for how-to questions about Microsoft products. Never for prices or requests.
           Server URL: https://learn.microsoft.com/api/mcp
-        help: Learn says this server needs no sign-in and costs nothing. It reads public docs, and writes nothing.
+        help: Learn says this server needs no sign-in and costs nothing. It reads public docs, and writes nothing. None is already picked.
         screenshot:
-          light: /screenshots/task-path/placeholder.light.svg
-          dark: /screenshots/task-path/placeholder.dark.svg
-          alt: Placeholder picture. A real one will show the MCP wizard filled in, with the server URL outlined.
+          light: /screenshots/studio-connect-more/t6-mcp-wizard.light.webp
+          dark: /screenshots/studio-connect-more/t6-mcp-wizard.dark.webp
+          alt: Add a Model Context Protocol server, filled in for Microsoft Learn Docs. The {{ui:cs-mcp-server-url}} box, https://learn.microsoft.com/api/mcp, is outlined. Authentication is None.
           captured: 2026-12-14
-          placeholder: true
           caption: Name, description and URL. Authentication stays at none.
           highlight:
             mode: burned
             marks:
               - n: 1
-                selector: "text=Server URL"
-      - instruction: Create the server. Then choose {{ui:cs-mcp-create-new-connection}}, and select {{ui:cs-add-to-agent}} (1).
-        help: Learn says the server then shows on the tools page. Whether a connection reference lands in your solution is TO VERIFY. Check, and note it.
+                box:
+                  x: 681
+                  y: 633
+                  width: 526
+                  height: 96
+      - instruction: Create the server. In the connection menu, choose {{ui:cs-mcp-create-new-connection}}, then create it. Check the connection now shows Microsoft Learn Docs (1). Select {{ui:cs-mcp-add}} (2).
+        help: The menu first says there are no connections. The wizard also made a custom connector in your agent's solution. It added a connection reference with no display name too. Both move with the solution. Each environment sets its own connection at import.
         screenshot:
-          light: /screenshots/task-path/placeholder.light.svg
-          dark: /screenshots/task-path/placeholder.dark.svg
-          alt: Placeholder picture. A real one will show the Add tool dialog, with Add to agent outlined.
+          light: /screenshots/studio-connect-more/t6-add-to-agent.light.webp
+          dark: /screenshots/studio-connect-more/t6-add-to-agent.dark.webp
+          alt: The Add tool page for Microsoft Learn Docs. The Connection, now Microsoft Learn Docs with a green tick, is outlined as 1. The {{ui:cs-mcp-add}} button is outlined as 2.
           captured: 2026-12-14
-          placeholder: true
-          caption: A new connection, then add it to the agent.
+          caption: A new connection, then {{ui:cs-mcp-add}}.
           highlight:
             mode: burned
             marks:
               - n: 1
-                selector: "text=Add to agent"
-      - instruction: On the server's page, turn off {{ui:cs-mcp-allow-all}} (1). Switch off the code samples tool. Save, then publish the agent.
-        help: Learn says new tools then start off. It also says publish, so the agent sees the change.
+                box:
+                  x: 736
+                  y: 711
+                  width: 415
+                  height: 65
+              - n: 2
+                box:
+                  x: 1307
+                  y: 930
+                  width: 133
+                  height: 53
+      - instruction: On the server's page, find the tools list. Turn off the switch at the right of its header row (1). Switch off the code samples tool. Save, then publish the agent.
+        help: The switch has no words beside it. Learn calls it the allow-all switch, and says new tools then start off. Learn also says to publish, so the agent sees the change. We tested without publishing again, and the tool still ran. The publish step is TO VERIFY.
         screenshot:
-          light: /screenshots/task-path/placeholder.light.svg
-          dark: /screenshots/task-path/placeholder.dark.svg
-          alt: Placeholder picture. A real one will show the server's tools list, with the Allow all switch outlined and off.
+          light: /screenshots/studio-connect-more/t6-allow-all-off.light.webp
+          dark: /screenshots/studio-connect-more/t6-allow-all-off.dark.webp
+          alt: The Microsoft Learn Docs tool page, Tools section. The unlabelled switch in the header row (Allow all) is off and outlined. Docs search and fetch are on. Code sample search is off.
           captured: 2026-12-14
-          placeholder: true
           caption: Allow all off. Only the tools you need stay on.
           highlight:
             mode: burned
             marks:
               - n: 1
-                selector: "text=Allow all"
-      - instruction: In {{ui:cs-test-your-agent}}, type this in {{ui:cs-ask-a-question}}. Open the trace under the answer (1).
+                box:
+                  x: 1005
+                  y: 339
+                  width: 108
+                  height: 78
+      - instruction: In {{ui:cs-test-your-agent}}, type this in {{ui:cs-ask-a-question}}. Find the Microsoft Learn Docs step in the trace (1).
         prompt: What is Copilot Chat, and do I need a licence for it?
-        help: A good result cites a Microsoft Learn page, and the trace shows the docs tool ran. Then ask how much a keyboard is. That should come from the catalogue, not the docs tool.
+        help: The first call asks you to connect. Select {{ui:cs-open-connection-manager}}, connect, then retry. Check the trace shows the docs tool ran. Ours cited no Learn page, but the trace showed docs search and fetch. Then ask how much a keyboard is. Ours said $35 each, from catalogue.md, through {{ui:cs-search-sources}}. The docs tool did not run.
         screenshot:
-          light: /screenshots/task-path/placeholder.light.svg
-          dark: /screenshots/task-path/placeholder.dark.svg
-          alt: Placeholder picture. A real one will show the test chat, with the MCP tool step in the trace outlined.
+          light: /screenshots/studio-connect-more/t6-trace-mcp.light.webp
+          dark: /screenshots/studio-connect-more/t6-trace-mcp.dark.webp
+          alt: "The test pane's activity map. The Microsoft Learn Docs node, \"The agent invoked the MCP server.\", is outlined. microsoft_docs_search shows below. The answer is on the right."
           captured: 2026-12-14
-          placeholder: true
-          caption: The docs tool ran. The answer cites Learn.
+          caption: The docs tool ran. The trace shows the server.
           highlight:
             mode: burned
             marks:
               - n: 1
-                selector: "text=Microsoft Learn Docs"
+                box:
+                  x: 203
+                  y: 150
+                  width: 963
+                  height: 227
     result_check: The trace shows the docs tool for the Copilot Chat question, and not for the keyboard. The code samples tool is off.
-    reveal: You added reach with nothing to write and nothing to sign in. That is the safe way to start with MCP.
+    reveal: You added reach with nothing to write and no password. Check the trace, not just the citations.
     check:
       question: You turned off the allow-all switch. The server adds a new tool. Is it on in your agent?
       correct:
@@ -272,6 +295,8 @@ exercises:
         fix: A data policy may block the connector. Read the data policy step, then ask IT which group it is in.
       - problem: The agent answers the docs question without the tool.
         fix: Sharpen the server description. Say exactly when to use it. Publish again and retest.
+      - problem: The connect link opens a different site or account.
+        fix: Close it. Connect from the agent's own test chat instead, signed in as the same account. Then retry.
 quiz:
   pass_percent: 60
   questions:
@@ -332,6 +357,7 @@ finish:
     - Every new connection brings a rule, a cost and a sign-in.
     - Start with one agent on one harness. Split only when tests say so.
   cleanup:
+    - When you finish, turn off {{ui:cs-mcp-tool-enabled}} on the docs tool's page, and save. The helper's answers then match the pack again.
     - Do not want the docs server? Delete it from the tools page.
     - Delete the connection you made for it too, if you no longer need it.
 sources:

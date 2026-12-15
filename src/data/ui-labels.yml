@@ -332,9 +332,10 @@ labels:
     text: Agent
     surface: Copilot Studio home page
     verified: true
-    verified_on: 2026-12-10
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-agent-skill/t5-agent-card"
     source: https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview
-    note: Seen in Phase 0 (01). The home page shows Agent, Workflow and App (preview) cards.
+    note: Seen in Phase 0 (01) and again in capture wave 12. The home page shows Agent, Workflow and App (preview) cards. The Agent card reads "Create an agent to take actions and answer questions."
   - id: tools
     text: Tools
     surface: Copilot Studio agent Build tab and agent node panel
@@ -362,9 +363,10 @@ labels:
     text: Preview
     surface: Copilot Studio agent builder tabs
     verified: true
-    verified_on: 2026-12-10
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-agent-skill/t5-debug-mode"
     source: https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview
-    note: Seen in Phase 0 (25). The tabs are Build, Preview, Evaluate and Monitor.
+    note: Seen in Phase 0 (25) and again in capture wave 12. The tabs are Build, Preview, Evaluate and Monitor. The Preview bar shows a credit meter, New chat, Save for evaluation, History and Debug mode.
   - id: new-chat
     text: New chat
     surface: Copilot Studio agent Preview tab
@@ -1601,19 +1603,21 @@ labels:
   - id: cs-agent-settings
     text: "Agent settings"
     surface: "Copilot Studio"
-    verified: false
-    learn_checked_on: 2026-12-13
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-agent-skill/t5-agent-details-solution"
     source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview
     learn_date: 2026-12-02
-    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+    note: "The dialog's title on a Microsoft Copilot harness agent. Opened from the three dots (More options), then Settings. Tabs: Agent details, AI + behavior, Safety & access, Greeting & prompts, Work IQ, Advanced."
   - id: cs-agent-details
     text: "Agent details"
     surface: "Copilot Studio"
-    verified: false
-    learn_checked_on: 2026-12-13
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-agent-skill/t5-agent-details-solution"
     source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview
     learn_date: 2026-12-02
-    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the evidence pass."
+    note: "The first tab of Agent settings. It holds Identity, Schema name, Solution and Primary language. The screen says these can only be set before the first save."
   - id: cs-schema-name
     text: "Schema name"
     surface: "Copilot Studio"
@@ -2382,11 +2386,12 @@ labels:
   - id: cs-test-your-agent
     text: "Test your agent"
     surface: "Copilot Studio test panel (standard harness)"
-    verified: false
-    learn_checked_on: 2026-12-13
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-connect-more/t6-trace-mcp"
     source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-test-bot
     learn_date: 2026-11-19
-    note: "Learn: use the Test your agent panel. Not seen on screen yet. TO VERIFY in the evidence pass."
+    note: "The heading of the test pane on a standard harness agent. It showed no credit meter on 2026-12-14."
   - id: excel-list-rows
     text: "List rows present in a table"
     surface: "Excel Online (Business) connector actions"
@@ -2463,11 +2468,12 @@ labels:
   - id: cs-ask-a-question
     text: "Ask a question or describe what you need"
     surface: "Copilot Studio test panel (standard harness)"
-    verified: false
-    learn_checked_on: 2026-12-13
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-connect-more/t6-trace-mcp"
     source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-test-bot
     learn_date: 2026-11-19
-    note: "Seen on screen in the task route proof (2026-12-13) as the box in Test your agent. TO VERIFY until the proof merges."
+    note: "The message box at the foot of Test your agent. Also seen in the task route proof (2026-12-13)."
   - id: onedrive-for-business
     text: "OneDrive for Business"
     surface: "Connector name"
@@ -2511,19 +2517,21 @@ labels:
   - id: pa-run-flow
     text: "Run flow"
     surface: "Power Automate, Run panel of an instant flow"
-    verified: false
-    learn_checked_on: 2026-12-13
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "public/screenshots/studio-human-approval/t4-run-flow (capture-pass wave 13b, 2026-12-14)"
     source: https://learn.microsoft.com/power-automate/create-instant-flows
     learn_date: 2022-05-27
-    note: "Seen on screen in the task route proof (2026-12-13): Run, then the Run flow panel and its Run flow button. TO VERIFY until the proof merges."
+    note: "Seen on screen in the task route proof (2026-12-13), and in capture wave 13b (2026-12-14): Run, then the Run flow panel and its Run flow button."
   - id: pa-flow-run-started
     text: "Your flow run successfully started."
     surface: "Power Automate, Run flow panel"
-    verified: false
-    learn_checked_on: 2026-12-13
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "docs/findings/capture-pass/manifest.md (capture-pass wave 13b, 2026-12-14, after Run flow on the T4 log flow)"
     source: https://learn.microsoft.com/power-automate/create-instant-flows
     learn_date: 2022-05-27
-    note: "Seen on screen in the task route proof (2026-12-13). TO VERIFY until the proof merges."
+    note: "Seen on screen in the task route proof (2026-12-13), and in capture wave 13b (2026-12-14), followed by To monitor it, go to the Flow Runs Page."
   - id: insert-dynamic-content
     text: "Insert dynamic content"
     surface: "Copilot Studio workflow designer, token picker on any input box"
@@ -2941,9 +2949,10 @@ labels:
     source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/switch-experiences
     note: "The card reads: Build a standard agent, create an agent flow, or create a Customer Conversation agent. Learn's page says Other ways to build (cs-other-ways-to-build); the home page showed no such words."
   # Go further (T5 and T6): Copilot Studio skills and a read-only MCP server. Added 2026-12-14.
-  # Every label is from Microsoft Learn, read on 2026-12-14. None has been seen on screen yet.
-  # One-word places (the Build tab's Skills part, the trace's Skill step, the None choice) are described
-  # in plain words, not seeded. Seed them as verified labels once a capture run sees them.
+  # Every label was read on Microsoft Learn on 2026-12-14. Capture wave 12 (2026-12-14, docs/findings/capture-pass/
+  # labels.md "Wave 12") saw most of them on screen, so they are verified with the picture that shows each one.
+  # Four stay unverified: there is no "Add skill" text, no "New tool" step and no visible "Allow all" words, and
+  # "Model Context Protocol" is only a filter chip, not the way in. The labs describe those places in plain words.
   # ---------------------------------------------------------------------------------------
   - id: cs-add-skill
     text: "Add skill"
@@ -2952,23 +2961,25 @@ labels:
     learn_checked_on: 2026-12-14
     source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-add-existing
     learn_date: 2026-11-13
-    note: "Learn: in the components panel, select Skills, then in Add skill select Upload a skill. Not seen on screen yet. TO VERIFY in the capture pass."
+    note: "Learn: in the components panel, select Skills, then in Add skill select Upload a skill. Capture wave 12 (2026-12-14) found no Add skill words: a plus sits beside Skills, with the accessible name Add skills. T5 says the plus beside cs-skills. TO VERIFY if the words come back."
   - id: cs-upload-a-skill
     text: "Upload a skill"
-    surface: "Copilot Studio Add skill dialog (Microsoft Copilot harness)"
-    verified: false
-    learn_checked_on: 2026-12-14
+    surface: "Copilot Studio Skills plus menu (Microsoft Copilot harness)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-agent-skill/t5-upload-a-skill"
     source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-add-existing
     learn_date: 2026-11-13
-    note: "Learn shows these words on this page. Takes a Markdown file, or a zip with a SKILL.md inside. Not seen on screen yet. TO VERIFY in the capture pass."
+    note: "First of four in the plus menu beside Skills: Upload a skill, Generate with AI (preview), Create from blank, Browse skills (preview). Its dialog asks for a SKILL.md file or a zip with one, but it took a plain request-check.md on 2026-12-14."
   - id: cs-debug-mode
     text: "Debug mode"
     surface: "Copilot Studio Preview tab (Microsoft Copilot harness)"
-    verified: false
-    learn_checked_on: 2026-12-14
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-agent-skill/t5-debug-mode"
     source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-activity-trace
     learn_date: 2026-06-23
-    note: "Learn: keep the Debug mode toggle on to see the activity trace beside the chat. Phase 0 noted it next to History (see new-chat). TO VERIFY in the capture pass."
+    note: "A switch at the right of the Preview bar, on by default. Its tooltip says turning it off hides maker-only details, like reasoning steps."
   - id: cs-mcp-new-tool
     text: "New tool"
     surface: "Copilot Studio Add a tool dialog (standard harness)"
@@ -2976,7 +2987,7 @@ labels:
     learn_checked_on: 2026-12-14
     source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
     learn_date: 2026-11-18
-    note: "Learn shows these words on this page, before Model Context Protocol. Not seen on screen yet. TO VERIFY in the capture pass."
+    note: "Learn shows these words on this page, before Model Context Protocol. Capture wave 12 (2026-12-14) found no New tool step: the Add tool dialog has an Add new MCP tile (cs-add-new-mcp). TO VERIFY if the words come back."
   - id: cs-mcp-model-context-protocol
     text: "Model Context Protocol"
     surface: "Copilot Studio Add a tool dialog, Create new (standard harness)"
@@ -2984,39 +2995,43 @@ labels:
     learn_checked_on: 2026-12-14
     source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
     learn_date: 2026-11-18
-    note: "Learn: opens the MCP onboarding wizard. Not the same place as cs-add-tool-mcp on the Microsoft Copilot harness. Not seen on screen yet. TO VERIFY in the capture pass."
+    note: "Learn: opens the MCP onboarding wizard. Not the same place as cs-add-tool-mcp on the Microsoft Copilot harness. Capture wave 12 (2026-12-14) saw these words only as a filter chip in Add tool and in the wizard's title. The way in is the Add new MCP tile. TO VERIFY as a route."
   - id: cs-mcp-server-name
     text: "Server name"
     surface: "Copilot Studio MCP onboarding wizard (standard harness)"
-    verified: false
-    learn_checked_on: 2026-12-14
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-connect-more/t6-mcp-wizard"
     source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
     learn_date: 2026-11-18
-    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the capture pass."
+    note: "Shown with a star, as a required field, in Add a Model Context Protocol server."
   - id: cs-mcp-server-description
     text: "Server description"
     surface: "Copilot Studio MCP onboarding wizard (standard harness)"
-    verified: false
-    learn_checked_on: 2026-12-14
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-connect-more/t6-mcp-wizard"
     source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
     learn_date: 2026-11-18
-    note: "Learn: the orchestrator reads it to decide when to call the server. Not seen on screen yet. TO VERIFY in the capture pass."
+    note: "Learn: the orchestrator reads it to decide when to call the server. Shown with a star, as a required field."
   - id: cs-mcp-server-url
     text: "Server URL"
     surface: "Copilot Studio MCP onboarding wizard (standard harness)"
-    verified: false
-    learn_checked_on: 2026-12-14
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-connect-more/t6-mcp-wizard"
     source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
     learn_date: 2026-11-18
-    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the capture pass."
+    note: "Shown with a star, as a required field. Its placeholder says Streamable endpoint. Authentication below it starts at None."
   - id: cs-mcp-create-new-connection
-    text: "Create a new connection"
+    text: "Create new connection"
     surface: "Copilot Studio Add tool dialog, after the MCP wizard (standard harness)"
-    verified: false
-    learn_checked_on: 2026-12-14
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, the step before picture studio-connect-more/t6-add-to-agent"
     source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
     learn_date: 2026-11-18
-    note: "Learn shows these words on this page. Not seen on screen yet. TO VERIFY in the capture pass."
+    note: "In the Connection menu, under No connections available. Learn writes Create a new connection; the screen says Create new connection. It opens Connect to Microsoft Learn Docs, with Create."
   - id: cs-mcp-allow-all
     text: "Allow all"
     surface: "Copilot Studio MCP server settings page, Tools (standard harness)"
@@ -3024,4 +3039,93 @@ labels:
     learn_checked_on: 2026-12-14
     source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-components-to-agent
     learn_date: 2026-10-30
-    note: "Learn: on by default. Turn it off to switch single tools off. New tools then start off. Not seen on screen yet. TO VERIFY in the capture pass."
+    note: "Learn: on by default. Turn it off to switch single tools off. New tools then start off. Capture wave 12 (2026-12-14) found no visible Allow all words: an unlabelled switch at the right of the tools table's header row, with the accessible name Allow all. T6 describes it by place. TO VERIFY if the words come back."
+  - id: cs-agent-more-options
+    text: "More options"
+    surface: "Copilot Studio agent bar, the three dots (Microsoft Copilot harness)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, the step before picture studio-agent-skill/t5-agent-details-solution"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview
+    learn_date: 2026-12-02
+    note: "The three dots at the top right of an agent. Its menu: Settings, Hooks, Keyboard shortcuts, Download, Delete agent."
+  - id: cs-agent-menu-settings
+    text: "Settings"
+    surface: "Copilot Studio agent More options menu (Microsoft Copilot harness)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, the step before picture studio-agent-skill/t5-agent-details-solution"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview
+    learn_date: 2026-12-02
+    note: "First item in the three dots menu. It opens Agent settings."
+  - id: cs-agent-hooks
+    text: "Hooks"
+    surface: "Copilot Studio agent More options menu (Microsoft Copilot harness)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, the step before picture studio-agent-skill/t5-agent-details-solution"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/hooks-overview
+    note: "Second item in the three dots menu on this harness. Capture wave 6 saw no hooks on a standard harness agent."
+  - id: cs-skills
+    text: "Skills"
+    surface: "Copilot Studio Build tab, components panel (Microsoft Copilot harness)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-agent-skill/t5-skill-listed"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/skills-add-existing
+    learn_date: 2026-11-13
+    note: "A part of the right panel, under Triggers, with the line Define behaviors through structured instructions. A plus at its right opens the skill menu. Uploaded skills show under it as chips."
+  - id: cs-used-skill
+    text: "Used skill"
+    surface: "Copilot Studio Preview chat, above an answer (Microsoft Copilot harness)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-agent-skill/t5-trace-skill"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-activity-trace
+    learn_date: 2026-06-23
+    note: "Shown as Used skill, a colon and the skill's name, with a tick. Opened, it shows the skill's description, an Input box and the latency. Learn calls it the Skill step."
+  - id: cs-add-new-mcp
+    text: "Add new MCP"
+    surface: "Copilot Studio Add tool dialog (standard harness)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-connect-more/t6-add-tool-mcp"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    learn_date: 2026-11-18
+    note: "A tile beside Add new Computer use, Add new Workflows and Add new Prompt. It opens Add a Model Context Protocol server, the wizard Learn calls the MCP onboarding wizard."
+  - id: cs-mcp-add
+    text: "Add"
+    surface: "Copilot Studio Add tool dialog, after the MCP wizard (standard harness)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-connect-more/t6-add-to-agent"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    learn_date: 2026-11-18
+    note: "The button beside Cancel and Back. Learn writes Add to agent (cs-add-to-agent is the knowledge dialog's button)."
+  - id: cs-mcp-tool-enabled
+    text: "Enabled"
+    surface: "Copilot Studio MCP tool page, top bar (standard harness)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-connect-more/t6-allow-all-off"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-components-to-agent
+    learn_date: 2026-10-30
+    note: "A switch beside Save. Turned off, the page says the tool has been turned off and cannot be tested."
+  - id: cs-open-connection-manager
+    text: "Open connection manager"
+    surface: "Copilot Studio test chat, first call to a tool (standard harness)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/labels.md, picture studio-connect-more/t6-trace-mcp"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
+    learn_date: 2026-11-18
+    note: "A link in the first answer, with Retry and Cancel below. It opens Manage your connections. On 2026-12-14 it opened the other Copilot Studio site; the connection worked from the site the agent was open in."
+  - id: cs-search-sources
+    text: "Search sources"
+    surface: "Copilot Studio test pane, activity map (standard harness)"
+    verified: true
+    verified_on: 2026-12-14
+    seen_in: "capture-pass wave 12 (2026-12-14), docs/findings/capture-pass/manifest.md, Wave 12 results (the keyboard question's trace)"
+    source: https://learn.microsoft.com/microsoft-copilot-studio/authoring-test-bot
+    learn_date: 2026-11-19
+    note: "The activity map step for a knowledge search. The keyboard question showed it, citing catalogue.md, and not the docs tool. Not in a picture."

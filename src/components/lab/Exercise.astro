@@ -117,6 +117,18 @@ const options = flip
           ))}
           {s.screenshot && <Screenshot shot={s.screenshot} quiet={quiet} />}
           {s.compare && <StepCompare compare={s.compare} id={`${stepId}-compare`} quiet={quietPlaceholders} />}
+          {s.stretch && (
+            <details class="bb-help bb-stretch" data-step-stretch>
+              <summary>Optional: {x(s.stretch.title)}</summary>
+              <p>{x(s.stretch.intro)}</p>
+              <ol>
+                {s.stretch.challenges.map((c: any) => (
+                  <li>{x(c.ask)}{c.worked && <> <strong>Worked for you:</strong> {x(c.worked)}</>}</li>
+                ))}
+              </ol>
+              <p>{x(s.stretch.end)}</p>
+            </details>
+          )}
           {s.see && <SeeCard see={s.see} pack={pack} lastVerified={lastVerified} />}
           {/* Parity row 8: how this step differs on the Microsoft Copilot harness, from Learn only, folded. */}
           {s.harness_note && (

@@ -32,8 +32,10 @@ test.describe('Go further steps', () => {
       await expect(c.locator('[data-stage="task"]')).toHaveText(/Stage\s+Task/);
       await expect(c.locator(`[data-harness="${harness}"]`)).toHaveText(new RegExp(`Harness\\s+${name}`));
       await expect(c.locator('.bb-chip-path')).toContainText('Build a task agent');
-      // Placeholders until the capture pass: honest "Not walked yet", never a date.
-      await expect(c.locator('[data-not-walked]')).toContainText('Not walked yet');
+      // Released in capture wave 12 (2026-12-14): every product step has a real, outlined pair, so the chips carry the
+      // walked date, not "Not walked yet".
+      await expect(c.locator('[data-not-walked]')).toHaveCount(0);
+      await expect(c.locator('[data-last-verified] time')).toHaveAttribute('datetime', lab(slug).last_verified.toISOString().slice(0, 10));
       const top = page.locator('[data-journey-bar="top"]');
       await expect(top.locator('[data-journey-name]')).toHaveText('Build a task agent');
       await expect(top.locator('[data-path-n]')).toHaveText(`Step ${step} of 14`);
@@ -66,13 +68,18 @@ test.describe('Go further steps', () => {
     await expect(page.locator('[data-mission-traps]')).toContainText('Looking for skills on the standard-harness helper.');
     const table = page.getByRole('table').filter({ hasText: 'A Cowork skill' });
     await expect(table).toContainText('In your OneDrive.');
-    await expect(table).toContainText('Inside the agent, in your solution.');
+    // Capture wave 12 (2026-12-14): the skill did not travel in an unmanaged solution export, so the table says so, and
+    // a section says to keep the file in source control and upload it again after each import.
+    await expect(table).toContainText('Inside the agent. It does not travel in the solution.');
+    await expect(page.getByRole('heading', { name: 'Does the skill travel in the solution?' })).toBeVisible();
+    await expect(page.locator('main')).toContainText('Keep request-check.md in source control, next to the solution.');
     // Critic top-10 item 7 (#72): an unchecked fact reads as a calm badge on the page; the source keeps TO VERIFY.
     expect(await page.locator('main [data-unchecked]').count()).toBeGreaterThan(0);
     await expect(page.locator('main')).not.toContainText('TO VERIFY');
-    // Every product step is a placeholder until the capture pass: a quiet "Picture coming" slot that says what it will show.
-    await expect(page.locator('[data-shot][data-picture-coming]')).toHaveCount(10);
-    await expect(page.locator('[data-shot][data-picture-coming]').first()).toContainText('It will show the Copilot Studio home page, with the Agent card outlined.');
+    // Capture wave 12 (2026-12-14) filled all 10 product steps, so no quiet "Picture coming" slot is left, and the
+    // first Build step shows the real Agent card picture.
+    await expect(page.locator('[data-shot][data-picture-coming]')).toHaveCount(0);
+    await expect(page.locator('#exercise-2-step-1 img.bb-shot-light')).toHaveAttribute('src', /studio-agent-skill\/t5-agent-card\.light\.webp$/);
   });
 
   test('T6 is a decision first: its hands-on is optional, read-only, and governance has a row per choice', async ({ page }) => {
@@ -81,6 +88,8 @@ test.describe('Go further steps', () => {
     await expect(page.locator('#exercise-2 [data-optional-chip]')).toHaveCount(0);
     await expect(page.locator('#exercise-3 [data-optional-chip]')).toHaveText('Optional. It does not block "done".');
     await expect(page.locator('#exercise-3')).toContainText('https://learn.microsoft.com/api/mcp');
+    // Capture wave 12 (2026-12-14): the docs answer showed no Learn citation, but the trace showed the docs tool ran.
+    await expect(page.locator('[data-mission-traps]')).toContainText('Check the trace, not just the citations.');
     const gov = page.getByRole('table').filter({ hasText: 'Data policy' });
     for (const row of ['An MCP server', 'A connected agent', 'The Microsoft Copilot harness']) await expect(gov.getByRole('rowheader', { name: row }).or(gov.getByRole('cell', { name: row }))).toHaveCount(1);
     await expect(page.locator('main')).toContainText('The modern workflow route failed the same test.');

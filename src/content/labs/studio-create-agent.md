@@ -40,7 +40,6 @@ next: studio-knowledge-instructions
 promise: You make the Request Desk Helper agent inside your solution. Its schema name starts with rqd_, and you can prove it.
 scenario: The helper must follow the desk's rules every time. You pick its engine, then make it inside the box.
 preview: true
-placeholder: true
 journeys:
   - task-agent
 stage: task
@@ -197,14 +196,17 @@ exercises:
                   y: 681
                   width: 701
                   height: 53
-      - instruction: Now make the agent. Wait for its overview page to open.
+      - instruction: Now make the agent. Wait for the green message (1) and its overview page.
         help: The solution and schema name are fixed from this moment. If either looks wrong, stop here and read the stuck box.
         screenshot:
           light: /screenshots/studio-create-agent/t1-agent-overview.light.webp
           dark: /screenshots/studio-create-agent/t1-agent-overview.dark.webp
-          alt: The new agent's Overview page, with Your agent has been provisioned, its details and the test pane.
+          alt: "The new agent's Overview page. The green message \"Your agent has been provisioned.\" is outlined. Details, the model and an empty Instructions box show below."
           captured: 2026-12-14
           caption: The new agent's overview page.
+          highlight:
+            - n: 1
+              box: { x: 86, y: 62, width: 1827, height: 52 }
     result_check: An agent called Request Desk Helper exists. You picked its solution before you made it.
     reveal: You chose the box before the agent existed. That is the whole trick. Nothing needs moving later.
     check:

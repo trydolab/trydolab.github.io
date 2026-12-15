@@ -3,12 +3,27 @@
   "themes": {
     "light": {
       "redactions": 3,
-      "boxes": []
+      "boxes": [
+        {
+          "n": 1,
+          "x": 29.24,
+          "y": 46.86,
+          "w": 45.01,
+          "h": 27.24
+        }
+      ]
     },
     "dark": {
       "redactions": 3,
-      "boxes": []
+      "boxes": [
+        {
+          "n": 1,
+          "x": 29.24,
+          "y": 46.86,
+          "w": 45.01,
+          "h": 27.24
+        }
+      ]
     }
-  },
-  "highlight": "none"
+  }
 }

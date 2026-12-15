@@ -5,6 +5,7 @@ import { unzipSync } from 'fflate';
 import { parse } from 'yaml';
 import { BASE } from '../playwright.config';
 import { isDraft, labSchema } from '../src/lib/lab-schema.mjs';
+import { JOURNEYS } from '../src/data/journeys.ts';
 
 const labsDir = 'src/content/labs';
 const brightBikes = readdirSync(labsDir).filter((file) => file.endsWith('.md')).map((file) => {
@@ -13,7 +14,10 @@ const brightBikes = readdirSync(labsDir).filter((file) => file.endsWith('.md')).
 }).filter((lab) => (lab.track === 'bright-bikes' || lab.scenario_id?.startsWith('bright-bikes')) && !lab.sample && lab.status !== 'retired')
   .sort((a, b) => a.level - b.level);
 // S7: contract v2 drafts (the Level 200 and 300 rewrites) earn no badge yet, so the ladder walks the labs that can.
-const labs = brightBikes.filter((lab) => !isDraft(lab));
+// Trunk (#72): the walk follows the Use Copilot path's step bar, so it takes that path's lab steps only. The skills lab
+// (C1, Cowork path) and A3 (Autonomous path) left draft in capture waves 8b and 13b, but they are not on this path.
+const useCopilot = new Set(JOURNEYS.find((j) => j.id === 'use-copilot')!.steps.flatMap((s) => (s.lab && !s.soon ? [s.lab] : [])));
+const labs = brightBikes.filter((lab) => !isDraft(lab) && useCopilot.has(lab.slug));
 
 test.use({ reducedMotion: 'reduce' });
 

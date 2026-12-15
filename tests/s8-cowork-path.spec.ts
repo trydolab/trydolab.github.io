@@ -11,8 +11,9 @@ import { LEVEL_START } from '../src/data/level-starts.mjs';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 const PATH = ['cowork-check', 'level-100-learn-create-use-skills', 'cowork-plugins-share', 'cowork-projects', 'cowork-safe-delegation'];
-// The live capture wave (2026-12-14) finished every product picture on four pages. The skills lab still has Chat steps to capture.
-const DRAFTS = ['level-100-learn-create-use-skills'];
+// The live capture wave (2026-12-14) finished every product picture on four pages; wave 8b (the C1 5.4 "after"
+// picture) finished the skills lab, so no Cowork page is a draft now.
+const DRAFTS: string[] = [];
 const FOUNDATIONS = ['environment', 'solution', 'publisher', 'connection_reference', 'environment_variable'];
 const lab = (slug: string) => parse(/^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(`src/content/labs/${slug}.md`, 'utf8'))![1]);
 const url = (slug: string) => `${BASE}/labs/${slug}/`;
@@ -122,6 +123,22 @@ test.describe('The skill tools on the Cowork path', () => {
     await openPhoneFold(page);
     await expect(page.getByRole('link', { name: 'download the Bright Bikes pack', exact: true })).toBeVisible();
     for (const tool of ['skill-worth', 'skill-starter']) await expect(page.locator(`main a[href$="/${tool}/"]`).first()).toBeVisible();
+  });
+
+  test('C1 5.4 shows the real 81 picture as the after, and folds an optional stretch with one worked challenge', async ({ page }) => {
+    await page.goto(url('level-100-learn-create-use-skills'));
+    const after = page.locator('#exercise-5 [data-step-compare] [data-compare-side="after"]');
+    await expect(after.locator('img[src*="c1-skill-report-after"]').first()).toBeAttached();
+    await expect(after).not.toContainText('Picture coming');
+    const stretch = page.locator('#exercise-5 [data-step-stretch]');
+    await expect(stretch).toHaveCount(1);
+    await expect(stretch).not.toHaveAttribute('open', '');
+    await stretch.locator('summary').click();
+    await expect(stretch.locator('summary')).toHaveText('Optional: Make it even better');
+    await expect(stretch.locator('li')).toHaveCount(4);
+    await expect(stretch.locator('li').first()).toContainText('Worked for you:');
+    await expect(stretch.locator('li strong')).toHaveCount(1);
+    await expect(stretch).toContainText('Re-check costs about 120–130 credits, so batch your edits first.');
   });
 });
 

@@ -25,13 +25,13 @@ setup:
     - A plugin connector asks each person to sign in. Your admin cannot sign in for you.
   cost:
     could_cost:
-      - Testing the skill in Cowork uses Copilot Credits. Not measured for this lab. In our demo on 2026-12-14, checking a skill used 118 credits and one supplier summary used 5.
+      - Testing the skill in Cowork uses Copilot Credits. Not measured for this lab. In our demo on 2026-12-14, two skill checks used 118 and 131 credits, and one supplier summary used 5.
     limit:
       - Type /cost in the task to see the rough credits used. It is free.
       - Test on the short practice notes, not on a big inbox.
 credits_estimate:
   floor: None
-  ceiling: "Measured once in our demo on 2026-12-14: checking a skill used 118 credits, and one skill run used 5. Type /cost to see your own."
+  ceiling: "Measured once in our demo on 2026-12-14: two skill checks used 118 and 131 credits, and one skill run used 5. Type /cost to see your own."
 # Facts checked on Microsoft Learn on 2026-12-14. Every product step has a live picture from 2026-12-14.
 last_verified: 2026-12-14
 verified_on:
@@ -183,24 +183,24 @@ exercises:
           highlight:
             - n: 1
               box: { x: 682, y: 601, width: 576, height: 53 }
-      - instruction: Happy with your skill? Ask Cowork to check it, in a new task. In our demo this check used about 118 credits, so run it once. Read the {{ui:cw-quality-score}} row (1). Aim for 70 or more.
+      - instruction: Happy with your skill? Ask Cowork to check it, in a new task. A check uses about 120 to 130 credits in our demo (2026-12-14). So run it once you are happy with the skill. Read the {{ui:cw-quality-score}} row (1). Aim for 70 or more.
         prompt: |-
           What: Validate my skill follow-up-list and show me its Skill Report.
           Which: Only that skill.
           Don't: Do not change, share or publish it.
           Show me: The score, and the fixes, most important first.
-        help: The report does not show after an upload. You ask for it. Cowork reads the description first. Put when to use it there, and when NOT to. Add 4 or 5 phrases in quotes. Our picture shows the supplier skill at 64, before we fixed its description. In a task the report gives four scores out of 25 each.
+        help: The report does not show after an upload. You ask for it. Cowork reads the description first. Put when to use it there, and when NOT to. Add 4 or 5 phrases in quotes. Our picture shows the supplier skill at 81, after we fixed its description. It scored 64 before. The overall result can say Incomplete. That is only because the skill has no tools. It is not a fault. In a task the report gives four scores out of 25 each.
         screenshot:
-          light: /screenshots/cowork-plugins-share/c3-skill-report.light.webp
-          dark: /screenshots/cowork-plugins-share/c3-skill-report.dark.webp
-          alt: "Cowork's Skill Report. The Quality score row, Fail, 64/100 (needs 70), is outlined."
+          light: /screenshots/cowork-plugins-share/c3-skill-report-after.light.webp
+          dark: /screenshots/cowork-plugins-share/c3-skill-report-after.dark.webp
+          alt: "Cowork's Skill Report. The Quality score row, 81/100, medium risk, Pass (needs 70), is outlined."
           captured: 2026-12-14
           placeholder: false
           dark_status: real
           caption: The report scores your skill out of 100.
           highlight:
             - n: 1
-              box: { x: 457, y: 700, width: 921, height: 68 }
+              box: { x: 457, y: 556, width: 921, height: 68 }
       - instruction: In a new task, paste the prompt and the practice notes. Find your skill under {{ui:cowork-plugins}} in the side panel (1).
         prompt: |-
           What: Make a follow-up list from the meeting notes I paste.

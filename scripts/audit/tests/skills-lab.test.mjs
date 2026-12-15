@@ -55,7 +55,7 @@ test('the better skill keeps its planted gap, and the answer key fixes it', () =
 });
 
 test('every money figure is labelled ILLUSTRATIVE', () => {
-  assert.match(svgText('public/screenshots/l100-skills/measure-light.svg'), /ILLUSTRATIVE/);
+  assert.match(svgText('public/screenshots/level-100-learn-create-use-skills/measure-light.svg'), /ILLUSTRATIVE/);
   const sheet = read(`${DIR}/break-even-worksheet.md`);
   assert.match(sheet, /## ILLUSTRATIVE example \(not a measured result\)/);
   const measure = JSON.stringify(lab.exercises.find((e) => e.verb === 'Measure'));
@@ -65,8 +65,8 @@ test('every money figure is labelled ILLUSTRATIVE', () => {
 test('light and dark example cards carry the same words', () => {
   // Wave 8 (2026-12-14) replaced the learn and use cards with real Chat pictures, so only two cards are left.
   for (const n of ['create', 'measure']) {
-    const light = svgText(`public/screenshots/l100-skills/${n}-light.svg`);
-    assert.equal(svgText(`public/screenshots/l100-skills/${n}-dark.svg`), light, n);
+    const light = svgText(`public/screenshots/level-100-learn-create-use-skills/${n}-light.svg`);
+    assert.equal(svgText(`public/screenshots/level-100-learn-create-use-skills/${n}-dark.svg`), light, n);
     assert.match(light, /Example card\. This is not a real product screen\./, n);
   }
 });

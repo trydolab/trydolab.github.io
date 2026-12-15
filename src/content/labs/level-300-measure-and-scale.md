@@ -75,7 +75,6 @@ next: foundations-managed-unmanaged
 promise: You will read your helper's health, build a dashboard and check it. Then you write one honest time-back sentence.
 scenario: The helper has run on test mail. Before it reads more, Max asks two things. Is it right, and is it worth it?
 preview: true
-placeholder: true
 journeys:
   - autonomous-agent
 stage: autonomous
@@ -367,14 +366,17 @@ exercises:
                   y: 814
                   width: 53
                   height: 53
-      - instruction: Wait for the preview. It can take up to 10 minutes.
+      - instruction: Wait for the preview. Its build steps (1) show while it works. It can take up to 10 minutes.
         help: On 2026-12-14 ours took about 9 minutes. It shows its steps while it works. When it is done, the chat moves to the left. Our 10 December test app published itself. Our 14 December one did not. Do not share yours. We did not test who can open it on your tenant.
         screenshot:
           light: /screenshots/level-300-measure-and-scale/l300-app-building.light.webp
           dark: /screenshots/level-300-measure-and-scale/l300-app-building.dark.webp
-          alt: The chat says Worked for 23s, then Read scaffold files, Check upload guidance and deps, and Thinking. A note says new apps are created in your personal environment.
+          alt: "The new app chat while it builds. Worked for 23s, Read scaffold files, Check upload guidance and deps, and Thinking are outlined. A note says new apps are created in your personal environment."
           captured: 2026-12-14
           caption: It shows its steps while it works.
+          highlight:
+            - n: 1
+              box: { x: 560, y: 492, width: 862, height: 286 }
       - instruction: Look at the five tiles (1). In the preview, select the upload button. Pick triage-log-sample-200.csv.
         help: The app makes its own button. Ours said Upload CSV and Choose CSV file. We asked it to read the file in your browser. Our tenant test did not run the upload. TO VERIFY.
         screenshot:
@@ -458,14 +460,17 @@ exercises:
           says: A tiny test file. The header and five rows, like these.
           file: triage-log-sample-200.csv
           lines: 6
-      - instruction: Select the app name at the top. Open {{ui:apps-connections}}. It should say no connections yet.
+      - instruction: Select the app name at the top. Open {{ui:apps-connections}}. It should say no connections yet (1).
         help: No connections means you linked no other data. It does not prove what the app code does. The menu also shows Data and Settings.
-        see:
-          kind: drawing
-          says: The connections view for your app. It should show no connections.
-          screen: "{{ui:copilot-studio}} app"
-          labels:
-            - "{{ui:apps-connections}}"
+        screenshot:
+          light: /screenshots/level-300-measure-and-scale/l300-app-connections.light.webp
+          dark: /screenshots/level-300-measure-and-scale/l300-app-connections.dark.webp
+          alt: "The app's Settings dialog on Connections. The message No connections yet, This app doesn't have any connections, is outlined. Appearance, Data and Privacy are in the side list."
+          captured: 2026-12-14
+          caption: "No connections yet is expected here: the app links to nothing."
+          highlight:
+            - n: 1
+              box: { x: 837, y: 461, width: 528, height: 138 }
     result_check: Every tile matches the key. Checked minutes saved says 690, not 899.
     reveal: The app can make mistakes. Microsoft Learn says so too. You test it with numbers you already know. The tiles count activity, like rows and checks. They do not prove the replies were good.
     check:

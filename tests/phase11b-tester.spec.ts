@@ -27,7 +27,7 @@ test('an old quiz and a partial imported checklist cannot grant the lab certific
   await expect(page.locator('[data-cert-card]')).toHaveAttribute('alt', /Quiz passed/);
   await page.goto(`${BASE}/progress/`);
   // S7: Levels 200 and 300 are contract v2 drafts, left off progress until walked (isDraft).
-  await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 2');
+  await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 3'); // Levels 50, 100 and 300: A3 left draft (waves 13a, 13b, #72); Level 200 is still a draft.
   await expect(page.locator('[data-labs] li').first()).toContainText(`${count - 1} of ${count}`);
   await page.goto(`${BASE}/labs/${slug}/`);
   await page.locator('[data-tick="exercise-1"]').check();

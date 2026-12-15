@@ -24,7 +24,9 @@ test('a task step: finish line first, the scenario card, then chips that name th
   await expect(c.locator('[data-stage="task"]')).toHaveText(/Stage\s+Task/);
   await expect(c.locator('[data-harness="standard"]')).toHaveText(/Harness\s+Standard harness/);
   await expect(c.locator('.bb-chip-path')).toContainText('Build a task agent');
-  await expect(c.locator('[data-not-walked]')).toContainText('Not walked yet');
+  // Capture wave 13a (#72): every T1 picture is real and outlined, so T1 left draft and shows its walked date.
+  await expect(c.locator('[data-not-walked]')).toHaveCount(0);
+  await expect(c.locator('[data-last-verified]')).toHaveCount(1);
   await expect(page.locator('[data-harness-choice]')).toHaveCount(1);
   await expect(page.locator('[data-need-line]')).toContainText('You build inside your own environment, solution, publisher.');
 });

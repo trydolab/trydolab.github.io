@@ -147,11 +147,13 @@ test('labs: credits lines are honest', () => {
 
 test('labs: every picture has a caption and its outline ready; real ones carry a matching sidecar', () => {
   let real = 0;
+  // Capture waves 13a and 13b (#72) outlined the last T0 to T4 pictures, so the five studio steps left draft. The
+  // foundation steps still wait for real captures of their own.
+  assert.deepEqual(STEPS.filter((s) => s.startsWith('studio-') && lab(s).data.placeholder), [], 'T0 to T4 are released');
   for (const slug of STEPS) {
     const { data } = lab(slug);
     // A Task step may leave placeholder status only when every picture is a real pair with an outline, as the release
-    // rules want (trunk #72). T2 and T3 wait for outlined t2-instructions-saved, t2-test-screen-question and t3-trace
-    // from the capture pass; then their placeholder flag can go, and this test lets it.
+    // rules want (trunk #72).
     const shots = data.exercises.flatMap((e) => e.steps).map((s) => s.screenshot).filter(Boolean);
     const ready = shots.every((sh) => !sh.placeholder && sh.highlight?.marks?.length > 0);
     if (!ready) assert.equal(data.placeholder, true, `${slug}: stays a draft until every step has a real, outlined pair`);
@@ -191,8 +193,9 @@ test('labs: every picture has a caption and its outline ready; real ones carry a
     }
   }
   // Nine from the route proof, 60 from capture wave 5; the Condition picture left T3 (the starter has none). Capture
-  // wave 9 recaptured the starter flow, so T3's compose step shows t3-add-condition (Decide outlined): one more.
-  assert.equal(real, 69, 'real pictures in use');
+  // wave 9 recaptured the starter flow, so T3's compose step shows t3-add-condition (Decide outlined): one more. Wave 13b
+  // added T4 3.1's Run flow panel (t4-run-flow): one more.
+  assert.equal(real, 70, 'real pictures in use');
 });
 
 test('labs: the pack zip is built for the path', () => {

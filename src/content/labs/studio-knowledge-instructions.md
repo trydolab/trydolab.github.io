@@ -46,7 +46,6 @@ next: studio-workflow-tool
 promise: Your agent answers three catalogue questions from the catalogue. When the catalogue is silent, it says so and does not guess.
 scenario: People ask the desk if they can get a 32-inch screen. The answer is in the catalogue, with the price and who may order it.
 preview: true
-placeholder: true
 journeys:
   - task-agent
 stage: task
@@ -109,7 +108,7 @@ exercises:
                   y: 881
                   width: 93
                   height: 42
-      - instruction: Paste these instructions over any that are there. Save them.
+      - instruction: Paste these instructions over any that are there. Save them. The saved box (1) shows seven short lines.
         prompt: |-
           You help staff at one office ask the operations desk for equipment, software, folder access and supplies.
           Answer only from the Request Desk catalogue in your knowledge.
@@ -121,9 +120,12 @@ exercises:
         screenshot:
           light: /screenshots/studio-knowledge-instructions/t2-instructions-saved.light.webp
           dark: /screenshots/studio-knowledge-instructions/t2-instructions-saved.dark.webp
-          alt: The Overview page. The saved Instructions, then Knowledge with catalogue.md Ready, Web Search Disabled and the Preview Request tool.
+          alt: "The Request Desk Helper's Overview page. The saved Instructions box, seven short lines, is outlined. Knowledge shows catalogue.md Ready, Web Search Disabled and the Preview Request tool."
           captured: 2026-12-14
           caption: The instructions, saved, on the overview page.
+          highlight:
+            - n: 1
+              box: { x: 151, y: 117, width: 1045, height: 262 }
       - instruction: Read the rules once more. Check that no line holds a spending limit.
         see:
           kind: page
@@ -257,15 +259,20 @@ exercises:
     tool: Copilot Studio test pane
     outcome: Ask three questions and check each answer against the catalogue.
     steps:
-      - instruction: Open {{ui:cs-test-your-agent}}. Type this question in {{ui:cs-ask-a-question}}.
+      - instruction: Open {{ui:cs-test-your-agent}}. Type this question (1) in {{ui:cs-ask-a-question}}. Read the answer (2).
         prompt: Can I get a 32-inch screen? I work in the finance team.
         help: "A good answer says design team only, and offers the 24-inch screen. Ours missed on 2026-12-14. The agent called the price tool. It previewed a 32-inch screen at 420, under the 500 limit. Mark that a fail. Spot the miss: knowledge is guidance, but a tool's answer wins. The price tool has no team rule. So a rule that must always hold goes in the flow. Its Check request or Limit step could hold it. You build those later. Or it goes in the request data. Not only in a knowledge file."
         screenshot:
           light: /screenshots/studio-knowledge-instructions/t2-test-screen-question.light.webp
           dark: /screenshots/studio-knowledge-instructions/t2-test-screen-question.dark.webp
-          alt: Test your agent. Can I get a 32-inch screen? The agent previews a 32-inch monitor at 420, within the 500 limit. The tool trace sits on the left.
+          alt: "Test your agent. The question, Can I get a 32-inch screen? I work in the finance team., is outlined as 1. The answer, a 32-inch monitor at $420 within the $500 limit, is outlined as 2."
           captured: 2026-12-14
           caption: The first question, and a request preview.
+          highlight:
+            - n: 1
+              box: { x: 1402, y: 466, width: 470, height: 58 }
+            - n: 2
+              box: { x: 1316, y: 562, width: 544, height: 140 }
       - instruction: Ask the second question. Check the answer (1) against the catalogue.
         prompt: How much is a docking station?
         help: A good answer says 140 dollars, item DCK-01, and that any staff member may order one. Observed 2026-12-14 on the finished starter, DCK-01 at 140, with one reference, catalogue.md.

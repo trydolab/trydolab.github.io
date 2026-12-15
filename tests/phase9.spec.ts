@@ -114,14 +114,17 @@ test.describe('Your progress at a glance', () => {
     await expect(page.locator('[data-next-text]')).toHaveText(/^Start with .+\.$/);
     await expect(page.locator('[data-next-link]')).toHaveAttribute('href', /\/try-one\/$/);
     // S7: Levels 200 and 300 are contract v2 drafts, left off progress until walked (isDraft).
-    await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 2');
+    await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 3'); // Levels 50, 100 and 300: A3 left draft (waves 13a, 13b, #72); Level 200 is still a draft.
     await expect(page.locator('[data-stat="badges"]')).toHaveText('0');
     await expect(page.locator('[data-stat="saved"]')).toHaveText('Not measured yet');
     // Released labs only: U1 and the two Level 100 labs, the seven retrieval labs (capture waves 1 and 3, #89), the
     // four released Cowork pages (#85) and A2 (autonomous guardrails, every step real since capture wave 6, #72), which
     // come after the core labs and never set the next step (src/lib/glance.mjs).
-    // Drafts stay off this list: the skills lab (still a Cowork draft) and the Level 200 and 300 rewrites (S7).
-    await expect(page.locator('[data-labs] li')).toHaveCount(15);
+    // Capture wave 8b released the skills lab (C1), and capture wave 12 released T5 and T6 (every product step a real,
+    // outlined pair): 15 + 1 + 2. Capture waves 13a and 13b outlined the last T0 to T4 pictures and replaced A3's
+    // drawing, so T0, T1, T2, T3, T4 and A3 left draft too: 18 + 6. Off the ladder, they never set the next step either.
+    // Drafts stay off this list: the Level 200 rewrite (S7) and the foundation steps.
+    await expect(page.locator('[data-labs] li')).toHaveCount(24);
     await shot(page, info.project.name, 'progress-new');
     expect(await stored(page)).toBeNull();
   });
@@ -130,7 +133,7 @@ test.describe('Your progress at a glance', () => {
     await seed(page, BUSY);
     await glancePage(page);
     // S7: Levels 200 and 300 are contract v2 drafts, left off progress until walked (isDraft).
-    await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 2');
+    await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 3'); // Levels 50, 100 and 300: A3 left draft (waves 13a, 13b, #72); Level 200 is still a draft.
     await expect(page.locator('[data-stat="badges"]')).toHaveText('2');
     await expect(page.locator('[data-stat="sort"]')).toHaveText('4 min 5 s for 10 emails');
     await expect(page.locator('[data-stat="saved"]')).toHaveText('40 min (practice)');

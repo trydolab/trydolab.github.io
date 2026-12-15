@@ -1648,8 +1648,8 @@ screenshots:
     surface: Cowork (web) and the Skill Starter (this site)
     placeholder: false
     dark_status: real
-    light: /screenshots/cowork-plugins-share/c3-skill-report.light.webp
-    dark: /screenshots/cowork-plugins-share/c3-skill-report.dark.webp
+    light: /screenshots/cowork-plugins-share/c3-skill-report-after.light.webp
+    dark: /screenshots/cowork-plugins-share/c3-skill-report-after.dark.webp
   - id: cowork-plugins-share/exercise-2-step-5
     lab: cowork-plugins-share
     step: exercise-2-step-5
@@ -3769,8 +3769,8 @@ screenshots:
     surface: Copilot Chat (web) and Cowork (web)
     placeholder: false
     dark_status: real
-    light: /screenshots/l100-skills/create-light.svg
-    dark: /screenshots/l100-skills/create-dark.svg
+    light: /screenshots/level-100-learn-create-use-skills/create-light.svg
+    dark: /screenshots/level-100-learn-create-use-skills/create-dark.svg
   - id: level-100-learn-create-use-skills/exercise-2-step-2
     lab: level-100-learn-create-use-skills
     step: exercise-2-step-2
@@ -3841,8 +3841,8 @@ screenshots:
     surface: Copilot Chat (web) and Cowork (web)
     placeholder: false
     dark_status: real
-    light: /screenshots/l100-skills/measure-light.svg
-    dark: /screenshots/l100-skills/measure-dark.svg
+    light: /screenshots/level-100-learn-create-use-skills/measure-light.svg
+    dark: /screenshots/level-100-learn-create-use-skills/measure-dark.svg
   - id: level-100-learn-create-use-skills/exercise-4-step-2
     lab: level-100-learn-create-use-skills
     step: exercise-4-step-2
@@ -4338,10 +4338,13 @@ screenshots:
   - id: level-300-measure-and-scale/exercise-4-step-5
     lab: level-300-measure-and-scale
     step: exercise-4-step-5
-    kind: drawing
+    kind: screenshot
+    captured_at: 2026-12-14
     surface: Copilot Studio (web), Apps preview, Power Automate cloud flows and Monitor
-    screen: "{{ui:copilot-studio}} app"
-    real_screenshot: coming
+    placeholder: false
+    dark_status: real
+    light: /screenshots/level-300-measure-and-scale/l300-app-connections.light.webp
+    dark: /screenshots/level-300-measure-and-scale/l300-app-connections.dark.webp
   - id: level-300-measure-and-scale/exercise-5-step-1
     lab: level-300-measure-and-scale
     step: exercise-5-step-1
@@ -4696,244 +4699,218 @@ screenshots:
     lab: studio-agent-skill
     step: exercise-1-step-1
     kind: page
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
+    surface: Copilot Studio (web), Microsoft Copilot harness
     on_page: true
   - id: studio-agent-skill/exercise-1-step-2
     lab: studio-agent-skill
     step: exercise-1-step-2
     kind: file
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
+    surface: Copilot Studio (web), Microsoft Copilot harness
     file: request-desk/skills/request-check.md
   - id: studio-agent-skill/exercise-1-step-3
     lab: studio-agent-skill
     step: exercise-1-step-3
     kind: file
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
+    surface: Copilot Studio (web), Microsoft Copilot harness
     file: request-desk/skills/request-check.md
   - id: studio-agent-skill/exercise-1-step-4
     lab: studio-agent-skill
     step: exercise-1-step-4
     kind: page
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
+    surface: Copilot Studio (web), Microsoft Copilot harness
     on_page: true
   - id: studio-agent-skill/exercise-2-step-1
     lab: studio-agent-skill
     step: exercise-2-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
-    placeholder: true
+    surface: Copilot Studio (web), Microsoft Copilot harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-agent-skill/t5-agent-card.light.webp
+    dark: /screenshots/studio-agent-skill/t5-agent-card.dark.webp
   - id: studio-agent-skill/exercise-2-step-2
     lab: studio-agent-skill
     step: exercise-2-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
-    placeholder: true
+    surface: Copilot Studio (web), Microsoft Copilot harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-agent-skill/t5-agent-details-solution.light.webp
+    dark: /screenshots/studio-agent-skill/t5-agent-details-solution.dark.webp
   - id: studio-agent-skill/exercise-2-step-3
     lab: studio-agent-skill
     step: exercise-2-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
-    placeholder: true
+    surface: Copilot Studio (web), Microsoft Copilot harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-agent-skill/t5-instructions.light.webp
+    dark: /screenshots/studio-agent-skill/t5-instructions.dark.webp
   - id: studio-agent-skill/exercise-2-step-4
     lab: studio-agent-skill
     step: exercise-2-step-4
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
-    placeholder: true
+    surface: Copilot Studio (web), Microsoft Copilot harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-agent-skill/t5-upload-a-skill.light.webp
+    dark: /screenshots/studio-agent-skill/t5-upload-a-skill.dark.webp
   - id: studio-agent-skill/exercise-2-step-5
     lab: studio-agent-skill
     step: exercise-2-step-5
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
-    placeholder: true
+    surface: Copilot Studio (web), Microsoft Copilot harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-agent-skill/t5-skill-listed.light.webp
+    dark: /screenshots/studio-agent-skill/t5-skill-listed.dark.webp
   - id: studio-agent-skill/exercise-3-step-1
     lab: studio-agent-skill
     step: exercise-3-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
-    placeholder: true
+    surface: Copilot Studio (web), Microsoft Copilot harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-agent-skill/t5-debug-mode.light.webp
+    dark: /screenshots/studio-agent-skill/t5-debug-mode.dark.webp
   - id: studio-agent-skill/exercise-3-step-2
     lab: studio-agent-skill
     step: exercise-3-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
-    placeholder: true
+    surface: Copilot Studio (web), Microsoft Copilot harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-agent-skill/t5-reply-card.light.webp
+    dark: /screenshots/studio-agent-skill/t5-reply-card.dark.webp
   - id: studio-agent-skill/exercise-3-step-3
     lab: studio-agent-skill
     step: exercise-3-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
-    placeholder: true
+    surface: Copilot Studio (web), Microsoft Copilot harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-agent-skill/t5-trace-skill.light.webp
+    dark: /screenshots/studio-agent-skill/t5-trace-skill.dark.webp
   - id: studio-agent-skill/exercise-3-step-4
     lab: studio-agent-skill
     step: exercise-3-step-4
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
-    placeholder: true
+    surface: Copilot Studio (web), Microsoft Copilot harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-agent-skill/t5-hello-no-card.light.webp
+    dark: /screenshots/studio-agent-skill/t5-hello-no-card.dark.webp
   - id: studio-agent-skill/exercise-3-step-5
     lab: studio-agent-skill
     step: exercise-3-step-5
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), Microsoft Copilot harness. Read from Learn only.
-      No tenant run yet.
-    placeholder: true
+    surface: Copilot Studio (web), Microsoft Copilot harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-agent-skill/t5-agent-in-solution.light.webp
+    dark: /screenshots/studio-agent-skill/t5-agent-in-solution.dark.webp
   - id: studio-connect-more/exercise-1-step-1
     lab: studio-connect-more
     step: exercise-1-step-1
     kind: page
-    surface: Copilot Studio (web), standard harness. Read from Learn only. No tenant
-      run yet.
+    surface: Copilot Studio (web), standard harness
     on_page: true
   - id: studio-connect-more/exercise-1-step-2
     lab: studio-connect-more
     step: exercise-1-step-2
     kind: page
-    surface: Copilot Studio (web), standard harness. Read from Learn only. No tenant
-      run yet.
+    surface: Copilot Studio (web), standard harness
     on_page: true
   - id: studio-connect-more/exercise-1-step-3
     lab: studio-connect-more
     step: exercise-1-step-3
     kind: page
-    surface: Copilot Studio (web), standard harness. Read from Learn only. No tenant
-      run yet.
+    surface: Copilot Studio (web), standard harness
     on_page: true
   - id: studio-connect-more/exercise-2-step-1
     lab: studio-connect-more
     step: exercise-2-step-1
     kind: page
-    surface: Copilot Studio (web), standard harness. Read from Learn only. No tenant
-      run yet.
+    surface: Copilot Studio (web), standard harness
     on_page: true
   - id: studio-connect-more/exercise-2-step-2
     lab: studio-connect-more
     step: exercise-2-step-2
     kind: page
-    surface: Copilot Studio (web), standard harness. Read from Learn only. No tenant
-      run yet.
+    surface: Copilot Studio (web), standard harness
     on_page: true
   - id: studio-connect-more/exercise-2-step-3
     lab: studio-connect-more
     step: exercise-2-step-3
     kind: page
-    surface: Copilot Studio (web), standard harness. Read from Learn only. No tenant
-      run yet.
+    surface: Copilot Studio (web), standard harness
     on_page: true
   - id: studio-connect-more/exercise-2-step-4
     lab: studio-connect-more
     step: exercise-2-step-4
     kind: page
-    surface: Copilot Studio (web), standard harness. Read from Learn only. No tenant
-      run yet.
+    surface: Copilot Studio (web), standard harness
     on_page: true
   - id: studio-connect-more/exercise-3-step-1
     lab: studio-connect-more
     step: exercise-3-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness. Read from Learn only. No tenant
-      run yet.
-    placeholder: true
+    surface: Copilot Studio (web), standard harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-connect-more/t6-add-tool-mcp.light.webp
+    dark: /screenshots/studio-connect-more/t6-add-tool-mcp.dark.webp
   - id: studio-connect-more/exercise-3-step-2
     lab: studio-connect-more
     step: exercise-3-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness. Read from Learn only. No tenant
-      run yet.
-    placeholder: true
+    surface: Copilot Studio (web), standard harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-connect-more/t6-mcp-wizard.light.webp
+    dark: /screenshots/studio-connect-more/t6-mcp-wizard.dark.webp
   - id: studio-connect-more/exercise-3-step-3
     lab: studio-connect-more
     step: exercise-3-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness. Read from Learn only. No tenant
-      run yet.
-    placeholder: true
+    surface: Copilot Studio (web), standard harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-connect-more/t6-add-to-agent.light.webp
+    dark: /screenshots/studio-connect-more/t6-add-to-agent.dark.webp
   - id: studio-connect-more/exercise-3-step-4
     lab: studio-connect-more
     step: exercise-3-step-4
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness. Read from Learn only. No tenant
-      run yet.
-    placeholder: true
+    surface: Copilot Studio (web), standard harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-connect-more/t6-allow-all-off.light.webp
+    dark: /screenshots/studio-connect-more/t6-allow-all-off.dark.webp
   - id: studio-connect-more/exercise-3-step-5
     lab: studio-connect-more
     step: exercise-3-step-5
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness. Read from Learn only. No tenant
-      run yet.
-    placeholder: true
+    surface: Copilot Studio (web), standard harness
+    placeholder: false
     dark_status: real
-    light: /screenshots/task-path/placeholder.light.svg
-    dark: /screenshots/task-path/placeholder.dark.svg
+    light: /screenshots/studio-connect-more/t6-trace-mcp.light.webp
+    dark: /screenshots/studio-connect-more/t6-trace-mcp.dark.webp
   - id: studio-create-agent/exercise-1-step-1
     lab: studio-create-agent
     step: exercise-1-step-1
@@ -5100,10 +5077,14 @@ screenshots:
   - id: studio-human-approval/exercise-3-step-1
     lab: studio-human-approval
     step: exercise-3-step-1
-    kind: file
+    kind: screenshot
+    captured_at: 2026-12-14
     surface: Power Automate and Approvals (web). Three pictures from the task route
       proof.
-    file: request-desk/log-entry-example.json
+    placeholder: false
+    dark_status: real
+    light: /screenshots/studio-human-approval/t4-run-flow.light.webp
+    dark: /screenshots/studio-human-approval/t4-run-flow.dark.webp
   - id: studio-human-approval/exercise-3-step-2
     lab: studio-human-approval
     step: exercise-3-step-2

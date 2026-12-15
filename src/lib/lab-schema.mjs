@@ -177,6 +177,20 @@ const compare = z
     after: compareSide.extend({ screenshot }),
   })
   .strict();
+// An optional stretch, folded at the end of a step (C1 5.4, "Make it even better"). It never adds a step and never
+// counts toward "done". Only the first challenge may be worked, so the rest stay real challenges.
+const stretch = z
+  .object({
+    title: text,
+    intro: text,
+    challenges: z
+      .array(z.object({ ask: text, worked: text.optional() }).strict())
+      .min(2)
+      .max(5)
+      .refine((cs) => cs.slice(1).every((c) => !c.worked), 'only the first challenge can be worked'),
+    end: text,
+  })
+  .strict();
 const step = z
   .object({
     instruction: text,
@@ -186,6 +200,7 @@ const step = z
     caution: z.enum(CAUTIONS).optional(),
     screenshot: screenshot.optional(),
     compare: compare.optional(),
+    stretch: stretch.optional(),
     see: see.optional(),
     harness_note: harnessNote.optional(),
   })

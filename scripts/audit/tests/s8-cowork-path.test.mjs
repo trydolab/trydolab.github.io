@@ -36,8 +36,8 @@ test('every Cowork page is an extension with no harness, and stays a draft while
     assert.equal(isDraft(d), unfinished, `${d.slug}: a draft exactly while a picture is still a placeholder`);
     if (!unfinished) for (const s of steps.filter((x) => x.screenshot)) assert.match(s.screenshot.light, new RegExp(`^/screenshots/${d.slug}/`), d.slug);
   }
-  // The live capture wave (2026-12-14) finished four pages. The skills lab still has Chat steps to capture.
-  assert.deepEqual(labs.filter(isDraft).map((d) => d.slug), ['level-100-learn-create-use-skills']);
+  // The live capture wave (2026-12-14) finished four pages. Wave 8b (the C1 5.4 "after" picture) finished the skills lab.
+  assert.deepEqual(labs.filter(isDraft).map((d) => d.slug), []);
 });
 
 test('each new page asks what you need, with the real need right and every foundation wrong', () => {
@@ -146,24 +146,50 @@ test('the Skill Starter examples behind the C1 links are real, safe and named li
   }
 });
 
-test('C1 5.4 teaches why the description matters, before (64, Fail) and after, and warns about credits first', async () => {
-  const step = lab('level-100-learn-create-use-skills').exercises.find((e) => e.verb === 'Apply').steps[3];
-  assert.match(step.instruction, /about 118 credits, so run it once\. Read the \{\{ui:cw-quality-score\}\} row \(1\)/);
+test('C1 5.4 teaches why the description matters, before (64, Fail) and after (81, Good), and warns about credits first', async () => {
+  const c1 = lab('level-100-learn-create-use-skills');
+  const apply = c1.exercises.find((e) => e.verb === 'Apply');
+  const step = apply.steps[3];
+  // Wave 8b, 2026-12-14: the two checks used 118 and 131 credits.
+  assert.match(step.instruction, /about 120 to 130 credits in our demo \(2026-12-14\)\. So run it once you are happy with the skill\. Read the \{\{ui:cw-quality-score\}\} row \(1\)/);
+  assert.match(step.help, /Incomplete\. That is only because the skill has no tools\. It is not a fault\./);
   assert.match(step.screenshot.light, /c1-skill-report\.light\.webp$/);
   assert.match(step.screenshot.alt, /Fail, 64\/100 \(needs 70\)/);
   assert.equal(step.compare.title, 'Why the description matters');
   assert.ok(step.compare.lines.length <= 3, 'a few lines, no wall of text');
   assert.match(step.compare.lines.join(' '), /description first[\s\S]*when NOT to use it[\s\S]*trigger phrases/);
   assert.match(step.compare.before.label, /64, Fail/);
-  assert.equal(step.compare.after.screenshot.placeholder, true, 'a quiet Picture coming slot until the capture pass re-runs');
+  assert.match(step.compare.after.label, /81, Good/);
+  assert.match(step.compare.after.says, /when to use it\. It has five example requests, and what not to use it for\. See the score row \(1\)\./);
+  const after = step.compare.after.screenshot;
+  assert.match(after.light, /level-100-learn-create-use-skills\/c1-skill-report-after\.light\.webp$/);
+  assert.equal(after.placeholder, false, 'the real 81 picture fills the after slot');
+  assert.match(after.alt, /81\/100, medium risk, Pass \(needs 70\)[\s\S]*outlined/);
+  assert.equal(after.caption, 'Ours scored 81 (Good), up from 64.');
+  assert.notEqual(c1.placeholder, true, 'C1 releases now the after picture has landed');
+  // The optional stretch sits folded inside 5.4 (the exercise already has 5 steps). It keeps the scored Starter as
+  // it is and lists the report's remaining advice, the first one worked.
+  assert.equal(apply.steps.length, 5);
+  const { stretch } = step;
+  assert.equal(stretch.title, 'Make it even better');
+  assert.match(stretch.intro, /Keep a copy of the scored skill as it is\./);
+  assert.equal(stretch.challenges.length, 4);
+  assert.match(stretch.challenges[0].ask, /Save drafts only, in my Outlook Drafts folder[\s\S]*Show it to me in this chat/);
+  assert.match(stretch.challenges[0].worked, /summary[\s\S]*this chat[\s\S]*Drafts/);
+  assert.ok(stretch.challenges.slice(1).every((c) => !c.worked), 'only the first challenge is worked');
+  assert.match(stretch.challenges.map((c) => c.ask).join(' '), /never invent dates, prices or names[\s\S]*not given[\s\S]*pasted in, and only those[\s\S]*disagree[\s\S]*please confirm by reply/i);
+  assert.equal(stretch.end, 'Re-check costs about 120–130 credits, so batch your edits first.');
   // The "after" quote is the end of the Starter's own description, word for word.
   const { STARTERS } = await import('../../../src/lib/skill-starter.mjs');
   const desc = STARTERS.find((s) => s.id === 'weekly-supplier-summary').fields.when;
   assert.ok(desc.endsWith(step.compare.after.quote.replace(/^\.\.\. /, '')), 'the after quote matches the Starter');
   const c3 = lab('cowork-plugins-share').exercises.find((e) => e.verb === 'Make').steps.find((s) => /cw-quality-score/.test(s.instruction));
   assert.match(c3.help, /Cowork reads the description first/);
-  assert.match(c3.screenshot.alt, /Fail, 64\/100 \(needs 70\)/);
-  assert.match(c3.instruction, /118 credits/);
+  assert.match(c3.help, /at 81, after we fixed its description\. It scored 64 before\./);
+  assert.match(c3.help, /only because the skill has no tools/);
+  assert.match(c3.screenshot.light, /cowork-plugins-share\/c3-skill-report-after\.light\.webp$/);
+  assert.match(c3.screenshot.alt, /81\/100, medium risk, Pass \(needs 70\)/);
+  assert.match(c3.instruction, /about 120 to 130 credits/);
 });
 
 test('C3 says sharing with named people needs no admin approval, and keeps the no-unapproved-plugin rule', () => {

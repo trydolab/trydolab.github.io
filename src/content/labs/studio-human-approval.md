@@ -49,7 +49,6 @@ next: foundations-credits
 promise: Big requests wait for your yes in a flow you start. The chat never waits, and nothing is written without an approve.
 scenario: Someone asks for four laptops. That is over the limit, so the desk lead must say yes first.
 preview: true
-placeholder: true
 journeys:
   - task-agent
 stage: task
@@ -239,14 +238,17 @@ exercises:
     tool: Power Automate and Approvals
     outcome: Prove one yes writes one file, and every other path writes nothing.
     steps:
-      - instruction: Run the log flow for two 24-inch screens. Choose {{ui:pa-run-flow}}. Wait for {{ui:pa-flow-run-started}} Check one file appears.
-        help: Under the limit, so no approval. Our route proof wrote exactly one file in about a second. Observed 2026-12-14 on the finished starter, one write in 1.2 seconds. Numbers show as 35.0.
-        see:
-          kind: file
-          file: log-entry-example.json
-          says: The file in your log folder looks like this, with your own request ID.
-          lines: 13
-          start: 1
+      - instruction: 'Run the log flow for two 24-inch screens. Fill the three boxes. Choose {{ui:pa-run-flow}} (1). Wait for "{{ui:pa-flow-run-started}}" Then check one file appears.'
+        help: Under the limit, so no approval. Our route proof wrote exactly one file in about a second. Observed 2026-12-14 on the finished starter, one write in 1.2 seconds. Numbers show as 35.0. The file looks like log-entry-example.json in the pack, with your own request ID.
+        screenshot:
+          light: /screenshots/studio-human-approval/t4-run-flow.light.webp
+          dark: /screenshots/studio-human-approval/t4-run-flow.dark.webp
+          alt: "The log flow's details page with the Run flow panel open. request_id, item_code MON-24 and quantity 2 are filled in. The Run flow button is outlined. Owner names are blacked out. Dark is a copy: Power Automate has no dark theme."
+          captured: 2026-12-14
+          caption: Fill the three boxes, then Run flow.
+          highlight:
+            - n: 1
+              box: { x: 1504, y: 979, width: 135, height: 52 }
       - instruction: Run it for four laptops. In Approvals, under Received, open it. Read the details (1). In {{ui:approvals-choose-your-response}} (2), pick {{ui:sr-reject}}. Confirm (3).
         help: You see {{ui:approvals-response-recorded}}. The run ends as cancelled. No new file. Our test room used other prices, so the picture says 4800 over 750. You see 3400 over 500.
         screenshot:

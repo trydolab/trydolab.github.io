@@ -206,7 +206,7 @@ test.describe('Retrieval path pages', () => {
       await page.goto(`${BASE}/progress/`);
       await expect(page.locator('[data-labs] li', { hasText: lab(slug).title })).toHaveAttribute('data-state', 'quiz');
       // Trunk (#72): Level 200 and 300 are v2 drafts since #81, so the ladder counts the two released levels, 50 and 100.
-      await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 2');
+      await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 3'); // Levels 50, 100 and 300: A3 left draft (waves 13a, 13b, #72); Level 200 is still a draft.
       await page.goto(`${BASE}/trophies/`);
       const slot = page.locator(`[data-slot="${slug}"]`);
       await expect(slot).toHaveCount(1);

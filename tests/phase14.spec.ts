@@ -72,7 +72,7 @@ test.describe('Corrected on review is its own note, never first-pass credit', ()
     await page.goto(`${BASE}/progress/`);
     await expect(page.locator('[data-did]')).toContainText(`Corrected on review: ${corrected('sample-table')} (practice, no points)`);
     // S7: Levels 200 and 300 are contract v2 drafts, left off progress until walked (isDraft).
-    await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 2');
+    await expect(page.locator('[data-stat="levels"]')).toHaveText('0 of 3'); // Levels 50, 100 and 300: A3 left draft (waves 13a, 13b, #72); Level 200 is still a draft.
     await shot(page, info.project.name, 'progress-corrected');
 
     await page.goto(`${BASE}/trophies/`);

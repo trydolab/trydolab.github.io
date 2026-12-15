@@ -29,7 +29,7 @@ setup:
     - Skills you install in Copilot Chat need Microsoft Copilot (Premium). Copilot Chat (Basic) does not have them. Your work account's rules may also block skills.
 credits_estimate:
   floor: No credits for the pack-only path. Copilot Chat comes with eligible accounts. In our Phase 0 test, pasted text did not use credits.
-  ceiling: "Measured once in our demo on 2026-12-14: checking the skill used 118 credits, and one supplier summary used 5. Chat runs showed Credits not in use. Type /cost to see your own estimate. It is not your bill."
+  ceiling: "Measured once in our demo on 2026-12-14: two skill checks used 118 and 131 credits, and one supplier summary used 5. Chat runs showed Credits not in use. Type /cost to see your own estimate. It is not your bill."
 last_verified: 2026-12-12
 verified_on:
   surface: Copilot Chat (web) and Cowork (web)
@@ -60,7 +60,6 @@ next: cowork-plugins-share
 promise: Learn, create and use skills. Write a job's steps once, and Copilot does it your way next time. Then time it fairly and see if it pays back.
 scenario: You practise on a made-up shop inbox, because every row has a right answer. Then you build your Friday supplier summary.
 preview: true
-placeholder: true
 sample: false
 journeys:
   - cowork-skills
@@ -189,8 +188,8 @@ exercises:
       - instruction: Look at the card below. It is your finish line for this exercise.
         help: Your skill will have a name and a description. The description says what it does, when to use it and when not to. Then come steps and Guardrails.
         screenshot:
-          light: /screenshots/l100-skills/create-light.svg
-          dark: /screenshots/l100-skills/create-dark.svg
+          light: /screenshots/level-100-learn-create-use-skills/create-light.svg
+          dark: /screenshots/level-100-learn-create-use-skills/create-dark.svg
           alt: Example card, not a screenshot. A skill file with a name, a when-to-use line, numbered steps, a Never list and a Show me part.
           captured: 2026-12-12
           # Our own drawing on this site, not a product screen (as U3, capture wave 11).
@@ -332,8 +331,8 @@ exercises:
       - instruction: Look at the card below. It is your finish line for this exercise.
         help: The numbers on the card are ILLUSTRATIVE. They are not measured. Your own numbers go in your row.
         screenshot:
-          light: /screenshots/l100-skills/measure-light.svg
-          dark: /screenshots/l100-skills/measure-dark.svg
+          light: /screenshots/level-100-learn-create-use-skills/measure-light.svg
+          dark: /screenshots/level-100-learn-create-use-skills/measure-dark.svg
           alt: Example card, not a screenshot. ILLUSTRATIVE. By hand 12 minutes. With the skill 3 minutes plus 2 to check. Pays back in about 2 weeks.
           captured: 2026-12-12
           # Our own drawing on this site, not a product screen (as U3, capture wave 11).
@@ -443,13 +442,13 @@ exercises:
               box: { x: 457, y: 527, width: 921, height: 136 }
             - n: 2
               box: { x: 1525, y: 129, width: 198, height: 55 }
-      - instruction: Happy with your skill? Ask Cowork to check it, in a new task. In our demo this check used about 118 credits, so run it once. Read the {{ui:cw-quality-score}} row (1). Aim for 70 or more.
+      - instruction: Happy with your skill? Ask Cowork to check it, in a new task. A check uses about 120 to 130 credits in our demo (2026-12-14). So run it once you are happy with the skill. Read the {{ui:cw-quality-score}} row (1). Aim for 70 or more.
         prompt: |-
           What: Validate my skill weekly-supplier-summary and show me its Skill Report.
           Which: Only that skill.
           Don't: Do not change, share or publish it.
           Show me: The score, and the fixes, most important first.
-        help: The report does not show after an upload. You ask for it. In a task it shows a Checks table and four scores out of 25. The first two are Starts when it should and Knows what to do. Then come Sticks to its job and Handles odd input safely. Cowork also saves skill-report.html, with slightly different names. Our first Starter skill scored 64, so the report blocked it. It needs 70.
+        help: The report does not show after an upload. You ask for it. In a task it shows a Checks table and four scores out of 25. The first two are Starts when it should and Knows what to do. Then come Sticks to its job and Handles odd input safely. Cowork also saves skill-report.html, with slightly different names. Our first Starter skill scored 64, so the report blocked it. It needs 70. The fixed Starter scored 81 (Good). The overall result can say Incomplete. That is only because the skill has no tools. It is not a fault.
         screenshot:
           light: /screenshots/level-100-learn-create-use-skills/c1-skill-report.light.webp
           dark: /screenshots/level-100-learn-create-use-skills/c1-skill-report.dark.webp
@@ -472,16 +471,30 @@ exercises:
             says: The picture above. Its description had 3 phrases and no "Do NOT use for" line.
             quote: 'For example: "write the supplier summary", "Friday supplier round-up", "what changed with our suppliers this week".'
           after:
-            label: "After: the new Starter skill."
-            says: Its description has 5 phrases and ends with a "Do NOT use for" line.
+            label: "After: 81, Good."
+            says: The description now says when to use it. It has five example requests, and what not to use it for. See the score row (1).
             quote: '... "which supplier orders are late", "sum up these supplier updates". Do NOT use for emailing suppliers, placing, changing or cancelling orders, or paying bills.'
             screenshot:
-              light: /screenshots/sample/placeholder-light.svg
-              dark: /screenshots/sample/placeholder-dark.svg
-              alt: Placeholder picture. A real capture shows the new skill's Quality score row, outlined.
+              light: /screenshots/level-100-learn-create-use-skills/c1-skill-report-after.light.webp
+              dark: /screenshots/level-100-learn-create-use-skills/c1-skill-report-after.dark.webp
+              alt: "Cowork's Skill Report for weekly-supplier-summary. The Quality score row, 81/100, medium risk, Pass (needs 70), is outlined."
               captured: 2026-12-14
-              placeholder: true
-              caption: The new skill's score, after the fix.
+              placeholder: false
+              dark_status: real
+              caption: "Ours scored 81 (Good), up from 64."
+              highlight:
+                - n: 1
+                  box: { x: 457, y: 556, width: 921, height: 68 }
+        stretch:
+          title: Make it even better
+          intro: Your skill passed. The report still has advice. Try it as challenges, one change at a time. Keep a copy of the scored skill as it is.
+          challenges:
+            - ask: 'One line says "Save drafts only, in my Outlook Drafts folder". Another says "Show it to me in this chat". They clash.'
+              worked: Pick one place for each. The summary shows in this chat. Any email draft goes to your Drafts folder.
+            - ask: 'Add a line: "Never invent dates, prices or names. Write not given instead." The report warns it must never make things up.'
+            - ask: Say the supplier updates are pasted in, and only those.
+            - ask: 'Say what to do when two updates from one supplier disagree. And when an update says "please confirm by reply".'
+          end: Re-check costs about 120–130 credits, so batch your edits first.
       - instruction: Check who can see your skill. On its page, select {{ui:cowork-skill-share}}. Check {{ui:cowork-only-you}} is picked (1).
         help: The dialog that opens is called {{ui:cw-publish}}. It also offers {{ui:cw-everyone-in-org}} and {{ui:cw-specific-users}}. Do not publish for this lab. Close the dialog without changes.
         screenshot:

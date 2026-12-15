@@ -47,7 +47,6 @@ next: foundations-publisher
 promise: You leave with a filled build card. It names a safe place to build, your rights, the data rules and who pays.
 scenario: The desk lead wants the helper built properly, not in a corner. You get ready first.
 preview: true
-placeholder: true
 journeys:
   - task-agent
 stage: task
@@ -97,14 +96,17 @@ exercises:
     tool: Copilot Studio in a browser
     outcome: Name one environment that is not Default, has Dataverse, and lets you create agents.
     steps:
-      - instruction: Go to copilotstudio.microsoft.com in a browser on a computer. Sign in with your work or school account.
+      - instruction: Go to copilotstudio.microsoft.com in a browser on a computer. Sign in with your work or school account. Home shows the Agent card (1).
         help: You see {{ui:copilot-studio}} open on its home page. Not this? Check you used your work account, not a personal one.
         screenshot:
           light: /screenshots/studio-setup-mission/t0-studio-home.light.webp
           dark: /screenshots/studio-setup-mission/t0-studio-home.dark.webp
-          alt: Copilot Studio home with the prompt box and the Agent, Workflow and App cards. The user name is blacked out.
+          alt: "Copilot Studio home, with the prompt box and the Agent, Workflow and App (preview) cards. The Agent card is outlined. The user name is blacked out."
           captured: 2026-12-14
           caption: Copilot Studio home, signed in with your work account.
+          highlight:
+            - n: 1
+              box: { x: 533, y: 487, width: 304, height: 320 }
       - instruction: Select the environment button at the foot of the left rail (1). The Switch environment panel opens.
         help: The panel lists Current environment, Recently used and All environments, each with its type. Learn says it shows only environments where you can create things.
         screenshot:

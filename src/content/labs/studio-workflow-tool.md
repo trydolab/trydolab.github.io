@@ -42,7 +42,6 @@ next: foundations-connection-references
 promise: The agent calls one tool. It checks a request and returns a preview with a request ID. Nothing is written anywhere.
 scenario: Before the helper logs anything, you prove the hand-off. The right request goes to a workflow, and an answer comes back.
 preview: true
-placeholder: true
 journeys:
   - task-agent
 stage: task
@@ -314,7 +313,7 @@ exercises:
                   y: 256
                   width: 597
                   height: 102
-      - instruction: Open the tool's trace under each answer. Check the inputs, the outputs and the time taken. Then open the flow's run history.
+      - instruction: Open the tool's trace under each answer. Check the inputs, the outputs (1) and the time taken (2). Then open the flow's run history.
         harness_note:
           text: The orchestrator may retry a failed tool call or pick another path. So the order can be less predictable. Fixed steps still belong in a workflow.
           source: https://learn.microsoft.com/microsoft-copilot-studio/guidance/choose-harness
@@ -323,9 +322,14 @@ exercises:
         screenshot:
           light: /screenshots/studio-workflow-tool/t3-trace.light.webp
           dark: /screenshots/studio-workflow-tool/t3-trace.dark.webp
-          alt: 'The tool trace: status refused, total 0, message Refused. Unknown item, or a quantity outside 1 to 10. Completed in 0.30s.'
+          alt: "The tool trace for \"Order minus three mice\". Status refused and total 0 are outlined as 1. \"Completed in 0.30s.\" is outlined as 2."
           captured: 2026-12-14
           caption: The trace. What went in, what came out, how long.
+          highlight:
+            - n: 1
+              box: { x: 204, y: 177, width: 927, height: 172 }
+            - n: 2
+              box: { x: 210, y: 820, width: 164, height: 40 }
       - instruction: Go to the solutions page and open Request Desk Helper. Find the Preview Request flow in the list (1).
         help: Missing? Add it to the solution now with the add existing button. Then check again. Our picture filters the list to cloud flows.
         screenshot:

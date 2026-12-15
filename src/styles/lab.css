@@ -297,6 +297,8 @@ details.bb-quiz-option > summary::before {
   margin: 0;
 }
 
+details[open] > summary::before { transform: rotate(45deg); }
+
 details.bb-details-box > :not(summary),
 details.bb-help > :not(summary),
 details.bb-reveal > :not(summary),

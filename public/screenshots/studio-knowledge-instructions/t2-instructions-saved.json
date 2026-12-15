@@ -2,13 +2,28 @@
   "captured_at": "2026-12-14",
   "themes": {
     "light": {
-      "redactions": 1,
-      "boxes": []
+      "redactions": 3,
+      "boxes": [
+        {
+          "n": 1,
+          "x": 7.89,
+          "y": 11.14,
+          "w": 54.57,
+          "h": 24.95
+        }
+      ]
     },
     "dark": {
-      "redactions": 1,
-      "boxes": []
+      "redactions": 3,
+      "boxes": [
+        {
+          "n": 1,
+          "x": 7.89,
+          "y": 11.14,
+          "w": 54.57,
+          "h": 24.95
+        }
+      ]
     }
-  },
-  "highlight": "none"
+  }
 }
