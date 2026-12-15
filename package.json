@@ -19,7 +19,7 @@
     "build": "npm run pack && astro build",
     "preview": "astro preview",
     "test": "playwright test",
-    "test:unit": "node --test scripts/audit/tests",
+    "test:unit": "node --test \"scripts/audit/tests/*.test.mjs\"",
     "check": "npm run audit && npm run test:unit && npm run build && npm run urls && npm test"
   },
   "dependencies": {
