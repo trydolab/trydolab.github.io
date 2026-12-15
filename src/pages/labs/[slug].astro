@@ -236,7 +236,7 @@ const prompts = lab.exercises.flatMap((e: any) =>
     </PhoneFold>
 
     {lab.exercises.map((e: any, i: number) => (
-      <Exercise exercise={e} index={i} slug={lab.slug} labTitle={lab.title} lastVerified={lastVerified} pageUrl={pageUrl} pack={lab.starter_pack ?? ''} seenTerms={labTerms} noAccess={noAccess} quietPlaceholders={!lab.sample} />
+      <Exercise exercise={e} index={i} slug={lab.slug} labTitle={lab.title} lastVerified={lastVerified} pageUrl={pageUrl} pack={lab.starter_pack ?? ''} seenTerms={labTerms} noAccess={noAccess} quietPlaceholders={!lab.sample} compactFiles={mission && lab.stage === 'use'} />
     ))}
 
     {mission && <Verify exercises={lab.exercises} />}

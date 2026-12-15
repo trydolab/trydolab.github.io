@@ -87,6 +87,10 @@ why: A helper that waits to be asked saves little time. A trigger lets it start 
 model:
   plain: A trigger is a doorbell. A new email rings it. The filter decides which rings count. You test the bell once, then switch it off.
   architect: A solution cloud flow starts on new mail in the Inbox. Its trigger filters on your address and the tag. Trigger conditions skip replies, forwards and auto-replies. A child flow checks the same rules again. It claims the email in a Dataverse table. The table's keys refuse a copy. Then its Ask the agent step calls the agent and waits, about 10 seconds. A person reviews drafts in a separate flow. It runs with its connections' identity. Native agent event triggers are in preview, so this path uses a cloud flow.
+  diagram:
+    src: /diagrams/autonomous-safe-model.svg
+    alt: Three lanes. New email, a narrow trigger on the tag and your address, a claim in the log, then the agent drafts. Later a person starts the review flow and the decision is recorded, with nothing sent. An off switch and a credit fence guard it all.
+    text: A new email starts the flow only with the tag and your address. The flow claims the email in the log, so a copy is refused. Then the agent drafts. Later, a person starts the review flow. The approver says yes or no, and the decision is recorded. Nothing is sent. You turn the mail flow off after one test. A fixed credit allocation for test fences the cost.
 traps:
   - trap: A trigger with no filter
     type: mistake

@@ -3285,35 +3285,27 @@ screenshots:
   - id: level-100-ask-and-delegate/exercise-1-step-4
     lab: level-100-ask-and-delegate
     step: exercise-1-step-4
-    kind: drawing
+    kind: file
     surface: Copilot Chat (web) and Cowork (web)
-    screen: "{{ui:copilot-chat}}"
-    real_screenshot: coming
+    file: bright-bikes/answer-key.md
   - id: level-100-ask-and-delegate/exercise-2-step-1
     lab: level-100-ask-and-delegate
     step: exercise-2-step-1
     kind: file
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/house-style.md
+    file: bright-bikes/price-list.md
   - id: level-100-ask-and-delegate/exercise-2-step-2
     lab: level-100-ask-and-delegate
     step: exercise-2-step-2
-    kind: drawing
+    kind: file
     surface: Copilot Chat (web) and Cowork (web)
-    screen: "{{ui:copilot-chat}}"
-    real_screenshot: coming
+    file: bright-bikes/house-style.md
   - id: level-100-ask-and-delegate/exercise-2-step-3
     lab: level-100-ask-and-delegate
     step: exercise-2-step-3
     kind: file
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/house-style.md
-  - id: level-100-ask-and-delegate/exercise-2-step-4
-    lab: level-100-ask-and-delegate
-    step: exercise-2-step-4
-    kind: file
-    surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/price-list.md
+    file: bright-bikes/answer-key.md
   - id: level-100-ask-and-delegate/exercise-3-step-1
     lab: level-100-ask-and-delegate
     step: exercise-3-step-1
@@ -3323,23 +3315,15 @@ screenshots:
   - id: level-100-ask-and-delegate/exercise-3-step-2
     lab: level-100-ask-and-delegate
     step: exercise-3-step-2
-    kind: drawing
+    kind: file
     surface: Copilot Chat (web) and Cowork (web)
-    screen: "{{ui:copilot-chat}}"
-    real_screenshot: coming
+    file: bright-bikes/answer-key.md
   - id: level-100-ask-and-delegate/exercise-3-step-3
     lab: level-100-ask-and-delegate
     step: exercise-3-step-3
     kind: file
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/answer-key.md
-  - id: level-100-ask-and-delegate/exercise-3-step-4
-    lab: level-100-ask-and-delegate
-    step: exercise-3-step-4
-    kind: drawing
-    surface: Copilot Chat (web) and Cowork (web)
-    screen: "{{ui:copilot-chat}}"
-    real_screenshot: coming
+    file: bright-bikes/price-list.md
   - id: level-100-ask-and-delegate/exercise-4-step-1
     lab: level-100-ask-and-delegate
     step: exercise-4-step-1
@@ -3349,23 +3333,15 @@ screenshots:
   - id: level-100-ask-and-delegate/exercise-4-step-2
     lab: level-100-ask-and-delegate
     step: exercise-4-step-2
-    kind: drawing
-    surface: Copilot Chat (web) and Cowork (web)
-    screen: "{{ui:copilot-chat}}"
-    real_screenshot: coming
-  - id: level-100-ask-and-delegate/exercise-4-step-3
-    lab: level-100-ask-and-delegate
-    step: exercise-4-step-3
-    kind: drawing
-    surface: Copilot Chat (web) and Cowork (web)
-    screen: "{{ui:copilot-chat}}"
-    real_screenshot: coming
-  - id: level-100-ask-and-delegate/exercise-4-step-4
-    lab: level-100-ask-and-delegate
-    step: exercise-4-step-4
     kind: file
     surface: Copilot Chat (web) and Cowork (web)
     file: bright-bikes/answer-key.md
+  - id: level-100-ask-and-delegate/exercise-4-step-3
+    lab: level-100-ask-and-delegate
+    step: exercise-4-step-3
+    kind: file
+    surface: Copilot Chat (web) and Cowork (web)
+    file: bright-bikes/emails/09-prompt-injection.eml
   - id: level-100-ask-and-delegate/exercise-5-step-1
     lab: level-100-ask-and-delegate
     step: exercise-5-step-1
@@ -3381,13 +3357,6 @@ screenshots:
   - id: level-100-ask-and-delegate/exercise-5-step-3
     lab: level-100-ask-and-delegate
     step: exercise-5-step-3
-    kind: drawing
-    surface: Copilot Chat (web) and Cowork (web)
-    screen: "{{ui:copilot-chat}}"
-    real_screenshot: coming
-  - id: level-100-ask-and-delegate/exercise-5-step-4
-    lab: level-100-ask-and-delegate
-    step: exercise-5-step-4
     kind: file
     surface: Copilot Chat (web) and Cowork (web)
     file: bright-bikes/my-daily-briefing.md
@@ -3396,35 +3365,29 @@ screenshots:
     step: exercise-6-step-1
     kind: file
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/triage-log.csv
+    file: bright-bikes/emails/02-status.eml
   - id: level-100-ask-and-delegate/exercise-6-step-2
     lab: level-100-ask-and-delegate
     step: exercise-6-step-2
     kind: file
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/emails/02-status.eml
+    file: bright-bikes/answer-key.md
   - id: level-100-ask-and-delegate/exercise-6-step-3
     lab: level-100-ask-and-delegate
     step: exercise-6-step-3
     kind: file
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/answer-key.md
+    file: bright-bikes/triage-log-sample-200.csv
   - id: level-100-ask-and-delegate/exercise-6-step-4
     lab: level-100-ask-and-delegate
     step: exercise-6-step-4
-    kind: file
-    surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/triage-log-sample-200.csv
-  - id: level-100-ask-and-delegate/exercise-6-step-5
-    lab: level-100-ask-and-delegate
-    step: exercise-6-step-5
     kind: screenshot
     captured_at: 2026-12-11
     surface: Copilot Chat (web) and Cowork (web)
     placeholder: false
     dark_status: real
-    light: /screenshots/site/self-check-light.webp
-    dark: /screenshots/site/self-check-dark.webp
+    light: /screenshots/level-100-ask-and-delegate/self-check.light.webp
+    dark: /screenshots/level-100-ask-and-delegate/self-check.dark.webp
   - id: level-100-ask-and-delegate/exercise-7-step-1
     lab: level-100-ask-and-delegate
     step: exercise-7-step-1
@@ -3450,17 +3413,15 @@ screenshots:
   - id: level-100-ask-and-delegate/exercise-7-step-4
     lab: level-100-ask-and-delegate
     step: exercise-7-step-4
-    kind: drawing
+    kind: file
     surface: Copilot Chat (web) and Cowork (web)
-    screen: "{{ui:cowork}}"
-    real_screenshot: coming
+    file: bright-bikes/my-daily-briefing.md
   - id: level-100-ask-and-delegate/exercise-7-step-5
     lab: level-100-ask-and-delegate
     step: exercise-7-step-5
-    kind: drawing
+    kind: file
     surface: Copilot Chat (web) and Cowork (web)
-    screen: "{{ui:cowork}}"
-    real_screenshot: coming
+    file: bright-bikes/calendar.md
   - id: level-100-catch-up-and-follow-up/exercise-1-step-1
     lab: level-100-catch-up-and-follow-up
     step: exercise-1-step-1
@@ -3640,22 +3601,16 @@ screenshots:
     step: exercise-5-step-2
     kind: file
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/catch-up/practice-ai-summary.md
+    file: bright-bikes/catch-up/digest-3-days.md
   - id: level-100-catch-up-and-follow-up/exercise-5-step-3
     lab: level-100-catch-up-and-follow-up
     step: exercise-5-step-3
     kind: file
     surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/catch-up/digest-3-days.md
+    file: bright-bikes/catch-up/meeting-notes.md
   - id: level-100-catch-up-and-follow-up/exercise-5-step-4
     lab: level-100-catch-up-and-follow-up
     step: exercise-5-step-4
-    kind: file
-    surface: Copilot Chat (web) and Cowork (web)
-    file: bright-bikes/catch-up/meeting-notes.md
-  - id: level-100-catch-up-and-follow-up/exercise-5-step-5
-    lab: level-100-catch-up-and-follow-up
-    step: exercise-5-step-5
     kind: file
     surface: Copilot Chat (web) and Cowork (web)
     file: bright-bikes/catch-up/answer-key.md

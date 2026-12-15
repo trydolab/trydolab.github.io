@@ -3,7 +3,6 @@ slug: level-100-catch-up-and-follow-up
 title: 'Bonus: Catch up and follow up'
 level: 100
 duration: 45
-track: bright-bikes
 persona: Anyone who comes back from time away to a pile of messages and meeting notes
 products:
   - Copilot Chat
@@ -23,8 +22,9 @@ setup:
       - Your admin has turned on Cowork and its billing.
       - Your own inbox. Every email goes only to you.
   own_account:
-    - Copilot Chat works with eligible Microsoft 365 work or school accounts. In this lab it only reads what you paste in.
-    - Cowork needs a Microsoft 365 Copilot licence. Your admin must also turn on Cowork and its billing.
+    - Copilot Chat works with eligible Microsoft 365 work or school accounts.
+    - Without a Copilot licence, Chat in the browser reads only what you paste in. With a Microsoft 365 Copilot licence, Work IQ can also use your work email and files. It is on by default, and you can turn it off. In this lab you paste the facts either way.
+    - Cowork needs a Microsoft 365 Copilot licence. Your admin must also allow Cowork and its billing.
     - Meeting recaps in Teams need a Teams Premium or Microsoft 365 Copilot licence. Your admin's meeting settings decide if you get one.
 credits_estimate:
   floor: None. Copilot Chat comes with eligible accounts. In our Phase 0 test it showed Credits not in use. On 2026-12-14, Chat showed no credit count.
@@ -48,8 +48,45 @@ starter_pack: bright-bikes
 prev: level-100-ask-and-delegate
 next: level-200-build-a-helper
 promise: Catch up on three days and one meeting. Then list who needs what and draft a safe follow-up.
-scenario: Max runs the front desk at Bright Bikes. Max was away for three days. Now it is Monday. There are 12 new messages and notes from a crew meeting Max missed. Max wants the short version, fast. But Max stays in charge. Nothing here is sent to anyone else.
+scenario: It is Monday, and Max is back after three days away. Twelve messages and the notes from a missed meeting wait. Nothing here is sent to anyone else.
 preview: true
+journeys:
+  - use-copilot
+stage: use
+harness: none
+access: Copilot Chat, or practise with no sign-in
+licence_name: Copilot Chat with a work or school account. Cowork needs Microsoft 365 Copilot.
+infrastructure:
+  licence: optional
+  environment: not-needed
+  solution: not-needed
+  publisher: not-needed
+  connection_reference: not-needed
+  environment_variable: not-needed
+  credits: optional
+why: Coming back to a pile of messages can cost a morning. Copilot gives the short version fast, but it can miss a person. You practise the catch-up and the check that keeps it honest.
+model:
+  plain: Copilot reads what you paste and gives you the short version. You check every date and owner against the source.
+  architect: In this lab Copilot Chat works on the messages you paste. One chat keeps them, so the next prompts reuse them. A fresh chat starts empty. With a Microsoft 365 Copilot licence, Work IQ can use your own work email and files instead. Cowork can act for you. A clear prompt and your own check keep you in charge. In our demo, Cowork emailed our own address at once. There was no card to approve.
+traps:
+  - trap: Asking for a catch-up with no Don't line.
+    type: mistake
+    breaks: Copilot fills gaps with a guess, like a new date for Priya's part.
+    fix: Say do not guess. Use only the messages you paste.
+  - trap: Taking an idea for an action.
+    type: mistake
+    breaks: The swap day lands on Max's list, though nobody took it on.
+    fix: Write an owner only when someone said yes. Otherwise write No owner.
+  - trap: Promising the supplier's new date.
+    type: mistake
+    breaks: The part slips again, and Priya hears a third broken promise.
+    fix: Promise a call when the part arrives, not a date.
+  - trap: Asking Cowork to send before you check the recipient.
+    type: mistake
+    breaks: Cowork may send at once, with no card to approve.
+    fix: Ask for a draft first. Before you press Enter on a send prompt, check it says me only.
+keep: Five catch-up prompts for any pile. And the habit of checking every date and owner.
+scenario_id: bright-bikes-catch-up
 exercises:
   - verb: Summarise
     title: What did I miss?
@@ -67,7 +104,7 @@ exercises:
           # Our own drawing on this site, not a product screen (capture pass wave 11).
           source: site
       - instruction: Open {{ui:copilot-chat}} and start a new chat. Check that {{ui:chat-mode}} is picked (1).
-        help: Go to copilot.cloud.microsoft. Sign in with your work or school account. If you see a Chat and Cowork switch, pick Chat.
+        help: Go to copilot.cloud.microsoft. Sign in with your work or school account. If you see a Chat and Cowork switch, pick {{ui:chat-mode}}.
         screenshot:
           light: /screenshots/level-100-catch-up-and-follow-up/u3-chat-new.light.webp
           dark: /screenshots/level-100-catch-up-and-follow-up/u3-chat-new.dark.webp
@@ -90,7 +127,7 @@ exercises:
           says: Start copying at Message 1. Skip the note above it.
           file: catch-up/digest-3-days.md
           start: 11
-          lines: 9
+          lines: 6
       - instruction: Paste this prompt in the chat box (1). Paste the messages under it. Press Enter.
         prompt: |-
           What: Tell me what I missed while I was away.
@@ -256,7 +293,7 @@ exercises:
           kind: file
           says: Bea's notes start like this. Copy every line.
           file: catch-up/meeting-notes.md
-          lines: 17
+          lines: 8
       - instruction: In the same chat, paste this prompt. Paste the notes under it (1). Press Enter.
         prompt: |-
           What: List the action items from these meeting notes.
@@ -332,7 +369,7 @@ exercises:
           kind: file
           says: The house style starts like this. Copy every line.
           file: house-style.md
-          lines: 18
+          lines: 10
       - instruction: In the same chat, paste this prompt. Paste the house style under it (1). Press Enter.
         prompt: |-
           What: Draft a short, polite follow-up to Priya about her bike.
@@ -360,7 +397,7 @@ exercises:
         screenshot:
           light: /screenshots/level-100-catch-up-and-follow-up/u3-followup-draft.light.webp
           dark: /screenshots/level-100-catch-up-and-follow-up/u3-followup-draft.dark.webp
-          alt: The draft. 1, Hi Priya. 2, the sorry, with no new date. 3, The Bright Bikes crew.
+          alt: The draft, with three parts outlined. 1, Hi Priya. 2, the sorry, with no new date. 3, The Bright Bikes crew.
           captured: 2026-12-14
           caption: Hi Priya, a sorry, and The Bright Bikes crew.
           highlight:
@@ -419,16 +456,8 @@ exercises:
           captured: 2026-12-11
           # Our own drawing on this site, not a product screen (capture pass wave 11).
           source: site
-      - instruction: Open catch-up/practice-ai-summary.md from the pack. Put it next to the digest and the notes.
-        help: We wrote this summary to look like AI output. It is not real Copilot output. It has two planted mistakes.
-        see:
-          kind: file
-          says: The practice summary starts like this. Two mistakes are planted in it.
-          file: catch-up/practice-ai-summary.md
-          start: 14
-          lines: 8
-      - instruction: Check every date. Find the one that does not match message 4.
-        help: Look at the line about order CP-7731. Then read message 4 again.
+      - instruction: Open catch-up/practice-ai-summary.md from the pack. Check every date. Find the one that does not match message 4.
+        help: We wrote this summary to look like AI output. It is not real Copilot output. It has two planted mistakes. Look at the line about order CP-7731. Then read message 4 again.
         see:
           kind: file
           says: Message 4 has the real date. Compare it with the practice summary.
@@ -444,7 +473,7 @@ exercises:
           start: 34
           lines: 5
       - instruction: Now open catch-up/answer-key.md. Did you find both? Then check your own chat the same way.
-        help: Your own Copilot answers can make the same kinds of mistakes. That is why {{ui:ai-disclaimer}} sits under the chat box.
+        help: Your own Copilot answers can make the same kinds of mistakes. Check them the same way.
         see:
           kind: file
           says: The answer key lists the two planted mistakes.
@@ -452,7 +481,7 @@ exercises:
           start: 71
           lines: 6
     result_check: You found the wrong date, 11 December, and the made-up swap day job for Max.
-    reveal: The wrong date looked right because it matched an old promise. Check dates against the source, not your memory.
+    reveal: The wrong date looked right because it matched an old promise. Check dates against the source, not your memory. That is why {{ui:ai-disclaimer}} sits under the chat box.
     check:
       question: The practice summary looks neat and sure of itself. Does that mean it is right?
       correct:
@@ -486,7 +515,7 @@ exercises:
           says: Message 7 is Priya's email. Write three short lines back to her.
           file: catch-up/digest-3-days.md
           start: 67
-          lines: 9
+          lines: 7
       - instruction: Start again. Start a fresh chat and run the follow-up prompt. Check the draft (1). Stop.
         help: Paste the prompt from exercise 4. Then paste message 7, the notes and the house style. Count the checking time too. Ours also added a subject line. That is fine.
         screenshot:
@@ -530,9 +559,10 @@ exercises:
     title: Let Cowork draft it, and try your own meeting (optional)
     minutes: 7
     tool: '{{ui:cowork}} (optional, needs a licence)'
+    optional: true
     outcome: Cowork drafts the Priya follow-up and sends it only to you. Then you try one of your own meetings.
     steps:
-      - instruction: Check the access list in Before you start. Then pick {{ui:cowork}} (1) in the switch next to {{ui:chat-mode}}.
+      - instruction: Check the access list in Before you start, inside Details. Then pick {{ui:cowork}} (1) in the switch next to {{ui:chat-mode}}.
         help: Cowork is Copilot that can do tasks for you, like send email. If you do not have it, read along instead.
         screenshot:
           light: /screenshots/level-100-catch-up-and-follow-up/u3-cowork-switch.light.webp

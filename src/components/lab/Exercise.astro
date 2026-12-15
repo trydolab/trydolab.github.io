@@ -17,7 +17,7 @@ import { reportStepUrl, REPO_URL } from '../../data/site';
 import { suggestUrl } from '../../lib/feedback.mjs';
 import { markTerms, parseGlossary, stepTerms } from '../../lib/glossary.mjs';
 import glossaryMd from '../../content/docs/glossary.md?raw';
-import { chatSwitch, packFilesIn, webAddress } from '../../lib/step-help.mjs';
+import { chatSwitch, packFilesIn, webAddress, FILE_KIND, MAX_INLINE } from '../../lib/step-help.mjs';
 import PracticeCard from '../practice/PracticeCard.astro';
 import { practiceFor } from '../../data/practices.mjs';
 
@@ -39,8 +39,10 @@ interface Props {
   noAccess?: { href: string; text: string };
   /** Every real lab (not a sample) shows a placeholder product picture as a quiet "Picture coming" slot (parity fix 3). */
   quietPlaceholders?: boolean;
+  /** Use pages show compact file cards: one header line, the lines, and the rest folded (u2-u3-v2-notes.md). */
+  compactFiles?: boolean;
 }
-const { exercise, index, slug, labTitle, lastVerified, pageUrl, pack, seenTerms = new Set<string>(), noAccess, quietPlaceholders = false } = Astro.props;
+const { exercise, index, slug, labTitle, lastVerified, pageUrl, pack, seenTerms = new Set<string>(), noAccess, quietPlaceholders = false, compactFiles = false } = Astro.props;
 const labels = loadLabels();
 const x = (t: string) => expand(t, labels);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -51,6 +53,15 @@ const practice = practiceFor(slug, n);
 // Two answers: put them in a fixed but mixed order so the right one is not always first.
 const flip = [...id, ...slug].reduce((s, c) => s + c.charCodeAt(0), 0) % 2 === 1;
 const c = exercise.check;
+// A compact file card's "Read all" fold: what the file is and its whole text, from the Bright Bikes pack. A folder, a
+// spreadsheet or a long file has no inline text, so the fold says what it is and where the lines came from.
+const fullFile = (see: any) => {
+  if (see?.kind !== 'file' || !see.file || see.file.endsWith('/')) return undefined;
+  const ext = see.file.split('.').pop() as keyof typeof FILE_KIND;
+  const body = packFiles[see.file];
+  const inline = ext !== 'xlsx' && typeof body === 'string' && body.length <= MAX_INLINE;
+  return { name: see.file.split('/').pop(), kind: FILE_KIND[ext], text: inline ? body.replace(/\r\n/g, '\n') : null };
+};
 const options = flip
   ? [{ text: c.incorrect.answer, correct: false, why: c.incorrect.why }, { text: c.correct.answer, correct: true, why: c.correct.why }]
   : [{ text: c.correct.answer, correct: true, why: c.correct.why }, { text: c.incorrect.answer, correct: false, why: c.incorrect.why }];
@@ -102,7 +113,21 @@ const options = flip
           {s.link && <p class="bb-step-where" data-step-link><strong>Open:</strong> <a href={`${base}${s.link.href}`}>{x(s.link.text)}</a></p>}
           {host && <p class="bb-step-where"><strong>Web address:</strong> <a href={`https://${host}`} rel="noopener">{host}</a></p>}
           {s.prompt && <PromptBlock text={s.prompt} />}
-          {files.map((file: any) => (
+          {files.filter((file: any) => !(compactFiles && s.see?.kind === 'file' && s.see.file === file.path)).map((file: any) => (
+            compactFiles ? (
+              /* Compact (Use pages): one folded line. The card below already shows a file it names. */
+              <div class="bb-step-file bb-step-file-compact" data-step-file-compact>
+                {file.text ? (
+                  <details class="bb-help bb-file-here">
+                    <summary>No file open? Read {file.name} here</summary>
+                    <p><strong>What is {file.name}?</strong> {file.kind}</p>
+                    {/\.md$/.test(file.name)
+                      ? <PackFileText text={file.text} name={file.name} />
+                      : <PromptBlock text={file.text} label={`Practice text: ${file.name}`} kind="file" />}
+                  </details>
+                ) : <p><strong>What is {file.name}?</strong> {file.kind}</p>}
+              </div>
+            ) : (
             <div class="bb-step-file">
               <p><strong>What is {file.name}?</strong> {file.kind}</p>
               {file.text && (
@@ -114,6 +139,7 @@ const options = flip
                 </details>
               )}
             </div>
+            )
           ))}
           {s.screenshot && <Screenshot shot={s.screenshot} quiet={quiet} />}
           {s.compare && <StepCompare compare={s.compare} id={`${stepId}-compare`} quiet={quietPlaceholders} />}
@@ -129,7 +155,7 @@ const options = flip
               <p>{x(s.stretch.end)}</p>
             </details>
           )}
-          {s.see && <SeeCard see={s.see} pack={pack} lastVerified={lastVerified} />}
+          {s.see && <SeeCard see={s.see} pack={pack} lastVerified={lastVerified} compact={compactFiles} full={compactFiles ? fullFile(s.see) : undefined} />}
           {/* Parity row 8: how this step differs on the Microsoft Copilot harness, from Learn only, folded. */}
           {s.harness_note && (
             <details class="bb-help bb-harness-note" data-harness-note>

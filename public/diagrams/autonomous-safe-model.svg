@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-labelledby="t d">
+  <title id="t">The safe autonomous model: narrow, claimed, decided by a person, fenced</title>
+  <desc id="d">Top lane: a new email in your Inbox meets a narrow trigger, the tag and your address. The core claims it in the log, where the keys refuse a copy. Then the agent drafts. Middle lane: later, a person starts the review flow, the approver says yes or no, and the decision is recorded. Nothing is sent. Bottom lane: the off switch turns the mail flow off after one test, and a fixed credit allocation for test fences the cost.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #17373d; }
+    .box { fill: #ffffff; stroke: #1b4148; stroke-width: 3; }
+    .lane { fill: #fffaee; stroke: #1b4148; stroke-width: 2; stroke-dasharray: 8 6; }
+    .guard { fill: #ffffff; stroke: #a24d0d; stroke-width: 3; stroke-dasharray: 10 6; }
+    .arrow { stroke: #1b4148; stroke-width: 3; fill: none; }
+    .no { fill: #a24d0d; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f2f7f7; }
+      .box { fill: #1d3439; stroke: #cfe6e9; }
+      .lane { fill: #14272b; stroke: #cfe6e9; }
+      .guard { fill: #1d3439; stroke: #f0a868; }
+      .arrow { stroke: #cfe6e9; }
+      .no { fill: #f0a868; }
+    }
+  </style>
+  <rect class="lane" x="10" y="10" width="940" height="150" rx="14"/>
+  <text x="26" y="36" font-size="17" font-weight="700">Starts by itself, on narrow mail only</text>
+  <rect class="box" x="30" y="52" width="170" height="86" rx="12"/>
+  <text x="115" y="90" font-size="18" text-anchor="middle">New email</text>
+  <text x="115" y="114" font-size="18" text-anchor="middle">in your Inbox</text>
+  <path class="arrow" d="M200 95 H236"/><path class="arrow" d="M224 85 L236 95 L224 105"/>
+  <rect class="box" x="240" y="52" width="220" height="86" rx="12"/>
+  <text x="350" y="80" font-size="18" text-anchor="middle">Narrow trigger:</text>
+  <text x="350" y="104" font-size="18" text-anchor="middle">tag + your address</text>
+  <text x="350" y="126" font-size="14" text-anchor="middle">skips replies and forwards</text>
+  <path class="arrow" d="M460 95 H496"/><path class="arrow" d="M484 85 L496 95 L484 105"/>
+  <rect class="box" x="500" y="52" width="220" height="86" rx="12"/>
+  <text x="610" y="90" font-size="18" text-anchor="middle">Claim it in the log:</text>
+  <text x="610" y="114" font-size="18" text-anchor="middle">a copy is refused</text>
+  <path class="arrow" d="M720 95 H756"/><path class="arrow" d="M744 85 L756 95 L744 105"/>
+  <rect class="box" x="760" y="52" width="170" height="86" rx="12"/>
+  <text x="845" y="90" font-size="18" text-anchor="middle">The agent</text>
+  <text x="845" y="114" font-size="18" text-anchor="middle">drafts</text>
+  <rect class="lane" x="10" y="180" width="940" height="140" rx="14"/>
+  <text x="26" y="206" font-size="17" font-weight="700">Later, a person decides, in a separate flow</text>
+  <rect class="box" x="30" y="222" width="250" height="80" rx="12"/>
+  <text x="155" y="256" font-size="18" text-anchor="middle">A person starts</text>
+  <text x="155" y="280" font-size="18" text-anchor="middle">the review flow</text>
+  <path class="arrow" d="M280 262 H336"/><path class="arrow" d="M324 252 L336 262 L324 272"/>
+  <rect class="box" x="340" y="222" width="260" height="80" rx="12"/>
+  <text x="470" y="256" font-size="18" text-anchor="middle">The approver says</text>
+  <text x="470" y="280" font-size="18" text-anchor="middle">yes or no</text>
+  <path class="arrow" d="M600 262 H656"/><path class="arrow" d="M644 252 L656 262 L644 272"/>
+  <rect class="box" x="660" y="222" width="270" height="80" rx="12"/>
+  <text x="795" y="256" font-size="18" text-anchor="middle">Record the decision</text>
+  <text class="no" x="795" y="280" font-size="18" text-anchor="middle" font-weight="700">Nothing is sent</text>
+  <rect class="lane" x="10" y="340" width="940" height="120" rx="14"/>
+  <text x="26" y="366" font-size="17" font-weight="700">Guards around it all</text>
+  <rect class="guard" x="30" y="380" width="430" height="64" rx="12"/>
+  <text x="245" y="408" font-size="18" text-anchor="middle" font-weight="700">Off switch</text>
+  <text x="245" y="432" font-size="16" text-anchor="middle">Turn the mail flow off after one test</text>
+  <rect class="guard" x="500" y="380" width="430" height="64" rx="12"/>
+  <text x="715" y="408" font-size="18" text-anchor="middle" font-weight="700">Credit fence</text>
+  <text x="715" y="432" font-size="16" text-anchor="middle">A fixed credit allocation for test</text>
+</svg>

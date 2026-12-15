@@ -6,8 +6,9 @@ const route = Astro.locals.starlightRoute;
 const hero = route.entry.data.hero;
 const isHome = !!hero?.title;
 // The search title says what the home page offers first (the "No sign-in to start" card). Pagefind boosts title
-// matches, so "no sign in" finds home among the long labs (#72 search table).
-const searchTitle = `${route.entry.data.title}: start with no sign-in`;
+// matches, so "no sign in" finds home among the long labs (#72 search table). It carries the tagline too: the old
+// name had "Copilot" in it, and without it "what is copilot" no longer opened the home (DoLab rename, trunk #72).
+const searchTitle = `${route.entry.data.title}: Learn Copilot by doing. Start with no sign-in`;
 ---
 
 {!isHome && <Default {...Astro.props}><slot /></Default>}

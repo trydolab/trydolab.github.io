@@ -327,3 +327,6 @@
 .bb-home-more > summary:focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 2px; }
 .bb-home-more[open] > summary { margin-bottom: 1.5rem; }
 .bb-journeys-agent { max-width: 46rem; margin: 0.25rem 0 1rem; color: var(--sl-color-gray-2); }
+/* On a wide screen the line fits on one row. Two rows pushed the second row of path cards below a 1440 by 900 laptop's
+   fold once the DoLab tagline took a second line (site-ia S1, trunk #72). */
+@media (min-width: 72rem) { .bb-journeys-agent { max-width: none; } }

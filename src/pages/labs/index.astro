@@ -9,17 +9,20 @@ import AccessSwitch from '../../components/AccessSwitch.astro';
 import { LEVEL_NEEDS, TIER_INFO } from '../../data/access';
 import { tagId } from '../../lib/feedback.mjs';
 import { hasDrawings, isDraft } from '../../lib/lab-schema.mjs';
+import { pathOffLadder } from '../../lib/glance.mjs';
 import { expand, loadLabels } from '../../lib/labels.mjs';
 
 const labels = loadLabels();
 
 // Within a level, the level's own labs come first. Path labs (with journeys) follow in path order. Samples go last.
+// A level lab stays first even when a path also lists it (U2 and U3 joined Use Copilot): pathOffLadder is the same
+// ladder rule the progress page uses (src/lib/glance.mjs).
 const all = (await getCollection('labs')).map((l) => l.data);
 const step = (l: any, seen = new Set<string>()): number => {
   const prev = all.find((p) => p.slug === l.prev);
   return prev && !seen.has(prev.slug) ? 1 + step(prev, seen.add(l.slug)) : 0;
 };
-const rank = (l: any) => (l.sample ? 2000 : l.journeys?.length ? 1000 + step(l) : 0);
+const rank = (l: any) => (l.sample ? 2000 : pathOffLadder(l) ? 1000 + step(l) : 0);
 // The template sample labs stay in the build for maintainers, but not on the learner list (parity critic, issue 9).
 const labs = all.filter((l) => !l.sample).sort((a, b) => a.level - b.level || rank(a) - rank(b));
 // A mission lab (v2) brings its own floor and ceiling. The level's inbox floor is not its job.

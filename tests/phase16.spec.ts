@@ -37,7 +37,7 @@ test.describe('Home: one title, one sentence, one question, six paths', () => {
   test('the first screen says what the site is and who it is for, then asks which path', async ({ page }, info) => {
     await page.goto(`${BASE}/`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('DoLab');
-    await expect(page.locator('[data-front-lead]')).toHaveText('Hands-on labs that show anyone at work what Microsoft Copilot is and what Copilot Studio can build.');
+    await expect(page.locator('[data-front-lead]')).toHaveText('Learn Copilot by doing. Hands-on labs that show anyone at work what Microsoft Copilot is and what Copilot Studio can build.');
     // Critic fix 5: the first card is the no-sign-in door, so there is no second "New here?" link. Fix 6: one line on
     // Agent Builder or Copilot Studio.
     await expect(page.locator('[data-try-link]')).toHaveCount(0);
@@ -824,11 +824,12 @@ test.describe('New pages are accessible, quiet and readable', () => {
 
 test.describe('Lab pages show their facts as chips under the title', () => {
   test('time, level, what the floor needs, credits and the check date', async ({ page }) => {
-    // Level 200 is a v2 mission page since #81 (mission chips), so an older Level 100 lab shows these chips.
-    await page.goto(`${BASE}/labs/level-100-ask-and-delegate/`);
+    // Level 200 (#81) and both Level 100 inbox labs (U2, U3) are v2 mission pages now (mission chips), so the one lab
+    // still written before v2, the template sample, shows these chips.
+    await page.goto(`${BASE}/labs/sample-placeholder/`);
     const chips = page.locator('[data-lab-chips] li');
     await expect(chips).toHaveCount(5);
-    await expect(chips.nth(0)).toHaveText(`${labs['level-100-ask-and-delegate'].duration} minutes`);
+    await expect(chips.nth(0)).toHaveText(`${labs['sample-placeholder'].duration} minutes`);
     await expect(chips.nth(1)).toHaveText('Level 100');
     await expect(page.locator('[data-lab-needs]')).toHaveText('Floor path needs Copilot Chat');
     await expect(page.locator('[data-lab-credits]')).toHaveText('Credits: None');

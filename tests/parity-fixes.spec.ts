@@ -159,6 +159,20 @@ test('learners never see the marker "TO VERIFY": no built page shows it as text 
   expect(shown.map((f) => f.slice(4))).toEqual([]);
 });
 
+test('no built page title repeats the site name; the home reads "DoLab: Learn Copilot by doing"', ({}, info) => {
+  test.skip(info.project.name !== 'desktop', 'one scan of the built files is enough');
+  // Starlight writes "<page> | DoLab". The home's page title is DoLab itself, so it read "DoLab | DoLab" (live site,
+  // 2026-12-15). The home sets its own title in its front matter head.
+  const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === 'pagefind' ? [] : walk(`${dir}/${e.name}`)) : [`${dir}/${e.name}`]));
+  const titles = walk('dist').filter((f) => f.endsWith('.html')).map((f) => [f.slice(4), /<title>([\s\S]*?)<\/title>/.exec(readFileSync(f, 'utf8'))?.[1] ?? ''] as const);
+  expect(titles.length).toBeGreaterThan(100);
+  expect(titles.filter(([, t]) => (t.match(/DoLab/g) ?? []).length > 1)).toEqual([]);
+  expect(titles.find(([f]) => f === '/index.html')?.[1]).toBe('DoLab: Learn Copilot by doing');
+  const labs = titles.filter(([f]) => f.startsWith('/labs/') && f !== '/labs/index.html');
+  expect(labs.length).toBeGreaterThan(20);
+  for (const [f, t] of labs) expect(t, f).toMatch(/^.+ \| DoLab$/);
+});
+
 test.describe('Final parity re-score fixes', () => {
   test('issue 1: a fold arrow is a whole chevron that turns when opened, not a 3 px tick', async ({ page }) => {
     await page.goto(`${BASE}/labs/studio-create-agent/`);

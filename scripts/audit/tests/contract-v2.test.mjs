@@ -53,7 +53,8 @@ const mission = (d) => checkMission(labSchema.parse(d), FILE, ctx);
 test('v2: every lab written before v2 has no mission findings', () => {
   // level-50-see-it moved to contract v2 (pilot U1); pilot-u0-u1.test.mjs checks it against the real cards.
   // The skills lab moved onto v2 in S8 (the Cowork path), and Level 200 and Level 300 in S7 (A0b and A3 rewrites).
-  for (const name of ['level-100-ask-and-delegate', 'level-100-catch-up-and-follow-up', 'sample-placeholder']) {
+  // U2 and U3 (both Level 100 inbox labs) moved onto v2 too; pilot-u2-u3.test.mjs checks them.
+  for (const name of ['sample-placeholder']) {
     const raw = readFileSync(`src/content/labs/${name}.md`, 'utf8');
     const d = labSchema.parse(parseYaml(/^---\r?\n([\s\S]*?)\r?\n---/.exec(raw)[1]));
     assert.deepEqual(checkMission(d, name, ctx), [], name);

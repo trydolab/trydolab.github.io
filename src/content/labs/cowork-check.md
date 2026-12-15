@@ -69,6 +69,10 @@ why: Cowork can learn a job you repeat. It needs access that your admin turns on
 model:
   plain: Cowork is Copilot that does tasks for you. Your own skills are files in your OneDrive. Plugins come from the Plugins page and your admin.
   architect: Access comes from a spending policy that selects Cowork, on top of the Copilot seat. A low credit limit does not block access. Personal skills are OneDrive files. Admins govern plugins under Agents, then Tools.
+  diagram:
+    src: /diagrams/cowork-skills-plugins.svg
+    alt: Four boxes. Copilot Chat answers and drafts, and leads to Cowork when it must act. A skill and a plugin both feed Cowork. A band below asks if a job is worth a skill.
+    text: Copilot Chat answers and drafts, using the facts you give it. Cowork does tasks for you, step by step, and you check its work. Cowork uses credits. A skill is a recipe for one job, written once. Your own skills live in OneDrive, in Documents, then Cowork, then skills. A plugin is a package of skills, connectors, or both. It comes from the Plugins page and your admin. A skill pays off for a job you do often, the same way. You must also be able to check it.
 traps:
   - trap: Thinking the licence alone is enough
     type: mistake

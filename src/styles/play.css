@@ -132,6 +132,28 @@ details.bb-q-nojs summary { cursor: pointer; font-weight: 700; min-height: 2.5re
 .bb-see-file-box { border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); background: var(--bb-card); overflow: hidden; }
 .bb-see-file-name { margin: 0; padding: 0.35rem 0.8rem; background: var(--bb-card-strong); font-size: 0.85rem; font-weight: 700; }
 .bb-see-file-box pre { margin: 0; padding: 0.6rem 0.8rem; max-height: 18rem; overflow: auto; font-size: 0.8rem; line-height: 1.45; white-space: pre; background: transparent; border: 0; }
+/* Compact file card on Use pages (u2-u3-v2-notes.md): the caption, one header line with the file name and one action
+   ("Read all"), then the lines. What the file is, where the lines come from and the whole text sit in the fold. */
+.sl-markdown-content .bb-see-compact > * + *,
+.sl-markdown-content .bb-see-compact .bb-see-file-box > * + * { margin-top: 0; }
+.bb-see-compact > figcaption.bb-see-says { margin: 0 0 0.35rem; font-size: inherit; color: inherit; }
+.sl-markdown-content .bb-see-compact details.bb-see-more { margin: 0; padding: 0; border: 0; background: transparent; }
+.sl-markdown-content .bb-see-compact summary.bb-see-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; margin: 0; min-height: 2.75rem; padding: 0.25rem 0.6rem;
+  background: var(--bb-card-strong); font-size: 0.85rem; cursor: pointer;
+}
+/* The name shrinks first (an ellipsis, the full name is in the fold). Only on the narrowest screens does "Read all"
+   wrap under it, so the page never scrolls sideways (320 px at 200 percent zoom). */
+.sl-markdown-content .bb-see-compact .bb-see-head .bb-see-file-name {
+  flex: 1 1 0; min-width: 3rem; padding: 0; border: 0; background: transparent; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.bb-see-compact .bb-see-action { flex: none; font-weight: 700; text-decoration: underline; text-underline-offset: 0.15em; }
+.bb-see-compact .bb-see-head:focus-visible { outline: 3px solid var(--sl-color-text-accent); outline-offset: -3px; }
+.bb-see-compact .bb-see-more-body { padding: 0.5rem 0.8rem; border-bottom: 1px solid var(--bb-line); font-size: 0.9rem; }
+.sl-markdown-content .bb-see-compact .bb-see-more-body > * { margin: 0; }
+.sl-markdown-content .bb-see-compact .bb-see-more-body > * + * { margin-top: 0.5rem; }
+.bb-see-compact .bb-see-more-body pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 18rem; }
+.bb-step-file-compact { margin-top: 0.25rem; }
 .bb-mock {
   position: relative; border: 2px dashed var(--bb-line); border-radius: var(--bb-radius-sm); background: var(--bb-card);
   background-image: repeating-linear-gradient(135deg, transparent 0 14px, var(--bb-grid) 14px 15px);

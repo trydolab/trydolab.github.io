@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-labelledby="t d">
+  <title id="t">Chat, Cowork, skills and plugins</title>
+  <desc id="d">Copilot Chat answers and drafts in a chat, using the facts you give it. Cowork does tasks for you, step by step. You check its work, and it uses credits. A skill is a recipe for one job, written once. Your own skills live in OneDrive, in Documents, Cowork, skills. A plugin is a package that can hold skills, connectors, or both. Plugins come from the Plugins page and your admin. Skills and plugins both feed Cowork. A job is worth a skill when you do it often, the same way, and can check it.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; fill: #17373d; }
+    .box { fill: #ffffff; stroke: #1b4148; stroke-width: 3; }
+    .lane { fill: #fffaee; stroke: #1b4148; stroke-width: 2; stroke-dasharray: 8 6; }
+    .arrow { stroke: #1b4148; stroke-width: 3; fill: none; }
+    .head { font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f2f7f7; }
+      .box { fill: #1d3439; stroke: #cfe6e9; }
+      .lane { fill: #14272b; stroke: #cfe6e9; }
+      .arrow { stroke: #cfe6e9; }
+    }
+  </style>
+  <rect class="box" x="30" y="20" width="400" height="110" rx="12"/>
+  <text class="head" x="230" y="54" font-size="20" text-anchor="middle">Copilot Chat</text>
+  <text x="230" y="82" font-size="17" text-anchor="middle">Answers and drafts in a chat.</text>
+  <text x="230" y="106" font-size="17" text-anchor="middle">Uses the facts you give it.</text>
+  <path class="arrow" d="M430 75 H526"/><path class="arrow" d="M514 65 L526 75 L514 85"/>
+  <text x="478" y="62" font-size="14" text-anchor="middle">when it must act</text>
+  <rect class="box" x="530" y="20" width="400" height="110" rx="12"/>
+  <text class="head" x="730" y="54" font-size="20" text-anchor="middle">Cowork</text>
+  <text x="730" y="82" font-size="17" text-anchor="middle">Does tasks for you, step by step.</text>
+  <text x="730" y="106" font-size="17" text-anchor="middle">You check. It uses credits.</text>
+  <rect class="box" x="30" y="180" width="400" height="116" rx="12"/>
+  <text class="head" x="230" y="212" font-size="20" text-anchor="middle">Skill</text>
+  <text x="230" y="238" font-size="17" text-anchor="middle">A recipe for one job, written once.</text>
+  <text x="230" y="262" font-size="17" text-anchor="middle">Yours live in OneDrive:</text>
+  <text x="230" y="286" font-size="17" text-anchor="middle">Documents, Cowork, skills.</text>
+  <rect class="box" x="530" y="180" width="400" height="116" rx="12"/>
+  <text class="head" x="730" y="212" font-size="20" text-anchor="middle">Plugin</text>
+  <text x="730" y="238" font-size="17" text-anchor="middle">A package: skills, connectors, or both.</text>
+  <text x="730" y="262" font-size="17" text-anchor="middle">From the Plugins page</text>
+  <text x="730" y="286" font-size="17" text-anchor="middle">and your admin.</text>
+  <path class="arrow" d="M230 180 V156 H700 V134"/><path class="arrow" d="M690 146 L700 134 L710 146"/>
+  <path class="arrow" d="M760 180 V134"/><path class="arrow" d="M750 146 L760 134 L770 146"/>
+  <text x="465" y="150" font-size="14" text-anchor="middle">both feed Cowork</text>
+  <rect class="lane" x="10" y="314" width="940" height="76" rx="14"/>
+  <text class="head" x="480" y="344" font-size="18" text-anchor="middle">Worth a skill?</text>
+  <text x="480" y="372" font-size="17" text-anchor="middle">A job you do often, the same way, and can check.</text>
+</svg>

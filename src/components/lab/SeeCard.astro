@@ -6,13 +6,19 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { expand, loadLabels } from '../../lib/labels.mjs';
 import { displayDay } from '../../lib/dates';
+import PromptBlock from './PromptBlock.astro';
+import PackFileText from './PackFileText.astro';
 
 interface Props {
   see: { kind: 'file' | 'drawing' | 'page'; says: string; screen?: string; labels?: string[]; file?: string; lines?: number; start?: number; link?: { href: string; text: string } };
   pack: string;
   lastVerified: string;
+  /** Use pages: one header line (the file name and "Read all"), the lines, and the rest folded. */
+  compact?: boolean;
+  /** The whole file for the compact card's fold: what it is, and its text when it is short enough to show. */
+  full?: { name: string; kind?: string; text: string | null };
 }
-const { see, pack, lastVerified } = Astro.props;
+const { see, pack, lastVerified, compact = false, full } = Astro.props;
 const labels = loadLabels();
 const x = (t: string) => expand(t, labels);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -33,9 +39,31 @@ if (see.kind === 'file' && see.file) {
 }
 const isFolder = see.kind === 'file' && see.file?.endsWith('/');
 const human = displayDay(new Date(lastVerified), { year: true, utc: true });
+// One provenance sentence, shared by both forms of the file card.
+const provenance = `This is the real ${isFolder ? 'list of files' : skipped > 0 ? `text from line ${skipped + 1} of the file` : 'start of the file'} from the pack.${more > 0 ? ` ${more} more ${more === 1 ? 'line is' : 'lines are'} not shown.` : ''}`;
 ---
 
-{see.kind === 'page' ? (
+{see.kind === 'file' && compact ? (
+  <figure class="bb-see bb-see-file bb-see-compact" data-see="file" data-see-compact>
+    <figcaption class="bb-see-says"><span class="bb-visually-hidden">What you should see: </span>{x(see.says)}</figcaption>
+    <div class="bb-see-file-box">
+      <details class="bb-see-more" data-see-more>
+        <summary class="bb-see-head">
+          <code class="bb-see-file-name">{see.file}</code>
+          <span class="bb-see-action">{full?.text ? 'Read all' : 'About it'}<span class="bb-visually-hidden"> of {see.file}</span></span>
+        </summary>
+        <div class="bb-see-more-body" data-pagefind-ignore>
+          {full?.kind && <p><strong>What is {full.name}?</strong> {full.kind}</p>}
+          <p>{provenance}</p>
+          {full?.text && (/\.md$/.test(full.name)
+            ? <PackFileText text={full.text} name={full.name} />
+            : <PromptBlock text={full.text} label={`Practice text: ${full.name}`} kind="file" />)}
+        </div>
+      </details>
+      <pre class="bb-see-lines" tabindex="0">{excerpt}</pre>
+    </div>
+  </figure>
+) : see.kind === 'page' ? (
   <figure class="bb-see bb-see-page" data-see="page">
     <p class="bb-shot-label">{see.link ? 'A free tool on this site' : 'On this page'}</p>
     <p class="bb-see-says">{x(see.says)}</p>
@@ -50,10 +78,7 @@ const human = displayDay(new Date(lastVerified), { year: true, utc: true });
       <p class="bb-see-file-name">{isFolder ? 'Folder' : 'File'}: <code>{pack}/{see.file}</code></p>
       <pre tabindex="0">{excerpt}</pre>
     </div>
-    <figcaption>
-      This is the real {isFolder ? 'list of files' : skipped > 0 ? `text from line ${skipped + 1} of the file` : 'start of the file'} from the pack.
-      {more > 0 && <> {more} more {more === 1 ? 'line is' : 'lines are'} not shown.</>}
-    </figcaption>
+    <figcaption>{provenance}</figcaption>
   </figure>
 ) : (
   <figure class="bb-see bb-see-drawing" data-see="drawing">

@@ -326,18 +326,30 @@ test('the print cheat sheet holds every prompt', async ({ page }) => {
 
 test.describe('What you should see cards', () => {
   const L50 = `${BASE}/labs/level-50-see-it/`;
-  // Contract v2: a drawing never stands in for a product step on a mission page, and Level 50 now has real
-  // light and dark pairs for every step. Level 100 still shows drawings and light-only pictures, so those checks run there.
+  // Contract v2: a drawing never stands in for a product step on a released mission page. Level 50 and both Level 100
+  // inbox labs (U2, U3) now show real pictures or pack-file cards. Trunk (#72): capture wave 13b replaced Level 300's
+  // last drawing card, so no lab of any kind shows one now. The rule still holds for any drawing card that comes back:
+  // it is marked as a drawing, and the drawings banner never shows on a page without one. The light-only check still
+  // runs on L100.
   const L100 = `${BASE}/labs/level-100-ask-and-delegate/`;
 
-  test('a drawing is marked as a drawing and the lab says real screenshots are coming', async ({ page }) => {
+  test('a drawing is marked as a drawing wherever one shows, and no learner lab shows one now', async ({ page }, info) => {
+    test.skip(info.project.name !== 'desktop', 'one scan of the built files is enough');
+    let learnerDrawings = 0;
+    for (const slug of readdirSync('dist/labs', { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
+      const html = readFileSync(`dist/labs/${slug}/index.html`, 'utf8');
+      const cards = html.match(/<figure class="bb-see bb-see-drawing"[\s\S]*?<\/figure>/g) ?? [];
+      for (const card of cards) {
+        expect(card, slug).toContain('Drawing, not a real screenshot');
+        expect(card, slug).toMatch(/data-coming[^>]*>Real screenshot coming</);
+        expect(card, slug).toMatch(/aria-label="[^"]*Not a real screenshot\."/);
+      }
+      if (!cards.length) expect(html, slug).not.toContain('data-banner="drawings"');
+      if (!slug.startsWith('sample-')) learnerDrawings += cards.length;
+    }
+    expect(learnerDrawings).toBe(0);
     await page.goto(L100);
-    const drawing = page.locator('figure[data-see="drawing"]').first();
-    await expect(drawing.getByText('Drawing, not a real screenshot')).toBeVisible();
-    await expect(drawing.locator('[data-coming]')).toHaveText('Real screenshot coming');
-    await expect(drawing.locator('.bb-mock')).toHaveAttribute('aria-label', /Not a real screenshot\./);
-    const n = await page.locator('figure[data-see="drawing"]').count();
-    await expect(page.locator('[data-banner="drawings"]')).toContainText(`${n} ${n === 1 ? 'step shows' : 'steps show'} a drawing`);
+    await expect(page.locator('figure[data-see="drawing"]')).toHaveCount(0);
   });
 
   test('a file card shows the real lines from the pack file', async ({ page }) => {
@@ -345,7 +357,36 @@ test.describe('What you should see cards', () => {
     const real = readFileSync('pack/bright-bikes/emails/04-angry-customer.eml', 'utf8').split(/\r?\n/)[0];
     const card = page.locator('figure[data-see="file"]').filter({ hasText: real }).first();
     await expect(card).toContainText('04-angry-customer.eml');
-    await expect(card.locator('pre')).toContainText(real);
+    // Level 50 is a Use page, so its card is compact: the lines show, and the whole file waits in the "Read all" fold.
+    await expect(card.locator('pre.bb-see-lines')).toContainText(real);
+    await expect(card.locator('[data-see-more] > summary')).toContainText('Read all');
+  });
+
+  test('on a Use page a file card is compact: one header line, the lines, and the rest folded', async ({ page }) => {
+    await page.goto(L100);
+    // U2 2.1 names price-list.md and its card shows it: one header line, the lines, and no second "What is" block.
+    const step = page.locator('#exercise-2-step-1');
+    const card = step.locator('figure[data-see-compact]');
+    await expect(card.locator('figcaption')).toContainText('What you should see: The labour prices.');
+    const head = card.locator('[data-see-more] > summary');
+    await expect(head.locator('code')).toHaveText('price-list.md');
+    await expect(head).toContainText('Read all');
+    const box = (await head.boundingBox())!;
+    expect(box.height, 'the header is one line').toBeLessThan(50);
+    await expect(card.locator('pre.bb-see-lines')).toContainText('| Basic service | $60 |');
+    await expect(step.locator('.bb-step-file')).toHaveCount(1);
+    await expect(step.locator('.bb-step-file')).toContainText('house-style.md');
+    // The fold keeps what the old card said: what the file is, where the lines come from, and the whole file.
+    const body = card.locator('.bb-see-more-body');
+    await expect(body).toBeHidden();
+    await head.click();
+    await expect(body).toContainText('What is price-list.md?');
+    await expect(body).toContainText('This is the real text from line 7 of the file from the pack.');
+    await expect(body).toContainText('Rear gear hanger');
+    // A page on another path keeps the full card.
+    await page.goto(`${BASE}/labs/level-100-learn-create-use-skills/`);
+    await expect(page.locator('figure[data-see="file"]').first()).toBeAttached();
+    await expect(page.locator('figure[data-see-compact]')).toHaveCount(0);
   });
 
   test('no step reuses a light picture in dark mode any more', async ({ page }) => {
@@ -407,7 +448,8 @@ test('Level 50 and Level 100 steps link the site pages they open, named as in th
   await opens('exercise-4-step-1', 'pilot-card');
   await expect(page.locator('main')).not.toContainText('site menu');
   await page.goto(`${BASE}/labs/level-100-ask-and-delegate/`);
-  await opens('exercise-6-step-5', 'self-check');
+  // U2's Time exercise saves the log in its fill-in step now (u2-u3-v2-notes.md), so the self-check link is step 4.
+  await opens('exercise-6-step-4', 'self-check');
   await expect(page.locator('main')).not.toContainText('site menu');
 });
 
