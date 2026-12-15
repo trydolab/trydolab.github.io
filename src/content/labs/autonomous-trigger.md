@@ -18,7 +18,7 @@ setup:
   ceiling:
     summary: Prove the gates live, with no run reaching the agent. Then switch on for one test email to yourself, and off again.
     needs:
-      - Copilot Credits in test, inside the fixed allocation your admin set. One email is about 8 credits on our design, estimated.
+      - Copilot Credits in test, inside the fixed allocation your admin set. One email is 6.78 credits metered, 0.78 billed in our demo.
       - The right to turn the mail flow on and off in test.
   own_account:
     - Use your own account and your own mailbox. Never a shared mailbox.
@@ -28,7 +28,7 @@ setup:
     could_cost:
       - Reading the trigger and the checks starts no runs.
       - Once it is on, every matching email starts a run. The cloud flows use no Copilot Credits.
-      - One email that reaches the agent is about 8 credits on our design, estimated from Learn's rates. Not yet measured. On the newer designer we measured 57 to 61.
+      - One email that reaches the agent is 6.78 credits metered on our design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. On the newer designer route we measured 61.7, all billed.
       - The gate check never starts a run. The resend never calls the agent. Neither uses agent credits.
       - Whether a trigger uses anything while it waits for mail is not measured. TO VERIFY.
     limit:
@@ -38,7 +38,7 @@ setup:
       - Ask your admin for a fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan.
 credits_estimate:
   floor: None until you switch it on. The floor keeps the trigger off.
-  ceiling: About 8 credits for the one test email that reaches the agent, estimated from Learn's rates. Not yet measured. The gate email and the resend never call the agent.
+  ceiling: 6.78 credits metered for the one test email that reaches the agent, 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. The gate email and the resend never call the agent.
 last_verified: 2026-12-13
 verified_on:
   surface: Power Automate cloud flows, Approvals and Outlook on the web (not walked on screen yet)
@@ -537,7 +537,7 @@ exercises:
           kind: page
           says: Your inbox has no test mail left.
       - instruction: Tomorrow, open {{ui:monitor-page}} for the agent. Note the billed credits for your test (1). The date range sits at the top (2).
-        help: Credits show the next day. Monitor shows billed credits only. Your admin can also see them under {{ui:sr-manage-agents}}. Our 8 per email is an estimate until the real numbers arrive.
+        help: Credits show the next day. Monitor shows billed credits only. Your admin can also see them under {{ui:sr-manage-agents}}. Our usage report, read the next day, showed 6.78 metered and 0.78 billed an email, measured in our demo tenant, 14 Dec 2026.
         screenshot:
           light: /screenshots/autonomous-trigger/asr-monitor-credits.light.webp
           dark: /screenshots/autonomous-trigger/asr-monitor-credits.dark.webp
@@ -613,7 +613,7 @@ quiz:
           why: That is what a trigger does.
         - text: AI steps, and their credits, inside each run
           correct: true
-          why: Our runs cost about 57 to 61 credits for one email.
+          why: In our demo one email was 6.78 credits metered on our standard route, and 61.7 on the newer designer route.
         - text: Nothing, once an agent limit is set
           correct: false
           why: An agent limit does not stop the workflow that calls it.

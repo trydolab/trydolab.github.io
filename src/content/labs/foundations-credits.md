@@ -19,7 +19,7 @@ setup:
   own_account:
     - Learn says two kinds of test run are not billed. Runs started from the test chat, and test runs in the designer.
     - Learn's rates apply to published use. Licensed Microsoft 365 Copilot users pay nothing for standard agents in Microsoft 365 channels.
-    - Where each report sits in the admin center is TO VERIFY. In our route proof, agent and tool use read 0 on the day. Reports lag about a day.
+    - Where each report sits in the admin center is TO VERIFY. Reports lag about a day. Ours showed the 14 Dec 2026 runs on 15 Dec.
     - The log flow is a Power Automate cloud flow that a person starts. Our evidence run found cloud flows use Power Automate run capacity, not Copilot Credits.
   cost:
     could_cost:
@@ -29,8 +29,8 @@ setup:
       - Run the ten requests once. Do not run open-ended chats to see what happens.
       - Ask your admin for a per-agent limit, and learn how to turn each flow off.
 credits_estimate:
-  floor: None in test chat, per Learn. Not measured by us yet.
-  ceiling: Not measured on this route yet; it is being re-measured. Illustration from Learn's rates, not measured, about 8 credits a published request.
+  floor: None in test chat, per Learn. Our test chat turns did not show in the usage report, measured in our demo tenant, 14 Dec 2026.
+  ceiling: Measured in our demo tenant, 14 Dec 2026. One published tool request is about 7.65 credits metered. For a licensed, signed-in user, 0 was billed. A turn with no sign-in billed 4.
 # A placeholder date. A draft page shows "Not walked yet" until a person walks every step.
 last_verified: 2026-12-13
 verified_on:
@@ -69,7 +69,7 @@ model:
   architect: >-
     Copilot Credits meter agent use. Learn's standard rates are 1 credit for a classic answer and 2 for a generative answer. An agent action is 5. Agent flow actions cost 13 for each 100. On the standard harness, test chat and agent flow test runs are not billed. Published use is. Measure by route. A spending cap limits use. It is not a stop switch for every flow.
 
-    People with a Microsoft 365 Copilot licence pay nothing for standard agents in Microsoft 365 channels. The agent must run as them. On the Microsoft Copilot harness, building, previews and evaluations use credits. Manual setup is not model use. Check funding per environment. Read reports late, because they lag.
+    People with a Microsoft 365 Copilot licence pay nothing for standard agents in Microsoft 365 channels. The agent must run as them. So keep two numbers: metered, what a run uses, and billed, what your organisation pays for. On the Microsoft Copilot harness, building, previews and evaluations use credits. Manual setup is not model use. Check funding per environment. Read reports late, because they lag.
 traps:
   - trap: Treating one measured run as a budget.
     type: mistake
@@ -183,28 +183,29 @@ exercises:
     outcome: Write one credits line that says measured, with a date and route, or not measured yet.
     steps:
       - instruction: Ask your admin for this environment's Copilot Studio use today. Reports can lag by hours.
-        help: Our route proof read 0 for agent and tool use on the day. The test room was metered. Reports lag about a day, so zero meant not reported yet.
+        help: Our route proof read 0 for agent and tool use on the day. Reports lag about a day, so zero meant not reported yet. The next day, the report showed the real numbers.
         see:
           kind: page
           says: If the report is empty or late, your line says not measured yet.
-      - instruction: Read our illustration for this route. It is arithmetic from Learn's rates, not a measurement.
-        help: Our standard-route evidence run estimated the same, about 8 credits. Its real numbers can be read after 15 December 2026.
+      - instruction: Read our measured numbers for one request on this route. There are two, metered and billed.
+        help: Measured in our demo tenant, 14 Dec 2026, and read from the usage report the next day. Our arithmetic from the rates had said about 8. Billed depends on who or what started the run, and their licences.
         prompt: |-
-          Illustration, not measured. One published Preview Request, if it counts as:
-          One generative answer: 2 credits
+          Measured in our demo tenant, 14 Dec 2026. One published tool request:
+          Two classic answers: 2 credits
           One agent action, the tool call: 5 credits
-          About 6 flow actions: 6 times 0.13 = 0.78 credits
-          About 8 credits a request. How Copilot Studio counts one turn is TO VERIFY.
+          The tool's agent flow: 0.65 credits
+          Metered: about 7.65 credits a request.
+          Billed: 0 for a licensed, signed-in user. 4 for a turn with no sign-in.
         see:
           kind: page
-          says: Arithmetic from published rates. Test chat costs none of it, per Learn.
-      - instruction: Read our measured-once example. It is a different workload on a different route, so it is not your budget.
+          says: Two numbers. Metered is what a run uses. Billed is what your organisation pays for.
+      - instruction: Read the newer designer route's numbers. It is a different workload on a different route, so it is not your budget.
         prompt: |-
-          Measured on a different route (the newer designer), separate single runs on 2026-12-13.
-          A full inbox triage workflow run showed about 44 estimated credits.
-          One agent turn showed about 13 credits.
-          So one email cost about 57 to 61 credits on that route. Yours will vary.
-          The standard route you build here is being re-measured.
+          Measured in our demo tenant, 13 Dec 2026, on the newer designer route.
+          Four inbox triage runs used 246.84 credits, all billed.
+          That is about 61.7 an email. Its inline classify step was 243.72 of it.
+          Our standard route, 14 Dec 2026: 6.78 an email metered, 0.78 billed.
+          Yours will vary.
         see:
           kind: page
           says: Single runs, on another route, with the date and a range. That is how an honest number reads.
@@ -215,13 +216,13 @@ exercises:
     result_check: Your card has one credits line, measured or not measured yet. It has a stop plan for each flow.
     reveal: Not measured yet is an honest answer. A guess dressed as a number is not.
     check:
-      question: Our illustration says about 8 credits a request. Can you put that in your budget?
+      question: Our demo measured a request at 7.65 credits metered and 0 billed. Can you put 0 in your budget?
       correct:
-        answer: Not yet. It is arithmetic from Learn's rates, not a measurement. Measure your own.
-        why: It shows how to read the rates, not what your helper will cost.
+        answer: Not as it is. Billed depends on who or what starts the run, and their licences. Measure your own, both numbers.
+        why: Our 0 was for a licensed, signed-in user. A turn with no sign-in billed 4.
       incorrect:
-        answer: Yes. Multiply it by the requests you expect.
-        why: Not yet. Real turns vary with the question, the sources and the retries.
+        answer: Yes. Zero times any number of requests is zero.
+        why: Not yet. Real turns vary with the user, the question and the retries.
     stuck:
       - problem: My admin cannot see any numbers.
         fix: The reports lag. Write not measured yet, and the date you asked. Ask again tomorrow.

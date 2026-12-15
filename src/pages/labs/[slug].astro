@@ -34,8 +34,9 @@ import PathEnd from '../../components/lab/PathEnd.astro';
 import { PATH_ENDS } from '../../data/path-ends.mjs';
 import CreditsWarning from '../../components/lab/CreditsWarning.astro';
 import DesignCompare from '../../components/lab/DesignCompare.astro';
+import MeteredBilled from '../../components/lab/MeteredBilled.astro';
 import FirstRunStrip from '../../components/lab/FirstRunStrip.astro';
-import { AUTONOMOUS_LABS, AUTONOMOUS_SETUP, GOOD_DESIGN_LABS } from '../../data/autonomous.mjs';
+import { AUTONOMOUS_LABS, AUTONOMOUS_SETUP, GOOD_DESIGN_LABS, REQUEST_DESK } from '../../data/autonomous.mjs';
 import { expand, loadLabels } from '../../lib/labels.mjs';
 import { journeyIndex, pathPlace } from '../../lib/journey-index.mjs';
 import { loadScenarios, scenarioSchema } from '../../lib/scenarios.mjs';
@@ -219,6 +220,8 @@ const prompts = lab.exercises.flatMap((e: any) =>
     <MissionDetails fold={foldDetails}>
     {lab.level === 50 && !lab.sample && <FirstDecision />}
     <WhyAndModel why={lab.why} model={lab.model} />
+    {/* F10 teaches the two credit numbers with the Request Desk's own measured figures (owner-directed, 15 Dec 2026). */}
+    {lab.slug === 'foundations-credits' && <MeteredBilled id="f10-mb" demo={REQUEST_DESK.demo} />}
     {lab.slug === 'foundations-map' && <JourneyMap />}
     {GOOD_DESIGN_LABS.includes(lab.slug) && <DesignCompare />}
     <LabDetails lab={lab} compact={mission} fold={mission && !foldDetails} />

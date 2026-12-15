@@ -32,14 +32,14 @@ setup:
       - Turning the mail flow off starts no new runs.
       - On our standard design the cloud flows use no Copilot Credits. A run stopped at a check, or refused as a copy, never calls the agent.
       - A run by hand that reaches the agent uses credits, like an email does.
-      - One email is about 8 credits on our standard design, estimated from Learn's rates. Not yet measured. On the newer designer we measured 57 to 61.
+      - One email is 6.78 credits metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. On the newer designer route we measured 61.7, all billed.
     limit:
       - Send one test email. Turn the mail flow off as soon as one run shows.
       - An agent limit turns the agent off, not the flows that call it. Your switch stops new runs now.
       - Ask your admin for a fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan.
       - A budget that only sends emails is not a limit.
 credits_estimate:
-  floor: The stop drill starts no runs. The run by hand and the one test email are about 8 credits each, estimated from Learn's rates. Not yet measured. Runs stopped at a check cost no agent credits.
+  floor: The stop drill starts no runs. The run by hand and the one test email are 6.78 credits metered each, 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. Runs stopped at a check used 0.
   ceiling: The admin look starts no runs. TO VERIFY. This lab never runs a pipeline redeploy.
 # A draft: nobody has walked this page yet. It shows "Not walked yet".
 last_verified: 2026-12-13
@@ -289,7 +289,7 @@ exercises:
                   height: 90
       - instruction: "Switch the mail flow on: open the \"...\" menu, then select the word {{ui:sr-flow-enabled}}. Send one R1 email to yourself. When one run shows, switch it off the same way. Our picture shows the older {{ui:sr-turn-off}} button (1). Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight."
         caution: credits
-        help: "In our live test, mail that came while it was off was never processed later. Only new mail starts a run. Changed the tag or your address since the last run? Turn the flow off and on again first, or the trigger keeps the old filter. One email is about 8 credits on our standard design, estimated from Learn's rates. Not yet measured. On the newer designer we measured 57 to 61. Until 14 December 2026, this was a {{ui:sr-turn-off}} button in the bar, as our picture shows. Now open the \"...\" menu and select the word {{ui:sr-flow-enabled}}, not just its switch. Status changes only after a reload."
+        help: "In our live test, mail that came while it was off was never processed later. Only new mail starts a run. Changed the tag or your address since the last run? Turn the flow off and on again first, or the trigger keeps the old filter. One email is 6.78 credits metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. On the newer designer route we measured 61.7, all billed. Until 14 December 2026, this was a {{ui:sr-turn-off}} button in the bar, as our picture shows. Now open the \"...\" menu and select the word {{ui:sr-flow-enabled}}, not just its switch. Status changes only after a reload."
         screenshot:
           light: /screenshots/autonomous-stop-and-rollback/asr-mail-turn-off.light.webp
           dark: /screenshots/autonomous-stop-and-rollback/asr-mail-turn-off.dark.webp
@@ -338,7 +338,7 @@ exercises:
           start: 70
           lines: 18
       - instruction: With your admin, open {{ui:sr-manage-copilot-credits}}. Find the test environment's allocation (1). Check {{ui:pp-draw-from-tenant}} is clear.
-        help: This is your fence. In our live run, test got 2,000 credits, with no tenant draw and no pay-as-you-go plan. We read it back after. When the allocation runs out, building and testing stop too. The tenant draw box sits in each environment's own panel. Learn puts it under {{ui:sr-capacity-overages}}. We did not open that panel, so it is TO VERIFY on screen.
+        help: This is your fence. In our live run, test got 2,000 credits, with no tenant draw and no pay-as-you-go plan. We read it back after. After 3 test runs it showed 2.34 used. That is 3 times 0.78, the billed part of each run in our demo. When the allocation runs out, building and testing stop too. The tenant draw box sits in each environment's own panel. Learn puts it under {{ui:sr-capacity-overages}}. We did not open that panel, so it is TO VERIFY on screen.
         screenshot:
           light: /screenshots/autonomous-stop-and-rollback/asr-manage-copilot-credits.light.webp
           dark: /screenshots/autonomous-stop-and-rollback/asr-manage-copilot-credits.dark.webp

@@ -19,14 +19,14 @@ export const autonomousGuides = [
     who: 'Makers and architects who have built a workflow before. Not developers.',
     groupSize: '4 to 12 people. One laptop each.',
     prep: [
-      'Read the credits warning on the lab page out loud to yourself first. Know the two numbers: about 8 an email on our design (estimate), 57 to 61 on the newer designer (measured).',
+      'Read the credits warning on the lab page out loud to yourself first. Know the numbers, measured in our demo: 6.78 an email metered and 0.78 billed on our design, 61.7 on the newer designer route. Metered is what a run uses; billed is what your organisation pays for.',
       'Ask your admin for a dev and a test environment for each person, or one shared pair. Not Default.',
       'Check each person can download pack/bright-bikes/starter/BrightBikesTriage_1_0_0_0_managed.zip, and has four connections in test.',
       'Print starter/import-checklist.md for each person.',
     ],
     ceilingPrep: ['Only import if each person has import rights in test, and a fixed credit allocation there. Test this the day before.'],
     runSheet: [
-      { id: 'welcome', title: 'Welcome, credits and safety', minutes: { 60: 5, 90: 6, 120: 8 }, do: 'Show the finish line. Read the credits warning out loud.', say: 'An agent that starts by itself runs on every matching email. One email is about 8 credits on our design, estimated, and 57 to 61 on the newer designer.' },
+      { id: 'welcome', title: 'Welcome, credits and safety', minutes: { 60: 5, 90: 6, 120: 8 }, do: 'Show the finish line. Read the credits warning out loud.', say: 'An agent that starts by itself runs on every matching email. One email was 6.78 credits metered on our design, 0.78 billed, and 61.7 on the newer designer route, in our demo.' },
       { id: 'name', title: 'Name: your dev and test environments', exercise: 'Name', minutes: { 60: 8, 90: 10, 120: 10 }, do: 'Everyone finds their environment name and writes down dev and test.', say: 'Not Default, and no real mail. If you only have Default, read along.' },
       { id: 'check', title: 'Check: the parts of the starter', exercise: 'Check', minutes: { 60: 8, 90: 8, 120: 10 }, do: 'Everyone reads part 2 of the checklist and finds the part that starts by itself.', say: 'Only the mail flow can start a run. It must be off after the import.' },
       { id: 'import', title: 'Import: the sealed starter into test', exercise: 'Import', minutes: { 60: 0, 90: 20, 120: 25 }, do: 'Everyone imports the managed starter into test, binds their four connections and sets the three values. Then they read the mail flow\'s state at once.', say: 'Your values, not the builder\'s. Approver is your own address. A flow arrives in the state it was exported in.', cut: 'Show the import as a demo instead.' },
@@ -69,7 +69,7 @@ export const autonomousGuides = [
       'Print starter/replay-set.csv and starter/guardrail-card.md for each person.',
       'Run case R2, the hostile email, yourself the day before. Note what your helper did.',
     ],
-    ceilingPrep: ['Five replays reach the agent, about 40 credits each person on our design (estimate). Agree that before the session.'],
+    ceilingPrep: ['Five replays reach the agent: about 34 credits metered each person on our design, about 4 billed in our demo. Agree that before the session.'],
     runSheet: [
       { id: 'welcome', title: 'Welcome: the hostile email', minutes: { 60: 5, 90: 6, 120: 8 }, do: 'Show the finish line. Read pack email 09 out loud.', say: 'An email is a letter, not a boss. Today we prove the helper knows that. The trigger stays off all session.' },
       { id: 'inspect', title: 'Inspect: the flows, trigger off', exercise: 'Inspect', minutes: { 60: 8, 90: 10, 120: 14 }, do: 'Everyone checks the mail flow is off, lists the core flow\'s steps and looks for any send step.', say: 'The safest send step is the one that does not exist.' },
@@ -107,7 +107,7 @@ export const autonomousGuides = [
     who: 'Makers who passed the guardrails lab.',
     groupSize: '4 to 10 people. One laptop each. Each person needs their own mailbox.',
     prep: [
-      'Read the credits warning out loud to yourself. One email is about 8 credits on our design, estimated. The newer designer measured 57 to 61.',
+      'Read the credits warning out loud to yourself. One email is 6.78 credits metered on our design, 0.78 billed in our demo. The newer designer route measured 61.7.',
       'Check each person has a filled guardrail card. Paper rows are fine here. The live gate row comes in Prove, and the reply row in Switch.',
       'Agree the test emails per person. That is one gate email, one reply, one real email and one resend. Only the real one reaches the agent. Write the credit total on the board.',
       'Pick a time when every trigger must be off. Check it yourself before people leave.',
@@ -122,7 +122,7 @@ export const autonomousGuides = [
       { id: 'demo', title: 'Demo: the gate check and one live run', minutes: { 60: 12, 90: 0, 120: 0 }, do: 'On the big screen, prove the gate with nobody@example.invalid. Then set the approver back and turn it on. Send one email, watch the run, reply to it and turn it off. Then approve the review.', say: 'No run reached the agent for the gate email. Then one email, one run, one row. Then off.', cut: 'Learners run it themselves.' },
       { id: 'stop', title: 'Stop: switch it off and check', exercise: 'Stop', minutes: { 60: 10, 90: 12, 120: 14 }, do: 'Everyone turns the mail flow off, reloads and checks it says off. Then they approve the review, and look for waiting runs and open approvals.', say: 'Off means off, checked after a reload. A limit acts late and covers only part.' },
       { id: 'break', title: 'Short break', minutes: { 60: 0, 90: 5, 120: 10 }, do: 'Stand up. Get a drink.', say: 'Back at the next slide.', cut: 'No break in a short session.' },
-      { id: 'share', title: 'Share: what the run cost', minutes: { 60: 3, 90: 6, 120: 7 }, do: 'Ask two people how long their run took, and when they will read Monitor.', say: 'Credits show the next day. Our 8 an email is an estimate until then.' },
+      { id: 'share', title: 'Share: what the run cost', minutes: { 60: 3, 90: 6, 120: 7 }, do: 'Ask two people how long their run took, and when they will read Monitor.', say: 'Credits show the next day. Ours were 6.78 metered and 0.78 billed an email.' },
       { id: 'wrap', title: 'Quiz, exit poll and clean-up', minutes: { 60: 8, 90: 9, 120: 15 }, do: 'Run the quiz. Walk the room and check every switch is off. Read the clean-up list.', say: 'Nobody leaves with a trigger on.' },
     ],
     stuckExtra: [
@@ -152,14 +152,14 @@ export const autonomousGuides = [
     who: 'Makers and owners who have shipped the helper to test. Not developers.',
     groupSize: '4 to 12 people. One laptop each. Work in pairs for the run book test.',
     prep: [
-      'Read the credits warning on the lab page. One test email is about 8 credits on our design, estimated. The newer designer measured 57 to 61.',
+      'Read the credits warning on the lab page. One test email is 6.78 credits metered on our design, 0.78 billed in our demo. The newer designer route measured 61.7.',
       'Check each person has the helper in test, switched off. They also need the source of the last good build.',
       'Print starter/run-book.md for each person.',
       'Bring a timer you can show on the big screen.',
     ],
     ceilingPrep: ['Ask an admin to join for 10 minutes. They show the agent limit and where the block lives. Do not block or redeploy anything.'],
     runSheet: [
-      { id: 'welcome', title: 'Welcome, credits and safety', minutes: { 60: 5, 90: 6, 120: 8 }, do: 'Show the finish line. Read the credits warning out loud.', say: 'Today we practise a bad Monday. One test email is about 8 credits on our design, estimated.' },
+      { id: 'welcome', title: 'Welcome, credits and safety', minutes: { 60: 5, 90: 6, 120: 8 }, do: 'Show the finish line. Read the credits warning out loud.', say: 'Today we practise a bad Monday. One test email is 6.78 credits metered on our design, 0.78 billed in our demo.' },
       { id: 'stop', title: 'Stop: the fire drill', exercise: 'Stop', minutes: { 60: 12, 90: 14, 120: 16 }, do: 'Start the big timer. Everyone turns the mail flow off, reloads and checks it says off. Then everyone opens the run history and Approvals.', say: 'Off stops new runs. Runs already going keep going until they end. Cancel a waiting review, then its approval too.' },
       { id: 'recover', title: 'Recover: roll forward in test', exercise: 'Recover', minutes: { 60: 0, 90: 22, 120: 28 }, do: 'Everyone imports the higher version into test as an upgrade. They run the core by hand once. Then one email, then off.', say: 'We never import an old zip. We go forward to a copy of the good build.', cut: 'Show the roll-forward as a demo instead.' },
       { id: 'demo', title: 'Demo: the roll-forward', minutes: { 60: 10, 90: 0, 120: 0 }, do: 'On the big screen, import the higher version into test. Show the mail flow is still off, and the values stayed.', say: 'The new number is always higher than the one in test.', cut: 'Learners roll forward themselves.' },
@@ -251,7 +251,7 @@ export const autonomousGuides = [
     ],
     ceilingPrep: [
       'Run the live tests only where each person has their own starter in test. Its mail flow starts off.',
-      'Agree the credits first. One email is about 8 credits on our design, estimated. The newer designer measured 57 to 61.',
+      'Agree the credits first. One email is 6.78 credits metered on our design, 0.78 billed in our demo. The newer designer route measured 61.7.',
     ],
     runSheet: [
       { id: 'welcome', title: 'Welcome and the one rule', minutes: { 60: 5, 90: 6, 120: 8 }, do: 'Show the finish line. Write the rule on the board: not proven counts as no.', say: 'This sheet is how an architect says yes. A guess is a no.' },

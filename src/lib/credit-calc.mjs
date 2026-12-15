@@ -1,6 +1,6 @@
 // The credit calculator's maths. Pure functions, so the page, its no-JavaScript table and the
 // tests share one source. Nothing is stored and nothing is sent anywhere.
-import { ESTIMATE } from '../data/autonomous.mjs';
+import { STANDARD } from '../data/autonomous.mjs';
 
 export const DAYS_PER_WEEK = 7;
 export const DAYS_PER_MONTH = 30;
@@ -15,7 +15,7 @@ const num = (v) => (v === null || v === undefined || (typeof v === 'string' && v
  * Credits for a number of matching emails a day at a cost per email.
  * Returns null for anything that is not a number from 0 up to the limits.
  */
-export function creditEstimate(emailsPerDay, costPerEmail = ESTIMATE.perEmail) {
+export function creditEstimate(emailsPerDay, costPerEmail = STANDARD.metered) {
   const n = num(emailsPerDay);
   const c = num(costPerEmail);
   if (!Number.isFinite(n) || !Number.isFinite(c) || n < 0 || c < 0 || n > MAX_EMAILS || c > MAX_COST) return null;
@@ -23,10 +23,15 @@ export function creditEstimate(emailsPerDay, costPerEmail = ESTIMATE.perEmail) {
   return { day, week: day * DAYS_PER_WEEK, month: day * DAYS_PER_MONTH };
 }
 
-/** A whole number with commas: 5700 becomes "5,700". Rounds to the nearest credit. */
+/**
+ * A number with commas: 5700 becomes "5,700". From 100 up it rounds to the nearest credit. Under 100 it keeps up to two
+ * decimals (6.78, 0.78, 67.8), because the measured per-email figures are small (trunk #72, 15 December 2026).
+ */
 export function formatCredits(value) {
-  const whole = Math.round(Number(value));
-  if (!Number.isFinite(whole)) return '';
+  const v = Number(value);
+  if (!Number.isFinite(v)) return '';
+  if (Math.abs(v) < 100 && !Number.isInteger(v)) return String(Math.round(v * 100) / 100);
+  const whole = Math.round(v);
   const sign = whole < 0 ? '-' : '';
   return sign + String(Math.abs(whole)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
@@ -51,5 +56,5 @@ export function formatMoney(value) {
   return (v < 0 ? '-' : '') + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + cents;
 }
 
-/** The rows of the fallback table, at our standard design's estimate unless another cost is given. */
-export const tableRows = (cost = ESTIMATE.perEmail) => TABLE_EMAILS.map((emails) => ({ emails, ...creditEstimate(emails, cost) }));
+/** The rows of the fallback table, at our standard route's measured metered cost unless another cost is given. */
+export const tableRows = (cost = STANDARD.metered) => TABLE_EMAILS.map((emails) => ({ emails, ...creditEstimate(emails, cost) }));

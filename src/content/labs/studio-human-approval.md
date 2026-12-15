@@ -25,7 +25,7 @@ setup:
     - The log is one file per request, named after the request ID. The flow checks for that file before it writes.
     - No email is sent to anyone but you. The approval goes to your own address.
 credits_estimate:
-  floor: None in manual test runs. Not measured by us yet.
+  floor: None in manual test runs. In our demo, the log flow is a cloud flow and used no Copilot Credits, measured in our demo tenant, 14 Dec 2026.
 # A placeholder date. A draft page shows "Not walked yet" until a person walks every step.
 last_verified: 2026-12-13
 verified_on:

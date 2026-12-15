@@ -19,49 +19,100 @@ export const AUTONOMOUS_LABS = [
 export const GOOD_DESIGN_LABS = ['autonomous-guardrails', 'autonomous-trigger'];
 
 /**
- * Two numbers per email, decided for the owner after E5 (draft PR #94, docs/findings/triage-standard-route.md).
+ * Credits per email, measured in our demo tenant (decided for the owner after E5, draft PR #94,
+ * docs/findings/triage-standard-route.md, "Credits read back on 15 December 2026"). Read at 13:00 UTC on 15 December 2026,
+ * with get_consumption, and reconciled with each flow's run history.
  *
- * ESTIMATE: our standard design. Cloud flows use no Copilot Credits. One triaged email is one agent turn:
- * a generative answer (2), one agent action for the tool (5) and the tool flow's actions (13 per 100; about 6,
- * so about 1). Learn: microsoft-copilot-studio/requirements-messages-management. Not yet measured: the real
- * numbers arrive after 12:00 UTC on 15 December 2026. A run stopped at a check, or refused as a copy,
- * never calls the agent.
+ * Two numbers, METERED and BILLED (see METERED_BILLED). Metered is what a run uses. Billed is what the organisation
+ * pays for, and it depends on who or what started the run, and their licences.
  *
- * MEASURED: the newer (modern) designer, demo tenant, 13 December 2026, separate single runs, each observed
- * once (docs/findings/real-tenant-run-4-edge.md, section 1; evidence tester, draft PR #80). About 57 to 61.
+ * STANDARD: our standard route, 14 December 2026. Per triaged email: agent action 5 + classic answer 1 + the tool
+ * flow 0.78 (6 agent flow actions at 0.13) = 6.78 metered. Only the 0.78 was billed: the agent ran as a signed-in,
+ * licensed account, and the autonomously started agent flow bills (Learn's billing rates page, footnote 1). In test,
+ * one email also held a generative answer (2), so a single email can be metered at up to about 8. Runs stopped at a
+ * check, wrong-sender, duplicate, RE: and stopped runs, and the review and approval flows, used 0 Copilot Credits.
+ *
+ * MODERN: the newer (modern) designer route, 13 December 2026, re-measured: 246.84 billed over 4 runs, 61.7 an email,
+ * all billed. The inline classify step was 243.72 of it. About 9 times the standard route's metered figure and about
+ * 79 times its billed figure.
  */
-export const ESTIMATE = {
-  perEmail: 8,
-  parts: { answer: 2, action: 5, flowActions: 1 },
-  label: 'Our standard design (estimate, 8)',
-  note: "Estimate from Learn's rates, not yet measured",
+export const STANDARD = {
+  date: '2026-12-14',
+  measured: 'measured in our demo tenant, 14 Dec 2026',
+  metered: 6.78,
+  billed: 0.78,
+  parts: { action: 5, answer: 1, flow: 0.78 },
+  upTo: 8,
+  fence: { used: 2.34, of: 2000, runs: 3 },
+  label: 'Standard route, metered (6.78)',
+  note: 'Measured in our demo tenant, 14 Dec 2026',
+  billedLabel: 'Standard route, billed in our demo (0.78)',
+  billedNote: 'Measured in our demo tenant, 14 Dec 2026. Only the tool flow was billed',
 };
 
-export const MEASURED = {
+export const MODERN = {
   date: '2026-12-13',
-  dateWords: '13 December 2026',
-  workflowRuns: [44.89, 44.97, 43.48],
-  agentTurns: [13.44, 12.87],
-  workflowAbout: 44,
-  agentAbout: 13,
-  low: 57,
-  high: 61,
-  perEmail: 60,
-  range: '57 to 61',
-  label: 'Newer designer (measured, 60)',
-  note: 'Estimate from separate single runs (57-61)',
+  measured: 'measured in our demo tenant, 13 Dec 2026',
+  perEmail: 61.7,
+  runs: 4,
+  total: 246.84,
+  classify: 243.72,
+  label: 'Newer designer route, billed (61.7)',
+  note: 'Measured in our demo tenant, 13 Dec 2026, 4 runs, all billed',
 };
 
-/** The calculator's presets. The first is the default. */
+/** The modern route against the standard one: about 9 times the metered figure, about 79 times the billed one. */
+export const RATIO = {
+  metered: Math.round(MODERN.perEmail / STANDARD.metered),
+  billed: Math.round(MODERN.perEmail / STANDARD.billed),
+};
+
+/**
+ * Metered vs billed: the short explainer the credits warning, F10, the Task path and the Autonomous path use.
+ * Only the first two claims come from Learn (billing rates page, footnote 1). The numbers are our demo's.
+ */
+export const METERED_BILLED = {
+  title: 'Metered vs billed',
+  short: 'Metered is what a run uses. Billed is what your organisation pays for.',
+  lines: [
+    'Metered: the credits a run uses. Every run that reaches the agent is metered.',
+    'Billed: the credits your organisation pays for. That depends on who or what started the run, and their licences.',
+    "Learn's billing rates page says a Microsoft 365 Copilot licence covers employee-facing use. The user must be licensed and signed in, and the agent must run as them.",
+    'The same footnote says: when the agent runs on its own, the agent flows it starts are billed at the standard rate.',
+  ],
+  demo: `In our demo, a triaged email was metered at ${STANDARD.metered} credits and billed at ${STANDARD.billed}: only its tool flow. That is ${STANDARD.measured}.`,
+  source: 'https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management',
+  sourceText: "Learn's billing rates page, footnote 1",
+};
+
+/**
+ * The Task path's Request Desk Helper (#94, read 15 Dec 2026 for 14 Dec): one tool request is 2 classic answers + 1 agent
+ * action + the tool's agent flow (0.65) = 7.65 metered. 0 billed for a licensed, signed-in user in our demo. Turns
+ * with no sign-in billed 4 each (2 classic + 1 generative). The lab keeps the tool as an agent flow.
+ */
+export const REQUEST_DESK = {
+  metered: 7.65,
+  parts: { classic: 2, action: 5, flow: 0.65 },
+  billedSignedIn: 0,
+  billedNoSignIn: 4,
+  demo: 'In our demo, one Request Desk tool request was metered at about 7.65 credits: 2 classic answers, 5 for the tool call and 0.65 for its agent flow. For a licensed, signed-in user, 0 was billed. A turn with no sign-in billed 4 (2 classic and 1 generative answer). That is measured in our demo tenant, 14 Dec 2026.',
+};
+
+/** The T5 skill helper on the Microsoft Copilot harness: its test session used about 50 credits, 49.63 billed. */
+export const SKILL_HELPER = { about: 50, billed: 49.63 };
+
+/** The calculator's presets. The first is the default: the measured metered figure. */
 export const PRESETS = [
-  { id: 'standard', cost: ESTIMATE.perEmail, label: ESTIMATE.label, note: ESTIMATE.note },
-  { id: 'designer', cost: MEASURED.perEmail, label: MEASURED.label, note: MEASURED.note },
+  { id: 'metered', cost: STANDARD.metered, label: STANDARD.label, note: STANDARD.note },
+  { id: 'billed', cost: STANDARD.billed, label: STANDARD.billedLabel, note: STANDARD.billedNote },
+  { id: 'modern', cost: MODERN.perEmail, label: MODERN.label, note: MODERN.note },
 ];
 
 const commas = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const round = (n) => commas(Math.round(n));
 
-/** "from about 8 (our design, estimated) to about 60 (measured on the newer designer)" */
-export const PER_EMAIL = `from about ${ESTIMATE.perEmail} credits (our design, estimated) to about ${MEASURED.perEmail} (measured on the newer designer)`;
+/** "6.78 credits metered on our standard route (0.78 billed in our demo), or 61.7 on the newer designer route" */
+export const PER_EMAIL = `${STANDARD.metered} credits metered on our standard route (${STANDARD.billed} billed in our demo), or ${MODERN.perEmail} on the newer designer route`;
 
 /**
  * Money, for the person who signs the budget. Learn lists the Copilot Studio pay-as-you-go meter at
@@ -71,16 +122,16 @@ export const PER_EMAIL = `from about ${ESTIMATE.perEmail} credits (our design, e
 export const PRICE = {
   listPerCredit: 0.01,
   source: 'https://learn.microsoft.com/power-platform/admin/pay-as-you-go-meters',
-  perEmail: '$0.08 to $0.60',
-  line: 'At the pay-as-you-go list price of $0.01 a credit, one email is about $0.08 to $0.60. Your agreement may differ.',
+  perEmail: '$0.07 metered (under 1 cent billed in our demo) to $0.62',
+  line: 'At the pay-as-you-go list price of $0.01 a credit, one email on our standard route is about $0.07 metered, and under 1 cent billed in our demo. On the newer designer route it is about $0.62. Your agreement may differ.',
 };
 
 /**
  * The whole path, if a learner does every ceiling and tests all ten emails in the build lab:
  * 23 emails reach the agent (setup 1, build 10, guardrails 5, trigger 1, monitor 2, stop 2, health 2), plus
- * one run's worth for anything else. Low: 23 x 8 = 184 (our design, estimated). High: 24 x 61 = 1,464 (if a
- * run costs what the newer designer did). Runs stopped at a check never call the agent. Building and testing
- * with AI are not measured, so this is test runs only.
+ * one run's worth for anything else on the newer route. Standard route: 23 x 6.78 = about 156 metered, 23 x 0.78 =
+ * about 18 billed in our demo. Newer designer route: 24 x 61.7 = about 1,481. Runs stopped at a check never call the
+ * agent. Building with AI is not measured, so this is test runs only.
  */
 export const PATH_BUDGET = {
   emails: [
@@ -92,19 +143,20 @@ export const PATH_BUDGET = {
     { lab: 'Stop it, roll it back and cap the cost', emails: 2, note: 'One hand-run replay and one smoke test after the roll-forward.' },
     { lab: 'The solution health check', emails: 2, note: 'One to approve (R1) and one to reject (R6).' },
   ],
-  low: 23 * ESTIMATE.perEmail,
-  high: 24 * MEASURED.high,
-  words: 'about 180 to 1,500 credits',
-  money: 'about $1.80 to $15',
+  low: 23 * STANDARD.metered,
+  lowBilled: 23 * STANDARD.billed,
+  high: 24 * MODERN.perEmail,
+  words: 'about 160 credits metered (about 18 billed in our demo), or about 1,500 on the newer designer route',
+  money: 'about $1.60 metered (about $0.18 billed in our demo), or about $15 on the newer designer route',
 };
 
 /** What each control really stops. Learn: manage-copilot-studio-copilot-credits-capacity. */
 export const CONTROLS = {
   short: 'A cap acts late and covers only part. An agent limit turns the agent off, not the flow that calls it. Your switch stops new runs now.',
   fence: 'Ask your admin for a fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan. That is your fence if you forget the switch.',
-  fenceNote: 'When that allocation runs out, building and testing stop too.',
-  licence: 'A Microsoft 365 Copilot licence does not cover runs that start by themselves.',
-  flows: 'On our standard design the cloud flows use no Copilot Credits. A run stopped at a check, or refused as a copy, never calls the agent.',
+  fenceNote: `When that allocation runs out, building and testing stop too. Our test fence showed ${STANDARD.fence.used} used of ${commas(STANDARD.fence.of)} after ${STANDARD.fence.runs} test runs: it counts billed credits only.`,
+  licence: 'A Microsoft 365 Copilot licence can cover an agent that runs as a licensed, signed-in user. Learn says the agent flows an autonomous run starts are billed at the standard rate.',
+  flows: 'On our standard design the cloud flows use no Copilot Credits. In our demo, runs stopped at a check, wrong-sender, duplicate, RE: and stopped runs, and the review and approval flows, all used 0.',
   learn: {
     agentLimit: 'https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#manage-capacity',
     overage: 'https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#overage-management',
@@ -112,7 +164,7 @@ export const CONTROLS = {
   },
 };
 
-const HUNDRED = `One email is ${PER_EMAIL}. 100 emails a day could be ${commas(ESTIMATE.perEmail * 100)} to ${commas(MEASURED.perEmail * 100)} credits.`;
+const HUNDRED = `One email is ${PER_EMAIL}. 100 emails a day could be ${round(STANDARD.metered * 100)} credits metered, or ${round(MODERN.perEmail * 100)} on the newer route.`;
 
 export const CREDITS_WARNING = {
   title: 'Careful: an autonomous agent can use many credits',
@@ -121,8 +173,9 @@ export const CREDITS_WARNING = {
   hundred: HUNDRED,
   points: [
     'An autonomous agent runs on every email that matches. Each run that reaches the agent uses Copilot Credits.',
-    `One email is ${PER_EMAIL}. Our 8 is an estimate from Learn's rates. The standard route is being re-measured, with real numbers after 15 December 2026. Yours will vary.`,
-    `So 100 matching emails a day could be ${commas(ESTIMATE.perEmail * 100)} to ${commas(MEASURED.perEmail * 100)} credits a day.`,
+    // PER_EMAIL without its "in our demo": this sentence already says so, and the path box must fit a phone's first screen.
+    `One email is ${STANDARD.metered} credits metered on our standard route (${STANDARD.billed} billed), or ${MODERN.perEmail} on the newer designer route, measured in our demo tenant on 13 and 14 Dec 2026. ${METERED_BILLED.short} Yours will vary.`,
+    `So 100 matching emails a day could be ${round(STANDARD.metered * 100)} credits metered, or ${round(MODERN.perEmail * 100)} on the newer designer route. Billed can be far less, as in our demo.`,
     CONTROLS.flows,
     PRICE.line,
     CONTROLS.licence,
@@ -132,16 +185,16 @@ export const CREDITS_WARNING = {
     CONTROLS.fence,
     'Check credits in Monitor the next day. The numbers arrive late.',
   ],
-  path: `The whole path: ${PATH_BUDGET.words} of test runs if you do every ceiling. Building and testing are not measured. Agree that much before you start.`,
+  path: `The whole path: ${PATH_BUDGET.words} of test runs if you do every ceiling. Building with AI is not measured. Agree that much before you start.`,
   step: 'This step lets real email start runs, and every run that reaches the agent uses credits. Send yourself one or two test emails, then switch it off.',
   // The one-line banner above the finish card on every stage: autonomous page (owner decision, 14 December 2026).
   // The link goes to the calculator. The full line needs about 520 px, so a phone (under 36rem) shows the short
   // line instead, which stays on one line at 390 px. Only one is visible, so it is read and indexed once.
   banner: {
     lead: 'Uses Copilot Credits: ',
-    link: `about ${ESTIMATE.perEmail} to ${MEASURED.perEmail} per email`,
+    link: `about ${Math.round(STANDARD.metered)} to ${Math.round(MODERN.perEmail)} per email, metered`,
     tail: '. Test only, then switch it off.',
-    short: { link: `About ${ESTIMATE.perEmail} to ${MEASURED.perEmail} credits an email`, tail: '. Test, then switch off.' },
+    short: { link: `About ${Math.round(STANDARD.metered)} to ${Math.round(MODERN.perEmail)} credits an email`, tail: '. Test, then switch off.' },
   },
 };
 
@@ -150,9 +203,8 @@ export const CREDITS_WARNING = {
  * through CreditsWarning.astro's "path" variant. A reworded point must update these needles, or the build fails on purpose.
  */
 export const PATH_NEEDLES = {
-  cost: 'measured on the newer designer',
+  cost: 'metered on our standard route',
   perDay: '100 emails a day',
-  remeasure: 'being re-measured',
   filter: 'narrow filter',
 };
 
@@ -276,7 +328,7 @@ export const SAFETY_CARD = [
 
 /**
  * The three short bullets of the path-page warning (/journeys/autonomous-agent/): the cost (per email, per day,
- * being re-measured), the filter, and what a cap does and does not stop. One source for CreditsWarning's "path"
+ * metered vs billed), the filter, and what a cap does and does not stop. One source for CreditsWarning's "path"
  * variant and the trunk's CSS-free CreditsFirst. Points are picked by their PATH_NEEDLES words, so a reworded
  * point fails the build instead of going missing.
  */
@@ -293,5 +345,5 @@ export function pathWarningPoints() {
   };
   const sentence = (needle) => sentenceOf(point(needle), needle);
   const N = PATH_NEEDLES;
-  return [`${sentence(N.cost)} ${sentenceOf(CREDITS_WARNING.hundred, N.perDay)} ${sentence(N.remeasure)}`, sentence(N.filter), CONTROLS.short];
+  return [`${sentence(N.cost)} ${sentenceOf(CREDITS_WARNING.hundred, N.perDay)} ${METERED_BILLED.short}`, sentence(N.filter), CONTROLS.short];
 }

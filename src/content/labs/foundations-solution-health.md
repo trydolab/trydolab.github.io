@@ -27,7 +27,7 @@ setup:
   cost:
     could_cost:
       - The floor is reading and writing. It starts no runs and uses no credits.
-      - The ceiling sends two test emails. One email is about 8 credits on our standard design, estimated from Learn's rates. Not yet measured. On the newer designer we measured 57 to 61.
+      - The ceiling sends two test emails. One email is 6.78 credits metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. On the newer designer route we measured 61.7, all billed.
       - On our standard design the cloud flows use no Copilot Credits. The review flow never calls the agent.
       - A trigger left on runs on every matching email.
     limit:
@@ -36,7 +36,7 @@ setup:
       - Ask your admin for a fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan.
 credits_estimate:
   floor: None. The floor is paper only.
-  ceiling: Two test emails. About 8 credits for each email that reaches the agent, estimated from Learn's rates. Not yet measured. Runs stopped at a check cost no agent credits.
+  ceiling: Two test emails. 6.78 credits metered for each email that reaches the agent, 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. Runs stopped at a check used 0.
 # A draft: nobody has walked this page yet. It shows "Not walked yet".
 last_verified: 2026-12-13
 verified_on:
@@ -299,7 +299,7 @@ exercises:
     steps:
       - instruction: "Open Bright Bikes - Triage mail. Switch the mail flow on: open the \"...\" menu at the top. Select the word {{ui:sr-flow-enabled}} (1). Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight."
         caution: credits
-        help: "Only for these two emails. One email is about 8 credits on our standard design, estimated from Learn's rates. Not yet measured. On the newer designer we measured 57 to 61. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-on}} button in the bar."
+        help: "Only for these two emails. One email is 6.78 credits metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. On the newer designer route we measured 61.7, all billed. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-on}} button in the bar."
         screenshot:
           light: /screenshots/foundations-solution-health/fsh-mail-turn-off.light.webp
           dark: /screenshots/foundations-solution-health/fsh-mail-turn-off.dark.webp

@@ -24,7 +24,7 @@ setup:
       - Test only in the test pane on this step.
       - Ask who pays before you publish anything. That comes much later.
 credits_estimate:
-  floor: None in the test pane, per Learn. Not measured by us yet.
+  floor: None in the test pane, per Learn. Our test chat turns did not show in the usage report either, read 15 Dec 2026.
 # A placeholder date. A draft page shows "Not walked yet" until a person walks every step.
 last_verified: 2026-12-13
 verified_on:

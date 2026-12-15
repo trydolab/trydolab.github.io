@@ -61,10 +61,14 @@ test.describe('The credits warning', () => {
     await expect(box).toBeVisible();
     await expect(box.getByRole('heading', { level: 2 })).toHaveText('Careful: an autonomous agent can use many credits');
     await expect(box).toContainText('If you only read one thing:');
-    for (const t of ['from about 8 credits (our design, estimated) to about 60 (measured on the newer designer)', '800 to 6,000 credits a day', 'cloud flows use no Copilot Credits', 'test environment', 'An agent limit turns the agent off, not the flow that calls it', 'fixed credit allocation', 'does not cover runs that start by themselves', '$0.08 to $0.60', 'about 180 to 1,500 credits', 'Monitor the next day', 'Our standard design (estimate, 8)', 'Newer designer (measured, 60)']) {
+    // Measured in our demo tenant (#94, read 15 Dec 2026): two numbers, metered and billed, and the newer designer route.
+    for (const t of ['6.78 credits metered on our standard route (0.78 billed), or 61.7 on the newer designer route, measured in our demo tenant', '678 credits metered, or 6,170 on the newer designer route', 'Metered is what a run uses. Billed is what your organisation pays for.', 'cloud flows use no Copilot Credits', 'test environment', 'An agent limit turns the agent off, not the flow that calls it', 'fixed credit allocation', 'billed at the standard rate', 'about $0.07 metered', 'about 160 credits metered', 'Monitor the next day', 'Standard route, metered (6.78)', 'Newer designer route, billed (61.7)']) {
       await expect(box).toContainText(t);
     }
     await expect(box.getByRole('link', { name: /credit calculator/ })).toHaveAttribute('href', CALC);
+    // The Metered vs billed explainer sits in the box, with Learn's billing rates footnote.
+    await expect(box.locator('[data-metered-billed]')).toContainText('Metered vs billed');
+    await expect(box.locator('[data-metered-billed-source]')).toHaveAttribute('href', /requirements-messages-management/);
     // It sits above the first exercise, near the finish line, and before the story and the chips (tester: prominent).
     const warn = (await box.boundingBox())!.y;
     expect(warn).toBeLessThan((await page.locator('#exercise-1').boundingBox())!.y);
@@ -88,7 +92,7 @@ test.describe('The credits warning', () => {
         const top = page.locator('.bb-promise [data-credits-warning="top"]');
         await expect(top, slug).toHaveCount(1);
         await expect(top).toContainText('If you only read one thing:');
-        await expect(top).toContainText('100 emails a day could be 800 to 6,000 credits.');
+        await expect(top).toContainText('100 emails a day could be 678 credits metered, or 6,170 on the newer route.');
         const box = (await top.boundingBox())!;
         const line = (await top.locator('p').first().boundingBox())!;
         expect(box.y, `${slug}: under the finish line`).toBeGreaterThan((await page.locator('.bb-promise-text').boundingBox())!.y);
@@ -106,7 +110,7 @@ test.describe('The credits warning', () => {
       await page.goto(`${BASE}/labs/${slug}/`);
       const short = page.locator('[data-credits-warning="short"]');
       await expect(short, slug).toHaveCount(1);
-      await expect(short).toContainText('from about 8 credits (our design, estimated)');
+      await expect(short).toContainText('6.78 credits metered on our standard route (0.78 billed in our demo)');
       await expect(short.locator(`a[href="${BASE}/labs/autonomous-setup-import/#credits-warning"]`)).toHaveCount(1);
     }
   });
@@ -160,24 +164,29 @@ test.describe('The credit calculator', () => {
     const form = page.locator('[data-calc-form]');
     await expect(form).toBeVisible();
     await expect(page.locator('[data-calc-nojs]')).toBeHidden();
-    // Route swap: our standard design (estimate, 8) is the default; the newer designer (measured, 60) is a preset.
-    await expect(page.getByLabel('Credits for one email')).toHaveValue('8');
-    await expect(page.getByRole('radio', { name: 'Our standard design (estimate, 8)' })).toBeChecked();
-    await expect(page.locator('[data-calc-result-label]')).toHaveText('Our standard design (estimate, 8)');
+    // Measured (#94): the standard route's metered cost is the default; billed and the newer route are presets.
+    await expect(page.getByLabel('Credits for one email')).toHaveValue('6.78');
+    await expect(page.getByRole('radio', { name: 'Standard route, metered (6.78)' })).toBeChecked();
+    await expect(page.locator('[data-calc-result-label]')).toHaveText('Standard route, metered (6.78)');
     await page.getByLabel('Matching emails a day').fill('100');
-    await expect(page.locator('[data-calc-out="day"]')).toHaveText('800');
-    await expect(page.locator('[data-calc-out="week"]')).toHaveText('5,600');
-    await expect(page.locator('[data-calc-out="month"]')).toHaveText('24,000');
-    await page.getByRole('radio', { name: 'Newer designer (measured, 60)' }).check();
-    await expect(page.getByLabel('Credits for one email')).toHaveValue('60');
-    await expect(page.locator('[data-calc-out="day"]')).toHaveText('6,000');
-    await expect(page.locator('[data-calc-out="month"]')).toHaveText('180,000');
-    await expect(page.locator('[data-calc-result-label]')).toHaveText('Newer designer (measured, 60)');
+    await expect(page.locator('[data-calc-out="day"]')).toHaveText('678');
+    await expect(page.locator('[data-calc-out="week"]')).toHaveText('4,746');
+    await expect(page.locator('[data-calc-out="month"]')).toHaveText('20,340');
+    // The second line: what our demo billed for the same emails.
+    await expect(page.locator('[data-calc-billed]')).toBeVisible();
+    await expect(page.locator('[data-calc-billed-out="day"]')).toHaveText('78');
+    await expect(page.locator('[data-calc-billed-out="month"]')).toHaveText('2,340');
+    await page.getByRole('radio', { name: 'Newer designer route, billed (61.7)' }).check();
+    await expect(page.locator('[data-calc-billed]')).toBeHidden();
+    await expect(page.getByLabel('Credits for one email')).toHaveValue('61.7');
+    await expect(page.locator('[data-calc-out="day"]')).toHaveText('6,170');
+    await expect(page.locator('[data-calc-out="month"]')).toHaveText('185,100');
+    await expect(page.locator('[data-calc-result-label]')).toHaveText('Newer designer route, billed (61.7)');
     // A typed cost is your own number: no preset claims it.
     await page.getByLabel('Credits for one email').fill('13.44');
     await expect(page.locator('[data-calc-out="day"]')).toHaveText('1,344');
     await expect(page.locator('[data-calc-result-label]')).toHaveText('Your own number');
-    await expect(page.getByRole('radio', { name: 'Newer designer (measured, 60)' })).not.toBeChecked();
+    await expect(page.getByRole('radio', { name: 'Newer designer route, billed (61.7)' })).not.toBeChecked();
     await page.getByLabel('Matching emails a day').fill('-3');
     await expect(page.locator('[data-calc-error]')).toBeVisible();
     await expect(page.locator('[data-calc-out="day"]')).toHaveText('-');
@@ -202,17 +211,18 @@ test.describe('The credit calculator', () => {
     await page.goto(CALC);
     await expect(page.locator('[data-calc-form]')).toBeHidden();
     await expect(page.locator('[data-calc-nojs]')).toBeVisible();
-    // One table per preset: our design's estimate first, then the newer designer's measured number.
-    await expect(page.locator('[data-calc-table="standard"] [data-calc-row="100"] td')).toHaveText(['800', '5,600', '24,000']);
-    await expect(page.locator('[data-calc-table="standard"] [data-calc-row="1"] td').first()).toHaveText('8');
-    await expect(page.locator('[data-calc-table="designer"] [data-calc-row="100"] td')).toHaveText(['6,000', '42,000', '180,000']);
-    await expect(page.locator('[data-calc-label]').first()).toContainText("Estimate from Learn's rates, not yet measured");
-    await expect(page.locator('[data-calc-label]').nth(1)).toContainText('Estimate from separate single runs (57-61)');
+    // One table per preset: metered first, then billed in our demo, then the newer designer route.
+    await expect(page.locator('[data-calc-table="metered"] [data-calc-row="100"] td')).toHaveText(['678', '4,746', '20,340']);
+    await expect(page.locator('[data-calc-table="metered"] [data-calc-row="1"] td').first()).toHaveText('6.78');
+    await expect(page.locator('[data-calc-table="billed"] [data-calc-row="1"] td').first()).toHaveText('0.78');
+    await expect(page.locator('[data-calc-table="modern"] [data-calc-row="100"] td')).toHaveText(['6,170', '43,190', '185,100']);
+    await expect(page.locator('[data-calc-label]').first()).toContainText('Measured in our demo tenant, 14 Dec 2026');
+    await expect(page.locator('[data-calc-label]').nth(2)).toContainText('Measured in our demo tenant, 13 Dec 2026, 4 runs, all billed');
     await expect(page.locator('[data-calc-estimate-basis]')).toContainText('cloud flows use no Copilot Credits');
     // The money line, the licence line and the whole-path budget read without JavaScript too.
-    await expect(page.locator('[data-calc-price-line]')).toContainText('$0.08 to $0.60');
-    await expect(page.locator('[data-calc-licence]')).toContainText('does not cover runs that start by themselves');
-    await expect(page.locator('[data-calc-path]')).toContainText('about 180 to 1,500 credits');
+    await expect(page.locator('[data-calc-price-line]')).toContainText('about $0.07 metered');
+    await expect(page.locator('[data-calc-licence]')).toContainText('billed at the standard rate');
+    await expect(page.locator('[data-calc-path]')).toContainText('about 160 credits metered (about 18 billed in our demo), or about 1,500');
     await expect(page.locator('[data-calc-path-table] tbody tr')).toHaveCount(PATH_BUDGET.emails.length);
     await context.close();
   });

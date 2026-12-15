@@ -5,15 +5,15 @@ import assert from 'node:assert/strict';
 import { parse } from 'yaml';
 import { labSchema } from '../../../src/lib/lab-schema.mjs';
 import { creditEstimate, formatCredits, moneyEstimate, formatMoney, tableRows, TABLE_EMAILS, DAYS_PER_WEEK, DAYS_PER_MONTH } from '../../../src/lib/credit-calc.mjs';
-import { MEASURED, ESTIMATE, PRESETS, PATH_NEEDLES, CREDITS_WARNING, CONTROLS, PRICE, PATH_BUDGET, SORTER_EMAILS, OUTCOMES, TRIGGER, AUTONOMOUS_LABS, triggerFires, sorterScore } from '../../../src/data/autonomous.mjs';
+import { STANDARD, MODERN, RATIO, METERED_BILLED, pathWarningPoints, PRESETS, PATH_NEEDLES, CREDITS_WARNING, CONTROLS, PRICE, PATH_BUDGET, SORTER_EMAILS, OUTCOMES, TRIGGER, AUTONOMOUS_LABS, triggerFires, sorterScore } from '../../../src/data/autonomous.mjs';
 import { isEnableStep, beforeFinishFindings, checkBannerGate, BANNER_LINE } from '../checks.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 test('calculator: emails a day times the cost, then a 7-day week and a 30-day month', () => {
   assert.deepEqual(creditEstimate(100, 57), { day: 5700, week: 39900, month: 171000 });
-  // The default is our standard design's estimate (route swap, E5).
-  assert.deepEqual(creditEstimate(1), { day: 8, week: 8 * DAYS_PER_WEEK, month: 8 * DAYS_PER_MONTH });
+  // The default is our standard route's metered cost, measured in our demo tenant on 14 Dec 2026 (#94, read 15 Dec).
+  assert.deepEqual(creditEstimate(1), { day: 6.78, week: 6.78 * DAYS_PER_WEEK, month: 6.78 * DAYS_PER_MONTH });
   assert.deepEqual(creditEstimate('2', '13.44'), { day: 26.88, week: 26.88 * 7, month: 26.88 * 30 });
   assert.deepEqual(creditEstimate(0, 57), { day: 0, week: 0, month: 0 });
 });
@@ -24,12 +24,17 @@ test('calculator: blank, negative, huge or non-number input gives no estimate, n
   }
 });
 
-test('calculator: numbers read with commas and round to whole credits', () => {
+test('calculator: numbers read with commas; whole credits from 100 up, two decimals below', () => {
   assert.equal(formatCredits(5700), '5,700');
   assert.equal(formatCredits(171000), '171,000');
   assert.equal(formatCredits(1234567.6), '1,234,568');
   assert.equal(formatCredits(57), '57');
   assert.equal(formatCredits(NaN), '');
+  // The measured per-email figures are small, so a billed day of 0.78 must not read as 1.
+  assert.equal(formatCredits(0.78), '0.78');
+  assert.equal(formatCredits(6.78), '6.78');
+  assert.equal(formatCredits(7.8), '7.8');
+  assert.equal(formatCredits(155.94), '156');
 });
 
 test('calculator: money appears only with a price, at two decimals', () => {
@@ -46,70 +51,91 @@ test('money and the path budget: the list price, the per-email money and the who
   // Learn, pay-as-you-go meters: $0.01 a credit (list price; agreements differ).
   assert.equal(PRICE.listPerCredit, 0.01);
   const usd = (n) => '$' + n.toFixed(2);
-  assert.equal(PRICE.perEmail, usd(ESTIMATE.perEmail * PRICE.listPerCredit) + ' to ' + usd(MEASURED.perEmail * PRICE.listPerCredit));
+  assert.equal(usd(STANDARD.metered * PRICE.listPerCredit), '$0.07');
+  assert.equal(usd(MODERN.perEmail * PRICE.listPerCredit), '$0.62');
+  assert.ok(STANDARD.billed * PRICE.listPerCredit < 0.01, 'billed is under 1 cent an email');
+  assert.match(PRICE.line, /one email on our standard route is about \$0\.07 metered, and under 1 cent billed in our demo\. On the newer designer route it is about \$0\.62\./);
   const emails = PATH_BUDGET.emails.reduce((n, r) => n + r.emails, 0);
   assert.equal(emails, 23);
-  // Low: every email at our design's estimate. High: one more run, each at the newer designer's top measured cost.
-  assert.equal(PATH_BUDGET.low, emails * ESTIMATE.perEmail);
-  assert.equal(PATH_BUDGET.high, (emails + 1) * MEASURED.high);
-  assert.equal(Math.round(PATH_BUDGET.low / 10) * 10, 180);
-  assert.equal(Math.ceil(PATH_BUDGET.high / 50) * 50, 1500);
-  assert.match(PATH_BUDGET.words, /about 180 to 1,500 credits/);
-  assert.equal(PATH_BUDGET.money, 'about ' + usd(180 * PRICE.listPerCredit) + ' to $' + 1500 * PRICE.listPerCredit);
+  // Standard route: every email metered and billed as measured. Newer route: one more run, each at its measured cost.
+  assert.equal(PATH_BUDGET.low, emails * STANDARD.metered);
+  assert.equal(PATH_BUDGET.lowBilled, emails * STANDARD.billed);
+  assert.equal(PATH_BUDGET.high, (emails + 1) * MODERN.perEmail);
+  assert.equal(Math.round(PATH_BUDGET.low / 10) * 10, 160);
+  assert.equal(Math.round(PATH_BUDGET.lowBilled), 18);
+  assert.equal(Math.round(PATH_BUDGET.high / 100) * 100, 1500);
+  assert.match(PATH_BUDGET.words, /about 160 credits metered \(about 18 billed in our demo\), or about 1,500 on the newer designer route/);
+  assert.match(PATH_BUDGET.money, /about \$1\.60 metered \(about \$0\.18 billed in our demo\), or about \$15/);
 });
 
 test('calculator: the no-JavaScript tables have one row per email count, one table per preset', () => {
   const rows = tableRows();
   assert.deepEqual(rows.map((r) => r.emails), TABLE_EMAILS);
   assert.ok(TABLE_EMAILS.includes(100), 'the table shows the 100-a-day example the warning quotes');
-  for (const r of rows) assert.equal(r.day, r.emails * ESTIMATE.perEmail);
-  for (const r of tableRows(MEASURED.perEmail)) assert.equal(r.day, r.emails * MEASURED.perEmail);
+  for (const r of rows) assert.equal(r.day, r.emails * STANDARD.metered);
+  for (const p of PRESETS) for (const r of tableRows(p.cost)) assert.equal(r.day, r.emails * p.cost);
 });
 
-test('two numbers per email: our design estimated from Learn rates, the newer designer measured; the warning quotes both', () => {
-  // Route swap (E5, draft PR #94): cloud flows use no Copilot Credits; one triaged email is one agent turn.
-  assert.equal(ESTIMATE.parts.answer + ESTIMATE.parts.action + ESTIMATE.parts.flowActions, ESTIMATE.perEmail);
-  assert.equal(ESTIMATE.label, 'Our standard design (estimate, 8)');
-  assert.equal(ESTIMATE.note, "Estimate from Learn's rates, not yet measured");
-  // Evidence tester (draft PR #80): a hand sum of separate single runs on the newer designer, about 57 to 61.
-  assert.equal(MEASURED.workflowAbout + MEASURED.agentAbout, MEASURED.low);
-  assert.ok(MEASURED.low <= MEASURED.perEmail && MEASURED.perEmail <= MEASURED.high);
-  assert.equal(MEASURED.label, 'Newer designer (measured, 60)');
-  assert.equal(MEASURED.note, 'Estimate from separate single runs (57-61)');
-  // The calculator's default is our design; the newer designer is the second preset.
-  assert.deepEqual(PRESETS.map((p) => [p.id, p.cost]), [['standard', 8], ['designer', 60]]);
+test('two numbers per email, measured: metered and billed on our standard route, and the newer designer route', () => {
+  // Read on 15 Dec 2026 for the 14 Dec runs (#94): agent action 5 + classic answer 1 + tool flow 0.78 = 6.78 metered.
+  assert.equal(Math.round((STANDARD.parts.action + STANDARD.parts.answer + STANDARD.parts.flow) * 100) / 100, STANDARD.metered);
+  assert.equal(STANDARD.metered, 6.78);
+  assert.equal(STANDARD.billed, STANDARD.parts.flow, 'only the tool flow was billed');
+  assert.equal(STANDARD.note, 'Measured in our demo tenant, 14 Dec 2026');
+  assert.deepEqual(STANDARD.fence, { used: 2.34, of: 2000, runs: 3 });
+  assert.equal(Math.round(STANDARD.fence.used / STANDARD.fence.runs * 100) / 100, STANDARD.billed);
+  // The newer designer route, re-measured: 246.84 over 4 runs, all billed; about 9x metered and 79x billed.
+  assert.equal(Math.round(MODERN.total / MODERN.runs * 10) / 10, MODERN.perEmail);
+  assert.ok(MODERN.classify < MODERN.total);
+  assert.deepEqual(RATIO, { metered: 9, billed: 79 });
+  // The calculator's default is the measured metered figure; billed and the newer route are the others.
+  assert.deepEqual(PRESETS.map((p) => [p.id, p.cost]), [['metered', 6.78], ['billed', 0.78], ['modern', 61.7]]);
   const text = CREDITS_WARNING.points.join(' ');
-  assert.match(text, /from about 8 credits \(our design, estimated\) to about 60 \(measured on the newer designer\)/);
-  assert.match(text, /100 matching emails a day could be 800 to 6,000 credits a day/);
+  assert.match(text, /6\.78 credits metered on our standard route \(0\.78 billed\), or 61\.7 on the newer designer route, measured in our demo tenant on 13 and 14 Dec 2026/);
+  assert.match(text, /Metered is what a run uses\. Billed is what your organisation pays for\./);
+  assert.match(text, /100 matching emails a day could be 678 credits metered, or 6,170 on the newer designer route/);
   assert.match(text, /cloud flows use no Copilot Credits/);
-  assert.match(text, /never calls the agent/);
+  assert.match(text, /all used 0/);
   // Critic fix 2 (#88): say what each control really stops, and ask for the fence.
   assert.doesNotMatch(text, /spending cap is not a stop switch/i);
   assert.match(text, /An agent limit turns the agent off, not the flow that calls it/);
   assert.match(text, /fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan/);
-  assert.match(text, /does not cover runs that start by themselves/);
-  assert.ok(text.includes('$0.01 a credit, one email is about $0.08 to $0.60'));
-  assert.match(CREDITS_WARNING.hundred, /from about 8 credits.*100 emails a day could be 800 to 6,000 credits/);
-  assert.match(CREDITS_WARNING.path, /about 180 to 1,500 credits/);
-  assert.match(CREDITS_WARNING.path, /Building and testing are not measured/);
+  // Only what Learn's billing rates footnote says; the rest is "in our demo".
+  assert.match(text, /Learn says the agent flows an autonomous run starts are billed at the standard rate/);
+  assert.doesNotMatch(text, /does not cover runs that start by themselves/);
+  assert.doesNotMatch(JSON.stringify(CREDITS_WARNING), /estimate|after 15 December|re-measured|TO VERIFY/i);
+  assert.match(CREDITS_WARNING.hundred, /6\.78 credits metered.*100 emails a day could be 678 credits metered, or 6,170/);
+  assert.match(CREDITS_WARNING.path, /about 160 credits metered/);
+  assert.match(CREDITS_WARNING.path, /Building with AI is not measured/);
   for (const u of Object.values(CONTROLS.learn)) assert.match(u, /^https:\/\/learn\.microsoft\.com\//);
+  assert.match(CONTROLS.fenceNote, /2\.34 used of 2,000 after 3 test runs: it counts billed credits only/);
   assert.match(text, /Monitor the next day/);
   assert.match(text, /test environment/);
   assert.match(CREDITS_WARNING.oneThing, /switch the trigger off/);
-  assert.match(text, /The standard route is being re-measured, with real numbers after 15 December 2026/);
+  assert.match(CREDITS_WARNING.banner.link, /^about 7 to 62 per email, metered$/);
+});
+
+test('metered vs billed: one short explainer, citing only what Learn\'s billing rates footnote says', () => {
+  assert.equal(METERED_BILLED.title, 'Metered vs billed');
+  assert.equal(METERED_BILLED.lines.length, 4);
+  assert.match(METERED_BILLED.lines[0], /^Metered: the credits a run uses\./);
+  assert.match(METERED_BILLED.lines[1], /^Billed: the credits your organisation pays for\. That depends on who or what started the run, and their licences\./);
+  assert.match(METERED_BILLED.lines.slice(2).join(' '), /Microsoft 365 Copilot licence covers employee-facing use[\s\S]*when the agent runs on its own, the agent flows it starts are billed at the standard rate/);
+  assert.match(METERED_BILLED.demo, /^In our demo, a triaged email was metered at 6\.78 credits and billed at 0\.78: only its tool flow\. That is measured in our demo tenant, 14 Dec 2026\.$/);
+  assert.equal(METERED_BILLED.source, CONTROLS.learn.licence);
 });
 
 test('the path page needles resolve to one point or sentence each (trunk path variant, CreditsWarning.astro)', () => {
   // The trunk's /journeys/autonomous-agent/ box picks these words; a missing one fails the build on purpose.
   const sentences = (s) => s.split(/(?<=\.)\s+/);
-  for (const key of ['cost', 'remeasure', 'filter']) {
+  for (const key of ['cost', 'filter']) {
     const hits = CREDITS_WARNING.points.filter((p) => p.includes(PATH_NEEDLES[key]));
     assert.equal(hits.length, 1, key);
     assert.equal(sentences(hits[0]).filter((s) => s.includes(PATH_NEEDLES[key])).length, 1, key);
   }
   assert.equal(sentences(CREDITS_WARNING.hundred).filter((s) => s.includes(PATH_NEEDLES.perDay)).length, 1);
+  assert.match(pathWarningPoints()[0], /Metered is what a run uses\. Billed is what your organisation pays for\.$/);
 });
-
 test('contract: before the finish line, only the kicker, the path bar, older notices and the banner on autonomous pages', () => {
   // Owner decision (14 December 2026): one credits banner above the finish card, on stage: autonomous pages only.
   assert.deepEqual(beforeFinishFindings(['kicker', 'credits-banner'], { stage: 'autonomous' }), []);

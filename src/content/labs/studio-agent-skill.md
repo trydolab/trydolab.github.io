@@ -16,18 +16,18 @@ setup:
   own_account:
     - Learn says skills work on the Microsoft Copilot and Customer Conversation harnesses. On the standard harness, skills are not a focus.
     - Learn says a skill file is Markdown, with a name and a description at the top. A zip must hold a SKILL.md file.
-    - Learn says building and testing on this harness might use Copilot Credits. Our two test messages used about 45, estimated, on 2026-12-14.
+    - Learn says building and testing on this harness might use Copilot Credits. Our test session used about 50, with 49.63 billed, measured in our demo tenant, 14 Dec 2026.
     - Learn says the solution is set in Agent details before the first save. After that it is fixed.
     - The skill did not travel in our solution export on 2026-12-14. Keep the skill file in source control, next to the solution.
   cost:
     could_cost:
       - Each test message on this harness can use Copilot Credits, per Learn.
-      - This step needs two test messages. Ours came to about 45 credits on 2026-12-14, as estimated by the Preview meter.
+      - This step needs two test messages. Our test session used about 50 credits, 49.63 billed, measured in our demo tenant, 14 Dec 2026.
     limit:
       - Ask your admin to set an agent limit. Learn says an agent must use some credits first.
       - Upload the file. Do not ask Copilot to write the skill for you.
 credits_estimate:
-  floor: About 45 Copilot Credits for the two test messages, estimated on 2026-12-14.
+  floor: About 50 Copilot Credits for the test session, 49.63 billed, measured in our demo tenant, 14 Dec 2026.
 last_verified: 2026-12-14
 verified_on:
   surface: Copilot Studio (web), Microsoft Copilot harness
@@ -265,7 +265,7 @@ exercises:
     outcome: See one request come back as the skill's card. See a hello that does not use it. Find the agent in your solution.
     steps:
       - instruction: Open the {{ui:preview-tab}} tab. Check {{ui:cs-debug-mode}} is on (1).
-        help: It is on by default, so the trace shows beside the chat. The credit meter sits on the same bar. Our two test messages came to about 45 estimated credits on 2026-12-14.
+        help: It is on by default, so the trace shows beside the chat. The credit meter sits on the same bar. For our two test messages it showed about 45, as an estimate. The usage report billed 49.63 for the test session, measured in our demo tenant, 14 Dec 2026.
         screenshot:
           light: /screenshots/studio-agent-skill/t5-debug-mode.light.webp
           dark: /screenshots/studio-agent-skill/t5-debug-mode.dark.webp

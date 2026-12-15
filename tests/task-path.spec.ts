@@ -87,10 +87,12 @@ test('the workflow step proves a read-only call and leaves the modern designer i
 
 test('the credits step says measured or not measured yet', async ({ page }) => {
   await page.goto(url('foundations-credits'));
-  await expect(page.locator('[data-mission-chips] .bb-chip-credits-v2')).toContainText('Not measured by us yet');
-  await expect(page.locator('#exercise-3')).toContainText('Illustration, not measured.');
-  await expect(page.locator('#exercise-3')).toContainText('Measured on a different route (the newer designer), separate single runs on 2026-12-13.');
-  await expect(page.locator('#exercise-3')).toContainText('The standard route you build here is being re-measured.');
+  await expect(page.locator('[data-mission-chips] .bb-chip-credits-v2')).toContainText('measured in our demo tenant, 14 Dec 2026');
+  await expect(page.locator('#exercise-3')).toContainText('Metered: about 7.65 credits a request.');
+  await expect(page.locator('#exercise-3')).toContainText('Billed: 0 for a licensed, signed-in user. 4 for a turn with no sign-in.');
+  await expect(page.locator('#exercise-3')).toContainText('Measured in our demo tenant, 13 Dec 2026, on the newer designer route.');
+  // The explainer follows WhyAndModel, so on a phone it sits in the closed phone fold.
+  await expect(page.locator('[data-metered-billed]')).toContainText('Metered vs billed');
 });
 
 test('tester: labels written as {{ui:id}} show their words on every lab page and the oops finder', async ({ request }) => {

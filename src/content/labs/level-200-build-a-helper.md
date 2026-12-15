@@ -33,11 +33,11 @@ setup:
     - Real runs use credits later on this path. Check with your admin before you start.
   cost:
     could_cost:
-      - Learn says the agent's test chat uses no Copilot Credits. Test runs in the agent flow designer use none either. TO VERIFY.
+      - Learn says the agent's test chat uses no Copilot Credits. Ours did not show in the usage report either (read 15 Dec 2026). Whether designer test runs of the agent flow use credits is TO VERIFY.
       - The review flow is a cloud flow. On our standard design the cloud flows use no Copilot Credits.
       - Real runs come later on this path. Each email that reaches the agent uses credits.
-      - One email is about 8 credits on our standard design, estimated from Learn's rates. Not yet measured.
-      - On the newer designer we measured 57 to 61 credits for one email, from separate single runs on 13 December 2026.
+      - One email is 6.78 credits metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026.
+      - On the newer designer route we measured 61.7 credits an email, all billed, over 4 runs on 13 December 2026.
       - Building by hand costs no credits. Asking AI to build a flow for you can.
       - The cost of the whole lab is not measured yet. TO VERIFY.
     limit:
@@ -47,8 +47,8 @@ setup:
       - An agent limit turns the agent off, not the flows that call it.
       - Ask your admin for a fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan.
 credits_estimate:
-  floor: "Learn says designer tests of the tool flow use no credits. Real runs come later: about 8 credits for each email that reaches the agent, estimated from Learn's rates. Not yet measured. Runs stopped at a check cost no agent credits."
-  ceiling: Three test emails in the test chat. Learn says only the tool flow's steps are free there. The agent's answers can use credits. One test-chat answer showed 13.44 in our run 4 test. Three would be about 24 credits on our design, estimated. On the newer designer, 171 to 183. All ten only with an agreed budget.
+  floor: "Learn says designer tests of the tool flow use no credits. Real runs come later: 6.78 credits metered for each email that reaches the agent, 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. Runs stopped at a check used 0."
+  ceiling: Three test emails. In our run 4 test, the test pane showed 13.44 estimated credits for one answer, but our test chat turns did not show in the usage report (read 15 Dec 2026). Three emails that reach the agent are about 20 credits metered and 2.34 billed on our design, measured in our demo tenant, 14 Dec 2026. On the newer designer, about 185, all billed. All ten only with an agreed budget.
 # The steps follow the E5 live run of 14 December 2026 (docs/findings/triage-standard-route.md), built through the API.
 # Nobody has walked them on screen yet, so the page is a draft.
 last_verified: 2026-12-13

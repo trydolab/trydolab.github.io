@@ -9,6 +9,8 @@ import { ACCESS, GROUPS, INFRA, JOURNEYS, NEED_ROWS, NEED_WORDS } from '../../da
 import { companionsOf, formatMinutes, journeyPaths, levelText, notNeeded, optionalTime, stepsText, withJourney } from '../../lib/journeys.ts';
 import { journeySite, trackSteps } from '../../lib/journeys-site.ts';
 import { HARNESS_CHOICE, HARNESS_WHY } from '../../data/mission.mjs';
+import MeteredBilled from '../../components/lab/MeteredBilled.astro';
+import { REQUEST_DESK } from '../../data/autonomous.mjs';
 import { expand, loadLabels } from '../../lib/labels.mjs';
 import '../../styles/journeys.css';
 // The credits warning at the top of the autonomous path (CreditsFirst, rendered by PageTitle) is styled here only.
@@ -99,6 +101,9 @@ const headings = [
     {j.id === 'task-agent' && (
       <p class="jr-harness-why" data-harness-why><strong>{HARNESS_WHY.lead}</strong> {expand(HARNESS_WHY.text, loadLabels())} <a href={HARNESS_CHOICE.source} rel="noopener">{HARNESS_WHY.link}</a>. <a href={go('/labs/studio-agent-skill/')} data-harness-try>{expand(HARNESS_WHY.tryIt, loadLabels())}</a>.</p>
     )}
+    {/* Owner-directed (15 Dec 2026): two credit numbers, metered and billed, on the two paths that build an agent. */}
+    {j.id === 'task-agent' && <MeteredBilled id="path-mb" demo={REQUEST_DESK.demo} />}
+    {j.id === 'autonomous-agent' && <MeteredBilled id="path-mb" />}
 
     <h2 id="steps">The steps</h2>
     <p>{ready.length} {ready.length === 1 ? 'step is' : 'steps are'} ready. {soon.length > 0 ? `${soon.length} ${soon.length === 1 ? 'is' : 'are'} coming soon. They are not links yet, and they do not count in the time.` : 'Every step is ready.'} Optional steps never stop you finishing.</p>

@@ -46,7 +46,7 @@ There is no send step anywhere. Approving sends nothing. Only you get the review
 - [ ] Bright Bikes - Triage mail was off the moment the import ended, and is still off after a reload.
 - [ ] Its run history is empty.
 - [ ] The agent lists one tool, Bright Bikes - Check triage, and no tool that sends mail.
-- [ ] You know your credit number. One email is about 8 credits on our design, estimated. The newer designer measured 57 to 61.
+- [ ] You know your credit number. One email is 6.78 credits metered on our design, 0.78 billed in our demo (14 Dec 2026). The newer designer route measured 61.7, all billed.
 
 ## 5. One safe run by itself
 

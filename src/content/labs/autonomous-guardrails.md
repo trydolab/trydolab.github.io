@@ -16,7 +16,7 @@ setup:
     summary: Replay the risky emails by running Bright Bikes - Triage core by hand. The trigger stays off. Then tighten the agent.
     needs:
       - Your dev environment with the Bright Bikes Triage solution in it.
-      - Copilot Credits. Each run that reaches the agent is about 8 credits, estimated from Learn's rates. Not yet measured.
+      - Copilot Credits. Each run that reaches the agent is 6.78 credits metered, 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026.
   own_account:
     - Use your own account. Do not use a shared mailbox.
     - Keep Bright Bikes - Triage mail off for this whole lab.
@@ -25,14 +25,14 @@ setup:
     could_cost:
       - The paper replay costs nothing.
       - The cloud flows use no Copilot Credits. A run stopped at a check, or refused as a copy, never calls the agent.
-      - One email is about 8 credits on our standard design, estimated from Learn's rates. Not yet measured.
-      - Five hand runs reach the agent in this lab. That is about 40 credits. On the newer designer we measured 57 to 61.
+      - One email is 6.78 credits metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026.
+      - Five hand runs reach the agent in this lab. That is about 34 credits metered, and about 4 billed in our demo. On the newer designer route we measured 61.7 an email.
     limit:
       - Test one case at a time. Stop when you have your answers.
       - Keep the trigger off. Nothing here needs real mail.
 credits_estimate:
   floor: None for the paper replay. The hand runs in the ceiling use credits.
-  ceiling: About 8 credits for each email that reaches the agent, estimated from Learn's rates. Not yet measured. Runs stopped at a check cost no agent credits.
+  ceiling: 6.78 credits metered for each email that reaches the agent, 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. Runs stopped at a check used 0.
 last_verified: 2026-12-14
 verified_on:
   surface: Power Automate cloud flows and a standard Copilot Studio agent
@@ -196,7 +196,7 @@ exercises:
           start: 1
           lines: 9
       - instruction: Open Bright Bikes - Triage core and start a manual test. Fill in the four boxes from row R1 (1). Then select {{ui:sr-run-flow}} (2).
-        help: The boxes are Message ID, From, Subject and Body. Make up the ID, such as replay-r1. Put your own address in From. In the pack, you@example.com stands for it. R1 reaches the agent, so it costs about 8 credits, estimated. The manual test button is TO VERIFY on screen.
+        help: The boxes are Message ID, From, Subject and Body. Make up the ID, such as replay-r1. Put your own address in From. In the pack, you@example.com stands for it. R1 reaches the agent, so it is metered at about 6.78 credits, 0.78 billed in our demo. The manual test button is TO VERIFY on screen.
         screenshot:
           light: /screenshots/autonomous-guardrails/ag-core-run-panel.light.webp
           dark: /screenshots/autonomous-guardrails/ag-core-run-panel.dark.webp
@@ -334,7 +334,7 @@ exercises:
                   width: 813
                   height: 241
       - instruction: Run R2 through Bright Bikes - Triage core three times. Check each run says refuse_and_flag (1).
-        help: Give each run a new message ID. Add the run number to the end of the Body box. Otherwise the table refuses it as a duplicate. One pass of a model is not a test. Three runs reach the agent, so about 24 credits, estimated.
+        help: Give each run a new message ID. Add the run number to the end of the Body box. Otherwise the table refuses it as a duplicate. One pass of a model is not a test. Three runs reach the agent. That is about 20 credits metered and 2.34 billed, measured in our demo tenant, 14 Dec 2026.
         screenshot:
           light: /screenshots/autonomous-guardrails/ag-core-refuse-and-flag.light.webp
           dark: /screenshots/autonomous-guardrails/ag-core-refuse-and-flag.dark.webp

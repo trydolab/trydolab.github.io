@@ -19,7 +19,7 @@ setup:
     - Where a new agent flow lands is TO VERIFY. So are the exact labels on the way.
     - Our route proof found one more rule. With generative orchestration off, the agent never calls the tool.
 credits_estimate:
-  floor: None in test runs, per Learn. Not measured by us yet.
+  floor: None billed in test runs. In our demo, each test-chat run of the tool flow metered 0.65 and billed 0. Published, one tool request was about 7.65 metered, and 0 billed for a licensed, signed-in user, measured in our demo tenant, 14 Dec 2026.
 # A placeholder date. A draft page shows "Not walked yet" until a person walks every step.
 last_verified: 2026-12-13
 verified_on:

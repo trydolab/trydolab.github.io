@@ -77,7 +77,7 @@ A pipeline can redeploy an older version. It is opt-in. It overwrites the newest
 | Environment credit allocation, with "Draw from the available capacity in my tenant" cleared and no pay-as-you-go plan | Admin | The test environment can use only its own credits. When they run out, new runs, building and testing stop. Learn allows a little overage first. | Yes. This is the fence for a forgotten switch. |
 | Azure budgets and alerts | Finance | Send a message. Runs keep going. | No |
 | Monitor and admin reports | You | Show real use, but late. Our Monitor showed 0 runs on the day of the runs. | No |
-| Our estimate, about 8 credits an email | You | A planning number from Learn's rates. Not yet measured. | No |
+| Our measured number, 6.78 credits an email metered, 0.78 billed | You | Measured in our demo tenant, 14 Dec 2026. Your licences decide what is billed. | No |
 
 A limit acts late and covers only part. Your stop switch is turning the mail flow off. Your fence is the fixed allocation.
 Learn: [what an agent limit stops](https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#manage-capacity),
@@ -86,7 +86,7 @@ A Microsoft 365 Copilot licence does not cover runs that start by themselves
 ([billing rates](https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management)).
 At the pay-as-you-go list price of $0.01 a credit, one email is about $0.08 to $0.60. Your agreement may differ.
 
-Our number: about 8 credits an email on our standard design, estimated from Learn's rates, not yet measured. The cloud flows use none. On the newer designer we measured 57 to 61. Yours will vary.
+Our numbers: 6.78 credits an email metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. The cloud flows use none. On the newer designer route we measured 61.7, all billed. Yours will vary.
 
 | Your numbers | Your answer |
 |---|---|

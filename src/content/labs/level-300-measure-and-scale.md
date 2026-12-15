@@ -22,7 +22,7 @@ setup:
     summary: Switch your helper on for a short, measured window. Two test emails to yourself, then off. Compare your estimate with Monitor the next day.
     needs:
       - Your helper from the trigger lab, with a passed guardrail card.
-      - About 16 credits for two test emails, at about 8 an email. That is estimated from Learn's rates. Not yet measured.
+      - About 14 credits metered for two test emails, at 6.78 an email, and about 1.6 billed in our demo, measured in our demo tenant, 14 Dec 2026.
   own_account:
     - Use your own account. Do not use a shared mailbox.
     - Apps use your own sign-in. Sharing an app does not give data access by itself.
@@ -31,7 +31,7 @@ setup:
     could_cost:
       - Building, testing and using the app can use Copilot Credits. Our test could not read a credit number. TO VERIFY.
       - Each new ask to change the app may cost again. Count every try. TO VERIFY.
-      - Each test email in the measured window starts a run. One email is about 8 credits on our standard design, estimated from Learn's rates. Not yet measured. On the newer designer we measured 57 to 61.
+      - Each test email in the measured window starts a run. One email is 6.78 credits metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. On the newer designer route we measured 61.7, all billed.
       - The cloud flows use no Copilot Credits. A run stopped at a check, or refused as a copy, never calls the agent.
       - The cost of a full lab run is not measured yet. TO VERIFY.
     limit:
@@ -43,7 +43,7 @@ setup:
       - Check credits the next day, in Monitor or the admin center. The numbers arrive late.
 credits_estimate:
   floor: Building, testing and using the app can use Copilot Credits. Our test could not read a credit number. TO VERIFY.
-  ceiling: About 8 credits for each email that reaches the agent, estimated from Learn's rates. Not yet measured. Runs stopped at a check cost no agent credits. Two emails is about 16.
+  ceiling: 6.78 credits metered for each email that reaches the agent, 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. Runs stopped at a check used 0. Two emails is about 14 metered.
 # Drafted for the autonomous path (A3). The dashboard steps were seen on 11 December 2026 and again on 14 December 2026 (capture pass wave 10). The rest is not walked yet.
 last_verified: 2026-12-13
 verified_on:
@@ -101,7 +101,7 @@ traps:
   - trap: Reading credits on the same day
     type: mistake
     breaks: Monitor showed no runs on the day of our test. The real number came later.
-    fix: Write down the estimate, about 8 an email. Compare it with Monitor the next day.
+    fix: Write down our measured numbers, 6.78 metered and 0.78 billed an email. Compare them with Monitor the next day.
   - trap: Widening the trigger before the override rate is low
     breaks: More mail means more wrong drafts for people to fix, and more credits.
     fix: Widen only after the override rate is low on a fair sample. Write down your bar first. Then rerun the credit calculator with the real email count, and get that budget signed.
@@ -233,14 +233,14 @@ exercises:
                   y: 254
                   width: 163
                   height: 90
-      - instruction: Open Bright Bikes - Triage core, then {{ui:sr-all-runs}}. Find the two runs from your window (1). Write down the result and time of each. Note about 8 credits for each run that reached the agent.
-        help: We found no credit number on a run. So 8 is an estimate from Learn's rates. That is 2 for the answer, 5 for the tool call, about 1 for the tool flow. It is not yet measured. Runs that end skipped or duplicate cost no agent credits. On the newer designer we measured 57 to 61.
+      - instruction: Open Bright Bikes - Triage core, then {{ui:sr-all-runs}}. Find the two runs from your window (1). Write down the result and time of each. Note 6.78 credits metered for each run that reached the agent.
+        help: A run shows no credit number. The usage report the next day did. It showed 5 for the tool call, 1 for the answer and 0.78 for the tool flow, so 6.78 metered. Only the 0.78 was billed in our demo, measured in our demo tenant, 14 Dec 2026. Runs that end skipped or duplicate used 0. On the newer designer route we measured 61.7, all billed.
         screenshot:
           light: /screenshots/level-300-measure-and-scale/l300-core-all-runs.light.webp
           dark: /screenshots/level-300-measure-and-scale/l300-core-all-runs.dark.webp
           alt: Triage core Run history. The two runs from the window, 04:08 and 04:03, are outlined.
           captured: 2026-12-14
-          caption: Two runs. Note about 8 credits for each that reached the agent.
+          caption: Two runs. About 6.78 credits metered for each.
           highlight:
             mode: burned
             marks:
@@ -251,7 +251,7 @@ exercises:
                   width: 1829
                   height: 120
       - instruction: The next day, open the agent's {{ui:monitor-page}} page. Compare its billed credits (1) with your notes, for the dates shown (2). Work out the override rate.
-        help: Monitor shows billed credits only, and a few hours late. Your admin can see month-to-date billed credits per agent in the admin center. Look under Licensing, then {{ui:copilot-studio}}, then {{ui:sr-manage-agents}}. Our own real numbers arrive after 15 December 2026. Override rate means drafts a person changed or rejected, divided by all drafts. Two runs make a story, not a rate. Copilot Studio can also run evaluations, but each run uses credits.
+        help: Monitor shows billed credits only, and a few hours late. Your admin can see month-to-date billed credits per agent in the admin center. Look under Licensing, then {{ui:copilot-studio}}, then {{ui:sr-manage-agents}}. Our usage report, read on 15 Dec 2026, showed 6.78 metered and 0.78 billed an email. Override rate means drafts a person changed or rejected, divided by all drafts. Two runs make a story, not a rate. Copilot Studio can also run evaluations, but each run uses credits.
         screenshot:
           light: /screenshots/level-300-measure-and-scale/asr-monitor-credits.light.webp
           dark: /screenshots/level-300-measure-and-scale/asr-monitor-credits.dark.webp
@@ -273,7 +273,7 @@ exercises:
                   y: 66
                   width: 339
                   height: 65
-    result_check: You have two runs, at about 8 estimated credits each. You have the billed number from the next day, and an override rate. The trigger is off.
+    result_check: You have two runs, at about 6.78 credits metered each. You have the billed number from the next day, and an override rate. The trigger is off.
     reveal: Measure before you widen. A helper people keep correcting is not ready for more mail, however fast it is. Widening also needs a signed budget for the real email count.
     check:
       question: A person changed or rejected 3 of 10 drafts. What is the override rate?

@@ -100,12 +100,11 @@ Connections and the approval history stay. Delete them yourself if you want.
 - A new cloud flow is on at its first save in the designer. It says so: "It's turned on and will run when it's triggered." Seen on 14 December 2026. Add trigger conditions before that save, then turn it off.
 - Cancelling a run that waits on a review leaves its approval open. Cancel the approval too.
 - Credits: the cloud flows use no Copilot Credits. A run stopped at a check, or refused as a copy, never calls the agent.
-  One triaged email is about 8 credits on this design, estimated from Learn's rates (2 for the answer, 5 for the tool call, about 1 for the tool flow). Not yet measured.
+  One triaged email is 6.78 credits metered on this design (5 for the tool call, 1 for the answer, 0.78 for the tool flow). Only the 0.78 was billed in our demo, because the agent ran as a licensed, signed-in account. Measured in our demo tenant, 14 Dec 2026.
 - Lab files that go with this starter: `import-checklist.md`, `replay-set.csv`, `guardrail-card.md`, `run-book.md`, `post-import-checklist.md`, `gate-checklist.md` and `health-check.md`.
 
 ## Open questions (TO VERIFY)
 
 - Does every flow step use its connection reference, with no direct connection left behind? E5 read four references back after import. Check your own export (health check line 8).
 - Is any address typed into a flow or the agent's instructions? The approver and the log location are variables, and the review title is built from the subject. Check your own copy (health check line 11).
-- How many credits does one email really use? The 8 is an estimate until the reports arrive after 15 December 2026.
 - What happens with an agent limit and Stop usage, tried live? Learn says it stops the agent, not the flows.

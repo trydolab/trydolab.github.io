@@ -4,7 +4,8 @@ import '../../styles/coach.css';
 import '../../styles/autonomous-lab.css';
 import '../../styles/autonomous.css';
 import CreditsWarning from '../../components/lab/CreditsWarning.astro';
-import { MEASURED, ESTIMATE, PRESETS, AUTONOMOUS_SETUP, PRICE, PATH_BUDGET, CONTROLS, CREDITS_WARNING } from '../../data/autonomous.mjs';
+import { STANDARD, MODERN, RATIO, PRESETS, AUTONOMOUS_SETUP, PRICE, PATH_BUDGET, CONTROLS, CREDITS_WARNING } from '../../data/autonomous.mjs';
+import MeteredBilled from '../../components/lab/MeteredBilled.astro';
 import { DAYS_PER_MONTH, DAYS_PER_WEEK, MAX_COST, MAX_EMAILS, MAX_PRICE, formatCredits, tableRows } from '../../lib/credit-calc.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -15,7 +16,7 @@ const pathEmails = PATH_BUDGET.emails.reduce((n, r) => n + r.emails, 0);
 <StarlightPage
   frontmatter={{
     title: 'Credit calculator for an autonomous agent',
-    description: "How many credits could an email-started agent use? Multiply your matching emails by the cost of one email: our design's estimate or the newer designer's measured number. Nothing is stored or sent.",
+    description: "How many credits could an email-started agent use? Multiply your matching emails by the cost of one email, measured in our demo: metered, billed, or on the newer designer route. Nothing is stored or sent.",
     tableOfContents: false,
   }}
 >
@@ -28,29 +29,28 @@ const pathEmails = PATH_BUDGET.emails.reduce((n, r) => n + r.emails, 0);
   <section class="bb-calc" aria-labelledby="calc-basis-title">
     <h2 id="calc-basis-title">Where the numbers come from</h2>
     <p data-calc-estimate-basis>
-      <strong>{ESTIMATE.label}.</strong> On the standard route the cloud flows use no Copilot Credits. One triaged email is one agent turn:
-      {ESTIMATE.parts.answer} credits for its answer, {ESTIMATE.parts.action} for its tool call and about {ESTIMATE.parts.flowActions} for the tool flow's steps.
-      That is about <strong>{ESTIMATE.perEmail} credits</strong>. {ESTIMATE.note}. A run stopped at a check, or refused as a copy, never calls the agent.
-      <a href={CONTROLS.learn.licence} rel="noopener">Learn: billing rates</a>.
+      <strong>{STANDARD.label}.</strong> On our standard route the cloud flows use no Copilot Credits. One triaged email is metered at
+      {STANDARD.parts.action} for the agent's tool call, {STANDARD.parts.answer} for its answer and {STANDARD.parts.flow} for the tool flow.
+      That is <strong>{STANDARD.metered} credits metered</strong>, and <strong>{STANDARD.billed} billed</strong> in our demo: only the tool flow.
+      {STANDARD.note}. A test email with a generative answer can reach about {STANDARD.upTo}.
+      A run stopped at a check, or refused as a copy, never calls the agent, so it used 0.
     </p>
-    <p>
-      <strong>{MEASURED.label}.</strong> We ran the triage helper on the newer workflow designer in a demo tenant on {MEASURED.dateWords}, in separate single runs.
-      A workflow run showed about {MEASURED.workflowAbout} estimated credits. An agent chat turn showed about {MEASURED.agentAbout}, and more a few minutes later.
-      Added by hand, one email cost about <strong>{MEASURED.range} credits</strong>.
+    <p data-calc-modern-basis>
+      <strong>{MODERN.label}.</strong> We re-measured the triage helper on the newer workflow designer: {MODERN.total} credits over {MODERN.runs} runs,
+      all billed. Its inline classify step was {MODERN.classify} of that. {MODERN.note}.
+      That is about {RATIO.metered} times our standard route's metered figure, and about {RATIO.billed} times its billed figure.
     </p>
+    <MeteredBilled id="calc-mb" />
     <ul>
-      <li>Three workflow run pages showed {MEASURED.workflowRuns.join(', ')} estimated credits. Observed once each; no picture was kept.</li>
-      <li>Two agent turns showed {MEASURED.agentTurns.join(' and ')} credits. Observed once each; no picture was kept.</li>
-      <li>The run page says its estimate is for planning. Monitor showed no runs the same day, so check it the next day.</li>
-      <li>Your agent, your prompt and your emails will differ. Change the cost below to your own measured number.</li>
+      <li>Read on 15 Dec 2026 from the usage report, after it caught up, and matched with each flow's run history.</li>
+      <li>Your agent, your prompt, your emails and your licences will differ. Change the cost below to your own measured number.</li>
     </ul>
   </section>
-
   <section class="bb-calc" aria-labelledby="calc-money-title" data-calc-money-basis>
     <h2 id="calc-money-title">In money, and for the whole path</h2>
     <ul>
       <li data-calc-price-line>{PRICE.line} <a href={PRICE.source} rel="noopener">Learn: pay-as-you-go meters</a>.</li>
-      <li>100 matching emails a day is about $8 to $60 a day at that list price.</li>
+      <li>100 matching emails a day is about $6.78 metered, under $1 billed in our demo, or about $62 on the newer designer route, a day at that list price.</li>
       <li data-calc-licence>{CONTROLS.licence} <a href={CONTROLS.learn.licence} rel="noopener">Learn: billing rates</a>.</li>
     </ul>
     <p data-calc-path><strong>{CREDITS_WARNING.path}</strong> At the list price, that is {PATH_BUDGET.money}.</p>
@@ -63,7 +63,7 @@ const pathEmails = PATH_BUDGET.emails.reduce((n, r) => n + r.emails, 0);
         </tbody>
       </table>
     </div>
-    <p class="bb-calc-label">{pathEmails} emails at {ESTIMATE.perEmail} (our design, estimated) is {formatCredits(PATH_BUDGET.low)}. If a run costs what the newer designer did, {pathEmails + 1} at {MEASURED.high} is {formatCredits(PATH_BUDGET.high)}. Building and testing with AI are not measured.</p>
+    <p class="bb-calc-label">{pathEmails} emails at {STANDARD.metered} metered is {formatCredits(PATH_BUDGET.low)}, and at {STANDARD.billed} billed in our demo is {formatCredits(PATH_BUDGET.lowBilled)}. If a run costs what the newer designer route did, {pathEmails + 1} at {MODERN.perEmail} is {formatCredits(PATH_BUDGET.high)}. Building with AI is not measured.</p>
   </section>
 
   {tables.map((p) => (
@@ -107,8 +107,8 @@ const pathEmails = PATH_BUDGET.emails.reduce((n, r) => n + r.emails, 0);
       </p>
       <p>
         <label for="calc-cost">Credits for one email</label>
-        <input id="calc-cost" name="cost" type="number" inputmode="decimal" min="0" max={MAX_COST} step="0.01" value={ESTIMATE.perEmail} data-calc-cost aria-describedby="calc-cost-hint" />
-        <span class="bb-calc-hint" id="calc-cost-hint">Starts at {ESTIMATE.perEmail}, our design's estimate. Pick the newer designer for {MEASURED.perEmail}. Use your own measured number if you have one.</span>
+        <input id="calc-cost" name="cost" type="number" inputmode="decimal" min="0" max={MAX_COST} step="0.01" value={STANDARD.metered} data-calc-cost aria-describedby="calc-cost-hint" />
+        <span class="bb-calc-hint" id="calc-cost-hint">Starts at {STANDARD.metered}, metered on our standard route. Pick {STANDARD.billed} for what our demo billed, or {MODERN.perEmail} for the newer designer route. Use your own measured number if you have one.</span>
       </p>
       <p>
         <label for="calc-price">Price of one credit (optional)</label>
@@ -116,12 +116,16 @@ const pathEmails = PATH_BUDGET.emails.reduce((n, r) => n + r.emails, 0);
         <span class="bb-calc-hint" id="calc-price-hint">Empty by default. Learn's pay-as-you-go list price is 0.01 a credit. Your agreement may differ.</span>
       </p>
       <div class="bb-calc-result" aria-live="polite" data-calc-result>
-        <p class="bb-calc-label" data-calc-result-label>{ESTIMATE.label}</p>
+        <p class="bb-calc-label" data-calc-result-label>{STANDARD.label}</p>
         <dl class="bb-calc-out">
           <div><dt>A day</dt><dd data-calc-out="day">-</dd></div>
           <div><dt>A week</dt><dd data-calc-out="week">-</dd></div>
           <div><dt>A month</dt><dd data-calc-out="month">-</dd></div>
         </dl>
+        <p class="bb-calc-billed" data-calc-billed data-billed-per-email={String(STANDARD.billed)}>
+          Billed in our demo, at {STANDARD.billed} an email: <span data-calc-billed-out="day">-</span> a day, <span data-calc-billed-out="week">-</span> a week, <span data-calc-billed-out="month">-</span> a month.
+          Who or what starts the run, and their licences, decide this.
+        </p>
         <dl class="bb-calc-out" data-calc-money hidden>
           <div><dt>Money a day</dt><dd data-calc-money-out="day">-</dd></div>
           <div><dt>Money a week</dt><dd data-calc-money-out="week">-</dd></div>
@@ -158,6 +162,7 @@ const pathEmails = PATH_BUDGET.emails.reduce((n, r) => n + r.emails, 0);
     const cost = form.querySelector<HTMLInputElement>('[data-calc-cost]')!;
     const price = form.querySelector<HTMLInputElement>('[data-calc-price]')!;
     const money = form.querySelector<HTMLElement>('[data-calc-money]')!;
+    const billed = form.querySelector<HTMLElement>('[data-calc-billed]')!;
     const error = form.querySelector<HTMLElement>('[data-calc-error]')!;
     const out = (k: string) => form.querySelector<HTMLElement>(`[data-calc-out="${k}"]`)!;
     const label = form.querySelector<HTMLElement>('[data-calc-result-label]')!;
@@ -173,6 +178,11 @@ const pathEmails = PATH_BUDGET.emails.reduce((n, r) => n + r.emails, 0);
       const r = creditEstimate(emails.value, cost.value);
       error.hidden = !!r;
       for (const k of ['day', 'week', 'month'] as const) out(k).textContent = r ? formatCredits(r[k]) : '-';
+      // The second line: the same emails at what our demo billed. Shown only for the standard route's metered figure.
+      const billedPer = Number(billed.dataset.billedPerEmail);
+      const b = creditEstimate(emails.value, billedPer);
+      billed.hidden = !(r && b && presets.find((p) => p.checked)?.dataset.calcPreset === 'metered');
+      for (const k of ['day', 'week', 'month'] as const) form.querySelector<HTMLElement>(`[data-calc-billed-out="${k}"]`)!.textContent = b ? formatCredits(b[k]) : '-';
       const m = price.value.trim() === '' ? null : moneyEstimate(r, price.value);
       money.hidden = !m;
       for (const k of ['day', 'week', 'month'] as const) form.querySelector<HTMLElement>(`[data-calc-money-out="${k}"]`)!.textContent = m ? formatMoney(m[k]) : '-';

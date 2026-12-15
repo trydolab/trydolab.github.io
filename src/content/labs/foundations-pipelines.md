@@ -30,14 +30,14 @@ setup:
       - The floor is on paper. It starts no runs and uses no credits.
       - A pipeline deployment is not an agent run. We have not measured its credits. TO VERIFY.
       - A flow arrives in the state it was exported in. Exported on, the mail flow would start runs at once.
-      - Then each matching email is about 8 credits on our design, estimated from Learn's rates. On the newer designer we measured 57 to 61.
+      - Then each matching email is 6.78 credits metered on our design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. On the newer designer route we measured 61.7.
     limit:
       - Export with the mail flow off. Check it is off in test right after the deployment.
       - An agent limit turns the agent off, not the flow that calls it. Your switch stops new runs now.
       - Ask your admin for a fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan.
 credits_estimate:
   floor: None. The floor is on paper and starts no runs.
-  ceiling: Not measured for a deployment. TO VERIFY. A run in test that reaches the agent is about 8 credits, estimated from Learn's rates.
+  ceiling: Not measured for a deployment. TO VERIFY. A run in test that reaches the agent is 6.78 credits metered, 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026.
 # A draft: nobody has walked this page yet. It shows "Not walked yet".
 last_verified: 2026-12-13
 verified_on:

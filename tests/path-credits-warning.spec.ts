@@ -25,10 +25,10 @@ for (const size of SIZES) {
     // Its words are the warning's own words.
     await expect(box.locator('h2')).toHaveText(CREDITS_WARNING.title);
     await expect(box).toContainText(CREDITS_WARNING.oneThing);
-    // Route swap (#81): new evidence gives two numbers, our design's estimate and the newer designer's measure.
-    await expect(box).toContainText('from about 8 credits (our design, estimated) to about 60 (measured on the newer designer)');
-    await expect(box).toContainText('100 emails a day could be 800 to 6,000 credits');
-    await expect(box).toContainText('being re-measured');
+    // Measured (#94, read 15 Dec 2026): metered and billed on our standard route, and the newer designer route.
+    await expect(box).toContainText('6.78 credits metered on our standard route (0.78 billed), or 61.7 on the newer designer route, measured in our demo tenant on 13 and 14 Dec 2026');
+    await expect(box).toContainText('100 emails a day could be 678 credits metered, or 6,170');
+    await expect(box).toContainText('Metered is what a run uses. Billed is what your organisation pays for.');
     await expect(box).toContainText('narrow filter');
     await expect(box).toContainText(CONTROLS.short);
     // The credit calculator is built (#81), so the box links it.

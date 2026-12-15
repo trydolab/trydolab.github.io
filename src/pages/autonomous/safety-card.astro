@@ -3,7 +3,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import '../../styles/coach.css';
 import '../../styles/autonomous-lab.css';
 import '../../styles/autonomous.css';
-import { SAFETY_CARD, MEASURED, CREDITS_WARNING, AUTONOMOUS_SETUP } from '../../data/autonomous.mjs';
+import { SAFETY_CARD, STANDARD, MODERN, METERED_BILLED, CREDITS_WARNING, AUTONOMOUS_SETUP } from '../../data/autonomous.mjs';
 import { formatCredits } from '../../lib/credit-calc.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -34,8 +34,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
     <footer>
       <p>
-        Credits: one email cost about {MEASURED.range} credits in our tests on {MEASURED.dateWords}, from separate single runs.
-        100 matching emails a day would be about {formatCredits(MEASURED.low * 100)} to {formatCredits(MEASURED.high * 100)} credits a day.
+        Credits, {STANDARD.measured}: one email was {STANDARD.metered} credits metered on our standard route, and {STANDARD.billed} billed. On the newer designer route it was {MODERN.perEmail}, all billed.
+        100 matching emails a day would be about {formatCredits(STANDARD.metered * 100)} credits metered, or {formatCredits(MODERN.perEmail * 100)} on the newer designer route. {METERED_BILLED.short}
       </p>
       <p>Made-up Bright Bikes example. Check your own tenant, licence and admin rules.</p>
     </footer>

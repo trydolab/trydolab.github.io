@@ -1,0 +1,20 @@
+---
+// "Metered vs billed": two numbers for one run (owner-directed, 15 December 2026). Metered is what a run uses; billed is
+// what the organisation pays for. Used by the credits warning, F10, the Task path and the Autonomous path, from one
+// source (METERED_BILLED in src/data/autonomous.mjs). Plain HTML: it reads with JavaScript off.
+import { METERED_BILLED as M } from '../../data/autonomous.mjs';
+interface Props { id?: string; demo?: string }
+const { id = 'metered-billed', demo = M.demo } = Astro.props;
+---
+
+<aside class="bb-metered-billed" aria-labelledby={`${id}-title`} data-metered-billed>
+  <p class="bb-metered-billed-title" id={`${id}-title`}><strong>{M.title}</strong></p>
+  <ul>{M.lines.map((l) => <li>{l}</li>)}</ul>
+  <p>{demo} <a href={M.source} rel="noopener" data-metered-billed-source>{M.sourceText}</a>.</p>
+</aside>
+
+<style>
+  .bb-metered-billed { margin: 0.8rem 0; padding: 0.6rem 0.9rem; border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); }
+  .bb-metered-billed p, .bb-metered-billed ul { margin: 0.3rem 0; }
+  .bb-metered-billed ul { padding-inline-start: 1.1rem; }
+</style>

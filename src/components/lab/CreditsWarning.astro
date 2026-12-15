@@ -9,7 +9,8 @@
 // trunk #72). It reuses the warning's own words: no copy of the text lives anywhere else.
 // Plain HTML: it reads the same with JavaScript off. The repeated boxes (top, short, step) stay out of the search index,
 // so nine copies of the same words do not push beginner pages down; the full box on A0 is indexed.
-import { CREDITS_WARNING as W, MEASURED, ESTIMATE, PER_EMAIL, AUTONOMOUS_SETUP, CONTROLS, PRICE, pathWarningPoints } from '../../data/autonomous.mjs';
+import { CREDITS_WARNING as W, STANDARD, MODERN, RATIO, PER_EMAIL, AUTONOMOUS_SETUP, CONTROLS, PRICE, pathWarningPoints } from '../../data/autonomous.mjs';
+import MeteredBilled from './MeteredBilled.astro';
 import '../../styles/autonomous-lab.css';
 interface Props { variant?: 'banner' | 'top' | 'full' | 'short' | 'step' | 'path' }
 const { variant = 'full' } = Astro.props;
@@ -42,12 +43,12 @@ const hasCalc = Object.keys(import.meta.glob('../../pages/autonomous/credits.ast
     <ul>{W.points.map((p) => <li>{p}</li>)}</ul>
     <p><strong>{W.path}</strong></p>
     <p class="bb-credits-basis">
-      {ESTIMATE.label}: {ESTIMATE.parts.answer} for the agent's answer, {ESTIMATE.parts.action} for its tool call and about {ESTIMATE.parts.flowActions} for the tool flow.
-      {ESTIMATE.note}; the real numbers come after 15 December 2026.
-      {MEASURED.label}: about {MEASURED.workflowAbout} credits for the workflow run, plus about {MEASURED.agentAbout} or
-      more for the agent, on {MEASURED.dateWords}. Observed once each. The run page says its estimate is for planning.
+      {STANDARD.label}: {STANDARD.parts.action} for the agent's tool call, {STANDARD.parts.answer} for its answer and {STANDARD.parts.flow} for the tool flow.
+      Only the {STANDARD.billed} was billed in our demo. A test email with a generative answer can reach about {STANDARD.upTo}. {STANDARD.note}.
+      {MODERN.label}: {MODERN.total} over {MODERN.runs} runs, all billed, {MODERN.measured}. That is about {RATIO.metered} times the metered figure and about {RATIO.billed} times the billed one.
       Learn sources: <a href={PRICE.source} rel="noopener">the list price</a>, <a href={CONTROLS.learn.licence} rel="noopener">what a licence covers</a>{' and '}<a href={CONTROLS.learn.agentLimit} rel="noopener">what an agent limit stops</a>.
     </p>
+    <MeteredBilled id="credits-warning-mb" />
     <p><a href={calc} data-credits-calc-link>Work out your own number with the credit calculator</a>. It needs no sign-in.</p>
   </aside>
 )}

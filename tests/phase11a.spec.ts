@@ -129,7 +129,7 @@ test.describe('Phase 11a honesty fixes', () => {
     await openPhoneFold(page);
     const box = page.locator('[data-cost-box]');
     await expect(box).toBeVisible();
-    await expect(box).toContainText('57 to 61 credits');
+    await expect(box).toContainText('6.78 credits metered');
   });
 
   // S7: the mail-trigger step moved from Level 200 to the trigger lab (module spec A0b and A1).

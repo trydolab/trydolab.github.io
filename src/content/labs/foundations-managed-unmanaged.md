@@ -28,7 +28,7 @@ setup:
   cost:
     could_cost:
       - Exporting and importing start no runs. In our live run, the mail flow arrived off.
-      - This lab runs nothing. A test email later is about 8 credits on our standard design, estimated from Learn's rates. Not yet measured. On the newer designer we measured 57 to 61.
+      - This lab runs nothing. A test email later is 6.78 credits metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. On the newer designer route we measured 61.7, all billed.
       - A mail flow left on in test runs on every matching email.
     limit:
       - Keep the mail flow off in test. Do not turn it on in this lab.
@@ -36,7 +36,7 @@ setup:
       - Ask your admin for a fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan.
 credits_estimate:
   floor: None measured. The floor is reading and paper practice. It starts no runs.
-  ceiling: Export and import start no runs. In our live run the mail flow arrived off. This lab runs nothing. A later test email is about 8 credits, estimated from Learn's rates. Not yet measured.
+  ceiling: Export and import start no runs. In our live run the mail flow arrived off. This lab runs nothing. A later test email is 6.78 credits metered, 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026.
 # A draft: nobody has walked this page yet. It shows "Not walked yet".
 last_verified: 2026-12-13
 verified_on:

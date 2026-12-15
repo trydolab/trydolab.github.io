@@ -292,7 +292,7 @@ const levelGuides = [
       'The full lab takes half a day. In 2 hours, run the core. Or run two sessions.',
     ],
     ceilingPrep: [
-      'For the two-email window, each person needs their own helper, switched off at the start. Agree the credits first: about 8 an email on our design, estimated, and 57 to 61 on the newer designer.',
+      'For the two-email window, each person needs their own helper, switched off at the start. Agree the credits first: 6.78 an email metered on our design, 0.78 billed in our demo, and 61.7 on the newer designer route.',
       'Walk the room after the window. Every mail flow must say off after a reload.',
     ],
     runSheet: [
@@ -1159,7 +1159,7 @@ guides.push(...[
     exercises: [
       { verb: 'Read', title: 'Where credits go', minutes: 8, do: 'Everyone reads the rates and what is not billed on this route.', say: 'Testing on this route is not billed, says Learn. Published use is.' },
       { verb: 'Run', title: 'The ten-request test set', minutes: 14, do: 'Everyone runs Q01 to Q10 and marks pass or fail.', say: 'Fast but wrong does not count.' },
-      { verb: 'Measure', title: 'The meter, read honestly', minutes: 8, do: 'Everyone writes measured or not measured yet, with the date.', say: 'Single runs on another route are an example, not a budget. The standard route is being re-measured.' },
+      { verb: 'Measure', title: 'The meter, read honestly', minutes: 8, do: 'Everyone writes measured or not measured yet, with the date.', say: 'Our measured numbers are an example, not a budget. Say both: metered, and billed.' },
     ],
     talkDo: 'Ask: who in your organisation would read the credits report, and how often?',
     talkSay: 'Name the owner of the meter. A cap limits use. It is not a stop switch.',

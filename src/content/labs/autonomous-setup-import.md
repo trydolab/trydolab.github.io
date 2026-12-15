@@ -30,8 +30,8 @@ setup:
     could_cost:
       - Reading, naming and importing start no runs. E5 saw none.
       - The cloud flows use no Copilot Credits. A run stopped at a check never calls the agent.
-      - One email is about 8 credits on our standard design, estimated from Learn's rates. Not yet measured.
-      - On the newer designer we measured 57 to 61 an email. Yours will vary.
+      - One email is 6.78 credits metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026.
+      - On the newer designer route we measured 61.7 an email, all billed. Yours will vary.
       - At the pay-as-you-go list price of $0.01 a credit, one email is about $0.08 to $0.60. Your agreement may differ.
       - The whole path is about 180 to 1,500 credits of test runs if you do every ceiling. Building and testing are not measured.
       - A Microsoft 365 Copilot licence does not cover runs that start by themselves.
@@ -43,7 +43,7 @@ setup:
       - Ask your admin for a fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan. That is your fence if you forget the switch.
 credits_estimate:
   floor: None. The floor starts no runs.
-  ceiling: Importing starts no runs. The one safe run in exercise 5 is about 8 credits, estimated from Learn's rates. Not yet measured. Up to about 60 if it costs what the newer designer did.
+  ceiling: Importing starts no runs. The one safe run in exercise 5 is 6.78 credits metered, 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. About 62 if it costs what the newer designer route did.
 # A draft: nobody has walked this page yet. It shows "Not walked yet".
 last_verified: 2026-12-13
 verified_on:
@@ -120,7 +120,7 @@ exercises:
       - instruction: Read the credits warning at the top of this page. Work out your own number with the credit calculator.
         see:
           kind: page
-          says: One email cost about 57 to 61 credits in our tests. The warning says how to keep your test small.
+          says: One email was 6.78 credits metered on our standard route, and 61.7 on the newer designer route, in our demo. The warning says how to keep your test small.
       - instruction: Open {{ui:copilot-studio}}. Find the name of the environment you are in (1).
         help: Point at the environment button in the left rail to read it. Is it Default, or an environment with real customer mail? Stop. Ask your admin for a dev and a test environment. Both need Dataverse.
         screenshot:
@@ -532,12 +532,12 @@ quiz:
           correct: false
           why: Default is a poor boundary for a lab. Use named environments.
     - type: single
-      question: One email is about 8 credits on our design, estimated, and about 60 on the newer designer, measured. About how many could 100 matching emails a day use?
+      question: One email is about 7 credits metered on our standard route, and about 62 on the newer designer route, measured in our demo. About how many could 100 matching emails a day use?
       options:
-        - text: About 800 to 6,000 credits a day
+        - text: About 700 to 6,200 credits a day, metered
           correct: true
-          why: 100 times 8 to 60. That is why the trigger stays narrow and off between tests.
-        - text: About 8 to 60 credits a day
+          why: 100 times 7 to 62. That is why the trigger stays narrow and off between tests.
+        - text: About 7 to 62 credits a day
           correct: false
           why: That is one email. Every matching email starts its own run.
         - text: None, if an agent limit is set
