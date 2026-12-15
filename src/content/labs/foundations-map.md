@@ -41,6 +41,7 @@ placeholder: true
 journeys:
   - architect-tour
 stage: foundations
+harness: any
 access: No sign-in to read
 licence_name: None. You read and practise on this site, with no sign-in.
 infrastructure:

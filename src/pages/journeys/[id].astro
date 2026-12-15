@@ -6,7 +6,7 @@ import JourneyIcon from '../../components/journeys/JourneyIcon.astro';
 import SolutionCard from '../../components/journeys/SolutionCard.astro';
 import MondayTen from '../../components/home/MondayTen.astro';
 import { ACCESS, GROUPS, INFRA, JOURNEYS, NEED_ROWS, NEED_WORDS } from '../../data/journeys.ts';
-import { companionsOf, formatMinutes, journeyPaths, levelText, notNeeded, withJourney } from '../../lib/journeys.ts';
+import { companionsOf, formatMinutes, journeyPaths, levelText, notNeeded, optionalTime, stepsText, withJourney } from '../../lib/journeys.ts';
 import { journeySite, trackSteps } from '../../lib/journeys-site.ts';
 import { HARNESS_CHOICE, HARNESS_WHY } from '../../data/mission.mjs';
 import { expand, loadLabels } from '../../lib/labels.mjs';
@@ -22,6 +22,7 @@ const { id } = Astro.params;
 const { views, exercises } = await journeySite();
 const view = views.find((v) => v.journey.id === id)!;
 const { journey: j, ready, soon, minutes, optionalMinutes, start } = view;
+const stepCount = stepsText(ready, ' ready');
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const group = GROUPS.find((g) => g.id === j.group)!;
 const go = (href: string) => `${base}${withJourney(href, j.id)}`;
@@ -57,9 +58,9 @@ const headings = [
     <p class="jr-page-who">{j.lines[0]} {j.lines[1]}</p>
     <p>{j.who} <strong>{group.heading}.</strong> {group.line}</p>
     <ul class="jr-meta not-content" aria-label="About this path">
-      {start ? <li data-journey-time={minutes}><JourneyIcon name="clock" size={18} /><span>{formatMinutes(minutes)}{optionalMinutes > 0 && <span class="jr-meta-more">, plus {formatMinutes(optionalMinutes).replace('About ', 'about ')} optional</span>}</span></li> : <li class="jr-meta-soon"><JourneyIcon name="soon" size={18} />Coming soon</li>}
+      {start ? <li data-journey-time={minutes}><JourneyIcon name="clock" size={18} /><span>{formatMinutes(minutes)}{optionalMinutes > 0 && <span class="jr-meta-more">{optionalTime(optionalMinutes)}</span>}</span></li> : <li class="jr-meta-soon"><JourneyIcon name="soon" size={18} />Coming soon</li>}
       <li><JourneyIcon name="level" size={18} />{levelText(j.levels)}</li>
-      <li data-journey-steps={ready.length}><JourneyIcon name="steps" size={18} /><span>{ready.length} {ready.length === 1 ? 'step' : 'steps'} ready{soon.length > 0 && <span class="jr-meta-more">, {soon.length} coming soon</span>}</span></li>
+      <li data-journey-steps={ready.length}><JourneyIcon name="steps" size={18} /><span>{stepCount.main}{(stepCount.optional || soon.length > 0) && <span class="jr-meta-more">{stepCount.optional}{soon.length > 0 && `, ${soon.length} coming soon`}</span>}</span></li>
       <li data-access-chip><JourneyIcon name="key" size={18} /><span>{j.accessChip}</span></li>
     </ul>
     <div class="jr-page-start not-content">

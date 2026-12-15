@@ -73,19 +73,27 @@ test('Fix 4: every path card shows its time, level and steps on one quiet line, 
   await page.goto(`${BASE}/`);
   const cards = page.locator('[data-journey-card]');
   expect(await cards.count()).toBe(JOURNEYS.length);
+  // Re-score issue 4: optional steps and optional time are both said apart from the path's size.
   for (const card of await cards.all()) {
-    await expect(card.locator('[data-journey-meta]')).toHaveText(/^About [\d.]+ (minutes|hours?) · Level \d+( to \d+)? · \d+ steps?$/);
+    await expect(card.locator('[data-journey-meta]')).toHaveText(/^About [\d.]+ (minutes|hours?)(, plus about [\d.]+ (minutes|hours?) optional)? · Level \d+( to \d+)? · \d+ steps?(, plus \d+ optional)?$/);
     await expect(card.locator('[data-access-chip]')).toHaveCount(1);
     await expect(card.locator('a')).toHaveCount(1);
   }
-  // The card and the path page give the same time.
+  const task = JOURNEYS.find((j) => j.id === 'task-agent')!;
+  const opt = ready(task).filter((s) => s.optional).length;
+  expect(opt).toBeGreaterThan(0);
   const meta = await page.locator('[data-journey-card="task-agent"] [data-journey-meta]').textContent();
+  expect(meta).toMatch(new RegExp(`, plus about [\\d.]+ (minutes|hours?) optional · .* · ${ready(task).length - opt} steps, plus ${opt} optional$`));
+  // The card and the path page give the same time and the same step split.
   await page.goto(`${BASE}/journeys/task-agent/`);
-  await expect(page.locator('[data-journey-time]')).toContainText(meta!.split(' · ')[0]);
+  await expect(page.locator('[data-journey-time]')).toHaveText(meta!.split(' · ')[0]);
+  await expect(page.locator('[data-journey-steps]')).toContainText(`${ready(task).length - opt} steps ready, plus ${opt} optional`);
 });
 
 test('Fix 5: Copilot Studio foundation pages name a harness, and the Task path says why standard', async ({ page }) => {
-  for (const slug of ['foundations-publisher', 'foundations-solution', 'foundations-managed-unmanaged', 'foundations-data-policies', 'foundations-pipelines', 'foundations-solution-health']) {
+  for (const slug of ['foundations-publisher', 'foundations-solution', 'foundations-managed-unmanaged', 'foundations-data-policies', 'foundations-pipelines', 'foundations-solution-health',
+    // Re-score issue 7: the tour reads F0, F1 and F7 too.
+    'foundations-map', 'foundations-environments', 'foundations-export-import']) {
     await page.goto(`${BASE}/labs/${slug}/`);
     await openPhoneFold(page);
     await expect(page.locator('[data-mission-chips] [data-harness="any"]'), slug).toHaveText('Harness any (we build on standard)');
@@ -149,4 +157,62 @@ test('learners never see the marker "TO VERIFY": no built page shows it as text 
   expect(pages.length).toBeGreaterThan(100);
   const shown = pages.filter((f) => /TO VERIFY/.test(readFileSync(f, 'utf8').replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]*>/g, ' ')));
   expect(shown.map((f) => f.slice(4))).toEqual([]);
+});
+
+test.describe('Final parity re-score fixes', () => {
+  test('issue 1: a fold arrow is a whole chevron that turns when opened, not a 3 px tick', async ({ page }) => {
+    await page.goto(`${BASE}/labs/studio-create-agent/`);
+    // T1's harness note is a bb-help fold that sits in the step itself, not inside the closed step "Help" fold.
+    const fold = page.locator('details.bb-help[data-harness-note]').first();
+    await fold.scrollIntoViewIfNeeded();
+    const arrow = () => fold.locator(':scope > summary').evaluate((s) => {
+      const b = getComputedStyle(s, '::before');
+      return { mask: b.maskImage || (b as any).webkitMaskImage, bg: b.backgroundImage, w: parseFloat(b.width), t: b.transform };
+    });
+    const shut = await arrow();
+    expect(shut.mask).toBe('none');
+    expect(shut.bg).toBe('none');
+    expect(shut.w).toBeGreaterThan(5);
+    await fold.locator(':scope > summary').click();
+    expect((await arrow()).t).not.toBe(shut.t);
+  });
+
+  test('issue 3: the Task path end card is titled for the Task path only', async ({ page }) => {
+    await page.goto(`${BASE}/labs/foundations-data-policies/`);
+    await expect(page.locator('[data-path-end]').getByRole('heading', { name: 'After the Task path: ship it to test' })).toBeVisible();
+    await expect(page.locator('[data-path-end]')).toContainText('When you finish the Task path, your helper lives in dev');
+  });
+
+  test('issue 5: no page says "label" next to the not-yet-checked badge', ({}, info) => {
+    test.skip(info.project.name !== 'desktop', 'one scan of the built files is enough');
+    for (const slug of ['autonomous-guardrails', 'autonomous-stop-and-rollback', 'level-200-build-a-helper', 'level-300-measure-and-scale']) {
+      expect(readFileSync(`src/content/labs/${slug}.md`, 'utf8'), slug).not.toContain('(label TO VERIFY)');
+      expect(html(`/labs/${slug}/`).replace(/<[^>]*>/g, ' '), slug).not.toMatch(/\(label\s+(From Microsoft Learn|Not yet checked)/i);
+    }
+  });
+
+  test('issue 6: a draft with real pictures says they come from a real run; a draft with none keeps the Learn line', ({}, info) => {
+    test.skip(info.project.name !== 'desktop', 'one scan of the built files is enough');
+    const banner = (slug: string) => /data-banner="draft"[^>]*>([\s\S]*?)<\/div>/.exec(html(`/labs/${slug}/`))?.[1].replace(/<[^>]*>/g, '') ?? '';
+    const labs = readdirSync('src/content/labs').map((f) => f.replace(/\.md$/, ''));
+    let real = 0, none = 0;
+    for (const slug of labs) {
+      const text = banner(slug);
+      if (!text || /placeholders/.test(text)) continue;
+      const src = readFileSync(`src/content/labs/${slug}.md`, 'utf8').replace(/\r\n/g, '\n');
+      const hasReal = /screenshot:\s*\n\s+light: \/screenshots\/(?!sample\/)[^\n]*\.webp/.test(src) && !/^\s+kind: drawing\s*$/m.test(src);
+      if (hasReal) { expect(text, slug).toContain('The pictures come from a real run in our demo. A full lesson walk with a learner is still to come.'); real++; }
+      else { expect(text, slug).toContain('Nobody has walked it as a real lesson yet.'); none++; }
+    }
+    expect(real + none).toBeGreaterThan(0);
+  });
+
+  test('issue 9: the learner lab list has no template sample labs', async ({ page }) => {
+    await page.goto(`${BASE}/labs/`);
+    await expect(page.locator('[data-lab-card]').first()).toBeVisible();
+    const samples = readdirSync('src/content/labs').filter((f) => /^sample: true\s*$/m.test(readFileSync(`src/content/labs/${f}`, 'utf8'))).map((f) => f.replace(/\.md$/, ''));
+    expect(samples.length).toBeGreaterThan(0);
+    for (const slug of samples) await expect(page.locator(`[data-lab-card] a[href="${BASE}/labs/${slug}/"]`), slug).toHaveCount(0);
+    await expect(page.locator('main')).not.toContainText('Placeholder lab');
+  });
 });

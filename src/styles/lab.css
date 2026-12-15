@@ -289,9 +289,13 @@ details.bb-quiz-option > summary::before {
   border-bottom: 3px solid var(--bb-accent-text);
   transform: rotate(-45deg);
   transition: transform 0.15s ease;
+  /* Starlight's .sl-markdown-content summary::before adds an SVG mask and a filled background. Reset them, or the
+     mask clips this chevron to a 3 px tick (parity critic, issue 1; stephelp.css does the same). */
+  -webkit-mask-image: none;
+  mask-image: none;
+  background: none;
+  margin: 0;
 }
-
-details[open] > summary::before { transform: rotate(45deg); }
 
 details.bb-details-box > :not(summary),
 details.bb-help > :not(summary),

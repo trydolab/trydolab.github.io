@@ -129,7 +129,7 @@ test('tester: topic words open on the lesson, not on its facilitator guide', asy
 test('the path ends by pointing to the step that ships the box to test, with no broken link', async ({ page }) => {
   await page.goto(url('foundations-data-policies'));
   const end = page.locator('[data-path-end]');
-  await expect(end.getByRole('heading', { name: 'Next: ship it to test' })).toBeVisible();
+  await expect(end.getByRole('heading', { name: 'After the Task path: ship it to test' })).toBeVisible();
   await expect(end.locator('[data-path-end-link]')).toHaveCount(2);
   for (const li of await end.locator('[data-path-end-link]').all()) {
     // A lab that is not built yet shows as a name, never as a link.

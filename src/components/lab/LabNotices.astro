@@ -36,9 +36,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <div class="bb-banner" role="note" data-banner="draft">
     {lab.exercises.some((e: any) => e.steps.some((s: any) => s.screenshot?.placeholder))
       ? <><strong>Draft lab.</strong> {lab.stage ? 'Not walked live yet. ' : ''}Some pictures are still placeholders. We will add real ones before this lab is final.</>
-      : <><strong>Draft lab.</strong> Nobody has walked it as a real lesson yet. Its facts come from Microsoft Learn.</>}
+      : lab.exercises.some((e: any) => e.steps.some((s: any) => s.screenshot && s.screenshot.source !== 'site' && /\.webp$/.test(s.screenshot.light)))
+          && !lab.exercises.some((e: any) => e.steps.some((s: any) => s.see?.kind === 'drawing'))
+        ? <><strong>Draft lab.</strong> The pictures come from a real run in our demo. A full lesson walk with a learner is still to come.</>
+        : <><strong>Draft lab.</strong> Nobody has walked it as a real lesson yet. Its facts come from Microsoft Learn.</>}
   </div>
 )}
+{/* Parity critic, issue 6: a draft with real, dated pictures says so. Still honest: no learner walk is claimed, and a
+    page with no product picture keeps the Learn line. */}
 
 <p class="bb-summary" data-summary hidden></p>
 <LabResume slug={lab.slug} />

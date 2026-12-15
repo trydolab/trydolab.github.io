@@ -43,6 +43,7 @@ placeholder: true
 journeys:
   - architect-tour
 stage: foundations
+harness: any
 access: No sign-in to read
 licence_name: Optional. Copilot Studio, only to look at a real export. The practice needs none.
 infrastructure:

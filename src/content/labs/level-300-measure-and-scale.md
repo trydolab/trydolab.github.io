@@ -252,7 +252,7 @@ exercises:
                   width: 1829
                   height: 120
       - instruction: The next day, open the agent's {{ui:monitor-page}} page. Compare its billed credits (1) with your notes, for the dates shown (2). Work out the override rate.
-        help: Monitor shows billed credits only, and a few hours late. Your admin can see month-to-date billed credits per agent in the admin center. Look under Licensing (label TO VERIFY), then {{ui:copilot-studio}}, then {{ui:sr-manage-agents}}. Our own real numbers arrive after 15 December 2026. Override rate means drafts a person changed or rejected, divided by all drafts. Two runs make a story, not a rate. Copilot Studio can also run evaluations, but each run uses credits.
+        help: Monitor shows billed credits only, and a few hours late. Your admin can see month-to-date billed credits per agent in the admin center. Look under Licensing, then {{ui:copilot-studio}}, then {{ui:sr-manage-agents}}. Our own real numbers arrive after 15 December 2026. Override rate means drafts a person changed or rejected, divided by all drafts. Two runs make a story, not a rate. Copilot Studio can also run evaluations, but each run uses credits.
         screenshot:
           light: /screenshots/level-300-measure-and-scale/asr-monitor-credits.light.webp
           dark: /screenshots/level-300-measure-and-scale/asr-monitor-credits.dark.webp

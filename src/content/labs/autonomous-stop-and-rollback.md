@@ -181,7 +181,7 @@ exercises:
                   width: 416
                   height: 90
       - instruction: Open Bright Bikes - Review draft. In {{ui:sr-all-runs}}, find a run still running or waiting (1). Cancel it, then cancel its approval too.
-        help: Learn says runs already going keep going until they end. A core run ends in seconds. A review run can wait 10 minutes. Do not approve an odd draft. In our live test, a cancelled run left its approval open. Cancel the approval from the Sent list in Approvals (label TO VERIFY).
+        help: Learn says runs already going keep going until they end. A core run ends in seconds. A review run can wait 10 minutes. Do not approve an odd draft. In our live test, a cancelled run left its approval open. Cancel the approval from the Sent list in Approvals.
         screenshot:
           light: /screenshots/autonomous-stop-and-rollback/asr-review-waiting-run.light.webp
           dark: /screenshots/autonomous-stop-and-rollback/asr-review-waiting-run.dark.webp

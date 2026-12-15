@@ -86,6 +86,17 @@ export function formatMinutes(minutes: number): string {
 
 export const levelText = ([a, b]: [Level, Level]) => (a === b ? `Level ${a}` : `Level ${a} to ${b}`);
 
+/** "12 steps, plus 2 optional": optional steps never count as the path's size, as its time does not (parity critic, issue 4). */
+export function stepsText(ready: { optional?: boolean }[], suffix = ''): { main: string; optional: string } {
+  const opt = ready.filter((s) => s.optional).length;
+  const req = ready.length - opt;
+  return { main: `${req} ${req === 1 ? 'step' : 'steps'}${suffix}`, optional: opt ? `, plus ${opt} optional` : '' };
+}
+
+/** ", plus about 45 minutes optional", or nothing. */
+export const optionalTime = (optionalMinutes: number) =>
+  optionalMinutes > 0 ? `, plus ${formatMinutes(optionalMinutes).replace('About ', 'about ')} optional` : '';
+
 /** What a journey says it does not need, as plain words. */
 export const notNeeded = (journey: Journey) => NEED_ROWS.filter((r) => journey.needs[r.id] === 'not-needed');
 

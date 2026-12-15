@@ -360,7 +360,7 @@ exercises:
             - n: 1
               selector: "text=Display name"
       - instruction: In the same solution, make a new instant cloud flow. Call it Bright Bikes - Review draft (1).
-        help: Pick the trigger Manually trigger a flow (label TO VERIFY). Use {{ui:add-an-input}} twice. Pick {{ui:text-type}}, and name them subject and draft. A person starts this flow. The agent never waits for it.
+        help: Pick the trigger Manually trigger a flow. Use {{ui:add-an-input}} twice. Pick {{ui:text-type}}, and name them subject and draft. A person starts this flow. The agent never waits for it.
         screenshot:
           light: /screenshots/sample/placeholder-light.svg
           dark: /screenshots/sample/placeholder-dark.svg
@@ -636,7 +636,7 @@ exercises:
                   width: 1206
                   height: 69
       - instruction: Open {{ui:sr-test-your-agent}}. Paste the words of email 01. Check the agent called its tool (2). Then read the answer (1).
-        help: Then start a new test chat (label TO VERIFY). Paste email 09. Then one more you pick. Check each answer against l200-test-set.csv. Test all ten only if your admin agreed that budget. For each draft, run the review flow and answer it.
+        help: Then start a new test chat. Paste email 09. Then one more you pick. Check each answer against l200-test-set.csv. Test all ten only if your admin agreed that budget. For each draft, run the review flow and answer it.
         screenshot:
           light: /screenshots/level-200-build-a-helper/l200-test-email-01.light.webp
           dark: /screenshots/level-200-build-a-helper/l200-test-email-01.dark.webp

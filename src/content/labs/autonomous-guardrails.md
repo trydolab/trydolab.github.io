@@ -196,7 +196,7 @@ exercises:
           start: 1
           lines: 9
       - instruction: Open Bright Bikes - Triage core and start a manual test. Fill in the four boxes from row R1 (1). Then select {{ui:sr-run-flow}} (2).
-        help: The boxes are Message ID, From, Subject and Body. Make up the ID, such as replay-r1. Put your own address in From. In the pack, you@example.com stands for it. R1 reaches the agent, so it costs about 8 credits, estimated. The manual test button is TO VERIFY on screen (label TO VERIFY).
+        help: The boxes are Message ID, From, Subject and Body. Make up the ID, such as replay-r1. Put your own address in From. In the pack, you@example.com stands for it. R1 reaches the agent, so it costs about 8 credits, estimated. The manual test button is TO VERIFY on screen.
         screenshot:
           light: /screenshots/autonomous-guardrails/ag-core-run-panel.light.webp
           dark: /screenshots/autonomous-guardrails/ag-core-run-panel.dark.webp

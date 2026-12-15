@@ -16,6 +16,7 @@
     "urls": "node scripts/check-urls.mjs",
     "check:lenses": "node scripts/check-lens-answers.mjs",
     "check:base": "node scripts/check-base.mjs",
+    "privacy:dist": "node scripts/privacy/sweep.mjs dist",
     "build": "npm run pack && astro build",
     "preview": "astro preview",
     "test": "playwright test",

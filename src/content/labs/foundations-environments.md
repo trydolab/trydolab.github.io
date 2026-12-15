@@ -41,6 +41,7 @@ placeholder: true
 journeys:
   - architect-tour
 stage: foundations
+harness: any
 access: No sign-in to read
 licence_name: Optional. Copilot Studio access, only to look at your own environment list.
 infrastructure:
