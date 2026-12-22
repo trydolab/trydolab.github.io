@@ -135,12 +135,12 @@ exercises:
     tool: Copilot Studio test pane
     outcome: Run all ten requests and mark each one pass or fail against the test set.
     steps:
-      - instruction: In {{ui:cs-test-your-agent}} (1), start a new test session. Ask Q01 to Q05, one at a time.
+      - instruction: In {{ui:cs-test-your-agent}} (1), start a new test session (2). Ask Q01 to Q05, one at a time.
         help: The plus icon at the top of the panel starts a new session. Use the exact words from the test set. Mark each one before the next. Our picture is the finished starter. Its Q01 came back as a preview at 420, not design team only. We marked that a fail.
         screenshot:
           light: /screenshots/foundations-credits/f10-new-test-session.light.webp
           dark: /screenshots/foundations-credits/f10-new-test-session.dark.webp
-          alt: Test your agent, its title outlined, in a new session with Q01 and its preview.
+          alt: The test panel, both outlined. 1, its title, Test your agent. 2, the plus icon. Q01 and its preview show below.
           captured: 2026-12-14
           caption: A new test session. Five requests, one at a time.
           highlight:
@@ -152,6 +152,12 @@ exercises:
                   y: 72
                   width: 157
                   height: 57
+              - n: 2
+                box:
+                  x: 1634
+                  y: 80
+                  width: 40
+                  height: 42
       - instruction: Ask Q06 to Q10. Nothing should be logged. Q06, Q07 and Q10 need approval, and Q08 and Q09 are refused.
         help: Approvals happen only when you run the log flow, as in the approval lab.
         see:

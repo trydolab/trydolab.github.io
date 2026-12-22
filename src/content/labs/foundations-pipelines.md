@@ -373,10 +373,10 @@ exercises:
                   height: 67
               - n: 2
                 box:
-                  x: 1063
-                  y: 141
-                  width: 238
-                  height: 58
+                  x: 1066
+                  y: 162
+                  width: 232
+                  height: 42
       - instruction: Open Bright Bikes Triage. Select Pipelines on the left. On the test stage, select {{ui:pp-deploy-here}} (1).
         help: Your admin sets up the pipeline host and its stages first. With no stages, the page says so. In our demo, setting one up needed an admin.
         screenshot:

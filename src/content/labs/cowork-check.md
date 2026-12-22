@@ -113,11 +113,11 @@ exercises:
         screenshot:
           light: /screenshots/cowork-check/cowork-prompt-typed.light.webp
           dark: /screenshots/cowork-check/cowork-prompt-typed.dark.webp
-          alt: Cowork is picked and an example prompt is typed. The message box (1) and the send arrow (2) are outlined.
+          alt: Cowork with an example prompt about today's email. Its message box (1) and send arrow (2) are outlined. Your prompt will look different.
           captured: 2026-12-13
           placeholder: false
           dark_status: real
-          caption: This prompt is different. Use the words in the Copy box.
+          caption: An email example. Yours looks different. Use the Copy box.
           highlight:
             - n: 1
               box: { x: 361, y: 408, width: 868, height: 157 }

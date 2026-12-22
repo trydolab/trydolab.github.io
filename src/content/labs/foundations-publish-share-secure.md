@@ -182,18 +182,18 @@ exercises:
         screenshot:
           light: /screenshots/foundations-publish-share-secure/f9-share-dialog.light.webp
           dark: /screenshots/foundations-publish-share-secure/f9-share-dialog.dark.webp
-          alt: The Share dialog, outlined. A warning about the author's credentials, an empty add box and Everyone in organization.
+          alt: The Share dialog. The warning about the author's credentials is outlined. No names are typed.
           captured: 2026-12-14
-          caption: The share dialog, with no names typed.
+          caption: The warning, outlined. No names are typed.
           highlight:
             mode: burned
             marks:
               - n: 1
                 box:
-                  x: 401
-                  y: 58
-                  width: 1113
-                  height: 934
+                  x: 430
+                  y: 164
+                  width: 1028
+                  height: 164
       - instruction: Type no names. Close the dialog without sending.
         see:
           kind: page

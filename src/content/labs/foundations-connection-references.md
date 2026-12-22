@@ -172,9 +172,9 @@ exercises:
         screenshot:
           light: /screenshots/foundations-connection-references/f8-read-log-folder-step.light.webp
           dark: /screenshots/foundations-connection-references/f8-read-log-folder-step.dark.webp
-          alt: The Check Logged Request flow. The Get log file step is outlined. Its file path is the log folder setting plus the request ID.
+          alt: The Check Logged Request flow, not the one you build. Its Get log file step is outlined. Its path uses a saved setting, then the request ID. Your flow will look different.
           captured: 2026-12-14
-          caption: Different flow, same step. Look for Get log file in yours.
+          caption: Another flow. Yours looks different. Find Get log file.
           highlight:
             mode: burned
             marks:
@@ -189,9 +189,9 @@ exercises:
         screenshot:
           light: /screenshots/foundations-connection-references/f8-step-uses-reference.light.webp
           dark: /screenshots/foundations-connection-references/f8-step-uses-reference.dark.webp
-          alt: The step menu. Under Other connection references, BB-TEST Request Desk - OneDrive - Request Log is ticked and outlined.
+          alt: The step menu on the other flow, not yours. Under Other connection references, BB-TEST Request Desk - OneDrive - Request Log is ticked and outlined.
           captured: 2026-12-14
-          caption: The step names your reference, not a made-up one.
+          caption: From another flow. Your reference name should be ticked too.
           highlight:
             mode: burned
             marks:
