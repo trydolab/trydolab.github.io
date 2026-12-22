@@ -52,7 +52,7 @@ const days = [['1', 'Monday'], ['2', 'Tuesday'], ['3', 'Wednesday'], ['4', 'Thur
   <h2 id="labs-title">Lab badges</h2>
   <div class="bb-shelf" role="list" aria-labelledby="labs-title">
     {labs.map((l) => (
-      <div class="bb-shelf-slot" role="listitem" data-slot={l.slug} data-level={l.level} data-level-name={levels.find((v) => v.level === l.level)?.name} data-host={HOSTS[l.level as keyof typeof HOSTS]} data-exercises={requiredExerciseIds(l).length} data-required={requiredExerciseIds(l).join(' ')}>
+      <div class="bb-shelf-slot" role="listitem" hidden={l.sample} data-slot={l.slug} data-level={l.level} data-level-name={levels.find((v) => v.level === l.level)?.name} data-host={HOSTS[l.level as keyof typeof HOSTS]} data-exercises={requiredExerciseIds(l).length} data-required={requiredExerciseIds(l).join(' ')}>
         <button type="button" class="bb-coin" data-coin data-state="locked" data-title={l.title} disabled>
           <span class="bb-visually-hidden" data-coin-label>{`Level ${l.level} badge for ${l.title}: locked`}</span>
           <span class="bb-coin-inner" aria-hidden="true">
@@ -260,6 +260,7 @@ const days = [['1', 'Monday'], ['2', 'Tuesday'], ['3', 'Wednesday'], ['4', 'Thur
     const cert = slot.querySelector<HTMLButtonElement>('[data-cert]')!;
     const title = coin.dataset.title!;
     if (earned(slug)) {
+      slot.hidden = false; // the template sample lab is only shown to someone who passed it
       const q = p.labs[slug].quiz!;
       // Only the exercises that count: an optional stretch never blocks "done".
       const required = (slot.dataset.required ?? '').split(' ').filter(Boolean);
@@ -294,7 +295,9 @@ const days = [['1', 'Monday'], ['2', 'Tuesday'], ['3', 'Wednesday'], ['4', 'Thur
   let last: [CertKind, string, string, HTMLElement | undefined] | null = null;
   let generation = 0;
   let pdfUrl = '';
-  async function openCert(kind: CertKind, what: string, at: string, slot?: HTMLElement, focus = true) {
+  let drawing: Promise<void> = Promise.resolve();
+  const openCert = (...args: Parameters<typeof drawCert>) => (drawing = drawCert(...args));
+  async function drawCert(kind: CertKind, what: string, at: string, slot?: HTMLElement, focus = true) {
     const request = ++generation;
     shareDownload.removeAttribute('href');
     png.removeAttribute('href');
@@ -331,6 +334,14 @@ const days = [['1', 'Monday'], ['2', 'Tuesday'], ['3', 'Wednesday'], ['4', 'Thur
   nameInput.addEventListener('change', () => last && openCert(last[0], last[1], last[2], last[3], false));
   shareName.addEventListener('change', () => last && openCert(last[0], last[1], last[2], last[3], false));
   playful.addEventListener('change', () => last && openCert(last[0], last[1], last[2], last[3], false));
+  // Leaving the name box redraws just as a download is clicked. Wait for the new file, then save it.
+  for (const link of [png, pdf, shareDownload]) {
+    link.addEventListener('click', (e) => {
+      if (link.hasAttribute('href')) return;
+      e.preventDefault();
+      void drawing.then(() => link.hasAttribute('href') && link.click());
+    });
+  }
   q$('[data-cert-print]').addEventListener('click', () => last && printCert(last[0], last[1], last[2]));
   q$('[data-cert-copy]').addEventListener('click', async () => {
     const box = q$<HTMLTextAreaElement>('[data-cert-text]');

@@ -36,6 +36,10 @@ import CreditsWarning from '../../components/lab/CreditsWarning.astro';
 import DesignCompare from '../../components/lab/DesignCompare.astro';
 import MeteredBilled from '../../components/lab/MeteredBilled.astro';
 import FirstRunStrip from '../../components/lab/FirstRunStrip.astro';
+import LessonTools from '../../components/lab/LessonTools.astro';
+import { PRIOR_AGENT, PRIOR_AGENT_TAIL } from '../../data/prior-agent.mjs';
+// The lesson bar's few rules load on lab pages only: every page sits near the 30 KB CSS budget.
+import '../../styles/lesson.css';
 import { AUTONOMOUS_LABS, AUTONOMOUS_SETUP, GOOD_DESIGN_LABS, REQUEST_DESK } from '../../data/autonomous.mjs';
 import { expand, loadLabels } from '../../lib/labels.mjs';
 import { journeyIndex, pathPlace } from '../../lib/journey-index.mjs';
@@ -111,10 +115,17 @@ const setupStep = !!place && !!onePath && paths.get(onePath)?.steps?.find((s: an
 // A path's decision step (kind: decision, such as R6) plans a move. It is not a beginner's first page.
 const decisionStep = !!place && !!onePath && paths.get(onePath)?.steps?.find((s: any) => s.slug === lab.slug)?.kind === 'decision';
 const labHref = (target: any) => `${base}/labs/${target.slug}/${onePath && target.journeys?.includes(onePath) ? `?journey=${onePath}` : ''}`;
+// A retrieval step that works on an agent from an earlier step says so, with links back (src/data/prior-agent.mjs).
+const priorRaw = (PRIOR_AGENT as Record<string, { what: string; from: string[] }>)[lab.slug];
+const prior = priorRaw ? { what: priorRaw.what, links: priorRaw.from.map((s) => find(s)).filter(Boolean).map((t: any) => ({ href: labHref(t), title: t.title })) } : undefined;
 // Any path that lists this lab as a step gives it a step bar, so the bar alone moves between steps (parity fix 4).
 const pathStep = [...paths.values()].some((j: any) => j.steps?.some((s: any) => s.slug === lab.slug));
 const pathPractice = !brightBikes ? practiceForJourney(lab.journeys) : undefined;
 const noAccess = pathPractice ? { href: `${base}/practice/${pathPractice.id}/`, text: `Try the practice: ${pathPractice.title}` } : undefined;
+// The step and exercise "stuck" boxes name the tool this lab really uses. Foundations pages practise in the Explorer.
+const stuckHelp = noAccess
+  ?? (lab.stage === 'foundations' ? { ask: "Can't build this?", href: `${base}/solution-explorer/`, text: 'Practise in the Solution Explorer' }
+    : lab.stage === 'task' || lab.stage === 'autonomous' ? { ask: "Can't open Copilot Studio?" } : undefined);
 // The kicker names the path; on a single-path page it also says which step this is (site-ia.md S5).
 const kicker = mission
   ? (place && onePath ? `${paths.get(onePath)?.title ?? onePath}, step ${place.builtTotal < place.total ? `${place.builtStep} of ${place.builtTotal} in this pilot` : `${place.step} of ${place.total}`}` : labPaths.map((p: any) => p.title).join(', ') || 'Mission')
@@ -125,14 +136,16 @@ const headings = [
   ...(lab.level === 50 && !lab.sample ? [{ depth: 2, slug: 'first-decision-title', text: 'Try your first decision here' }] : []),
   ...(!mission && scenarioCard ? [{ depth: 2, slug: 'scenario-title', text: scenarioCard.title }] : []),
   ...(lab.slug === AUTONOMOUS_SETUP ? [{ depth: 2, slug: 'credits-warning-title', text: 'Careful: credits' }] : []),
-  ...(scenarioCard ? [{ depth: 2, slug: 'scenario-title', text: scenarioCard.title }] : []),
   ...(lab.why ? [{ depth: 2, slug: 'why-title', text: 'Why it matters' }] : []),
   ...(lab.model ? [{ depth: 2, slug: 'model-title', text: 'In plain words' }] : []),
+  // Architects jump straight to their view from the outline; the fold opens when you arrive (navigation round).
+  ...(lab.model?.architect ? [{ depth: 3, slug: 'architect-view', text: "The architect's view" }] : []),
   ...(GOOD_DESIGN_LABS.includes(lab.slug) ? [{ depth: 2, slug: 'design-title', text: 'Risky design vs good design' }] : []),
   { depth: 2, slug: 'lab-details-title', text: 'Lab details' },
   ...(lab.infrastructure ? [{ depth: 2, slug: 'need-title', text: 'What you need' }] : []),
   { depth: 2, slug: 'setup-title', text: 'Before you start' },
-  ...lab.exercises.map((e: any, i: number) => ({ depth: 2, slug: `exercise-${i + 1}-title`, text: `${e.verb}: ${e.title}` })),
+  // The outline names each exercise with its size, so a long lab can be scanned before you jump (navigation round).
+  ...lab.exercises.map((e: any, i: number) => ({ depth: 2, slug: `exercise-${i + 1}-title`, text: `${e.verb}: ${e.title} (${e.steps.length} ${e.steps.length === 1 ? 'step' : 'steps'})` })),
   ...(mission ? [{ depth: 2, slug: 'verify-title', text: 'Verify' }] : []),
   ...(lab.traps ? [{ depth: 2, slug: 'traps-title', text: 'Traps' }] : []),
   ...(bodyEarly ? bodyH2 : []),
@@ -151,9 +164,11 @@ const prompts = lab.exercises.flatMap((e: any) =>
 
 <StarlightPage frontmatter={{ title: lab.title, description: lab.promise, pagefind: !lab.sample }} headings={headings}>
   {/* Level 200 and 300 body text, a path's decision step (#69), and path labs past the Use stage (retrieval, task,
-      foundations) rank below the beginner pages in search (#72 search table). Cowork's Level 100 pages keep their weight:
-      C1 is the beginner skills lab that "learn" and "skill" find. Their titles still match in full. */}
-  <div class="bb-lab" data-lab data-slug={lab.slug} data-host={quizHost} data-draft={notWalked ? 'yes' : undefined} data-title={lab.title} data-level={lab.level} data-trophies={`${base}/trophies/`} data-pagefind-weight={lab.level >= 200 || decisionStep || (mission && !lab.sample && lab.stage !== 'use' && lab.stage !== 'extension') ? '0.1' : undefined}>
+      foundations) rank below the beginner pages in search (#72 search table). So does a path's setup step (R0, C0, T0, A0:
+      "What you need for Cowork" outranked the home page for "what is copilot", navigation round). Cowork's Level 100 pages keep their weight:
+      C1 is the beginner skills lab that "learn" and "skill" find. Their titles still match in full. C1's body (14,000
+      words) weighs 0.3: by sheer length it outranked the home page for "what is copilot" once the mini labs joined. */}
+  <div class="bb-lab" data-lab data-slug={lab.slug} data-host={quizHost} data-draft={notWalked ? 'yes' : undefined} data-title={lab.title} data-level={lab.level} data-trophies={`${base}/trophies/`} data-pagefind-weight={lab.level >= 200 || decisionStep || setupStep || (mission && !lab.sample && lab.stage !== 'use' && lab.stage !== 'extension') ? '0.1' : lab.slug === SKILLS_SLUG ? '0.3' : undefined}>
     {/* A mission page in a path opens with where you are, then the finish line (site-ia.md E5, E6). The path bar
         names the path, so it stands in for the kicker. Pages with no path bar keep the kicker; on a mission page
         it is the path name only, because the level is in the chips. */}
@@ -173,14 +188,16 @@ const prompts = lab.exercises.flatMap((e: any) =>
     {lab.stage === 'autonomous' && <CreditsWarning variant="banner" />}
     {/* The two credit lines sit inside the finish-line card, so they land on the first screen (critic fix 1). */}
     {/* A decision step's body ranks low in search, but its finish line names its own decision (R6: stay, move or split). */}
-    <FinishLine promise={lab.promise} scenario={lab.scenario} hideScenario={!!scenarioCard} searchWeight={decisionStep ? '5' : undefined}>
+    <FinishLine promise={lab.promise} scenario={lab.scenario} hideScenario={!!scenarioCard} searchWeight={decisionStep ? '10' : undefined}>
       {onPath && <CreditsWarning variant="top" />}
     </FinishLine>
     {mission && lab.infrastructure && (
       <p class="bb-need-line" data-need-line>
         <strong>You need:</strong> {lab.licence_name ? x(lab.licence_name) : 'a work or school account.'}{' '}
-        {noInfra ? 'Nothing to build or set up first.' : builds.length ? `You build inside your own ${builds.join(', ')}.` : ''}{' '}
-        <a href="#exercise-1-title" data-start-step>Start step 1</a>
+        {prior ? <span data-prior-agent>{prior.what} {prior.links.map((l: any, i: number) => <>{i > 0 && ' or '}<a href={l.href}>{l.title}</a></>)}. {PRIOR_AGENT_TAIL}</span> : noInfra ? 'Nothing to build or set up first.' : builds.length ? `You build inside your own ${builds.join(', ')}.` : ''}{' '}
+        {/* On a path step the path bar's "Start this step" goes to the same place, so the line does not repeat it (the
+            15-choice laptop budget, with Labs now in the header; navigation round). */}
+        {!pathStep && <a href="#exercise-1-title" data-start-step>Start step 1</a>}
       </p>
     )}
     {/* What a skimmer looks for first: what it saves. Honest until a real team is timed (critic fix 7). */}
@@ -214,7 +231,7 @@ const prompts = lab.exercises.flatMap((e: any) =>
     {noAccess && <p data-path-practice>No account yet? <a href={noAccess.href}>{noAccess.text}</a>. No sign-in. It does not tick this lab.</p>}
     {(lab.level === 50 || lab.level === 100) && !lab.sample && brightBikes && (
       <aside class="bb-banner" aria-label="See it from another desk" data-desk-callout data-pagefind-ignore>
-        <strong>See it from another desk.</strong> Optional. Try the same traps as a <a href={`${base}/desks/cfo/`}>CFO</a>, a <a href={`${base}/desks/coo/`}>COO</a> or a <a href={`${base}/desks/sales/`}>head of sales</a>. <a href={`${base}/desks/`}>Pick your desk</a>.
+        <strong>See it from another desk.</strong> Optional. Try the same traps as a <a href={`${base}/desks/cfo/`}>CFO</a> (finance chief), a <a href={`${base}/desks/coo/`}>COO</a> (operations chief) or a <a href={`${base}/desks/sales/`}>head of sales</a>. <a href={`${base}/desks/`}>Pick your desk</a>.
       </aside>
     )}
     <MissionDetails fold={foldDetails}>
@@ -226,10 +243,10 @@ const prompts = lab.exercises.flatMap((e: any) =>
     {GOOD_DESIGN_LABS.includes(lab.slug) && <DesignCompare />}
     <LabDetails lab={lab} compact={mission} fold={mission && !foldDetails} />
     {lab.infrastructure && (
-      <WhatYouNeed infrastructure={lab.infrastructure} stage={lab.stage} licenceName={lab.licence_name} cardOpen={setupStep}>
+      <WhatYouNeed infrastructure={lab.infrastructure} stage={lab.stage} licenceName={lab.licence_name} cardOpen={setupStep} prior={prior}>
         {mission && !lab.sample && brightBikes && (
           <p class="bb-need-practice" data-need-practice>
-            <strong>No work account yet?</strong> <a href={`${base}/simulator/`}>Try the practice inbox</a> without signing in, or <a href={`${base}/try-one/`}>try one email now</a>. Practice never ticks this lab.
+            <strong>No work account yet?</strong> <a href={`${base}/simulator/`}>Try the practice inbox</a> without signing in, or <a href={`${base}/try-one/`}>Try one email</a>. Practice never ticks this lab.
           </p>
         )}
       </WhatYouNeed>
@@ -239,7 +256,7 @@ const prompts = lab.exercises.flatMap((e: any) =>
     </PhoneFold>
 
     {lab.exercises.map((e: any, i: number) => (
-      <Exercise exercise={e} index={i} slug={lab.slug} labTitle={lab.title} lastVerified={lastVerified} pageUrl={pageUrl} pack={lab.starter_pack ?? ''} seenTerms={labTerms} noAccess={noAccess} quietPlaceholders={!lab.sample} compactFiles={mission && lab.stage === 'use'} />
+      <Exercise exercise={e} index={i} slug={lab.slug} labTitle={lab.title} lastVerified={lastVerified} pageUrl={pageUrl} pack={lab.starter_pack ?? ''} seenTerms={labTerms} noAccess={stuckHelp} quietPlaceholders={!lab.sample} compactFiles={mission && lab.stage === 'use'} />
     ))}
 
     {mission && <Verify exercises={lab.exercises} />}
@@ -321,6 +338,8 @@ const prompts = lab.exercises.flatMap((e: any) =>
         <ul>{lab.finish.cleanup.map((c: string) => <li>{x(c)}</li>)}</ul>
       </section>
     )}
+
+    <LessonTools steps={lab.exercises.map((e: any) => e.steps.length)} />
 
     <section class="bb-cheat" aria-hidden="true">
       <p class="bb-cheat-title">{lab.title}: cheat sheet</p>

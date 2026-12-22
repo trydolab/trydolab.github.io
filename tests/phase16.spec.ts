@@ -34,6 +34,42 @@ const bar = (page: Page, where: 'top' | 'end' = 'top') => page.locator(`[data-jo
 const where = (page: Page) => bar(page).locator('[data-journey-where]');
 
 test.describe('Home: one title, one sentence, one question, six paths', () => {
+  test('product signs lead each path, including on the short phone', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(`${BASE}/`);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('[data-journey-card] .bb-platform')).toHaveText([
+      'Copilot Chat', 'Agent Builder', 'Copilot Cowork', 'Copilot Studio', 'Copilot Studio', 'Power Platform',
+    ]);
+    const start = page.locator('[data-journey-start]').first();
+    await expect(start).toContainText('Try one email');
+    await expect(start).toBeInViewport({ ratio: 1 });
+    const box = (await start.boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(740 - 32);
+    const modules = page.getByRole('banner').getByRole('link', { name: 'Modules by platform' });
+    await expect(modules).toBeInViewport({ ratio: 1 });
+    await expect(modules).toHaveAttribute('href', `${BASE}/labs/#modules`);
+    await modules.focus();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('banner').getByRole('link', { name: 'Labs', exact: true })).toBeFocused();
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+  });
+
+  test('a returning learner can open progress without losing the saved path action', async ({ page }) => {
+    await page.goto(`${BASE}/`);
+    await expect(page.locator('[data-home-progress]')).toBeHidden();
+    await page.evaluate((key) => localStorage.setItem(key, JSON.stringify({
+      v: 1, days: [], labs: { 'level-50-see-it': { ticks: { 'exercise-1': true }, checks: {} } },
+    })), PROGRESS);
+    await page.reload();
+    const start = page.locator('[data-journey-start]').first();
+    await expect(start).toContainText('Continue: step 2');
+    await expect(start.locator('.jr-try')).toBeHidden();
+    await expect(page.locator('[data-journey-stage="use"]')).toBeHidden();
+    await page.locator('[data-home-progress]').click();
+    await expect(page).toHaveURL(`${BASE}/progress/`);
+  });
+
   test('the first screen says what the site is and who it is for, then asks which path', async ({ page }, info) => {
     await page.goto(`${BASE}/`);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('DoLab');
@@ -49,10 +85,12 @@ test.describe('Home: one title, one sentence, one question, six paths', () => {
     for (const g of GROUPS) await expect(page.locator(`[data-journey-group="${g.id}"] [data-journey-card]`)).toHaveCount(3);
     // Parity critic row 16: the picker can ask a fourth question (the autonomous goal), so the link says so.
     await expect(page.locator('[data-picker-link]')).toHaveText('Not sure? Answer 3 or 4 questions.');
-    // The question, its one line, the picker link, then the cards. The picker link sits on the first screen
-    // (front-door tester item 6; below the cards it was under the fold on a laptop and a phone).
-    const order = await page.evaluate(() => ['#journeys-title', '[data-front-agent]', '[data-picker-link]', '[data-journey-cards]'].map((s) => document.querySelector(s)!.getBoundingClientRect().top));
+    // The question, the picker link and the catalogue, then the cards. The picker link sits on the first screen
+    // (front-door tester item 6). Critic fix 6's agent line sits between the two rows, where that choice is made, so
+    // the first card's start fits a phone's first screen (owner decision, navigation round, 21 Dec 2026).
+    const order = await page.evaluate(() => ['#journeys-title', '[data-picker-link]', '[data-journey-group="microsoft-365"]', '[data-front-agent]', '[data-journey-group="power-platform"]'].map((s) => document.querySelector(s)!.getBoundingClientRect().top));
     expect([...order].sort((a, b) => a - b)).toEqual(order);
+    await expect(page.locator('header').getByRole('link', { name: 'Labs', exact: true })).toHaveAttribute('href', `${BASE}/labs/`);
     await expect(page.locator('[data-front-trust]')).toHaveText('No sign-in to start. Nothing you type is sent. Every email is made up.');
     expect(await overflow(page)).toBeLessThanOrEqual(0);
     await shot(page, info.project.name, 'home');
@@ -133,8 +171,29 @@ test.describe('Home: one title, one sentence, one question, six paths', () => {
     }
     await first.click();
     await expect(page).toHaveURL(new RegExp(`${BASE}/try-one/\\?journey=use-copilot$`));
-    await expect(where(page)).toHaveText('Step 1 of 4: Try one email now');
+    await expect(where(page)).toHaveText('Step 1 of 4: Try one email');
   });
+
+  for (const [w, h] of [[390, 844], [360, 800], [360, 740], [1366, 768], [1280, 720]] as const) {
+    test(`${w} x ${h}: one no-sign-in start, the catalogue and Labs are on the first screen`, async ({ page }, info) => {
+      test.skip(info.project.name !== 'desktop', 'This test sets its own screen size.');
+      // Owner decision (navigation round, 21 Dec 2026): a fresh visitor sees one clear start with no sign-in, whole,
+      // without scrolling, on a small phone and a short laptop. It is still the first card's one button (critic fix 5).
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto(`${BASE}/`);
+      const start = page.locator('[data-journey-card="use-copilot"] [data-journey-start]');
+      await expect(start).toHaveAttribute('href', `${BASE}/try-one/?journey=use-copilot`);
+      await expect(start).toBeInViewport({ ratio: 1 });
+      // Whole without shrinking: the button and the picker link keep full-size tap targets (navigation round, 360 x 740).
+      expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      if (w < 640) expect((await page.locator('.bb-journeys-pick [data-picker-link]').boundingBox())!.height).toBeGreaterThanOrEqual(43);
+      await expect(page.locator('[data-journey-card="use-copilot"] [data-access-chip]')).toContainText('No sign-in');
+      await expect(page.locator('[data-journey-start]').first()).toHaveAttribute('href', `${BASE}/try-one/?journey=use-copilot`);
+      // The catalogue is the header's first place, on every screen.
+      await expect(page.locator('header').getByRole('link', { name: 'Labs', exact: true })).toBeInViewport({ ratio: 1 });
+      expect(await overflow(page)).toBeLessThanOrEqual(0);
+    });
+  }
 
   test('the old story hero, level bar and second hero button are gone from the first screen', async ({ page }) => {
     await page.goto(`${BASE}/`);
@@ -146,11 +205,12 @@ test.describe('Home: one title, one sentence, one question, six paths', () => {
     await expect(page.locator('.bb-footer').getByRole('link', { name: 'Report a problem' })).toBeAttached();
   });
 
-  test('the header has four places, search and the theme, on every page and screen size', async ({ page }) => {
+  test('the header has five places, search and the theme, on every page and screen size', async ({ page }) => {
     for (const path of ['/', '/journeys/', '/labs/level-50-see-it/', '/practice/', '/tools/']) {
       await page.goto(`${BASE}${path}`);
       const nav = page.locator('header').getByRole('navigation', { name: 'Main' });
-      await expect(nav.getByRole('link')).toHaveText(['Paths', 'Practice', 'Tools', 'Facilitators']);
+      // Labs joined as the first place: the one catalogue, mini labs first (owner request, navigation round).
+      await expect(nav.getByRole('link')).toHaveText(['Labs', 'Paths', 'Practice', 'Tools', 'Facilitators']);
       for (const link of await nav.getByRole('link').all()) await expect(link).toBeVisible();
       await expect(page.locator('header site-search')).toBeVisible();
       expect(await overflow(page), path).toBeLessThanOrEqual(0);
@@ -208,9 +268,9 @@ test.describe('Not sure? Answer 3 questions', () => {
     // leaves the browser: the page address the server sees is still /journeys/pick/, with no query string.
     await expect(page).toHaveURL(new RegExp(`${BASE}/journeys/pick/(#goal=[a-z-]+&opens=[a-z-]+&who=[a-z-]+)?$`));
     await expect(result.locator('[data-pick-title]')).toHaveText('Use Copilot every day');
-    await expect(result.locator('[data-pick-first]')).toHaveText('Try one email now');
+    await expect(result.locator('[data-pick-first]')).toHaveText('Try one email');
     await expect(result.locator('[data-pick-time]')).toHaveText(formatMinutes(view('use-copilot').minutes));
-    await expect(result.locator('[data-pick-start]')).toHaveText('Start: Try one email now');
+    await expect(result.locator('[data-pick-start]')).toHaveText('Start: Try one email');
     await expect(result.locator('[data-pick-start]')).toHaveAttribute('href', `${BASE}/try-one/?journey=use-copilot`);
     await expect(result.locator('table[data-needs-for]:visible')).toHaveCount(1);
     await expect(result.locator('table[data-needs-for="use-copilot"] tbody tr')).toHaveCount(NEED_ROWS.length);
@@ -307,7 +367,7 @@ test.describe('Not sure? Answer 3 questions', () => {
     for (const [goal, { journey }] of Object.entries(GOAL_TO_JOURNEY)) {
       await expect(page.locator(`tr[data-goal="${goal}"] td > a`)).toHaveAttribute('href', `${BASE}/journeys/${journey}/`);
     }
-    await expect(page.locator('tr[data-goal="own-work"]')).toContainText('Try first: Try one email now');
+    await expect(page.locator('tr[data-goal="own-work"]')).toContainText('Try first: Try one email');
     // The table says what the verdict says to someone who cannot open anything yet, in the card's own access words.
     for (const [goal, { journey }] of Object.entries(GOAL_TO_JOURNEY)) {
       const row = page.locator(`tr[data-goal="${goal}"]`);
@@ -433,7 +493,7 @@ test.describe('Path pages', () => {
 
 test.describe('The journey bar', () => {
   const CASES = [
-    { path: '/try-one/?journey=use-copilot', text: 'Step 1 of 4: Try one email now', kind: 'practice step' },
+    { path: '/try-one/?journey=use-copilot', text: 'Step 1 of 4: Try one email', kind: 'practice step' },
     { path: '/labs/level-100-ask-and-delegate/?journey=use-copilot', text: 'Step 3 of 4: Ask and delegate - the whole inbox', kind: 'lab' },
     { path: '/practice/sample-table/?journey=use-copilot', text: 'Practice for step 3 of 4: Ask and delegate - the whole inbox', kind: 'practice' },
     { path: '/desks/?journey=use-copilot', text: 'Practice for step 2 of 4: See it - the Monday inbox', kind: 'desk' },
@@ -513,6 +573,32 @@ test.describe('The journey bar', () => {
     await page.goto(`${BASE}/practice/approver-chair/?journey=task-agent`);
     await expect(bar(page)).toHaveAttribute('data-journey', 'task-agent');
     expect(await page.evaluate((k) => localStorage.getItem(k), JOURNEY_KEY)).toBe('autonomous-agent');
+  });
+
+  test('a shared step keeps the path you came from: Architect, All steps, F4, then onward', async ({ page }) => {
+    // Navigation round (21 Dec 2026): All steps on the tour opened F4 bare, and F4 showed the task path, step 7 of 14.
+    await page.goto(`${BASE}/`);
+    await page.locator('[data-journey-card="architect-tour"] [data-journey-start]').click();
+    await expect(page).toHaveURL(new RegExp(`${BASE}/labs/foundations-map/\\?journey=architect-tour$`));
+    await bar(page).locator('[data-path-all] > summary').click();
+    await bar(page).locator('[data-path-all] a', { hasText: 'Connections and connection references' }).click();
+    await expect(page).toHaveURL(new RegExp(`${BASE}/labs/foundations-connection-references/\\?journey=architect-tour$`));
+    await expect(bar(page)).toHaveAttribute('data-journey', 'architect-tour');
+    await expect(bar(page).locator('[data-path-n]')).toHaveText('Step 5 of 13');
+    await bar(page).locator('[data-path-all] > summary').click();
+    await expect(bar(page).locator('[data-path-all] [data-path-next]')).toHaveAttribute('href', `${BASE}/labs/foundations-environment-variables/?journey=architect-tour`);
+    // Moving on stays on the tour.
+    await bar(page, 'end').locator('[data-journey-next]').click();
+    await expect(page).toHaveURL(new RegExp(`${BASE}/labs/foundations-environment-variables/\\?journey=architect-tour$`));
+    await expect(bar(page).locator('[data-path-n]')).toHaveText('Step 6 of 13');
+    // A foundation step remembers its path like a lab does, so a bare link later opens on the tour too.
+    expect(await page.evaluate((k) => localStorage.getItem(k), JOURNEY_KEY)).toBe('architect-tour');
+    await page.goto(`${BASE}/labs/foundations-connection-references/`);
+    await expect(bar(page)).toHaveAttribute('data-journey', 'architect-tour');
+    await expect(bar(page).locator('[data-path-n]')).toHaveText('Step 5 of 13');
+    // Asked for by name, the task path still answers for the same page.
+    await page.goto(`${BASE}/labs/foundations-connection-references/?journey=task-agent`);
+    await expect(bar(page).locator('[data-path-n]')).toHaveText('Step 7 of 14');
   });
 
   test('moving along from a practice remembers nothing; moving along from a lab remembers the path', async ({ page }) => {
@@ -642,7 +728,8 @@ test.describe('Progress per path is honest', () => {
     await expect(page.locator('[data-step="U3"] [data-step-state]')).toHaveText('Not started');
     await expect(page.locator('[data-step="U2"] [data-with="/practice/sample-table/"] + [data-practised]')).toBeVisible();
     await expect(page.locator('[data-journey-start]')).toHaveText(/Continue: step 3 of 4/);
-    await expect(page.locator('[data-journey-start]')).toHaveAttribute('href', `${BASE}/labs/level-100-ask-and-delegate/?journey=use-copilot`);
+    // A quiz alone leaves U2 unfinished, so Continue opens it at the first exercise not ticked (navigation round).
+    await expect(page.locator('[data-journey-start]')).toHaveAttribute('href', `${BASE}/labs/level-100-ask-and-delegate/?journey=use-copilot#exercise-1-title`);
     await page.goto(`${BASE}/`);
     const card = page.locator('[data-journey-card="use-copilot"]');
     await expect(card.locator('[data-journey-start]')).toHaveText(/Continue: step 3 of 4/);
@@ -823,7 +910,7 @@ test.describe('New pages are accessible, quiet and readable', () => {
 });
 
 test.describe('Lab pages show their facts as chips under the title', () => {
-  test('time, level, what the floor needs, credits and the check date', async ({ page }) => {
+  test('time, level, what the floor needs, credits and the sample check status', async ({ page }) => {
     // Level 200 (#81) and both Level 100 inbox labs (U2, U3) are v2 mission pages now (mission chips), so the one lab
     // still written before v2, the template sample, shows these chips.
     await page.goto(`${BASE}/labs/sample-placeholder/`);
@@ -833,6 +920,8 @@ test.describe('Lab pages show their facts as chips under the title', () => {
     await expect(chips.nth(1)).toHaveText('Level 100');
     await expect(page.locator('[data-lab-needs]')).toHaveText('Floor path needs Copilot Chat');
     await expect(page.locator('[data-lab-credits]')).toHaveText('Credits: None');
-    await expect(chips.nth(4)).toContainText('Checked');
+    await expect(chips.nth(4)).toHaveText('Not walked yet');
+    await expect(page.locator('[data-fresh], [data-lab-chips] time')).toHaveCount(0);
+    await expect(page.locator('.bb-details')).toContainText('Not walked yet');
   });
 });

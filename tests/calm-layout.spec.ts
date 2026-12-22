@@ -85,13 +85,40 @@ test.describe('The bright button never skips the step you are on', () => {
     await expect(page.locator('#exercise-1-title')).toBeInViewport();
   });
 
-  test('a started step shows Next to the next step', async ({ page }) => {
-    await page.addInitScript(([k]) => localStorage.setItem(k, JSON.stringify({ v: 1, days: [], labs: { 'agent-builder-check': { ticks: { 'exercise-1': true }, checks: {} } } })), [PROGRESS]);
+  test('a started, unfinished step resumes where you were; only a finished step shows Next', async ({ page }) => {
+    // Critic (navigation round): a half-done lab offered Next and left the lab. Now the bright button resumes it.
+    await page.addInitScript(([k]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({ v: 1, days: [], labs: { 'agent-builder-check': { ticks: { 'exercise-1': true }, checks: {} } } })); }, [PROGRESS]);
     await page.goto(`${BASE}/labs/agent-builder-check/?journey=retrieval-agent`);
     const bar = page.locator('[data-journey-bar="top"]');
+    await expect(bar.locator('[data-journey-begin]')).toHaveText('Resume exercise 2');
+    await expect(bar.locator('[data-journey-begin]')).toHaveAttribute('href', '#exercise-2-title');
+    await expect(bar.locator('[data-journey-next]')).toBeHidden();
+    const count = (await page.locator('section.bb-exercise').count());
+    await page.evaluate(([k, n]) => localStorage.setItem(k, JSON.stringify({ v: 1, days: [], labs: { 'agent-builder-check': { ticks: Object.fromEntries(Array.from({ length: n }, (_, i) => [`exercise-${i + 1}`, true])), checks: {} } } })), [PROGRESS, count] as const);
+    await page.reload();
     await expect(bar.locator('[data-journey-begin]')).toBeHidden();
     await expect(bar.locator('[data-journey-next]')).toBeVisible();
     await expect(bar.locator('[data-journey-next]')).toHaveAttribute('href', `${BASE}/labs/agent-builder-web-research/?journey=retrieval-agent`);
+  });
+
+  test('A0b, 3 of 5 ticked and read to exercise 4: resume there first, from the lab and from Continue', async ({ page }) => {
+    const ticks = { 'exercise-1': true, 'exercise-2': true, 'exercise-3': true };
+    await page.addInitScript(([k, t]) => { if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify({ v: 1, days: [], labs: { 'level-200-build-a-helper': { ticks: t, checks: {}, at: 'exercise-4-step-2' } } })); }, [PROGRESS, ticks] as const);
+    // The path page's Continue lands on the same place, not the top of the lab. (Read first: reading the lab moves the place.)
+    await page.goto(`${BASE}/journeys/autonomous-agent/`);
+    await expect(page.locator('[data-journey-start]')).toHaveAttribute('href', `${BASE}/labs/level-200-build-a-helper/?journey=autonomous-agent#exercise-4-step-2`);
+    await page.goto(`${BASE}/labs/level-200-build-a-helper/?journey=autonomous-agent`);
+    const bar = page.locator('[data-journey-bar="top"]');
+    await expect(bar.locator('[data-journey-begin]')).toHaveText('Resume exercise 4');
+    await expect(bar.locator('[data-journey-begin]')).toBeInViewport();
+    await expect(bar.locator('[data-journey-next]')).toBeHidden();
+    await bar.locator('[data-journey-begin]').click();
+    await expect(page).toHaveURL(/level-200-build-a-helper\/\?journey=autonomous-agent#exercise-4-step-2$/);
+    await expect(page.locator('#exercise-4-step-2')).toBeInViewport();
+    // An address with its own step is a deep link: it stays where it points.
+    await page.goto(`${BASE}/labs/level-200-build-a-helper/?journey=autonomous-agent#exercise-2-step-1`);
+    await expect(page.locator('#exercise-2-step-1')).toBeInViewport();
+    await expect(page).toHaveURL(/#exercise-2-step-1$/);
   });
 
   test('without JavaScript the bar still starts the step, and the end bar moves on', async ({ browser }) => {
@@ -179,14 +206,20 @@ test.describe('On a phone, a mission page folds its details so exercise 1 comes 
     }
   });
 
-  test('1366 x 768: the box is open with no summary, so a laptop page looks as before', async ({ page }) => {
+  test('1366 x 768: a laptop folds the same box, with its summary, so step 1 comes sooner there too', async ({ page }) => {
+    // Independent review (navigation round, 21 Dec 2026): laptops had 4 to 9 screens before step 1. The box now folds
+    // on every screen, like a phone and like a Use page. One click opens it, and nothing inside is lost.
     await page.setViewportSize({ width: 1366, height: 768 });
     for (const path of PAGES) {
       await page.goto(`${BASE}${path}`);
       const fold = page.locator('[data-phone-fold]');
-      await expect(fold, path).toHaveAttribute('open', '');
-      await expect(fold.locator('> summary'), path).toBeHidden();
+      await expect(fold, path).not.toHaveAttribute('open');
+      await expect(fold.locator('> summary'), path).toBeVisible();
+      for (const part of PARTS) await expect(fold.locator(part), `${path} ${part}`).toBeHidden();
+      const closed = await top(page);
+      await fold.locator('> summary').click();
       for (const part of PARTS) await expect(fold.locator(part), `${path} ${part}`).toBeVisible();
+      expect(closed, `${path}: exercise 1 comes sooner`).toBeLessThan((await top(page)) - 300);
     }
   });
 

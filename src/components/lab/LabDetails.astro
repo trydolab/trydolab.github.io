@@ -47,7 +47,7 @@ const hasPack = lab.starter_pack === 'bright-bikes';
       {compact && lab.credits_estimate.ceiling && <tr><th scope="row">Credits</th><td><CreditsChip floor={lab.credits_estimate.floor} ceiling={lab.credits_estimate.ceiling} /></td></tr>}
       {!compact && <tr><th scope="row">Products</th><td>{lab.products.join(', ')}</td></tr>}
       {/* Mission pages show the date once, in the chips ("Not walked yet" on a draft). */}
-      {!compact && <tr><th scope="row">Checked on</th><td><DateStamp date={lab.last_verified} surface={lab.verified_on.surface} />{lab.preview && <> <PreviewBadge /></>}</td></tr>}
+      {!compact && <tr><th scope="row">{lab.sample ? 'Status' : 'Checked on'}</th><td>{lab.sample ? 'Not walked yet' : <DateStamp date={lab.last_verified} surface={lab.verified_on.surface} />}{lab.preview && <> <PreviewBadge /></>}</td></tr>}
     </tbody>
   </table>
   </Box>

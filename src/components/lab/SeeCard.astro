@@ -65,10 +65,10 @@ const provenance = `This is the real ${isFolder ? 'list of files' : skipped > 0 
   </figure>
 ) : see.kind === 'page' ? (
   <figure class="bb-see bb-see-page" data-see="page">
-    <p class="bb-shot-label">{see.link ? 'A free tool on this site' : 'On this page'}</p>
+    <p class="bb-shot-label">{see.link ? 'A free tool on this site' : 'For this step'}</p>
     <p class="bb-see-says">{x(see.says)}</p>
     {see.link && <p class="bb-see-link"><a class="bb-btn" href={`${base}${see.link.href}`} data-see-link style="white-space: normal; max-width: 100%; text-align: center; overflow-wrap: anywhere; padding-inline: 0.8rem;">{see.link.text}</a></p>}
-    <figcaption>{see.link ? 'It runs in this browser, even on a phone. No sign-in. Nothing you type is sent.' : 'This step is about this page, not a product screen. No screenshot is needed.'}</figcaption>
+    <figcaption>{see.link ? 'It runs in this browser, even on a phone. No sign-in. Nothing you type is sent.' : 'No screenshot for this step.'}</figcaption>
   </figure>
 ) : see.kind === 'file' ? (
   <figure class="bb-see bb-see-file" data-see="file">

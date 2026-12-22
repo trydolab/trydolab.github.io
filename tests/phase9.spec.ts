@@ -99,6 +99,9 @@ test.describe('I have Chat only', () => {
 
   test('the labs list has the quick button inside the full switch', async ({ page }) => {
     await page.goto(`${BASE}/labs/`);
+    // Navigation round: the access check sits in a fold inside the level list.
+    await page.locator('#by-level > summary').click();
+    await page.locator('[data-cat-access] > summary').click();
     const quick = page.locator('#access [data-access-chat]');
     await expect(quick).toBeEnabled();
     await quick.click();
@@ -147,7 +150,7 @@ test.describe('Your progress at a glance', () => {
     // Parity critic row 16 (#72): a path in progress is the next best step, the one the home card continues. Level 50's
     // quiz is passed but its exercises are not ticked, so Use Copilot every day continues at step 2.
     await expect(page.locator('[data-next-text]')).toHaveText('Continue: step 2 of 4, Use Copilot every day.');
-    await expect(page.locator('[data-next-link]')).toHaveAttribute('href', /\/labs\/level-50-see-it\/\?journey=use-copilot$/);
+    await expect(page.locator('[data-next-link]')).toHaveAttribute('href', /\/labs\/level-50-see-it\/\?journey=use-copilot#exercise-1-title$/);
     await shot(page, info.project.name, 'progress-busy');
   });
 

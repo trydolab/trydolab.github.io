@@ -9,6 +9,9 @@ import { readProgressFile } from '../../../src/scripts/progress.ts';
 import { checkJourneys, labsFromFiles, pageExists, JOURNEYS_TEXT } from '../journeys.mjs';
 import { checkReadability } from '../checks.mjs';
 import { shouldPrecache } from '../../pwa/pwa.mjs';
+import { journeyIndex } from '../../../src/lib/journey-index.mjs';
+import { pathPosition } from '../../../src/lib/path-step.mjs';
+import { journeyProgress as trackProgress, resumeTarget } from '../../../src/lib/journey-progress.ts';
 
 const labs = labsFromFiles();
 const clone = () => structuredClone(JOURNEYS);
@@ -284,6 +287,40 @@ test('bar: a page in two journeys gets one bar for each', () => {
   assert.deepEqual(barsForPath(views, '/'), []);
 });
 
+test('bar: a shared step has its own place on each path, so All steps never jumps to the other path', () => {
+  // Navigation round (21 Dec 2026): F4 from the architect tour opened as the task path's step 7 of 14.
+  const index = journeyIndex({ tsModule: { JOURNEYS } });
+  const f4 = { slug: 'foundations-connection-references' };
+  const task = pathPosition(index, f4, '/b', 'task-agent');
+  const tour = pathPosition(index, f4, '/b', 'architect-tour');
+  assert.equal(`${task.journey.id} ${task.n} of ${task.total}`, 'task-agent 7 of 14');
+  assert.equal(`${tour.journey.id} ${tour.n} of ${tour.total}`, 'architect-tour 5 of 13');
+  assert.equal(tour.prev.href, '/b/labs/foundations-solution/');
+  assert.equal(tour.next.href, '/b/labs/foundations-environment-variables/');
+  // With no path named, the first path that lists the page still answers, as before.
+  assert.equal(pathPosition(index, f4, '/b').journey.id, 'task-agent');
+  assert.equal(pathPosition(index, f4, '/b', 'use-copilot'), undefined);
+  // The bar adds the path to every step link, so the next page opens on the same path.
+  assert.equal(withJourney(tour.next.href, tour.journey.id), '/b/labs/foundations-environment-variables/?journey=architect-tour');
+});
+
+test('resume: an unfinished lab picks up where you were; a lab not started or done has no resume', () => {
+  // Critic (navigation round): A0b with 3 of 5 ticked, read to exercise 4, offered Next and left the lab.
+  const all = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`exercise-${i + 1}`, true]));
+  assert.equal(resumeTarget(undefined, 5), null);
+  assert.equal(resumeTarget({ ticks: all(5) }, 5), null);
+  assert.deepEqual(resumeTarget({ ticks: all(3), at: 'exercise-4-step-2' }, 5), { hash: '#exercise-4-step-2', exercise: 4 });
+  assert.deepEqual(resumeTarget({ ticks: { 'exercise-1': true } }, 5), { hash: '#exercise-2-title', exercise: 2 });
+  assert.deepEqual(resumeTarget({ quiz: { passed: true } }, 3), { hash: '#exercise-1-title', exercise: 1 });
+  // A place saved by an older, longer version of the lab falls back to the first open exercise.
+  assert.deepEqual(resumeTarget({ ticks: { 'exercise-1': true }, at: 'exercise-9-step-1' }, 5), { hash: '#exercise-2-title', exercise: 2 });
+  // Continue carries the same place; a finished lab sends you on to the next step's top.
+  const steps = [{ id: 'A', n: 1, href: '/labs/a/?journey=x', lab: 'a' }, { id: 'B', n: 2, href: '/labs/b/?journey=x', lab: 'b' }];
+  assert.equal(trackProgress(steps, { labs: { a: { ticks: all(1), at: 'exercise-2-step-3' } } }, { a: 3, b: 2 }).nextHref, '/labs/a/?journey=x#exercise-2-step-3');
+  assert.equal(trackProgress(steps, { labs: { a: { ticks: all(3) } } }, { a: 3, b: 2 }).nextHref, '/labs/b/?journey=x');
+  assert.equal(trackProgress(steps, { labs: {} }, { a: 3, b: 2 }).nextHref, null);
+});
+
 test('bar: a lab offered while a path is coming soon gets that path last, as not a step', () => {
   // Without ?journey= the lab still shows the path it is a step of. From the task path it says "Not a step".
   const bars = barsForPath(views, '/labs/level-200-build-a-helper/');
@@ -426,7 +463,7 @@ test('sidebar: grouped by journey, numbered, and every step keeps its journey', 
   const groups = journeySidebar();
   assert.equal(groups[0].label, 'Paths');
   const use = groups.find((g) => g.label === 'Use Copilot every day');
-  assert.deepEqual(use.items.map((i) => i.label), ['About this path', '1. Try one email now', '2. See it - the Monday inbox', '3. Ask and delegate - the whole inbox', '4. Bonus: Catch up and follow up']);
+  assert.deepEqual(use.items.map((i) => i.label), ['About this path', '1. Try one email', '2. See it - the Monday inbox', '3. Ask and delegate - the whole inbox', '4. Bonus: Catch up and follow up']);
   assert.ok(use.items.slice(1).every((i) => i.link.endsWith('?journey=use-copilot')));
   const retrieval = groups.find((g) => g.label === 'Build a retrieval agent');
   assert.deepEqual(retrieval.items.map((i) => i.label), ['About this path', '1. What you need, and what a retrieval agent is', '2. Build a web research agent', '3. Ground it in your files', '4. Write instructions that hold', '5. Test it and catch made-up answers', '6. Share it safely', '7. Do I need to move to Copilot Studio?']);

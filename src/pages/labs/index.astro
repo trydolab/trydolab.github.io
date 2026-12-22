@@ -11,6 +11,15 @@ import { tagId } from '../../lib/feedback.mjs';
 import { hasDrawings, isDraft } from '../../lib/lab-schema.mjs';
 import { pathOffLadder } from '../../lib/glance.mjs';
 import { expand, loadLabels } from '../../lib/labels.mjs';
+import { journeySite } from '../../lib/journeys-site.ts';
+import { formatMinutes, levelText, stepsText, withJourney } from '../../lib/journeys.ts';
+import { CREDITS_WARNING } from '../../data/autonomous.mjs';
+import { MINI_LABS } from '../../data/mini-labs';
+import { STAGE_PRODUCT } from '../../data/journeys';
+import Catalogue from '../../components/modules/Catalogue.astro';
+import TaskSketch from '../../components/modules/TaskSketch.astro';
+import '../../styles/field-guide.css';
+import '../../styles/lab-cards.css';
 
 const labels = loadLabels();
 
@@ -30,14 +39,82 @@ const floorOf = (l: any, lv: any) => (l.stage && !LAB_FLOOR[l.slug] ? l.setup.fl
 const ceilingOf = (l: any, lv: any) => (l.stage && !LAB_CEILING[l.slug] ? l.setup.ceiling?.summary : LAB_CEILING[l.slug] ?? lv.ceiling);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const tags = [...new Set(labs.filter((l) => !l.sample).flatMap((l) => l.products as string[]))].sort();
+
+const { views, exercises } = await journeySite();
+const order = new Map(views.map((v, i) => [v.journey.id, i]));
+const minis = MINI_LABS.filter((m) => order.has(m.journey)).sort((a, b) => order.get(a.journey)! - order.get(b.journey)!);
+const firstOf = new Set(views.map((v) => minis.find((m) => m.journey === v.journey.id)?.slug).filter(Boolean));
+const pathData = (v: (typeof views)[number]) => {
+  const go = (href: string) => `${base}${withJourney(href, v.journey.id)}`;
+  return {
+    steps: v.ready.map((s) => ({ id: s.id, n: s.n, href: go(s.href), lab: s.lab, optional: s.optional, title: s.title })),
+    exercises: Object.fromEntries(v.ready.filter((s) => s.lab).map((s) => [s.lab, exercises[s.lab!] ?? 0])),
+  };
+};
+const banner = CREDITS_WARNING.banner;
 ---
 
-<StarlightPage frontmatter={{ title: 'All labs', description: 'Every lab, by level. Pick the one that fits you today.' }}>
-  <p>Four levels. One story. Pick the level that fits you today.</p>
-  <p><a href={`${base}/trophies/`}>See your trophy shelf</a> or <a href={`${base}/oops/`}>find a fix in the Oops finder</a>.</p>
+<StarlightPage frontmatter={{ title: 'All labs', description: 'Pick a platform, try a short task or open a full lab by path or level.', template: 'splash', tableOfContents: false }}>
+  <div data-pagefind-weight="0.5">
+  <nav class="bb-cat-jump not-content" aria-label="Parts of this page" data-cat-jump>
+    <ul>
+      {minis.length > 0 && <li><a href="#mini-labs">Mini labs</a></li>}
+      <li><a href="#full-labs">Full labs</a></li>
+      <li><a href="#by-level">By level</a></li>
+    </ul>
+  </nav>
+  <p class="bb-cat-continue" data-cat-continue hidden></p>
+  <Catalogue />
 
-  <AccessSwitch />
+  {minis.length > 0 && (
+    <section class="bb-mini not-content" id="mini-labs" aria-labelledby="mini-labs-title" data-mini-labs>
+      <h2 id="mini-labs-title">Mini labs</h2>
+      <p class="bb-mini-lead">{Math.min(...minis.map((m) => m.minutes))} to {Math.max(...minis.map((m) => m.minutes))} minutes each, with made-up data. No sign-in.</p>
+      <ul class="bb-mini-grid">
+        {minis.map((m) => {
+          const { group, stage } = views[order.get(m.journey)!].journey;
+          return (
+          <li class="bb-mini-card bb-task-card" id={firstOf.has(m.slug) ? `mini-${m.journey}` : undefined} data-mini={m.slug} data-journey={m.journey} data-group={group} data-platform={group === 'microsoft-365' ? 'm365' : 'studio'}>
+            <div class="top">
+              <span class="bb-platform">{STAGE_PRODUCT[stage]}</span>
+              <h3><a href={`${base}/mini-labs/${m.slug}/`} data-mini-link>{m.title}</a></h3>
+              <TaskSketch slug={m.slug} />
+            </div>
+            <p class="bb-mini-outcome">{m.outcome}</p>
+            <p class="bb-mini-meta">{m.minutes} min. Level {m.level}.</p>
+          </li>
+        )})}
+      </ul>
+    </section>
+  )}
 
+  <details class="bb-cat-mode" id="full-labs" data-cat-mode="paths" open={minis.length === 0}>
+  <summary><h2 id="full-labs-title">Full labs, by path</h2> <span class="bb-cat-count">{views.length} paths, each with every step in order</span></summary>
+  <ul class="bb-cat not-content" data-pagefind-ignore>
+    {views.map((v) => {
+      const j = v.journey;
+      const d = pathData(v);
+      return (
+        <li class="bb-cat-path" id={`path-${j.id}`} data-cat-path={j.id} data-group={j.group} data-title={j.title} data-steps={JSON.stringify(d.steps)} data-exercises={JSON.stringify(d.exercises)}>
+          <p class="bb-cat-group">{STAGE_PRODUCT[j.stage]}</p>
+          <h3><a href={`${base}/journeys/${j.id}/`} data-cat-link>{j.title}</a></h3>
+          <p class="bb-cat-meta">{j.lines[0]} <strong>{v.start ? formatMinutes(v.minutes) : 'Coming soon'}. {levelText(j.levels)}. {(({ main, optional }) => `${main}${optional}`.replace(/^\w/, (c) => c.toUpperCase()))(stepsText(v.ready))}. {j.accessChip}.</strong></p>
+          {j.stage === 'autonomous' && (
+            <p class="bb-cat-credits" data-cat-credits>{banner.lead}<a href={`${base}/autonomous/credits/`}>{banner.link}</a>{banner.tail}</p>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+  </details>
+
+  <details class="bb-cat-mode" id="by-level" data-cat-mode="levels">
+  <summary><h2 id="by-level-title">Every lab by level</h2> <span class="bb-cat-count">{labs.length} labs, with filters</span></summary>
+  <p>Four levels. One story. Pick the level that fits you today. <a href={`${base}/trophies/`}>See your trophy shelf</a> or <a href={`${base}/oops/`}>find a fix in the Oops finder</a>.</p>
+  <details class="bb-cat-access" data-cat-access>
+    <summary>Check what you can use today</summary>
+    <AccessSwitch />
+  </details>
   <form class="bb-filters" data-lab-filters aria-label="Filter the labs" hidden>
     <fieldset>
       <legend>Level</legend>
@@ -76,6 +153,7 @@ const tags = [...new Set(labs.filter((l) => !l.sample).flatMap((l) => l.products
                       <span>Level {l.level}</span>
                       
                       <span>{l.duration} min</span>
+                      <span>{l.products.join(' · ')}</span>
                       {l.preview && <PreviewBadge />}
                       {l.placeholder && <span class="bb-badge bb-badge-placeholder">Placeholder</span>}
                       {!l.placeholder && hasDrawings(l) && <span class="bb-badge bb-badge-coming">Real screenshots coming</span>}
@@ -83,12 +161,16 @@ const tags = [...new Set(labs.filter((l) => !l.sample).flatMap((l) => l.products
                     <h3><a href={`${base}/labs/${l.slug}/`}>{l.title}</a></h3>
                     <p class="bb-card-promise">{l.promise}</p>
                     {/* Card details repeat each lab page, so they rank below the pages they point to (#69: weight 0.3). A v2 card's
-                        floor and licence words are skipped, so 'no licence' and 'no account' open a learner page first. */}
-                    <dl data-pagefind-ignore={l.stage ? '' : undefined} data-pagefind-weight={l.stage ? undefined : '0.3'}>
-                      <dt>For</dt><dd>{l.persona}</dd>
-                      <dt>Floor</dt><dd>{floorOf(l, lv)}</dd>
-                      {ceilingOf(l, lv) && <><dt>Ceiling</dt><dd>{ceilingOf(l, lv)}</dd></>}
-                    </dl>
+                        floor and licence words are skipped, so 'no licence' and 'no account' open a learner page first.
+                        Who it is for, the floor and the ceiling fold away, so the list scans (navigation round). */}
+                    <details class="bb-card-more">
+                      <summary>Who it is for, floor and ceiling</summary>
+                      <dl data-pagefind-ignore={l.stage ? '' : undefined} data-pagefind-weight={l.stage ? undefined : '0.3'}>
+                        <dt>For</dt><dd>{l.persona}</dd>
+                        <dt>Floor</dt><dd>{floorOf(l, lv)}</dd>
+                        {ceilingOf(l, lv) && <><dt>Ceiling</dt><dd>{ceilingOf(l, lv)}</dd></>}
+                      </dl>
+                    </details>
                     <div class="bb-card-need" data-pagefind-ignore={l.stage ? '' : undefined} data-pagefind-weight={l.stage ? undefined : '0.3'}>
                       <strong>What you need</strong>
                       {l.stage && l.licence_name ? expand(l.licence_name, labels) : (
@@ -112,15 +194,51 @@ const tags = [...new Set(labs.filter((l) => !l.sample).flatMap((l) => l.products
       );
     })}
   </div>
+  </details>
+  </div>
 </StarlightPage>
 
 <script>
   import { load } from '../../scripts/progress';
   import { matchesFilter } from '../../lib/feedback.mjs';
+  import { journeyProgress } from '../../lib/journey-progress';
+  import { rememberedJourney } from '../../lib/journey-key';
   const p = load();
   for (const el of document.querySelectorAll<HTMLElement>('[data-lab-progress]')) {
     const q = p.labs[el.dataset.labProgress!]?.quiz;
     if (q) el.textContent = q.passed ? `Quiz passed: ${q.best} of ${q.total}.` : `Quiz best: ${q.best} of ${q.total}.`;
+  }
+
+  // An address or a jump to a part inside a closed list (#by-level, #level-100, #path-task-agent) opens that list.
+  const openTo = (id: string) => {
+    const el = id ? document.getElementById(id) : null;
+    const d = el?.closest<HTMLDetailsElement>('details.bb-cat-mode');
+    if (!el || !d || d.open) return;
+    d.open = true;
+    requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+  };
+  openTo(decodeURIComponent(location.hash.slice(1)));
+  addEventListener('hashchange', () => openTo(decodeURIComponent(location.hash.slice(1))));
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-cat-jump] a')) a.addEventListener('click', () => openTo(a.hash.slice(1)));
+
+  // Continue where you left off: the path you last used, else the first path you started. Read only.
+  const box = document.querySelector<HTMLElement>('[data-cat-continue]');
+  if (box) {
+    const open = [...document.querySelectorAll<HTMLElement>('[data-cat-path]')].map((sec) => {
+      try {
+        const steps = JSON.parse(sec.dataset.steps ?? '[]');
+        return { id: sec.dataset.catPath!, title: sec.dataset.title!, steps, r: journeyProgress(steps, p, JSON.parse(sec.dataset.exercises ?? '{}')) };
+      } catch {
+        return undefined;
+      }
+    }).filter((x) => x && x.r.started && !x.r.done && x.r.next);
+    const last = rememberedJourney();
+    const pick = open.find((x) => x!.id === last) ?? open[0];
+    if (pick?.r.next) {
+      const a = Object.assign(document.createElement('a'), { href: pick.r.nextHref ?? pick.r.next.href, textContent: `${pick.title}, step ${pick.r.next.n}: ${(pick.r.next as { title?: string }).title ?? ''}` });
+      box.append('Continue where you left off: ', a, '.');
+      box.hidden = false;
+    }
   }
 
   const form = document.querySelector<HTMLFormElement>('[data-lab-filters]');
@@ -147,3 +265,53 @@ const tags = [...new Set(labs.filter((l) => !l.sample).flatMap((l) => l.products
     apply();
   }
 </script>
+
+<style>
+  /* Navigation round: the catalogue (mini labs, full labs, by level). Page-scoped, so it costs other pages nothing
+     (the 30 KB CSS budget). The mini grid follows the mcs-labs modules page: title, one line, time and level. */
+  .bb-cat-continue { padding: 0.5rem 0.8rem; border-left: 0.4rem solid var(--bb-yellow); background: var(--bb-card); font-weight: 600; }
+  .bb-cat-jump ul { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+  .bb-cat-jump a { display: inline-block; padding: 0.3rem 0.8rem; border: 1px solid var(--bb-line); border-radius: 999px; background: var(--bb-card); color: var(--sl-color-white); font-size: var(--sl-text-sm); font-weight: 700; text-decoration: none; }
+  .bb-cat-jump a:hover { border-color: var(--bb-teal); }
+  :is(#mini-labs, #full-labs, #by-level, .bb-mini-card, .bb-cat-path) { scroll-margin-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) + 0.5rem); }
+  .bb-mini h2 { margin-top: 1.2rem; }
+  .bb-mini-lead { margin: 0; }
+  .bb-mini-card .bb-platform { font-size: 1rem; }
+  .bb-mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 0.8rem; margin: 0.7rem 0 0; padding: 0; list-style: none; }
+  .bb-mini-card { position: relative; display: flex; flex-direction: column; gap: 0.35rem; margin: 0; padding: 0.55rem 0.9rem; }
+  :is(.bb-mini-card, .bb-cat-path)[data-group='microsoft-365'] { --cat: var(--bb-m365-line); }
+  :is(.bb-mini-card, .bb-cat-path)[data-group='power-platform'] { --cat: var(--bb-pp-line); }
+  .bb-mini-card:hover, .bb-mini-card:focus-within { border-color: var(--bb-teal); }
+  .bb-mini-card h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+  .bb-mini-card h3 a { color: var(--sl-color-white); text-decoration: none; }
+  .bb-mini-card h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .bb-mini-card h3 a:focus-visible { outline: none; }
+  .bb-mini-card:has(a:focus-visible) { outline: 3px solid var(--bb-orange); outline-offset: 2px; }
+  .bb-mini-outcome, .bb-mini-meta { margin: 0; font-size: var(--sl-text-sm); }
+  .bb-mini-outcome { color: var(--sl-color-gray-2); }
+  .bb-mini-meta { margin-top: auto; border-top: 1px solid var(--bb-line); padding-top: 0.4rem; font-weight: 700; }
+  .bb-mini-meta::after { content: '→'; float: right; color: var(--bb-route-ink); }
+  .bb-cat { display: grid; gap: 0.6rem; margin: 0.7rem 0 0; padding: 0; list-style: none; }
+  .bb-cat-path { margin: 0; padding: 0.6rem 0 0.6rem 0.9rem; border-left: 3px solid var(--cat, var(--bb-line)); }
+  .bb-cat-group { margin: 0; color: var(--bb-accent-text); font-size: var(--sl-text-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .bb-cat-path h3 { margin: 0.1rem 0 0; font-size: 1.15rem; }
+  .bb-cat-meta { margin: 0.2rem 0 0; font-size: var(--sl-text-sm); }
+  .bb-cat-credits { margin: 0.4rem 0 0; padding: 0.4rem 0.7rem; border-left: 0.35rem solid var(--bb-warn-line); background: var(--bb-warn-bg); font-size: var(--sl-text-sm); }
+  .bb-cat-access > summary { cursor: pointer; font-weight: 600; }
+  /* Full labs and By level are real choices: each is one closed disclosure, so the page opens on the mini labs. */
+  .bb-cat-mode { margin-top: 1.1rem; padding-top: 0.5rem; border-top: 1px solid var(--bb-line); }
+  /* A top rule is enough; the theme's side rule made a stray corner. */
+  details.bb-cat-mode { border-inline-start: 0; padding-inline-start: 0; }
+  .bb-cat-mode > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.7rem; cursor: pointer; margin-inline-start: 0; padding-inline-start: 0; }
+  .bb-cat-mode > summary h2 { margin: 0; }
+  .bb-cat-mode > summary h2::after { display: none; }
+  .bb-cat-count { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); font-weight: 600; }
+  @media (max-width: 40rem) {
+    .bb-mini h2 { font-size: 1.35rem; margin: 0.4rem 0 0; }
+    .bb-mini h2::after { display: none; }
+    .bb-mini-lead { font-size: var(--sl-text-sm); }
+    .bb-mini-grid { margin-top: 0.4rem; }
+    .bb-cat-jump a { padding: 0.25rem 0.7rem; }
+    .bb-mini-card { padding: 0.65rem 0.85rem; }
+  }
+</style>

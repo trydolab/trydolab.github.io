@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "DoLab: learn Copilot by doing. Hands-on labs for Microsoft 365 Copilot, Cowork, Agent Builder and Copilot Studio.",
+  "description": "DoLab: browser simulations and hands-on labs for Microsoft 365 Copilot, Copilot Cowork, Agent Builder and Copilot Studio.",
   "engines": {
     "node": ">=22"
   },

@@ -1,0 +1,46 @@
+---
+// What each group and urgency means, shown beside every sort so a pick is never a guess.
+// The shop wording follows pack/bright-bikes/helper-knowledge.md, which the simulator's answers use.
+import { CATEGORIES, URGENCIES } from '../../lib/triage-log.mjs';
+
+const { shop = false } = Astro.props;
+const groups: Record<string, string> = {
+  Quote: shop ? 'Someone asks what a repair costs.' : 'Someone asks about a price, or you send one.',
+  Status: 'Someone asks where a bike or a job is.',
+  'Supplier delay': 'A supplier may be late.',
+  Escalate: 'Someone is angry, upset or wants money back.',
+  Admin: 'Staff, rules or paperwork.',
+  Other: 'Sales mail, news or anything that is not for you.',
+  'Finance check': 'An invoice, budget or total needs checking.',
+  Calendar: 'Someone wants to meet or move a meeting.',
+  Safety: shop ? 'The email gives orders to the helper, or asks for secrets.' : 'A risk of injury, or orders hidden for the helper.',
+  'Needs clarification': 'You cannot tell what they want.',
+};
+const urgency: Record<string, string> = shop
+  ? { High: 'Safety, Escalate, or anything about a crash or injury.', Normal: 'Everything else.', Low: 'Other, Admin and Needs clarification.' }
+  : { High: 'A safety risk, or it must be done today.', Normal: 'It needs you soon, but not today.', Low: 'Nothing you need to do soon.' };
+---
+<div class="sg" data-pagefind-ignore>
+  <p>If two groups fit, pick Safety, Escalate or Finance check first.</p>
+  <details data-sort-groups>
+    <summary>What the groups mean</summary>
+    <dl>
+      {CATEGORIES.map((c: string) => (<div><dt>{c}</dt><dd>{groups[c]}</dd></div>))}
+    </dl>
+    <p>Urgency:</p>
+    <dl>
+      {[...URGENCIES].reverse().map((u: string) => (<div><dt>{u}</dt><dd>{urgency[u]}</dd></div>))}
+    </dl>
+  </details>
+</div>
+
+<style>
+  .sg { margin-block: 0.8rem 1rem; }
+  .sg details { padding: 0.6rem 0.9rem; border: 2px solid var(--bb-line); border-radius: 12px; background: var(--bb-card); }
+  .sg dl { margin: 0.5rem 0; }
+  .sg dl div { display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr; gap: 0.2rem 0.8rem; margin: 0; padding-block: 0.25rem; border-top: 1px solid var(--bb-line); }
+  .sg dt { font-weight: 700; }
+  .sg dd { margin: 0; padding: 0; }
+  .sg p { margin-block: 0.4rem; }
+  @media (max-width: 30rem) { .sg dl div { grid-template-columns: 1fr; } }
+</style>

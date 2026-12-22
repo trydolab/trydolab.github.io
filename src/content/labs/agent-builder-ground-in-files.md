@@ -3,7 +3,7 @@ slug: agent-builder-ground-in-files
 title: Ground it in your files
 level: 100
 duration: 30
-persona: Anyone who built the web agent in the last lab, or can open Agent Builder
+persona: Anyone who can open Agent Builder. You do not need a web agent.
 products:
   - Agent Builder
   - Copilot Chat
@@ -23,13 +23,13 @@ setup:
     - Add only the five practice files. Never add your own company's files to a practice agent.
     - Your agent stays private to you. You share nothing in this lab.
     - Paper Kite Studio is made up. So are its people, rules and addresses.
-    - Our pictures are placeholders until a test agent is captured. Nobody has walked this lab in a live agent yet.
+    - Pictures show our test agent. Your screen may differ.
 credits_estimate:
   floor: None. An agent with instructions only is included with Copilot Chat.
   ceiling: With the Microsoft 365 Copilot licence, none extra. With pay-as-you-go, answers from work files use Copilot Credits. Ask your admin for the rate. TO VERIFY.
 last_verified: 2026-12-14
 verified_on:
-  surface: Microsoft Learn pages only. Not walked in a live agent yet.
+  surface: Agent Builder on the web, and Microsoft Learn pages
   tenant: A demo work account with the Microsoft 365 Copilot licence (capture pass wave 3 on 14 December 2026)
   locale: en-US
 ui_labels:
@@ -50,6 +50,7 @@ ui_labels:
   - ab-outlook
   - ab-preview
   - ab-search-all
+  - ab-share
   - ab-skip
   - ab-teams
   - ab-web-search
@@ -59,8 +60,8 @@ first_win_minutes: 5
 starter_pack: studio-handbook
 prev: agent-builder-web-research
 next: agent-builder-instructions
-promise: Your handbook agent answers from five studio files and names each file. On the floor path, it answers from pasted facts. You found two sources that disagree, retired the old one and kept a source list.
-scenario: Today the agent reads the handbook, and you watch an old file give an old date.
+promise: Settle the leave deadline. Test a new handbook agent with five files or pasted facts, then retire the old rule.
+scenario: Start a separate agent for the studio. Which source has an owner, and which date survives a second check?
 preview: true
 placeholder: false
 journeys:
@@ -77,7 +78,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: optional
-why: New starters ask the same handbook questions every week. An agent that names its file saves time, and each answer is easy to check. Leave an old file next to a new one, and it can quote last year's rule.
+why: Two dates sound just as sure in chat. Check who owns each rule. Pasted facts let you practise, but they are not file grounding.
 model:
   plain: Grounding means the agent reads your files and names the file behind each answer. Each person gets answers only from files they can open. Old files give old answers.
   architect: Agent Builder grounds answers in the SharePoint and OneDrive files you pick. Each answer respects the asker's own file permissions and sensitivity labels. Learn lists 100 SharePoint files or one list, 50 OneDrive files and 20 uploads per agent. A new file is marked as preparing until the agent can use it. Uploaded files work differently. Anyone who can use the agent can get answers from them. Grounding finds the text. The model still writes the answer, and general knowledge is not blocked. Facts pasted into instructions are not grounding. They have no citation and no permission check, and they never update.
@@ -102,7 +103,7 @@ traps:
     type: mistake
     breaks: The agent cannot name a file. When the file changes, the pasted facts stay old, and nobody notices.
     fix: Label them as copied by hand. Keep them short. Move to the files when you can.
-keep: Your handbook agent, private to you, and a source list. It names each file, its owner, version, review date, and keep or retire.
+keep: A private handbook agent and a five-row source list. Keep the retired FAQ on the list so the next editor knows why it went.
 scenario_id: studio-handbook-helper
 exercises:
   - verb: Read
@@ -130,7 +131,7 @@ exercises:
           says: Carried-over days must be used by 31 March.
           start: 13
           lines: 3
-      - instruction: Now read 05-staff-faq.txt. Find the same rule. Who owns this file?
+      - instruction: Find the same rule in 05-staff-faq.txt. Note the date next to the policy date. Is an owner listed?
         help: This is the first win. Two files, one rule, two dates. Which one will the agent use?
         see:
           kind: file
@@ -154,7 +155,7 @@ exercises:
     title: The files, or the facts
     minutes: 9
     tool: Agent Builder, the Configure view
-    outcome: Start a handbook agent and turn off the sources it does not need. Then add the files and their instructions, or the floor version with the facts.
+    outcome: Limit the new agent to the studio's files or the facts you paste.
     steps:
       - instruction: Select {{ui:ab-agents}}, then {{ui:ab-new-agent}}, then {{ui:ab-skip}}. Name it Studio handbook agent. Paste the line below into {{ui:ab-describe-your-agent}} (1).
         prompt: |-
@@ -250,7 +251,7 @@ exercises:
     tool: Agent Builder, then Preview
     outcome: Create the agent. Ask one question it can answer, one where two sources disagree and one nothing covers.
     steps:
-      - instruction: Check the files under {{ui:ab-knowledge}} (1). Wait until none is marked as preparing. Then select {{ui:ab-create}}.
+      - instruction: Check the files under {{ui:ab-knowledge}} (1). With files, wait until all are ready. Select {{ui:ab-create}}. Close the box with X, not {{ui:ab-share}}.
         help: Learn says a new file can take several minutes, and may show as preparing. In our test, the folder showed at once, and answers cited it about a minute after {{ui:ab-create}}. On the floor path, there is nothing to wait for.
         screenshot:
           light: /screenshots/agent-builder-ground-in-files/r2-knowledge-folder.light.webp
@@ -261,7 +262,7 @@ exercises:
           highlight:
           - n: 1
             box: { x: 871, y: 416, width: 538, height: 134 }
-      - instruction: Switch to {{ui:ab-preview}}. Ask the first question. Open its citation (1).
+      - instruction: Switch to {{ui:ab-preview}}. Ask the first question. Open the citation (1), or check the pasted facts.
         prompt: |-
           How long do I have to claim an expense?
         help: A good answer says 30 days and names 02-expenses-policy.txt. On the floor path, it ends with "From the handbook facts in my instructions". No file name. That is the difference grounding makes.
@@ -326,7 +327,7 @@ exercises:
     tool: Your handbook folder, then Preview
     outcome: Write a source list. Retire the old FAQ, as a file or as a line of facts. Ask the leave question again.
     steps:
-      - instruction: Copy the source list below. Fill in one row per file.
+      - instruction: Copy the source list below into a note. Fill in one row per file.
         prompt: |-
           Source list: Studio handbook agent
           File | Owner | Version | Last reviewed | Keep or retire
@@ -345,14 +346,14 @@ exercises:
           file: 05-staff-faq.txt
           says: Version 1, last checked in February 2025, with no named owner.
           lines: 4
-      - instruction: Ceiling path, move 05-staff-faq.txt out of your handbook folder. Floor path, delete the Old staff FAQ line from your instructions, then update the agent.
+      - instruction: Ceiling path, move 05-staff-faq.txt out of your handbook folder. Floor path, delete the Old staff FAQ line from your instructions. Then update the agent with the button at the top right.
         help: Learn says the agent picks up a deleted or renamed file on its own. In our test, the next leave answer changed within about five minutes. We did not update the agent. Did you pick single files instead? Remove the old one from the knowledge list, then update the agent. On the floor path, you fix the copy by hand. That is its cost.
         see:
           kind: file
           file: 01-leave-policy.txt
           says: The leave policy stays. It is version 3, and the office manager owns it.
           lines: 4
-      - instruction: In {{ui:ab-preview}}, select {{ui:ab-new-chat}}. Ask the leave question again. Check the date and the file it cites (1).
+      - instruction: In {{ui:ab-preview}}, select {{ui:ab-new-chat}}. Ask about leave again. Check the date against the cited file (1) or your facts.
         help: Pass means 31 March, citing 01-leave-policy.txt. On the floor path, pass means 31 March from the facts in its instructions. A change can take several minutes to reach the agent.
         screenshot:
           light: /screenshots/agent-builder-ground-in-files/r2-leave-after-retire.light.webp

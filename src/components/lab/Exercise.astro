@@ -36,7 +36,7 @@ interface Props {
   /** Words already explained earlier in this lab. Shared by every exercise, so each word is explained once. */
   seenTerms?: Set<string>;
   /** A path page's no-account practice, offered in the stuck box instead of the inbox email. */
-  noAccess?: { href: string; text: string };
+  noAccess?: { ask?: string; href?: string; text?: string };
   /** Every real lab (not a sample) shows a placeholder product picture as a quiet "Picture coming" slot (parity fix 3). */
   quietPlaceholders?: boolean;
   /** Use pages show compact file cards: one header line, the lines, and the rest folded (u2-u3-v2-notes.md). */
@@ -94,8 +94,10 @@ const options = flip
       // Numbered markers "(1)" in the text match the numbered boxes on the picture (E12).
       // A quiet "Picture coming" slot has no boxes, so its markers are left out of the text.
       const quiet = quietPlaceholders && !!s.screenshot?.placeholder && /^Placeholder picture/.test(s.screenshot?.alt ?? '');
-      const marked = !quiet && !!s.screenshot?.highlight?.marks?.length;
-      const withMarkers = (t: string) => (quiet ? t.replace(/ ?\(\d\)/g, '') : marked ? t.split(/\((\d)\)/).map((part: string, k: number) => (k % 2 ? <span class="bb-marker" data-marker={part}><span class="bb-visually-hidden">marker </span>{part}</span> : part)) : t);
+      // A burned picture with a single outline has no number drawn on it, so its "(1)" would point at nothing.
+      const plain = quiet || (s.screenshot?.highlight?.mode === 'burned' && s.screenshot.highlight.marks.length === 1);
+      const marked = !plain && !!s.screenshot?.highlight?.marks?.length;
+      const withMarkers = (t: string) => (plain ? t.replace(/ ?\(\d\)/g, '') : marked ? t.split(/\((\d)\)/).map((part: string, k: number) => (k % 2 ? <span class="bb-marker" data-marker={part}><span class="bb-visually-hidden">marker </span>{part}</span> : part)) : t);
       return (
         <li id={stepId}>
           {s.caution === 'credits' && <CreditsWarning variant="step" />}

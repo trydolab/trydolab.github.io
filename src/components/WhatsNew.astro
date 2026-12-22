@@ -28,11 +28,15 @@ const news = latestNews(changelogMd, 3);
     const returning = p.days.length > 0 || Object.keys(p.labs).length > 0;
     if (!returning || p.changesSeen === id) continue;
     box.hidden = false;
-    box.querySelector('[data-news-ok]')!.addEventListener('click', () => {
+    box.querySelector<HTMLButtonElement>('[data-news-ok]')!.addEventListener('click', (event) => {
       update((q) => (q.changesSeen = id), false);
       box.hidden = true;
+      // A keyboard press (detail 0) carries on from where the note was, not from the top of the page.
+      const next = event.detail === 0 && [...document.querySelectorAll<HTMLElement>('main :is(a[href], button, summary, input)')]
+        .find((el) => box.compareDocumentPosition(el) === Node.DOCUMENT_POSITION_FOLLOWING && el.getClientRects().length > 0);
       const main = document.querySelector<HTMLElement>('main');
-      if (main) {
+      if (next) next.focus();
+      else if (main) {
         main.tabIndex = -1;
         main.focus({ preventScroll: true });
       }

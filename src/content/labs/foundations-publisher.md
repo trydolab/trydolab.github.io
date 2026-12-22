@@ -18,7 +18,7 @@ setup:
     needs:
       - The name and prefix of your organisation's publisher, from your admin.
   own_account:
-    - Our route proof saw the form on screen. Display name, Name, Prefix, Choice value prefix and Preview of new object name. The choice value prefix fills in by itself.
+    - The publisher form has Display name, Name, Prefix and Choice value prefix. It also shows Preview of new object name. The choice value prefix fills in by itself.
     - Seen on 2026-12-14. The form checks the prefix. It must be 2 to 8 letters or numbers, start with a letter and never start with mscrm. Capitals become lower case.
     - Whether closing the new solution pane keeps your saved publisher is TO VERIFY. It should, because the publisher saves on its own.
 credits_estimate:
@@ -26,8 +26,8 @@ credits_estimate:
 # A placeholder date. A draft page shows "Not walked yet" until a person walks every step.
 last_verified: 2026-12-13
 verified_on:
-  surface: Power Apps solutions (web). One step seen on screen in the task route proof.
-  tenant: Not walked as a lesson yet. The route proof ran in a demo tenant.
+  surface: Power Apps solutions (web). The publisher form was seen on screen.
+  tenant: Not walked as a lesson yet. The pictures come from a demo tenant.
   locale: en-US
 ui_labels:
   - pp-new-publisher
@@ -38,8 +38,8 @@ successor: null
 first_win_minutes: 4
 prev: studio-setup-mission
 next: foundations-solution
-promise: You make a publisher called Request Desk Team, with the prefix rqd. You can say why it comes first.
-scenario: Before any part exists, the desk picks the name tag every part will carry.
+promise: Give the desk a publisher called Request Desk Team. Check the prefix rqd before you make any parts.
+scenario: The next builder needs to spot the desk's work in a long list. Which tag will still make sense if the team changes?
 preview: true
 placeholder: true
 journeys:
@@ -77,7 +77,7 @@ traps:
     type: mistake
     breaks: When you move on, the team's parts still carry your name. Nobody knows who owns them now.
     fix: Name the team that is accountable, like Request Desk Team.
-keep: A publisher called Request Desk Team, with the prefix rqd. And one sentence on why it comes first.
+keep: Request Desk Team and rqd on your build card. Pick that publisher when you make the Request Desk Helper solution.
 scenario_id: request-desk
 starter_pack: request-desk
 exercises:
@@ -98,7 +98,7 @@ exercises:
         see:
           kind: page
           says: The rules are in The architect's view, under In plain words.
-      - instruction: Write one sentence on your card. Say why rqd is short and clear.
+      - instruction: Write why rqd points to the team rather than one builder.
         see:
           kind: page
           says: A good sentence says what the letters stand for, and who owns the parts.
@@ -122,7 +122,7 @@ exercises:
     outcome: Save a publisher called Request Desk Team, with the prefix rqd.
     steps:
       - instruction: Go to make.powerapps.com. Check the environment name at the top right. Open the solutions page in the left pane (1).
-        help: Our route proof made the publisher and solution here, in Power Apps. Copilot Studio opens the same list.
+        help: Do this in Power Apps. Copilot Studio uses the same solutions.
         screenshot:
           light: /screenshots/foundations-publisher/f2-solutions-page.light.webp
           dark: /screenshots/foundations-publisher/f2-solutions-page.dark.webp
@@ -192,7 +192,7 @@ exercises:
                 selector: "text=Preview of new object name"
               - n: 5
                 selector: "role=button[name='Save']"
-    result_check: The new solution pane shows Request Desk Team as the publisher. The preview said rqd_Object.
+    result_check: The publisher list now includes Request Desk Team. The preview said rqd_Object.
     reveal: The preview shows the start of every name you will make. That is the prefix doing its job.
     check:
       question: You typed the wrong prefix and saved. No parts exist yet. What now?
@@ -208,7 +208,7 @@ exercises:
       - problem: The form will not save.
         fix: Fill every box with a star. Check the prefix follows the rules. Try another name if it is taken.
   - verb: Check
-    title: It is yours
+    title: The team name and prefix
     minutes: 4
     tool: Power Apps solutions
     outcome: See your publisher and the default one side by side, and tell them apart.
@@ -217,7 +217,7 @@ exercises:
         screenshot:
           light: /screenshots/foundations-publisher/f2-publisher-list.light.webp
           dark: /screenshots/foundations-publisher/f2-publisher-list.dark.webp
-          alt: The New solution pane with the Publisher list open and outlined. It lists BB-TEST Request Desk Team, two other publishers and the default publisher.
+          alt: The New solution pane with the Publisher list open and outlined. It lists BB-TEST Request Desk Team, Bright Bikes Labs and two default publishers.
           captured: 2026-12-14
           caption: Your publisher in the open publisher list.
           highlight:
@@ -229,20 +229,20 @@ exercises:
                   y: 246
                   width: 397
                   height: 108
-      - instruction: Find the default publisher in the same list. Note its prefix.
-        help: Its prefix is random, for example cr8a3. Seen on 2026-12-14, it is called Default Publisher for, then your environment's name.
+      - instruction: Find CDS Default Publisher in the same list. Nobody chose its prefix.
+        help: Learn says its prefix is random, such as cr8a3. The other default one, for your environment, is different.
         screenshot:
           light: /screenshots/foundations-publisher/f2-default-publisher.light.webp
           dark: /screenshots/foundations-publisher/f2-default-publisher.dark.webp
-          alt: The open publisher list. Default Publisher for bbtesttaskdev sits last.
+          alt: The open publisher list. CDS Default Publisher and Default Publisher for bbtesttaskdev sit below yours.
           captured: 2026-12-14
-          caption: The default publisher, with a random prefix.
-      - instruction: Close the pane without saving a solution. Write the default prefix on your card, next to rqd.
+          caption: CDS Default Publisher sits below yours.
+      - instruction: Close the pane without saving a solution. Next to rqd, write that the default prefix is random.
         help: Your publisher stays saved. You make the solution in the next step.
         see:
           kind: page
-          says: Two prefixes on your card. One you chose, one you did not.
-    result_check: Request Desk Team shows in the publisher list. You know what a default prefix looks like.
+          says: Your card has rqd, and a note that the default prefix is random.
+    result_check: Request Desk Team is in the list. Your card says rqd, not a random code.
     reveal: Every part made under the default publisher carries a code nobody chose. Yours says who owns the part.
     check:
       question: A release gate rejects any solution with the default publisher. Which passes?
@@ -325,7 +325,7 @@ sources:
 - A pilot or a lab may have its own publisher, with a real, clear name.
 - Keep the prefix short and clear. Three to five lower-case letters.
 - A target environment without your publisher gets it with your solution. Never make a second publisher with another prefix for the same team.
-- A release gate we use fails any solution under the default publisher, whatever else it scores.
+- A good release check fails any solution under a default publisher.
 
 ## Practise it without a tenant
 

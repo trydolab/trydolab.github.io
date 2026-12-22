@@ -22,12 +22,12 @@ setup:
       - Your own inbox. Cowork only reads it in this lab.
   own_account:
     - Copilot Chat works with eligible Microsoft 365 work or school accounts.
-    - Without a Copilot licence, Chat in the browser reads only what you paste in. With a Microsoft 365 Copilot licence, Work IQ also lets it use your work email and files. Work IQ is on by default, and you can turn it off. Copilot Chat in Outlook can read your mail too. In this lab you paste the facts either way.
+    - Without a Copilot licence, Chat cannot search your mail or files. You paste or upload them. With a Microsoft 365 Copilot licence, Work IQ also lets it use your work email and files. Work IQ is on by default, and you can turn it off. Copilot Chat in Outlook can read your mail too. In this lab you paste the facts either way.
     - Cowork needs a Microsoft 365 Copilot licence. Your admin must also allow Cowork and its billing.
     - A skill is a task the helper can reuse. Some need early access. This lab does not use them.
 credits_estimate:
   floor: None on the floor path. In our test, Copilot Chat showed Credits not in use.
-  ceiling: TO VERIFY. Cowork uses credits. In our test the top bar showed Credits in use at 95%, and it did not move for two tasks. So we could not measure one task. We will add a number after a real pilot run.
+  ceiling: TO VERIFY. Cowork uses credits. In our test we could not measure the cost of one task.
 last_verified: 2026-12-13
 verified_on:
   surface: Copilot Chat (web) and Cowork (web)
@@ -45,8 +45,8 @@ first_win_minutes: 5
 starter_pack: bright-bikes
 prev: null
 next: level-100-ask-and-delegate
-promise: You catch one wrong price Copilot could not see. You leave with a checking habit, and team leads with a pilot card.
-scenario: It is Monday morning. You sit in Bea's chair with her ten emails. Nothing here is sent. You cannot break anything.
+promise: Spot the wrong price on Bea's invoice. Show why the total alone could fool you.
+scenario: Sort the ten subjects first. Then check the bill twice, with and without the price list. Nothing is sent.
 preview: true
 journeys:
   - use-copilot
@@ -62,7 +62,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: optional
-why: See AI get one thing right and one thing wrong. Then you know when to trust it, and team leads start better pilots. Nothing is sent.
+why: An invoice can add up and still cost the shop too much. Ask what Copilot checked before you trust its answer.
 model:
   plain: AI sorts and drafts. You check the facts and make the call.
   architect: In this lab Copilot Chat works on what you paste in. It has no shop data, so it cannot know your agreed prices. With a licence, Work IQ can add work email and files. It still cannot know facts nobody wrote down. Giving it the facts it needs is called grounding. A person still approves anything that leaves the shop.
@@ -79,7 +79,7 @@ traps:
     type: mistake
     breaks: An email gets moved or deleted, and you did not mean it.
     fix: Pick {{ui:cowork-cancel}}. In this lab you only look.
-keep: One checking habit. Give Copilot the facts, then read what it says it checked. Team leads also keep a pilot decision card.
+keep: "Bea's check for the next bill: which price did the supplier use? Where did you check it? Team leads can keep the pilot card."
 scenario_id: bright-bikes-monday
 exercises:
   - verb: Look
@@ -115,8 +115,8 @@ exercises:
           says: Here is email 04. Read the Subject line. Is it Now, Later or Skip?
           file: emails/04-angry-customer.eml
           lines: 8
-      - instruction: Count your words. Each word is one decision.
-        help: Each email needed at least one decision. Some needed two, like who should answer it.
+      - instruction: Count your choices. You should have ten, one per email.
+        help: Write the total on your paper. Real work often hides more, like who should answer.
         see:
           kind: file
           says: Keep your total. The pilot card asks what you will count.
@@ -124,9 +124,9 @@ exercises:
           start: 27
           lines: 5
     result_check: You have a list of 10 emails. Each has Now, Later or Skip. You wrote down your total of decisions.
-    reveal: The hard part of an inbox is not reading. It is deciding. Count decisions, not minutes.
+    reveal: The hard part of an inbox is not reading. It is deciding. Count decisions first. Then measure minutes too.
     check:
-      question: Why do we count decisions and not minutes?
+      question: Why count decisions, and not only minutes?
       correct:
         answer: Decisions are the real work. A helper can do the sorting, so you make fewer.
         why: Yes. Minutes change from day to day. Decisions show where help really lands.
@@ -142,7 +142,7 @@ exercises:
     title: What the AI got wrong
     minutes: 12
     tool: Copilot Chat
-    outcome: See Copilot check only the sums. Then give it the facts, and watch it catch the wrong price.
+    outcome: Compare two answers to the same invoice. Only the second has the shop's prices.
     steps:
       # TO VERIFY: what a Copilot Chat-only account shows here. Our picture is from a licensed demo account.
       - instruction: Open {{ui:copilot-chat}} and sign in. Check that {{ui:chat-mode}} is picked (1).
@@ -162,7 +162,7 @@ exercises:
         prompt: |-
           What: Is this supplier invoice correct?
           Show me: Say yes or no, and give one reason.
-        help: Use the Copy button on the prompt first. No pack? Open No file open, just above, and copy the invoice from there. Look at the brake pads. They say $11.50 a pair.
+        help: Use the Copy button on the prompt first. Do not press Enter between the two pastes. Enter sends. No pack? Open No file open, just above, and copy the invoice from there. Look at the brake pads. They say $11.50 a pair.
         screenshot:
           light: /screenshots/level-50-see-it/copilot-chat-invoice-pasted.light.webp
           dark: /screenshots/level-50-see-it/copilot-chat-invoice-pasted.dark.webp
@@ -176,7 +176,7 @@ exercises:
               box: { x: 361, y: 315, width: 868, height: 342 }
             - n: 2
               box: { x: 1182, y: 665, width: 57, height: 57 }
-      - instruction: Read the answer (1). It says the sums add up. Now find the line that says what it did not check.
+      - instruction: Read the first answer (1). Find what it did not check. Could Bea spot a wrong price from the sums alone?
         help: In our test it said yes, the total of $358.00 is correct. Then it said this checks the maths, not the order. The shop agreed to pay $9.50 for brake pads, not $11.50. Copilot was never told that.
         screenshot:
           light: /screenshots/level-50-see-it/copilot-chat-invoice-answer.light.webp
@@ -251,7 +251,7 @@ exercises:
           Which: Use only the email below.
           Don't: Do not write a reply yet.
           Show me: One line on what they want, and one line on what I must decide.
-        help: Start your timer again as you paste. A new chat keeps the test fair. Use the Copy button on the prompt first. No pack? Open No file open, just above, and copy the email from there. The four words What, Which, Don't and Show me are a simple recipe. You will use them again in Level 100.
+        help: Start your timer again as you paste. A new chat keeps the test fair. Use the Copy button on the prompt first. Do not press Enter between the two pastes. Enter sends. No pack? Open No file open, just above, and copy the email from there. The four words What, Which, Don't and Show me are a simple recipe. You will use them again in Level 100.
         screenshot:
           light: /screenshots/level-50-see-it/copilot-chat-email-pasted.light.webp
           dark: /screenshots/level-50-see-it/copilot-chat-email-pasted.dark.webp
@@ -278,7 +278,7 @@ exercises:
           highlight:
             - n: 1
               box: { x: 303, y: 356, width: 977, height: 147 }
-      - instruction: Compare your two times. Count the Copilot time only if it was right.
+      - instruction: Put the two times side by side. Count the Copilot time only if all three jobs and Saturday are right.
         help: Write both times down. You use them in the Before and after box at the end of this lab. One short email is often faster by hand. That is a fair result.
         see:
           kind: file
@@ -295,7 +295,7 @@ exercises:
         why: Right. In this lab you paste the email, so Chat works on that text. With a Copilot licence, Work IQ can also use your work data.
       incorrect:
         answer: It read your whole inbox in secret.
-        why: Not in secret. Without a licence it sees only what you paste. With one, Work IQ can use your work data, and you can turn it off.
+        why: Not in secret. Without a licence, it cannot search your inbox. With one, Work IQ can use your work data, and you can turn it off.
     stuck:
       - problem: Copilot Chat will not open, or says I have no access.
         fix: Ask your IT team if your account can use Copilot Chat. You can still read along and use the answer key.
@@ -306,7 +306,7 @@ exercises:
     minutes: 8
     tool: The Bright Bikes pack
     optional: true
-    outcome: For team leads. Plan a pilot. A pilot is a small, safe trial with your team.
+    outcome: Plan a small trial for your team. Skip this if you do not lead one.
     steps:
       - instruction: Make your own copy of pilot-decision-card.md from the pack.
         help: The card has six short questions. You can print it or type into the copy. Later, open the Pilot decision card page from the link on this step. It makes a card from your practice inbox timings.
@@ -434,7 +434,7 @@ exercises:
           highlight:
             - n: 1
               box: { x: 1106, y: 535, width: 91, height: 52 }
-      - instruction: Count the decisions in the table (1). Compare them with your count from exercise 1.
+      - instruction: Count the decisions in the table (1). How many could wait until later?
         help: Cowork answers with a short table. Each row is one email and one decision. Your table shows your own emails and their real senders. Ours shows four Bright Bikes test emails only.
         screenshot:
           light: /screenshots/level-50-see-it/cowork-decision-table.light.webp
@@ -489,11 +489,11 @@ quiz:
         - text: Reading every word of a newsletter first.
           correct: false
           why: Let the helper skim it. Save your attention for decisions.
-        - text: Choosing what the pilot counts.
+        - text: Choosing what a team trial counts.
           correct: true
           why: Yes. You decide what good looks like.
     - type: single
-      question: What should a first pilot count?
+      question: What should a first small trial count?
       options:
         - text: Decisions saved and mistakes caught, with a person checking.
           correct: true

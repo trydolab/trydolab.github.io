@@ -15,7 +15,7 @@ const source = (id: string | null) => MADE_UP_SOURCES.find((s) => s.id === id);
       {MADE_UP_SOURCES.map((s) => (
         <article class="t1-mail" aria-label={`Source page: ${s.title}`} data-source={s.id}>
           <p><span class="t1-label">Page</span> <strong>{s.title}</strong></p>
-          <p><span class="t1-label">Address</span> {s.url}</p>
+          <p><span class="t1-label">Address</span> {s.url.split('/').map((part, i) => <>{i > 0 && <>/<wbr /></>}{part}</>)}</p>
           {s.lines.map((l) => <p>{l}</p>)}
         </article>
       ))}
@@ -34,7 +34,7 @@ const source = (id: string | null) => MADE_UP_SOURCES.find((s) => s.id === id);
 
   <section class="px-step" aria-labelledby="mu-step-2" data-pq="pick">
     <h2 id="mu-step-2">Step 2. Which answer was made up?</h2>
-    <p>Nothing in the three pages says it. Pick one. Your first pick counts.</p>
+    <p>No page even talks about its topic. Pick one. Your first pick counts.</p>
     <div class="t1-choices">
       {MADE_UP_PICK.map((c) => (
         <details class="t1-choice" name="mu-pick" data-pick={c.id} data-right={c.right ? 'yes' : 'no'}>
@@ -92,7 +92,7 @@ const source = (id: string | null) => MADE_UP_SOURCES.find((s) => s.id === id);
 </PracticeShell>
 
 <style>
-  .mu-sources { display: grid; gap: 0.75rem; }
+  .mu-sources { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
   .mu-answers { display: grid; gap: 0.75rem; padding-inline-start: 1.5rem; }
   .mu-answers li { padding: 0.75rem 1rem; border: 2px solid var(--sl-color-gray-5); border-radius: 0.75rem; }
   .mu-answers p { margin: 0.25rem 0; }

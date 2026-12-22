@@ -2,7 +2,7 @@
   "captured_at": "2026-12-14",
   "themes": {
     "light": {
-      "redactions": 5,
+      "redactions": 10,
       "boxes": [
         {
           "n": 1,
@@ -14,7 +14,7 @@
       ]
     },
     "dark": {
-      "redactions": 5,
+      "redactions": 10,
       "boxes": [
         {
           "n": 1,

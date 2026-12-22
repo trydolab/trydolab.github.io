@@ -7,6 +7,13 @@ import { localDay } from '../lib/dates';
 /** `peek` means the learner opened the answer, rather than looking again at the source. */
 export type AnswerDetail = { right: boolean; peek?: boolean };
 
+// "E09", "e-9", "18th December", "#3" and "27 minutes" all mean what they say.
+const factKey = (s: string) => s.toUpperCase()
+  .replace(/\b(THE|ANSWER|EMAIL|JOB|DAY|FRIDAY|DECEMBER|DEC|MINUTES?|MINS?|MESSAGE|NUMBER)\b/g, ' ')
+  .replace(/(\d)(ST|ND|RD|TH)\b/g, '$1')
+  .replace(/[^A-Z0-9]/g, '')
+  .replace(/(^|\D)0+(?=\d)/g, '$1');
+
 export function startPractice(root = document.querySelector<HTMLElement>('[data-practice]')) {
   if (!root) return;
   const id = root.dataset.practice!;
@@ -60,8 +67,8 @@ export function startPractice(root = document.querySelector<HTMLElement>('[data-
   review.addEventListener('submit', (event) => {
     event.preventDefault();
     if (review.hidden || peek || found.size !== questions.length || ![...first.values()].includes(false)) return;
-    if (fact.value.trim().toUpperCase() !== review.dataset.reviewCheck) {
-      hint.textContent = 'Look at the source above and try that fact again.';
+    if (factKey(fact.value) !== factKey(review.dataset.reviewCheck!)) {
+      hint.textContent = fact.value.trim() ? 'Look at the source above and try that fact again.' : 'Type your answer first. Then press the button.';
       fact.focus();
       return;
     }

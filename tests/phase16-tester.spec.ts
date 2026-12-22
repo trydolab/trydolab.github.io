@@ -11,6 +11,24 @@ const labs = labsFromFiles();
 const bar = (page: Page) => page.locator('[data-journey-bar]');
 const overflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
+test('the long Task path keeps its dots round and level', async ({ page, isMobile }) => {
+  await page.setViewportSize(isMobile ? { width: 390, height: 844 } : { width: 1280, height: 900 });
+  await page.goto(`${BASE}/labs/studio-create-agent/?journey=task-agent`);
+  await page.evaluate(() => document.fonts.ready);
+  const track = bar(page).locator('.jr-track');
+  expect(await track.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0);
+  const dots = await bar(page).locator('[data-journey-dot]').evaluateAll((items) => items.map((item) => {
+    const { width, height, top } = item.getBoundingClientRect();
+    return { width, height, center: top + height / 2 };
+  }));
+  expect(dots).toHaveLength(14);
+  for (const dot of dots) {
+    expect(dot.width).toBeGreaterThan(4);
+    expect(dot.height).toBeCloseTo(dot.width, 1);
+    expect(dot.center).toBeCloseTo(dots[0].center, 1);
+  }
+});
+
 async function pick(page: Page, answers: [string, string][]) {
   await page.goto(`${BASE}/journeys/pick/`);
   for (const [name, value] of answers) {
@@ -74,9 +92,9 @@ test('the bar keeps "Step n of N" whole, the full path name on a 1366 laptop, an
         };
         const name = b.querySelector<HTMLElement>('.jr-bar-name-text')!;
         const step = b.querySelector<HTMLElement>('[data-journey-where]')!;
-        // The part kept whole: "Step 2 of 4:" or "Not a step:". On a practice page, only "Practice".
+        // A phone gives the practice count its own line, so it must fit too.
         const text = step.textContent!;
-        const keep = text.startsWith('Practice') ? 'Practice'.length : text.indexOf(':') + 1;
+        const keep = text.startsWith('Practice') && innerWidth > 640 ? 'Practice'.length : text.indexOf(':') + 1;
         // Pilot preview (#72, critic fix 4): a step's bar shows only "Step n of N" in [data-path-n]; the title is read out.
         const counted = step.querySelector('[data-path-n]')?.firstChild ?? step.firstChild!;
         const keepLength = Math.min(keep, counted.textContent!.length);

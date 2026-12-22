@@ -9,7 +9,9 @@
 }
 :root[data-theme='dark'] .sl-markdown-content .mi-card { border-color: var(--bb-yellow); box-shadow: 6px 6px 0 #8a6a00; }
 
-.sl-markdown-content .mi-head { display: grid; grid-template-columns: auto 1fr auto; gap: 0.9rem; align-items: center; }
+.sl-markdown-content .mi-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; }
+/* A long weekly title wraps inside its column at 200% zoom, instead of pushing the page sideways (navigation round). */
+.sl-markdown-content .mi-head > div { min-width: 0; overflow-wrap: anywhere; }
 .sl-markdown-content .mi-kicker { margin: 0; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bb-accent-text); }
 .sl-markdown-content .mi-head h2 { margin: 0.1rem 0 0; font-size: clamp(1.4rem, 4vw, 1.9rem); }
 .sl-markdown-content .mi-head h2::after { display: none; }
@@ -116,7 +118,7 @@
 .sl-markdown-content .mi-set-subject { font-weight: 800; }
 
 @media (max-width: 40rem) {
-  .sl-markdown-content .mi-head { grid-template-columns: auto 1fr; }
+  .sl-markdown-content .mi-head { grid-template-columns: auto minmax(0, 1fr); }
   .mi-clock { grid-column: 1 / -1; justify-self: start; }
   .mi-timer { width: 3.6rem; height: 3.6rem; }
   .sl-markdown-content .mi-dots li { font-size: 0.75rem; padding: 0.25rem 0.3rem; }

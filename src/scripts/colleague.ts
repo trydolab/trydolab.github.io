@@ -31,6 +31,9 @@ export function startColleague(form: HTMLFormElement) {
     window.print();
   });
   paint();
+  // A colleague reads this on paper, so print the whole web address, not just the path.
+  const path = $('.co-path');
+  path.textContent = new URL(path.textContent!, location.href).href;
   $('[data-co-nojs]').hidden = true;
   form.hidden = false;
   form.dataset.ready = 'true';

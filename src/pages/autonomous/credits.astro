@@ -29,9 +29,9 @@ const pathEmails = PATH_BUDGET.emails.reduce((n, r) => n + r.emails, 0);
   <section class="bb-calc" aria-labelledby="calc-basis-title">
     <h2 id="calc-basis-title">Where the numbers come from</h2>
     <p data-calc-estimate-basis>
-      <strong>{STANDARD.label}.</strong> On our standard route the cloud flows use no Copilot Credits. One triaged email is metered at
+      <strong>{STANDARD.label}.</strong> On our standard route the cloud flows use no Copilot Credits. One triaged email is metered at{' '}
       {STANDARD.parts.action} for the agent's tool call, {STANDARD.parts.answer} for its answer and {STANDARD.parts.flow} for the tool flow.
-      That is <strong>{STANDARD.metered} credits metered</strong>, and <strong>{STANDARD.billed} billed</strong> in our demo: only the tool flow.
+      That is <strong>{STANDARD.metered} credits metered</strong>, and <strong>{STANDARD.billed} billed</strong> in our demo: only the tool flow.{' '}
       {STANDARD.note}. A test email with a generative answer can reach about {STANDARD.upTo}.
       A run stopped at a check, or refused as a copy, never calls the agent, so it used 0.
     </p>
@@ -132,6 +132,7 @@ const pathEmails = PATH_BUDGET.emails.reduce((n, r) => n + r.emails, 0);
           <div><dt>Money a month</dt><dd data-calc-money-out="month">-</dd></div>
         </dl>
         <p class="bb-calc-error" data-calc-error hidden>Type a number from 0 up to {formatCredits(MAX_EMAILS)} emails, and a cost from 0 up to {formatCredits(MAX_COST)}.</p>
+        <p class="bb-calc-error" data-calc-price-error hidden>For money, type a price from 0 up to {MAX_PRICE}, like {PRICE.listPerCredit}.</p>
       </div>
     </form>
     <p class="cc-private"><strong>Private by design.</strong> This sum runs only in this browser. Nothing is saved, and nothing is sent anywhere.</p>
@@ -185,6 +186,9 @@ const pathEmails = PATH_BUDGET.emails.reduce((n, r) => n + r.emails, 0);
       for (const k of ['day', 'week', 'month'] as const) form.querySelector<HTMLElement>(`[data-calc-billed-out="${k}"]`)!.textContent = b ? formatCredits(b[k]) : '-';
       const m = price.value.trim() === '' ? null : moneyEstimate(r, price.value);
       money.hidden = !m;
+      // A number box reports bad typing as an empty value, so check validity too.
+      const bad = price.validity.badInput || (price.value.trim() !== '' && !moneyEstimate({ day: 0, week: 0, month: 0 }, price.value));
+      form.querySelector<HTMLElement>('[data-calc-price-error]')!.hidden = !bad;
       for (const k of ['day', 'week', 'month'] as const) form.querySelector<HTMLElement>(`[data-calc-money-out="${k}"]`)!.textContent = m ? formatMoney(m[k]) : '-';
     };
     form.addEventListener('input', update);

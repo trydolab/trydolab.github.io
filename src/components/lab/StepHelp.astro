@@ -14,7 +14,7 @@ interface Props {
   reportUrl: string;
   stepId: string;
   /** A path page's no-account practice. Without it, the help offers the first email practice. */
-  noAccess?: { href: string; text: string };
+  noAccess?: { ask?: string; href?: string; text?: string };
 }
 const { step, stuck, stepNumber, labTitle, reportUrl, stepId, noAccess } = Astro.props;
 const labels = loadLabels();
@@ -34,7 +34,7 @@ const human = shot ? displayDay(shot.captured, { year: true, utc: true }) : '';
 <details class="bb-stephelp">
   <summary>Stuck? Help me<span class="bb-visually-hidden"> with step {stepNumber}</span></summary>
   <div class="bb-stephelp-body">
-    <p>Can't open Copilot? {noAccess ? <a href={noAccess.href}>{noAccess.text}</a> : <a href={`${base}/try-one/`}>Try the practice example instead</a>}. No sign-in.</p>
+    <p>{noAccess?.ask ?? "Can't open Copilot?"} {noAccess?.href ? <a href={noAccess.href}>{noAccess.text}</a> : <a href={`${base}/try-one/`}>Try the practice example instead</a>}. No sign-in.</p>
     <div class="bb-stephelp-part">
       <p class="bb-stephelp-h">You should see</p>
       {shot && isPlaceholderAlt(shot.alt) ? (
@@ -49,7 +49,7 @@ const human = shot ? displayDay(shot.captured, { year: true, utc: true }) : '';
           </p>
         </>
       ) : (
-        <p>What the step says. If it looks different, the screen may have changed.</p>
+        <p>No picture for this step. Check your result against the step.</p>
       )}
     </div>
     <div class="bb-stephelp-part">

@@ -4,7 +4,7 @@
 export const PATH_ENDS = {
   'foundations-data-policies': {
     title: 'After the Task path: ship it to test',
-    text: 'When you finish the Task path, your helper lives in dev, in an unmanaged solution. The next step exports it as managed and imports it into a test room, with its own connections and values. Or go further first: two optional steps on this path add a skill and an MCP server.',
+    text: 'When you finish the Task path, your helper lives in dev, in an unmanaged solution. The next step exports it as managed and imports it into a test room, with its own connections and values. Or go further first: two optional steps on the Task path add a skill and an MCP server.',
     links: [
       { slug: 'foundations-export-import', label: 'Export and import: dev to test in plain words', path: "Architect's tour" },
       { slug: 'foundations-managed-unmanaged', label: 'Managed or unmanaged: ship it to test', path: 'Autonomous path' },

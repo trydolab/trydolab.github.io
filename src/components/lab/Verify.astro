@@ -15,7 +15,7 @@ const x = (t: string) => expand(t, labels);
   <p>Prove it worked. Look for each of these.</p>
   <ul>
     {exercises.map((e, i) => (
-      <li><a href={`#exercise-${i + 1}-title`}>{x(e.verb)}: {x(e.title)}</a>. {x(e.result_check)}</li>
+      <li><a href={`#exercise-${i + 1}-title`}>{x(e.verb)}: {x(e.title)}</a>{/[.?!]$/.test(x(e.title)) ? '' : '.'} {x(e.result_check)}</li>
     ))}
   </ul>
 </section>

@@ -60,3 +60,27 @@ const kindNote = (s: { kind: string; optional: boolean; comingSoon: boolean }) =
     <p><a href={pos.next.href} data-path-end-next>Next, step {pos.n + 1}: {pos.next.title} <span aria-hidden="true">&rarr;</span></a></p>
   </nav>
 )}
+
+<style is:global>
+  .bb-pathstep {
+    margin: 0 0 1rem;
+    padding: 0.45rem 0.85rem;
+    border: 2px solid var(--bb-line);
+    border-inline-start: 6px solid var(--bb-teal);
+    border-radius: var(--bb-radius-sm);
+    background: var(--bb-card);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .bb-pathstep :is(p, ul, ol, li) { margin: 0; }
+  .bb-pathstep :is(a, summary) { color: var(--sl-color-text-accent); text-decoration: underline; text-underline-offset: 0.15em; }
+  .bb-pathstep-where { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; }
+  .bb-pathstep-path, .bb-pathstep-n { font-weight: 700; }
+  .bb-pathstep-n { color: var(--bb-accent-text); }
+  .bb-pathstep-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 1.2rem; list-style: none; margin-top: 0.15rem !important; padding: 0; }
+  .bb-pathstep-links > li:has(> details[open]) { flex-basis: 100%; }
+  .bb-pathstep-end { margin: 1.5rem 0 0; }
+  @media (max-width: 40rem) {
+    .bb-pathstep-ttl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  }
+</style>

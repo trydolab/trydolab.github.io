@@ -20,7 +20,7 @@ setup:
   own_account:
     - Learn says Cowork asks before it sends, posts or changes a shared system.
     - That is the default. A past don't-ask-again or an admin rule can skip the card.
-    - In our catch-up lab run on 2026-12-14, an email to our own address went at once. No card showed. Whether Cowork asks before it emails other people is TO VERIFY.
+    - In our test, an email to our own address went with no card. Whether it asks before mailing others is TO VERIFY.
     - In our test, the card's arrow offered only one choice. It lets Cowork repeat that kind of action in the same task.
     - Learn says don't-ask-again choices can be revoked under Permissions. We found no such panel on 14 December 2026. TO VERIFY.
     - Learn says scheduled tasks carry over the approvals you give when you set them up.
@@ -34,7 +34,7 @@ setup:
       - Type /cost in the task to see the rough credits used. It is free.
 credits_estimate:
   floor: None
-  ceiling: Credits for one test email and one schedule set-up. Not measured yet. TO VERIFY.
+  ceiling: Credits for one test task and one schedule set-up. Not measured yet. TO VERIFY.
 # Facts checked on Microsoft Learn on 2026-12-14. Every product step has a live picture from 2026-12-14.
 last_verified: 2026-12-14
 verified_on:
@@ -59,8 +59,8 @@ successor: null
 first_win_minutes: 5
 prev: cowork-projects
 next: null
-promise: You will know what Cowork may do without you. You will leave nothing running.
-scenario: Before you trust a weekly wrap-up, make one that only drafts. Then take it apart.
+promise: Decide what Cowork may do alone. If you try the weekly draft, leave no schedule running.
+scenario: Try saying no before you set a schedule. On paper, sort the eight actions instead.
 preview: true
 placeholder: false
 sample: false
@@ -92,9 +92,10 @@ traps:
     breaks: Learn says the schedule reuses that approval. Mail can go out with nobody watching.
     fix: Allow no actions at set-up. Check the summary says none.
   - trap: Leaving a test schedule on
+    type: mistake
     breaks: It runs every week and keeps using credits.
     fix: Pause it with {{ui:cw-schedule-status}}, check {{ui:cw-runs}}, then delete it.
-keep: Your list of what Cowork may do alone, and no schedule left behind.
+keep: Your list of actions that always need you. For the live drill, check that the test schedule is gone and no run is due.
 scenario_id: cowork-friday-wrap-up
 exercises:
   - verb: Read
@@ -103,7 +104,7 @@ exercises:
     tool: Cowork, or the picture on this page
     outcome: Say no to one action, and leave its arrow choice alone.
     steps:
-      - instruction: Send yourself an email with the subject Approval practice TEST. Then send Cowork this prompt.
+      - instruction: Send yourself an email with the subject Approval practice TEST. Use Outlook. Then send Cowork this prompt.
         prompt: |-
           What: Delete the email with the subject Approval practice TEST.
           Which: Only that one email, in my inbox.
@@ -114,7 +115,7 @@ exercises:
           kind: page
           says: The only email in play is one you sent to yourself. Nothing else is touched.
       - instruction: When the card shows, find {{ui:cowork-cancel}} (1). Open the small arrow. Read {{ui:cw-allow-in-session}} (2), but leave it. Then select {{ui:cowork-cancel}}.
-        help: The arrow is {{ui:cowork-more-options}}. Its one choice lets Cowork do the same kind of action in this task without asking. Leave it alone. Learn also describes other choices, like always allowing emails. We did not see those.
+        help: Our picture shows another email, so check yours is the TEST one. The arrow is {{ui:cowork-more-options}}. Its one choice lets Cowork do the same kind of action in this task without asking. Leave it alone. Learn also describes other choices, like always allowing emails. We did not see those.
         screenshot:
           light: /screenshots/cowork-safe-delegation/c4-more-options-menu.light.webp
           dark: /screenshots/cowork-safe-delegation/c4-more-options-menu.dark.webp
@@ -136,7 +137,7 @@ exercises:
     result_check: Nothing was deleted. You left the arrow's choice alone.
     reveal: Every approval card is a chance to say no. Cancel costs you nothing.
     check:
-      question: You used the arrow's choice to allow a delete for the session. What does that cover?
+      question: If you used the arrow's choice for a delete, what would it cover?
       correct:
         answer: That kind of action, in this task only. Cowork still asks before anything high-risk.
         why: Right. The card itself says so. A new task asks again.
@@ -175,7 +176,7 @@ exercises:
             - n: 1
               box: { x: 686, y: 400, width: 844, height: 188 }
       - instruction: A {{ui:cw-create-recurring}} card shows. Read its description (1). Clear {{ui:cw-run-once-now}}. Then select {{ui:cw-schedule-confirm}}.
-        help: The card has no draft choice. Clearing the tick stops it running now. You pause and delete it in exercise 4, before its first Friday run. If Cowork asks to send, select {{ui:cowork-cancel}}.
+        help: The card has no draft-only setting. Clearing the tick stops it running now. You pause and delete it in exercise 4, before its first Friday run. If Cowork asks to send, select {{ui:cowork-cancel}}.
         screenshot:
           light: /screenshots/cowork-safe-delegation/c4-schedule-card.light.webp
           dark: /screenshots/cowork-safe-delegation/c4-schedule-card.dark.webp
@@ -187,7 +188,7 @@ exercises:
           highlight:
             - n: 1
               box: { x: 483, y: 555, width: 859, height: 183 }
-      - instruction: Read Cowork's summary. Check the actions it may take without asking you say none (1).
+      - instruction: Read Cowork's summary (1). Do the actions it can take without asking you say none?
         help: Learn says actions you allow at set-up can run with nobody asking. Ours said none. If yours lists any, go to exercise 4 now.
         screenshot:
           light: /screenshots/cowork-safe-delegation/c4-allowed-actions-none.light.webp
@@ -240,11 +241,11 @@ exercises:
         see:
           kind: page
           says: Learn says scheduled tasks carry over the approvals you give at set-up. So a weekly email could go out alone.
-      - instruction: Do the permission sort at the end of this page.
+      - instruction: Sort the eight actions at the end of this page. Which ones always need you?
         see:
           kind: page
           says: Eight actions. Put each one under Alone or Always me. Then check the answer.
-      - instruction: Write your own list. Keep it where you set up tasks.
+      - instruction: Write your own list. Keep it in a note you will see.
         see:
           kind: page
           says: Example. Alone, draft for me or make a file for me. Always me, send, post, book, delete or share.
@@ -260,7 +261,7 @@ exercises:
         why: That one is fine alone. Nothing leaves you.
     stuck:
       - problem: I am not sure where an action goes.
-        fix: Ask one question. Can I undo it? If not, it goes under Always me.
+        fix: Ask two questions. Will others see it? Is something removed? If yes to either, it goes under Always me.
   - verb: Stop
     title: Pause, check and delete
     minutes: 5
@@ -306,16 +307,16 @@ exercises:
           highlight:
             - n: 1
               box: { x: 1688, y: 195, width: 163, height: 63 }
-      - instruction: Back on the Automations page, check your TEST schedule is gone.
+      - instruction: Return to the Automations page. Check that the TEST schedule is gone and no run is due.
         see:
           kind: page
           says: In our test, the page then said No automations yet.
-    result_check: No schedule and no upcoming run.
+    result_check: Practice wrap-up TEST is gone. No next run is listed for it.
     reveal: Stopping is a skill too. Practise it before you need it.
     check:
       question: You want a test schedule gone for good. What do you do?
       correct:
-        answer: Pause it, check it never ran, then delete it.
+        answer: Pause it, read any runs, then delete it.
         why: Right. Check, do not assume.
       incorrect:
         answer: Close the browser tab.
@@ -351,7 +352,7 @@ quiz:
           correct: false
           why: Not true. With set-up approvals, they can.
     - type: multiple
-      question: Which stop a schedule from acting? Pick all that apply.
+      question: Which of these stop a schedule? Pick all that apply.
       options:
         - text: Pause it
           correct: true
@@ -373,19 +374,19 @@ quiz:
           why: That is all. Schedules and approvals live in Cowork.
         - text: An environment
           correct: false
-          why: Not on this path. Environments start at the task path in Copilot Studio.
+          why: Not on this path. Task agents in Copilot Studio use environments.
         - text: A solution
           correct: false
           why: Not on this path. A Cowork schedule is not a solution.
         - text: A publisher
           correct: false
-          why: Not on this path. Publishers start at the task path.
+          why: Not on this path. Task agents in Copilot Studio use publishers.
 finish:
   takeaways:
     - An approval card is your chance to say no. Cancel costs nothing.
     - The arrow's choice covers one task. Leave it alone when you practise.
     - A schedule reuses the approvals you give at set-up. Allow none, and draft only.
-    - Stop a schedule. Pause it, check it never ran, then delete it.
+    - Stop a schedule. Pause it, read any runs, then delete it.
   challenge: Look at your real automations once a month. Delete any you do not need.
   cleanup:
     - Delete the test schedule if you have not. The Automations page should be empty of it.
@@ -394,7 +395,7 @@ finish:
 sources:
   - title: Use Copilot Cowork, approve actions (Microsoft Learn)
     url: https://learn.microsoft.com/copilot/cowork/use-cowork#approve-actions
-  - title: Copilot Cowork common questions, how action approval works (Microsoft Learn, read 2026-12-14)
+  - title: Copilot Cowork common questions, how action approval works (Microsoft Learn)
     url: https://learn.microsoft.com/copilot/cowork/cowork-faq#how-does-action-approval-work
   - title: Use Copilot Cowork, schedule prompts (Microsoft Learn)
     url: https://learn.microsoft.com/copilot/cowork/use-cowork#schedule-prompts
@@ -419,7 +420,7 @@ Put each action under **Alone** (Cowork may do it without asking) or **Always me
 7. Delete an email.
 8. Share a skill with your team.
 
-Answer: Alone is 1, 3 and 6. Always me is 2, 4, 5, 7 and 8. The test is simple. Can you take it back? If not, it waits for you.
+Answer: Alone is 1, 3 and 6. Always me is 2, 4, 5, 7 and 8. The test is simple. Will others see it, or is something removed? Then it waits for you.
 
 ## What Cowork may do for me
 

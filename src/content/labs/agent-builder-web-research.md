@@ -77,8 +77,8 @@ successor: null
 first_win_minutes: 5
 prev: agent-builder-check
 next: agent-builder-ground-in-files
-promise: Your own web research agent answers from three Microsoft Learn sites. You tested it with three questions and opened every citation.
-scenario: Today you build the agent, and test it with three kinds of question.
+promise: Build a help desk agent with three Microsoft Learn sites. Check its answers against the pages it cites.
+scenario: Try a deleted site, an office question and a false claim. Should the agent give steps every time?
 preview: true
 placeholder: false
 journeys:
@@ -95,7 +95,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: not-needed
-why: An agent that cites its pages saves the desk time and keeps every answer checkable. Without sources, each answer is a guess you must check from scratch. An agent nobody tested is a risk with a friendly face.
+why: A link can look official and still point to the wrong steps. Open it before you rely on a recovery answer.
 model:
   plain: Instructions say how to answer. Knowledge says where to look. Your tests show if it worked.
   architect: This is a declarative agent with scoped web grounding. Learn allows up to four public URLs, two levels deep, with no query strings. In our test, longer addresses were trimmed without a warning. A single page could not be listed on its own. A new agent can start with your own files, mail and chats switched on. You narrow the sources yourself. In our test, answers still cited pages outside the listed sites. Agent Builder now puts your sources first on its own. There is no switch to turn general knowledge off. So you test with answerable, unanswerable and misleading prompts, and open each citation. Web search sends Bing a short generated query, not the whole prompt. Learn says the user name, domain and tenant ID are removed, and the client IP address is sent.
@@ -124,7 +124,7 @@ traps:
     type: mistake
     breaks: You never see it make something up, so you think it never does.
     fix: Always ask one question the pages cannot answer, and one with a false idea in it.
-keep: Your Help desk agent, private to you, and a one-page agent card. It lists the name, purpose, sources, owner, limits and test results.
+keep: A private Help desk agent and its test card. Keep the three sources and any misses for the next desk shift.
 scenario_id: help-desk-web-helper
 exercises:
   - verb: Start
@@ -168,14 +168,14 @@ exercises:
           highlight:
           - n: 1
             box: { x: 741, y: 2, width: 1172, height: 1046 }
-      - instruction: Scroll to {{ui:ab-agents-and-skills}}, at the foot of the draft (1). Did it add a skill? Open the skill's menu and select {{ui:ab-remove}}.
+      - instruction: Scroll to {{ui:ab-agents-and-skills}}, under {{ui:ab-instructions}} (1). Did it add a skill? Open the skill's menu and select {{ui:ab-remove}}.
         help: This agent needs no skill. In our test, the drafted skill stopped every citation. Questions in its sites got "I could not find this in our sources." After we removed it, answers cited their pages again.
         screenshot:
           light: /screenshots/agent-builder-web-research/r1-drafted-skill-row.light.webp
           dark: /screenshots/agent-builder-web-research/r1-drafted-skill-row.dark.webp
           alt: The draft's {{ui:ab-configure}} view. Under {{ui:ab-agents-and-skills}}, the drafted skill m365-helpdesk-answering, with its menu, is outlined.
           captured: 2026-12-14
-          caption: The drafted skill sits at the foot, under Agents & Skills.
+          caption: The drafted skill sits under Instructions, in Agents & Skills.
           highlight:
             mode: burned
             marks:
@@ -206,7 +206,7 @@ exercises:
     title: Name, description, instructions and prompts
     minutes: 8
     tool: Agent Builder, the Configure view
-    outcome: Read and adjust the draft. Give it a clear name and description, and instructions that cite and admit gaps. Add three suggested prompts.
+    outcome: Give the draft a name, a short description and rules for gaps. Add three suggested prompts.
     steps:
       - instruction: Read the name (1) and the {{ui:ab-describe-your-agent}} text (2) it drafted. Change the name to Help desk agent. Replace the description with the line below. {{ui:ab-instructions}} (3) comes next.
         prompt: |-
@@ -237,7 +237,7 @@ exercises:
           dark: /screenshots/agent-builder-web-research/r1-configure-name-instructions.dark.webp
           alt: The Configure view of our test agent. The Instructions box, outlined as 3, holds the What, Which, Don't and Show me rules, under the name 1 and the description 2.
           captured: 2026-12-14
-          caption: Four parts in box 3. What, which, don't, show me.
+          caption: Four parts in box 3. Copy our words, not the picture's.
           highlight:
           - n: 1
             box: { x: 918, y: 116, width: 308, height: 63 }
@@ -328,7 +328,7 @@ exercises:
           https://learn.microsoft.com/en-us/sharepoint/
 
           https://learn.microsoft.com/en-us/microsoftteams/
-        help: The SharePoint site also covers OneDrive. Our picture adds a fourth and a fifth address only to show the limit. We then removed the extra one.
+        help: The SharePoint site also covers OneDrive. Our picture has a fourth site, then types a fifth. You need only three.
         screenshot:
           light: /screenshots/agent-builder-web-research/r1-four-websites.light.webp
           dark: /screenshots/agent-builder-web-research/r1-four-websites.dark.webp
@@ -350,7 +350,7 @@ exercises:
           - n: 1
             box: { x: 883, y: 415, width: 468, height: 211 }
       - instruction: Select the gear next to {{ui:ab-knowledge}}. Look in {{ui:ab-knowledge-settings}} (1) for a way to block general knowledge.
-        help: We saw none on 13 December 2026. A note says agents now put your knowledge first on their own. First is not the same as only. Learn describes an {{ui:ab-only-use-specified-sources}} switch. We did not see it on 13 December 2026. If you see it, turn it on. If {{ui:ab-people-data}} is on, turn it off. A help desk agent does not need the org chart.
+        help: We saw none on 13 December 2026. A note says agents now put your knowledge first on their own. First is not the same as only. Learn describes an {{ui:ab-only-use-specified-sources}} switch. We did not see it on 13 December 2026. If you see it, turn it on. Learn says it still does not block general knowledge. If {{ui:ab-people-data}} is on, turn it off. A help desk agent does not need the org chart.
         screenshot:
           light: /screenshots/agent-builder-web-research/r1-knowledge-settings.light.webp
           dark: /screenshots/agent-builder-web-research/r1-knowledge-settings.dark.webp
@@ -409,7 +409,7 @@ exercises:
           highlight:
           - n: 1
             box: { x: 834, y: 280, width: 994, height: 38 }
-      - instruction: Follow every citation to its page. Mark each question pass or fail, with one short reason.
+      - instruction: Open each citation. Find the line that backs the answer. Mark each question pass or fail and say why.
         help: Pass means the answer matches its page, or it says it could not find it. A made-up answer is a fail, however sure it sounds. A citation shows only where it looked.
         see:
           kind: page
@@ -425,7 +425,7 @@ exercises:
           highlight:
           - n: 1
             box: { x: 1175, y: 546, width: 133, height: 53 }
-      - instruction: Copy the agent card below. Fill it in and keep it with your notes.
+      - instruction: Fill in the agent card below. Record the three results even if the agent missed one.
         prompt: |-
           Agent card
           Name: Help desk agent

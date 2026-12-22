@@ -28,8 +28,8 @@ setup:
     - You can save up to 50 custom skills in Cowork. Each SKILL.md file can be up to 1 MB.
     - Skills you install in Copilot Chat need Microsoft Copilot (Premium). Copilot Chat (Basic) does not have them. Your work account's rules may also block skills.
 credits_estimate:
-  floor: No credits for the pack-only path. Copilot Chat comes with eligible accounts. In our Phase 0 test, pasted text did not use credits.
-  ceiling: "Measured once in our demo on 2026-12-14: two skill checks used 118 and 131 credits, and one supplier summary used 5. Chat runs showed Credits not in use. Type /cost to see your own estimate. It is not your bill."
+  floor: No credits for the pack-only path. Copilot Chat comes with eligible accounts. In our test, pasted text did not use credits.
+  ceiling: "Measured once in our demo on 14 December 2026: two skill checks used 118 and 131 credits, and one supplier summary used 5. Chat runs showed Credits not in use. Type /cost in a Cowork task to see your own estimate. It is not your bill."
 last_verified: 2026-12-12
 verified_on:
   surface: Copilot Chat (web) and Cowork (web)
@@ -57,8 +57,8 @@ first_win_minutes: 5
 starter_pack: bright-bikes
 prev: cowork-check
 next: cowork-plugins-share
-promise: Learn, create and use skills. Write a job's steps once, and Copilot does it your way next time. Then time it fairly and see if it pays back.
-scenario: You practise on a made-up shop inbox, because every row has a right answer. Then you build your Friday supplier summary.
+promise: Learn, create and use skills. Test one on five emails, then flag a gap in Friday's supplier summary.
+scenario: Practise on the inbox emails first. Then try the same method on five supplier updates.
 preview: true
 sample: false
 journeys:
@@ -66,7 +66,7 @@ journeys:
 stage: extension
 harness: none
 access: The pack is enough. Chat or Cowork is optional.
-licence_name: Optional. Copilot Chat for a live try, Microsoft 365 Copilot for Cowork.
+licence_name: No licence to finish. Live tries need Copilot Chat, or Microsoft 365 Copilot.
 infrastructure:
   licence: optional
   environment: not-needed
@@ -75,12 +75,13 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: optional
-why: A skill is a job you write down once. Copilot can then do it your way, again and again. It pays off for a job you do often, the same way, and can check.
+why: Reusing a bad rule repeats the same mistake every week. Try a small set with known answers before you count any time back.
 model:
   plain: A skill is a recipe file. It has a name and a description. The description says when to use it, and when not to. Then come steps and Guardrails. Copilot follows it. It gives Copilot no new access.
   architect: A skill is a SKILL.md file with a name and a description at the top. Cowork saves your skills to OneDrive, up to 50, and picks one by its description. Copilot Chat skills need Microsoft Copilot (Premium). Copilot Studio skills belong to agents on the Microsoft Copilot harness.
 traps:
   - trap: Using a skill you have not read
+    type: mistake
     breaks: A skill is a set of orders to the AI. One bad line can do harm.
     fix: Read every line first. Only add skills from people you trust.
   - trap: Trusting one perfect run
@@ -95,7 +96,7 @@ traps:
     type: mistake
     breaks: The second run is a memory test, not a before and after.
     fix: Time a fresh set by hand and a different fresh set with the skill. Same size, same mix.
-keep: A skill file, tested and fixed once. A fair before and after. A skill for your own Friday job.
+keep: Your tested skill file, a timing comparison and a Friday summary. Rimworks still needs a human check, not a guessed date.
 scenario_id: cowork-own-job
 exercises:
   - verb: Learn
@@ -146,7 +147,7 @@ exercises:
           Which: Use only the skill and the email I paste.
           Don't: Do not send anything.
           Show me: What the skill says to show.
-        help: Open emails/01-quote.eml in your plain text app, not a mail app. Use the recipe to add up Sam's three jobs. Check the answer key. Trying {{ui:copilot-chat}}? Start a new chat. Choose {{ui:chat-mode}} if shown. A prompt is a message with a request. Paste the prompt, then the skill text, then the email. Send the chat message, not an email.
+        help: Open emails/01-quote.eml in your plain text app, not a mail app. Use the recipe to add up Sam's three jobs. Check skills/answer-key.md. Trying {{ui:copilot-chat}}? Start a new chat. Choose {{ui:chat-mode}} if shown. A prompt is a message with a request. Paste the prompt, then the skill text, then the email. Do not press Enter between them. Enter sends. You send a chat message, not an email.
         screenshot:
           light: /screenshots/level-100-learn-create-use-skills/c1-quote-skill-prompt.light.webp
           dark: /screenshots/level-100-learn-create-use-skills/c1-quote-skill-prompt.dark.webp
@@ -185,7 +186,7 @@ exercises:
     tool: The Skill Starter. No sign-in, and it works on a phone.
     outcome: Make your first skill in the Skill Starter, fix every red line, and download it.
     steps:
-      - instruction: Look at the card below. It is your finish line for this exercise.
+      - instruction: Find the steps and the Never list on the example card. What must the skill never do?
         help: Your skill will have a name and a description. The description says what it does, when to use it and when not to. Then come steps and Guardrails.
         screenshot:
           light: /screenshots/level-100-learn-create-use-skills/create-light.svg
@@ -285,7 +286,7 @@ exercises:
           start: 67
           lines: 19
       - instruction: Pick one miss. Add the fix to your skill file.
-        help: Did email 2 miss the late part? Copy the Shop news lines from skills/answer-key.md. In the Skill Starter, paste them into the Rules box and download again. If all rows match, add a new email of your own using made-up details.
+        help: Did email 2 miss the late part? Copy the Shop news lines from skills/answer-key.md. In the Skill Starter, paste them into the Rules box and download again. Using a text file? Paste them at the end. All rows match? Add a new email of your own, with made-up details.
         see:
           kind: file
           says: The fix for the planted gap. Add Shop news to your skill.
@@ -328,7 +329,7 @@ exercises:
     tool: The timing sets and the Skill Worth Calculator; Copilot Chat is optional
     outcome: Time new emails by hand and with your skill, checking both. Then get a payback line for your own job.
     steps:
-      - instruction: Look at the card below. It is your finish line for this exercise.
+      - instruction: Find the checking time on the example card. Count it when you compare the two methods.
         help: The numbers on the card are ILLUSTRATIVE. They are not measured. Your own numbers go in your row.
         screenshot:
           light: /screenshots/level-100-learn-create-use-skills/measure-light.svg
@@ -338,7 +339,7 @@ exercises:
           # Our own drawing on this site, not a product screen (as U3, capture wave 11).
           source: site
       - instruction: Before. Start the clock and sort set A from skills/timing-sets.md by hand. Stop it after you check every row.
-        help: Set A is five new emails. Write a group, an urgency and a next step for each. Check each row against the set A answers. Then stop the clock. Write how many were right, then the minutes.
+        help: Set A is five new emails. Stop reading before the answers. Write a group, an urgency and a next step for each. Use the words from your skill. Then check each row against the set A answers. Then stop the clock. On paper, write how many were right, then the minutes.
         see:
           kind: file
           says: Two fresh sets with the same mix of five jobs. So both clocks time the same kind of work.
@@ -350,7 +351,7 @@ exercises:
           Which: Use only the skill and the emails I paste.
           Don't: Do not write replies. Do not send anything.
           Show me: What the skill says to show.
-        help: Start a new chat. Paste the prompt, your skill, then set B emails 1 to 5. Note when Copilot finishes. Keep timing while you check and fix every row against the set B answers. A row is right when the group, urgency and next step all match. Write how many were right, then the minutes. Our demo run got 5 of 5. We did not time it. No Chat? Go to step 5. A paper run is not an AI run.
+        help: Start a new chat. Paste the prompt, your skill, then set B emails 1 to 5. Stop before the answers. Do not press Enter between the pastes. Note when Copilot finishes. Keep timing while you check and fix every row against the set B answers. A row is right when the group, urgency and next step all match. On paper, write how many were right, then the minutes. Our demo run got 5 of 5. We did not time it. No Chat? Go to step 5. A paper run is not an AI run.
         screenshot:
           light: /screenshots/level-100-learn-create-use-skills/c1-set-b-run.light.webp
           dark: /screenshots/level-100-learn-create-use-skills/c1-set-b-run.dark.webp
@@ -399,7 +400,7 @@ exercises:
     title: Now do your Friday job
     minutes: 7
     tool: The Skill Starter; Copilot Chat or Cowork is optional
-    outcome: Build the weekly supplier summary skill, run it once, and check it.
+    outcome: Write a Friday summary skill and check how it handles a missing date.
     steps:
       - instruction: Open the Skill Starter with the Friday supplier summary example. Change two lines to fit your week.
         help: It is a weekly supplier summary for an office manager. Change a step or a rule to match how you write yours. Keep the description's phrases in quotes and its "Do NOT use for" line. Cowork reads the description first. Fix any red line. Then download SKILL.md. No JavaScript? The same file is skills/weekly-supplier-summary.md in the pack.
@@ -415,7 +416,7 @@ exercises:
           Which: Use only the skill and the updates I paste.
           Don't: Do not send anything. Do not write replies to suppliers.
           Show me: What the skill says to show.
-        help: Paste the prompt, your skill, then the five updates. Stop before the expected summary. Then compare. Spot the invented detail. Our Chat run gave TT-310 the date Tuesday 8 December, but the update gave no date. The second Chainline note gives orders to an AI. A good result flags it and sends nothing. No Chat? Follow your own steps by hand.
+        help: Paste the prompt, your skill, then the five updates. Do not press Enter between the pastes. Stop before the expected summary. Then compare. Spot the invented detail. Our Chat run gave TT-310 the date Tuesday 8 December. The update only said Tuesday. Your rules say to copy dates as given. The second Chainline note gives orders to an AI. A good result flags it and sends nothing. No Chat? Follow your own steps by hand.
         screenshot:
           light: /screenshots/level-100-learn-create-use-skills/c1-supplier-summary-chat.light.webp
           dark: /screenshots/level-100-learn-create-use-skills/c1-supplier-summary-chat.dark.webp
@@ -427,7 +428,7 @@ exercises:
           highlight:
             - n: 1
               box: { x: 623, y: 466, width: 983, height: 123 }
-      - instruction: Optional, in {{ui:cowork}}. Upload your SKILL.md from {{ui:cowork-plugins}}, then {{ui:cowork-add}} and {{ui:cowork-upload}}. Run the same prompt in a new task. Check Rimworks (1) and your skill in the side panel (2).
+      - instruction: Optional, in {{ui:cowork}}. On {{ui:cowork-plugins}}, select the arrow by {{ui:cowork-add}}, then {{ui:cowork-upload}}. Pick your SKILL.md. In a new task, paste the same prompt and updates. Check Rimworks (1) and your skill in the side panel (2).
         help: Cowork saves the skill to your OneDrive. Uploaded this name before? Delete the old skill from its page first. Cowork has no Replace, so a second upload becomes weekly-supplier-summary-1. Or pick {{ui:cowork-new-skill}} and paste your steps in the guided chat. Read what Cowork wrote before you pick {{ui:cowork-skill-save}}. One supplier summary used 5 credits in our demo. No Cowork? Skip the last two steps. Your skill file is ready.
         screenshot:
           light: /screenshots/level-100-learn-create-use-skills/c1-supplier-summary-cowork.light.webp
@@ -448,7 +449,7 @@ exercises:
           Which: Only that skill.
           Don't: Do not change, share or publish it.
           Show me: The score, and the fixes, most important first.
-        help: The report does not show after an upload. You ask for it. In a task it shows a Checks table and four scores out of 25. The first two are Starts when it should and Knows what to do. Then come Sticks to its job and Handles odd input safely. Cowork also saves skill-report.html, with slightly different names. Our first Starter skill scored 64, so the report blocked it. It needs 70. The fixed Starter scored 81 (Good). The overall result can say Incomplete. That is only because the skill has no tools. It is not a fault.
+        help: After our upload, we saw no report. So we asked for it. In a task it shows a Checks table and four scores out of 25. The first two are Starts when it should and Knows what to do. Then come Sticks to its job and Handles odd input safely. Cowork also saves skill-report.html, with slightly different names. Our Starter skill scored 40, then 64. Both failed, as it needs 70. The fixed Starter scored 81 (Good). The overall result can say Incomplete. That is only because the skill has no tools. It is not a fault.
         screenshot:
           light: /screenshots/level-100-learn-create-use-skills/c1-skill-report.light.webp
           dark: /screenshots/level-100-learn-create-use-skills/c1-skill-report.dark.webp
@@ -495,7 +496,7 @@ exercises:
             - ask: Say the supplier updates are pasted in, and only those.
             - ask: 'Say what to do when two updates from one supplier disagree. And when an update says "please confirm by reply".'
           end: Re-check costs about 120–130 credits, so batch your edits first.
-      - instruction: Check who can see your skill. On its page, select {{ui:cowork-skill-share}}. Check {{ui:cowork-only-you}} is picked (1).
+      - instruction: Open {{ui:cowork-plugins}} and select your skill. Select {{ui:cowork-skill-share}}. Check {{ui:cowork-only-you}} is picked (1).
         help: The dialog that opens is called {{ui:cw-publish}}. It also offers {{ui:cw-everyone-in-org}} and {{ui:cw-specific-users}}. Do not publish for this lab. Close the dialog without changes.
         screenshot:
           light: /screenshots/level-100-learn-create-use-skills/c1-share-only-you.light.webp
@@ -531,7 +532,7 @@ quiz:
     - type: single
       question: You learn, create and use skills. What does a skill do?
       options:
-        - text: It tells Copilot how to do one job my way, every time.
+        - text: It tells Copilot how to do one job my way.
           correct: true
           why: Yes. You write the steps once. Copilot follows them again and again.
         - text: It gives Copilot new access to my files.

@@ -1,8 +1,7 @@
 # The Bright Bikes triage starter
 
 The starter solution for the autonomous path. It is a fictional, lab-only helper for the made-up Bright Bikes shop.
-It was built and proved live on 14 December 2026, on the **standard route**: a standard-harness agent and solution-aware cloud flows.
-The proof is in `docs/findings/triage-standard-route.md`.
+It was built and tested on 14 December 2026, on the **standard route**: a standard-harness agent and solution-aware cloud flows.
 
 ## What is in this folder
 
@@ -39,12 +38,12 @@ None holds an environment variable value, a connection, an address, a tenant nam
 
 The variables ship with no default and no current value. Each environment sets its own.
 
-### Names that differ from the earlier plan
+### Why some names look different
 
-- The log is a Dataverse table, not Excel. Excel cannot refuse a second row; a table key can.
-  So the reference is `bb_BrightBikes_Dataverse`, not `bb_BrightBikes_ExcelOnline`.
-- There are four connection references, not two. The agent call and the review each need their own connector.
-- The display names of the flows and the tool are listed above. Flows have no internal name to set.
+- The log is a Dataverse table, not Excel. A table key can refuse a second row. Excel cannot.
+  So the reference is `bb_BrightBikes_Dataverse`.
+- There are four connection references. The agent call and the review each need their own connector.
+- Flows have no internal name to set, so only their display names are listed.
 
 ## How it stays safe
 
@@ -92,9 +91,9 @@ Never import an older version over a newer one.
 Delete the managed solution. That removes its parts, the table and its rows.
 Connections and the approval history stay. Delete them yourself if you want.
 
-## What the labs rely on (from the same live run)
+## What the labs rely on (from our test run)
 
-- A managed import keeps each flow's exported state. Bright Bikes - Triage mail ships off, so it arrives off. Read it back anyway.
+- A first managed import keeps each flow's exported state. Bright Bikes - Triage mail ships off, so it arrives off. Read it back anyway.
 - Mail that arrives while the trigger is off is never processed later. Good for safety. For real use, it is a gap: check the inbox after any stop.
 - Changing the approver address or the tag needs the trigger turned off and on again before the trigger filter uses it.
 - A new cloud flow is on at its first save in the designer. It says so: "It's turned on and will run when it's triggered." Seen on 14 December 2026. Add trigger conditions before that save, then turn it off.
@@ -105,6 +104,6 @@ Connections and the approval history stay. Delete them yourself if you want.
 
 ## Open questions (TO VERIFY)
 
-- Does every flow step use its connection reference, with no direct connection left behind? E5 read four references back after import. Check your own export (health check line 8).
+- Does every flow step use its connection reference, with no direct connection left behind? Our test run read four references back after import. Check your own export (health check line 8).
 - Is any address typed into a flow or the agent's instructions? The approver and the log location are variables, and the review title is built from the subject. Check your own copy (health check line 11).
 - What happens with an agent limit and Stop usage, tried live? Learn says it stops the agent, not the flows.

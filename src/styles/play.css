@@ -263,6 +263,9 @@ dialog.bb-lightbox p { margin: 0.6rem 0 0; font-size: 0.9rem; }
 .bb-oops-list p { margin: 0 0 0.3rem; }
 .bb-oops-problem { font-weight: 700; font-family: var(--bb-font-display); }
 .bb-oops-where { font-size: 0.9rem; }
+/* Gap spaces the shelf and the finder cards; Starlight's sibling margin would stagger badges and double the gaps. */
+.sl-markdown-content :is(.bb-shelf, .bb-shelf-slot, .bb-oops-list) > *,
+.sl-markdown-content .bb-oops-list p + p { margin-top: 0; }
 
 /* Sheets that exist only for printing */
 .bb-cheat, .bb-certificate { display: none; }

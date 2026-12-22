@@ -4,6 +4,8 @@
 /* Starlight spaces out prose. App parts here need tight, even spacing instead. */
 .sim :is(.sim-steps, .sim-list ol, .sim-grid, .sim-read, .sim-mail, .sim-mail-head, .sim-mail dl, .sim-form, .sim-form fieldset, .sim-chips, .sim-replies, .sim-bar, .sim-start, .sim-start > div, .sim-settings, .sim-cmp, .sim-cmp-item, .sim-cards, .sim-card, .sim-card-in, .sim-face, .sim-choices, .sim-keys, .sim-score, .sim-done, .sim-row, .sim-intro) > * { margin-top: 0; }
 .sim .sim-mail-head + .sim-body { margin-top: 0; }
+.sl-markdown-content :is(.sim-start-go, .sim-wm-choices) > *,
+.sl-markdown-content :is(.sim-section, .byo) > h2:first-child { margin-top: 0; }
 .sim h2 { scroll-margin-top: 5rem; }
 .sim-section { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px dashed var(--bb-line); }
 .sim-section:first-of-type { border-top: 0; }

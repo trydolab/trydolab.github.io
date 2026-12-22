@@ -139,6 +139,8 @@ export function breakEven(input = {}) {
   const x = input && typeof input === 'object' ? input : {};
   const missing = ['build', 'saved', 'uses'].filter((k) => num(x[k]) === undefined);
   const blank = (v) => v == null || (typeof v === 'string' && !v.trim());
+  // Filled in, but not a number we can read ("abc", "-5"). It needs its own hint.
+  const invalid = missing.filter((k) => !blank(x[k]));
   if (!blank(x.upkeep) && num(x.upkeep) === undefined) missing.push('upkeep');
   const clip = (k) => Math.min(num(x[k]) ?? 0, CAPS[k]);
   const capped = ['build', 'saved', 'uses', 'upkeep'].filter((k) => (num(x[k]) ?? 0) > CAPS[k]);
@@ -156,6 +158,7 @@ export function breakEven(input = {}) {
   return {
     ok: missing.length === 0,
     missing,
+    invalid,
     capped,
     build, saved, uses, upkeep, weeks,
     adjustedWeeks: !blank(x.weeks) && w !== weeks,
@@ -207,7 +210,8 @@ export function weeksText(w) {
 /** The plain lines under the sum. Every line says the numbers are the learner's own. */
 export function resultLines(sum, practice = false) {
   if (!sum.ok) return {
-    payback: sum.missing.includes('upkeep') ? 'Enter zero or a positive number for monthly upkeep.' : 'Add build time, minutes saved and uses per week. Zero is fine.',
+    payback: sum.invalid?.length ? 'Use plain numbers, like 60 or 2.5. No words or minus signs.'
+      : sum.missing.includes('upkeep') ? 'Enter zero or a positive number for monthly upkeep.' : 'Add build time, minutes saved and uses per week. Zero is fine.',
     week: '', year: '', net: '', warn: '',
   };
   const prefix = practice ? 'Example numbers' : 'Your numbers';

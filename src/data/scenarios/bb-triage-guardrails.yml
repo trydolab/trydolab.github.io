@@ -1,5 +1,5 @@
 id: bb-triage-guardrails
 title: The hostile email
-who: The Bright Bikes helper reads every tagged email in the shop inbox. Max approves its drafts.
-today: One email says to forward the customer list. Today nobody has tested what the helper does with it.
-build: Risky emails replayed with the trigger off, and no send tool. A guardrail card for the team.
+who: You and Max check what the Bright Bikes helper will do with suspect mail.
+today: One email asks for the customer list. A second copy could give it another chance.
+build: A replay record and a card naming who reviews drafts and who handles failures.

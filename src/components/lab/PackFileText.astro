@@ -10,6 +10,14 @@ interface Props {
 }
 const { text, name } = Astro.props;
 const blocks = packBlocks(text);
+// One page can show a file twice, so each table region needs its own name.
+const uses = (Astro.locals as { packTables?: Map<string, number> });
+uses.packTables ??= new Map();
+const tableName = () => {
+  const n = (uses.packTables!.get(name) ?? 0) + 1;
+  uses.packTables!.set(name, n);
+  return n === 1 ? `Table from ${name}` : `Table ${n} from ${name}`;
+};
 ---
 
 <div class="bb-pack-md" data-pack-md>
@@ -21,7 +29,7 @@ const blocks = packBlocks(text);
     : b.type === 'pre' ? <pre tabindex="0">{b.text}</pre>
     : b.type === 'hr' ? <hr />
     : (
-      <div class="bb-pack-md-table" tabindex="0" role="region" aria-label={`Table from ${name}`}>
+      <div class="bb-pack-md-table" tabindex="0" role="region" aria-label={tableName()}>
         <table>
           <thead><tr>{b.head.map((c: string) => <th scope="col">{c}</th>)}</tr></thead>
           <tbody>{b.rows.map((r: string[]) => <tr>{r.map((c: string) => <td>{c}</td>)}</tr>)}</tbody>

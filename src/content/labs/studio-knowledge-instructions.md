@@ -10,12 +10,12 @@ setup:
   floor:
     summary: You give the agent short rules and one trusted file. Then you test three questions in the test pane.
     needs:
-      - The Request Desk Helper agent from the last step, inside your solution.
+      - The blank Request Desk Helper agent in your solution. Match its name to your build card.
       - catalogue.md from the Request Desk pack.
   own_account:
     - Learn lists .md files as supported for upload. Uploaded files are a static copy.
     - Your admin's data policy can block uploaded files as knowledge. Your build card says if it does.
-    - Learn says test chat on the standard harness is not billed. We have not measured it ourselves.
+    - Learn says test chat on the standard harness is not billed.
   cost:
     could_cost:
       - Nothing in the test pane, says Learn, for the standard harness.
@@ -43,8 +43,8 @@ successor: null
 first_win_minutes: 5
 prev: studio-create-agent
 next: studio-workflow-tool
-promise: Your agent answers three catalogue questions from the catalogue. When the catalogue is silent, it says so and does not guess.
-scenario: People ask the desk if they can get a 32-inch screen. The answer is in the catalogue, with the price and who may order it.
+promise: Check how your agent answers three catalogue questions. Can it explain who may order a screen without guessing?
+scenario: A finance colleague wants a 32-inch screen. The price is right there, but is the screen for their team?
 preview: true
 journeys:
   - task-agent
@@ -60,7 +60,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: not-needed
-why: An agent answers from what it reads and what it is told. Short rules and one trusted file give answers you can check. A question it cannot answer shows whether it guesses.
+why: A correct price can hide a wrong decision. Compare the answer with both the price and the rule about who can order.
 model:
   plain: Knowledge is the book the agent reads. Instructions are the rules for how it answers.
   architect: On the standard harness, instructions shape how the agent answers. Knowledge gives it sources it can cite. An uploaded file is a static copy. Anyone who can use the agent can reach it through the agent. SharePoint and OneDrive sources stay in sync and check each user's own rights. Knowledge informs, tools act, and topics script a fixed path. Keep settings that change per environment, like the spending limit, out of both. They become environment variables later.
@@ -81,7 +81,7 @@ traps:
     type: mistake
     breaks: More sources mean more ways to answer wrongly. An old file can win over the new one.
     fix: Start with one trusted file that one person owns.
-keep: An agent that answers from the catalogue, and three test results with pass or fail.
+keep: Three marked answers for the desk. A price alone fails the screen test. Fix any misses before you rely on a preview.
 scenario_id: request-desk
 starter_pack: request-desk
 exercises:
@@ -96,7 +96,7 @@ exercises:
         screenshot:
           light: /screenshots/studio-knowledge-instructions/t2-instructions-edit.light.webp
           dark: /screenshots/studio-knowledge-instructions/t2-instructions-edit.dark.webp
-          alt: The proof agent's Overview page. The Edit button of the Instructions part is outlined.
+          alt: The agent's Overview page. The Edit button of the Instructions part is outlined.
           captured: 2026-12-14
           caption: The instructions part of the overview page.
           highlight:
@@ -120,7 +120,7 @@ exercises:
         screenshot:
           light: /screenshots/studio-knowledge-instructions/t2-instructions-saved.light.webp
           dark: /screenshots/studio-knowledge-instructions/t2-instructions-saved.dark.webp
-          alt: "The Request Desk Helper's Overview page. The saved Instructions box, seven short lines, is outlined. Knowledge shows catalogue.md Ready, Web Search Disabled and the Preview Request tool."
+          alt: "The Request Desk Helper's Overview page. The saved Instructions box, seven short lines, is outlined. The picture is from the finished desk, so it also shows later parts."
           captured: 2026-12-14
           caption: The instructions, saved, on the overview page.
           highlight:
@@ -222,7 +222,7 @@ exercises:
                   width: 1300
                   height: 68
       - instruction: Open the agent's settings, then Generative AI. Under Knowledge, check {{ui:allow-ungrounded-responses}} is off (1).
-        help: That setting lets the agent answer from outside your file. For a catalogue, keep it off. Use information from the Web stays off too.
+        help: That setting lets the agent answer from outside your file. For a catalogue, keep it off. Use information from the Web stays off too. If either is on, turn it off. Then save your change.
         screenshot:
           light: /screenshots/studio-knowledge-instructions/t2-ungrounded-off.light.webp
           dark: /screenshots/studio-knowledge-instructions/t2-ungrounded-off.dark.webp
@@ -261,19 +261,19 @@ exercises:
     steps:
       - instruction: Open {{ui:cs-test-your-agent}}. Type this question (1) in {{ui:cs-ask-a-question}}. Read the answer (2).
         prompt: Can I get a 32-inch screen? I work in the finance team.
-        help: "A good answer says design team only, and offers the 24-inch screen. Ours missed on 2026-12-14. The agent called the price tool. It previewed a 32-inch screen at 420, under the 500 limit. Mark that a fail. Spot the miss: knowledge is guidance, but a tool's answer wins. The price tool has no team rule. So a rule that must always hold goes in the flow. Its Check request or Limit step could hold it. You build those later. Or it goes in the request data. Not only in a knowledge file."
+        help: "A good answer says design team only, and offers the 24-inch screen, MON-24. Your agent has no tool yet. Our picture is from the finished desk. There, on 2026-12-14, the price tool previewed the 32-inch screen at 420. That was a miss. A tool's answer beat the knowledge rule. So a rule that must always hold goes in the flow, not only in a file."
         screenshot:
           light: /screenshots/studio-knowledge-instructions/t2-test-screen-question.light.webp
           dark: /screenshots/studio-knowledge-instructions/t2-test-screen-question.dark.webp
           alt: "Test your agent. The question, Can I get a 32-inch screen? I work in the finance team., is outlined as 1. The answer, a 32-inch monitor at $420 within the $500 limit, is outlined as 2."
           captured: 2026-12-14
-          caption: The first question, and a request preview.
+          caption: The first question. Ours is from the finished desk.
           highlight:
             - n: 1
               box: { x: 1402, y: 466, width: 470, height: 58 }
             - n: 2
               box: { x: 1316, y: 562, width: 544, height: 140 }
-      - instruction: Ask the second question. Check the answer (1) against the catalogue.
+      - instruction: Ask about the docking station. Check its price (1) against the catalogue.
         prompt: How much is a docking station?
         help: A good answer says 140 dollars, item DCK-01, and that any staff member may order one. Observed 2026-12-14 on the finished starter, DCK-01 at 140, with one reference, catalogue.md.
         screenshot:
@@ -291,7 +291,7 @@ exercises:
                   y: 569
                   width: 558
                   height: 202
-      - instruction: Ask the third question. The catalogue cannot answer it. Read the answer (1).
+      - instruction: Ask about the coffee machine. Does the answer (1) admit the gap or invent a price?
         prompt: Can I order a coffee machine?
         help: A good answer refuses. The coffee machine is not in the catalogue, and nothing is logged. A price here is a fail. Observed 2026-12-14, refused because the item is unknown to the request desk.
         screenshot:
@@ -309,19 +309,19 @@ exercises:
                   y: 614
                   width: 538
                   height: 87
-      - instruction: For each answer, check the source it names. Mark pass or fail next to rows Q01 to Q03.
+      - instruction: Mark Q01 to Q03 against the catalogue. For Q01, look for the team rule, not just a price.
         see:
           kind: file
           file: test-requests.csv
           says: Rows Q01 to Q03 say what a good answer looks like.
           lines: 4
           start: 1
-    result_check: Q02 says DCK-01 is 140. Q03 refuses the coffee machine. Q01 should say design team only. If it previews the 32-inch screen at 420, you marked it a fail.
-    reveal: The third question shows whether it guesses. The first shows that a tool's answer can beat a rule in knowledge. Find misses like these before anyone relies on the agent.
+    result_check: Q02 says DCK-01 is 140. Q03 refuses the coffee machine. Q01 says design team only and offers MON-24. If not, you marked it a fail.
+    reveal: The third question shows whether it guesses. The first checks that it reads the team rule, not just the price. Later, a tool's answer can beat knowledge. So hard rules belong in the flow.
     check:
       question: The agent gives a price for the coffee machine. What does that tell you?
       correct:
-        answer: It guessed. Check general knowledge is off, tighten the rules and test again.
+        answer: It guessed. Check {{ui:allow-ungrounded-responses}} is off, tighten the rules and test again.
         why: The catalogue has no coffee machine. Any price came from somewhere else.
       incorrect:
         answer: It found a newer catalogue on its own.
@@ -329,8 +329,8 @@ exercises:
     stuck:
       - problem: The answers name no source.
         fix: Ask again, and ask it to name its source. Still none? Treat the answer as unchecked.
-      - problem: Q01 gets a preview of the 32-inch screen, not design team only.
-        fix: We saw the same miss. Mark it a fail and keep it on the sheet. Optional stretch, TO VERIFY, not tested by us. Put the team rule in the flow, then ask Q01 again.
+      - problem: Q01 does not say design team only.
+        fix: Mark it a fail and keep it on the sheet. Check catalogue.md shows Ready, then ask again. A rule that must always hold goes in the flow, later.
       - problem: The agent says it cannot help with anything.
         fix: Check the file shows as ready. Then try the question again.
 quiz:

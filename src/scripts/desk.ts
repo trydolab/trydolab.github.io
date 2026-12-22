@@ -2,7 +2,7 @@
 import { scoreRound, scoreSort, keptOutcomes } from '../lib/lenses.mjs';
 
 interface DeskItem {
-  id: string; category: string; urgency: string; action: string; alsoOk: string[]; right: number; outcome: string;
+  id: string; category: string; urgency: string; action: string; alsoOk: string[]; alsoCategory: string[]; alsoUrgency: string[]; right: number; outcome: string;
 }
 
 const LETTERS = ['A', 'B', 'C'];

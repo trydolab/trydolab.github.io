@@ -128,7 +128,7 @@ test.describe('The task path with Go further', () => {
 
   test('F8 points onward to the optional steps, and the bar goes F8, T5, T6', async ({ page }) => {
     await page.goto(at('foundations-data-policies', '?journey=task-agent'));
-    await expect(page.locator('[data-path-end]')).toContainText('Or go further first: two optional steps on this path add a skill and an MCP server.');
+    await expect(page.locator('[data-path-end]')).toContainText('Or go further first: two optional steps on the Task path add a skill and an MCP server.');
     await page.goto(at(T5, '?journey=task-agent'));
     const bar = page.locator('[data-journey-bar="top"]');
     await expect(bar.locator('a[href*="/labs/foundations-data-policies/"]').first()).toBeAttached();

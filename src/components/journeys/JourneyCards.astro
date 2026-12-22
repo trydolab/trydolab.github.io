@@ -16,7 +16,11 @@ const G = `h${groupLevel}` as 'h2' | 'h3';
 ---
 
 <div class="jr-groups not-content" data-journey-cards>
-  {GROUPS.map((g) => (
+  {GROUPS.map((g, gi) => (
+    <>
+    {/* The home page puts its "Agent Builder or Copilot Studio?" line here, between the two rows, where that choice
+        is made, so the first card's start fits a phone's first screen (owner decision, navigation round). */}
+    {gi === 1 && Astro.slots.has('between') && <slot name="between" />}
     <section class={`jr-group jr-group-${g.id}`} aria-labelledby={`jr-group-${g.id}`} data-journey-group={g.id}>
       <div class="jr-group-head">
         <G id={`jr-group-${g.id}`}>{g.heading}</G>
@@ -28,6 +32,7 @@ const G = `h${groupLevel}` as 'h2' | 'h3';
         ))}
       </ul>
     </section>
+    </>
   ))}
 </div>
 
@@ -38,6 +43,8 @@ const G = `h${groupLevel}` as 'h2' | 'h3';
   import type { TrackStep } from '../../lib/journey-progress';
 
   const progress = load();
+  const progressLink = document.querySelector<HTMLAnchorElement>('[data-home-progress]');
+  if (progressLink && (progress.days.length || Object.keys(progress.labs).length)) progressLink.hidden = false;
   for (const card of document.querySelectorAll<HTMLElement>('[data-journey-card]')) {
     const start = card.querySelector<HTMLAnchorElement>('[data-journey-start]');
     const status = card.querySelector<HTMLElement>('[data-journey-status]');
@@ -61,7 +68,7 @@ const G = `h${groupLevel}` as 'h2' | 'h3';
     } else if (result.next) {
       status.textContent = 'In progress in this browser.';
       if (label) label.textContent = `Continue: step ${result.next.n} of ${total}`;
-      start.href = result.next.href;
+      start.href = result.nextHref ?? result.next.href;
     }
     card.dataset.journeyState = result.done ? 'done' : 'in-progress';
     status.hidden = false;

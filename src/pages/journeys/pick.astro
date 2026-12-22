@@ -9,6 +9,7 @@ import { GOAL_TO_JOURNEY, PICK_WORDS, QUESTIONS, formatMinutes, journeyPaths, le
 import type { Goal } from '../../lib/journeys.ts';
 import { journeySite } from '../../lib/journeys-site.ts';
 import '../../styles/journeys.css';
+import '../../styles/journey-picker.css';
 
 const { views } = await journeySite();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -137,6 +138,11 @@ const tryFirst = (goal: Goal) => {
     const asked = () => questionsFor(answers.goal);
     const fieldset = (id: string) => box.querySelector<HTMLFieldSetElement>(`[data-question="${id}"]`)!;
     const checked = (id: string) => box.querySelector<HTMLInputElement>(`input[name="pick-${id}"]:checked`);
+    // focus() alone can leave the first lines of new content above the screen, behind the header.
+    const reveal = (el: HTMLElement) => {
+      const header = document.querySelector('header.header')?.getBoundingClientRect().bottom ?? 0;
+      if (el.getBoundingClientRect().top < header) el.scrollIntoView({ block: 'start' });
+    };
 
     const show = (focus: boolean) => {
       const list = asked();
@@ -146,7 +152,12 @@ const tryFirst = (goal: Goal) => {
       back.hidden = index === 0;
       next.textContent = index === list.length - 1 ? 'Show my path' : 'Next';
       say.textContent = '';
-      if (focus) (checked(id) ?? fieldset(id).querySelector<HTMLInputElement>('input'))!.focus();
+      if (focus) {
+        const input = (checked(id) ?? fieldset(id).querySelector<HTMLInputElement>('input'))!;
+        input.focus({ preventScroll: true });
+        reveal(box);
+        input.scrollIntoView({ block: 'nearest' });
+      }
     };
 
     const render = () => {
@@ -186,7 +197,8 @@ const tryFirst = (goal: Goal) => {
       history.replaceState(null, '', `${location.pathname}#${new URLSearchParams(answers as Record<string, string>)}`);
       box.hidden = true;
       result.hidden = false;
-      result.focus();
+      result.focus({ preventScroll: true });
+      reveal(result);
     };
 
     next.addEventListener('click', () => {
@@ -225,6 +237,8 @@ const tryFirst = (goal: Goal) => {
 
     table.hidden = true;
     box.hidden = false;
+    // The early mark has done its job. Left on, its CSS keeps the questions on screen above the verdict.
+    delete document.documentElement.dataset.pickJs;
     show(false);
     // Back from a path page: the answers in the address show the same verdict again. Unknown values show nothing.
     const kept = new URLSearchParams(location.hash.slice(1));

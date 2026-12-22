@@ -1,0 +1,19 @@
+{/* The top link can already be pressed while deferred lesson scripts are still downloading. */}
+<script is:inline>
+  (() => {
+    const nav = window.navigation;
+    if (!nav?.currentEntry || !document.referrer) return;
+    const previous = nav.entries().slice(0, nav.currentEntry.index).reverse()
+      .find((entry) => entry.url && new URL(entry.url).pathname !== location.pathname);
+    if (!previous?.url) return;
+    const source = new URL(previous.url);
+    if (source.origin !== location.origin || new URL(document.referrer).pathname !== source.pathname) return;
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[data-back-to-catalogue]');
+      if (!link || link.pathname !== source.pathname || event.defaultPrevented) return;
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      nav.traverseTo(previous.key).committed.catch(() => location.assign(link.href));
+    });
+  })();
+</script>

@@ -1,4 +1,5 @@
 import type { Tier } from '../scripts/progress';
+import { ALL_PRACTICES } from './practices.mjs';
 
 /** What each kind of access means, in plain words. */
 export const TIER_INFO: Record<Tier, { name: string; what: string }> = {
@@ -31,7 +32,7 @@ export const VERDICTS: { id: VerdictId; title: string; text: string; links: { te
     links: [
       { text: 'Try one email', href: '/try-one/' },
       { text: 'Sort three emails', href: '/monday/' },
-      { text: 'See all four practices', href: '/practice/' },
+      { text: `See all ${ALL_PRACTICES.length} practices`, href: '/practice/' },
       { text: 'What Copilot Chat needs (Microsoft Learn)', href: LEARN_CHAT },
     ],
   },

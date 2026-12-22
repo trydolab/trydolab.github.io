@@ -17,7 +17,7 @@ setup:
     - Agent Builder shows only when your admin turns agents on. Admins choose who can use agents.
     - Admins can also turn off web search in Copilot. Then web pages cannot be agent knowledge.
     - Web pages work with Copilot Chat. Work files need a Microsoft 365 Copilot licence, or pay-as-you-go that an admin turns on.
-    - Learn pages disagree on one point. One says you need the add-on to build at all. Newer pages say Copilot Chat users can build. Your own screen settles it.
+    - Licence rules can differ between organisations. Your own screen settles what you can build.
     - Our pictures come from an account with Microsoft 365 Copilot. With Copilot Chat only, you may see fewer sources.
 credits_estimate:
   floor: None. Looking costs nothing.
@@ -28,6 +28,8 @@ verified_on:
   locale: en-US
 ui_labels:
   - ab-agents
+  - ab-agents-and-skills
+  - ab-suggested-prompts
   - ab-cloud-files
   - ab-configure
   - ab-copilot-connectors
@@ -57,8 +59,8 @@ successor: null
 first_win_minutes: 3
 prev: null
 next: agent-builder-web-research
-promise: You know if you can build an agent today. You can say what a retrieval agent does in one sentence.
-scenario: Before anyone builds anything, you check what your account can open.
+promise: Find out if Agent Builder opens for you. Give your manager a clear next step.
+scenario: Check access before you promise answers from team files. A web page and a work file are two separate checks.
 preview: true
 placeholder: false
 journeys:
@@ -75,7 +77,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: not-needed
-why: Ten minutes now can save a week of building the wrong thing. You learn what your account can do, and what an agent can do. If something is missing, you can tell IT exactly what to turn on.
+why: An agent can explain the leave rule without booking leave. Set that limit before you pick a source.
 model:
   plain: A retrieval agent answers questions from sources you pick. It reads. It does not act.
   architect: An Agent Builder agent is a declarative agent in Microsoft Copilot. It is instructions plus knowledge, with no actions that call other systems. You do not need an environment or a solution for it. Admins manage it in the Microsoft 365 admin center. Once it must act or ask for approval, it belongs in Copilot Studio.
@@ -96,7 +98,7 @@ traps:
     type: skip
     breaks: A new agent may start with your files, mail and chats switched on. It could quote them to anyone you share it with.
     fix: Look at {{ui:ab-knowledge}} before you build. The next lab turns off what you do not need.
-keep: Your access verdict, and one sentence that says what a retrieval agent does.
+keep: "Two lines for your manager: what opens today and what a retrieval agent can answer. If blocked, keep the note for IT."
 scenario_id: agent-for-team-documents
 exercises:
   - verb: Find
@@ -174,7 +176,7 @@ exercises:
             box: { x: 904, y: 175, width: 820, height: 78 }
           - n: 3
             box: { x: 849, y: 359, width: 944, height: 338 }
-      - instruction: Scroll down to {{ui:ab-knowledge}} (1). Look at what is already on.
+      - instruction: Scroll to {{ui:ab-knowledge}} (1). Which sources are on before you choose any?
         help: In our test, four sources started on. They were {{ui:ab-cloud-files}}, {{ui:ab-outlook}}, {{ui:ab-teams}} and {{ui:ab-web-search}}. Each said {{ui:ab-search-all}}. That means your files, mail and chats, as well as the web. {{ui:ab-fabric}} and {{ui:ab-copilot-connectors}} also show, switched off.
         screenshot:
           light: /screenshots/agent-builder-check/r0-knowledge-defaults.light.webp
@@ -186,13 +188,13 @@ exercises:
           - n: 1
             box: { x: 818, y: 115, width: 1006, height: 839 }
       - instruction: Select the gear next to {{ui:ab-knowledge}}. {{ui:ab-knowledge-settings}} (1) opens. Look for a way to add an action.
-        help: It has three switches, {{ui:ab-people-data}}, {{ui:ab-create-documents-charts-and-code}} and {{ui:ab-create-images}}. Nothing here lets it act on another system.
+        help: It has three switches, {{ui:ab-people-data}}, {{ui:ab-create-documents-charts-and-code}} and {{ui:ab-create-images}}. The dialog mentions actions. Here that means making files or images. Nothing lets it change another system.
         screenshot:
           light: /screenshots/agent-builder-check/r1-knowledge-settings.light.webp
           dark: /screenshots/agent-builder-check/r1-knowledge-settings.dark.webp
           alt: The Knowledge settings dialog, with its title outlined. It has three switches. People data, Create documents, charts, and code, and Create images.
           captured: 2026-12-13
-          caption: Knowledge settings. Three switches, and no actions.
+          caption: Knowledge settings. Three switches. None changes other systems.
           highlight:
             - n: 1
               box: { x: 25, y: 25, width: 900, height: 52 }
@@ -207,7 +209,7 @@ exercises:
           highlight:
           - n: 1
             box: { x: 1726, y: 4, width: 90, height: 52 }
-    result_check: You can name the parts. Name, description, instructions and knowledge. You know it has no actions.
+    result_check: You can name the main parts. Name, description, instructions and knowledge. {{ui:ab-agents-and-skills}} and {{ui:ab-suggested-prompts}} may show too. Skip them today. You know it cannot change other systems.
     reveal: It can answer from sources you chose, and show where each answer came from. It cannot send, change or approve anything. It cannot fully block general knowledge either. Under the hood, a language model predicts likely words. So an answer can sound sure and still be wrong.
     check:
       question: Your manager wants the agent to update a team list when someone asks. Can an Agent Builder agent do that?
@@ -228,12 +230,12 @@ exercises:
     tool: Paper, or a note on your computer
     outcome: Pick one verdict and keep it. If you cannot build yet, you still get a next step today.
     steps:
-      - instruction: Pick the verdict that fits. A means you can build a web agent today. B means Agent Builder will not start for you yet.
-        help: Saw the page with its box and button in exercise 1? That is verdict A. Saw an error, or no page? That is verdict B.
+      - instruction: Pick the verdict that fits. A means Agent Builder opens. B means it will not start for you yet.
+        help: Saw the page with its box and button in exercise 1? That is verdict A. Saw an error, or no page? That is verdict B. The next lab checks web search.
         see:
           kind: page
-          says: Two verdicts. A, I can build a web agent today. B, I cannot open Agent Builder yet.
-      - instruction: Got verdict B? Copy the message below. Add what you saw. Send it to IT yourself, if you want to.
+          says: Two verdicts. A, Agent Builder opens for me. B, I cannot open Agent Builder yet.
+      - instruction: Got verdict B? Copy the note below and add what you saw. Keep it as a draft for IT.
         prompt: |-
           Hello IT team. I would like to build a small agent in Microsoft Copilot with Agent Builder.
           It would answer questions from a few public Microsoft Learn pages.
@@ -246,8 +248,8 @@ exercises:
         see:
           kind: page
           says: A short, polite message to IT. It asks if agents and web search are turned on. You add what you saw.
-      - instruction: Write two lines to keep. Your verdict, and what a retrieval agent does.
-        help: "For example: I can build a web agent today. A retrieval agent answers from sources I pick. It reads, it does not act."
+      - instruction: Write your verdict. On a second line, say what a retrieval agent reads and what it cannot do.
+        help: "For example: Agent Builder opens for me. A retrieval agent answers from sources I pick. It reads, it does not act."
         see:
           kind: page
           says: Two lines you keep. Your verdict, and one sentence on what a retrieval agent does.

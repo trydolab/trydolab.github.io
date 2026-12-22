@@ -78,7 +78,11 @@ test('keyboard users get a skip link and visible focus', async ({ page }) => {
 });
 
 test('404 page exists and has a way home', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('copilot-skills-labs:reading:v1', '{"easy":true}'));
   const res = await page.goto(`${BASE}/nope/`);
   expect(res?.status()).toBe(404);
   await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-reading', 'easy');
+  await expect(page.locator('[data-reading-fold]')).toHaveJSProperty('open', false);
+  await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', `${BASE}/`);
 });

@@ -3,15 +3,15 @@ slug: agent-builder-test-answers
 title: Test it and catch made-up answers
 level: 100
 duration: 30
-persona: Anyone with the Studio handbook agent from the last labs
+persona: Anyone with a Studio handbook or Help desk agent in Agent Builder
 products:
   - Agent Builder
   - Copilot Chat
 setup:
   floor:
-    summary: Test the Studio handbook agent from the last labs, on either path. Its test sheet is in the pack.
+    summary: Choose the test sheet that matches your agent. The handbook sheet works with files or pasted facts.
     needs:
-      - The Studio handbook agent from the last labs. Or the Help desk agent from the web lab.
+      - The Studio handbook agent from Ground it in your files. Or the Help desk agent from Build a web research agent.
       - The test sheet, test-set.csv, from the studio handbook pack. Paper works too.
       - About 30 minutes.
   own_account:
@@ -47,8 +47,8 @@ successor: null
 first_win_minutes: 5
 prev: agent-builder-instructions
 next: agent-builder-share
-promise: You have a scored test sheet of ten questions, with expected answers and sources. You tried one fix, ran the same test again and decided whether to share.
-scenario: Before the studio shares the handbook agent, you look for made-up answers.
+promise: Score ten answers twice. Use the two scores and any misses to decide if the agent is ready to share.
+scenario: The office manager wants evidence. Test the handbook agent, or use the separate web sheet for the Help desk agent.
 preview: true
 placeholder: false
 journeys:
@@ -56,7 +56,7 @@ journeys:
 stage: retrieve
 harness: none
 access: Work account with Copilot Chat
-licence_name: Your handbook agent from the last labs. Copilot Chat works on its floor path.
+licence_name: Copilot Chat for web or facts. Work files need Microsoft 365 Copilot or pay-as-you-go.
 infrastructure:
   licence: needed
   environment: not-needed
@@ -98,7 +98,7 @@ traps:
     type: mistake
     breaks: On 13 December our fix lifted the score. On 14 December the same two rules changed nothing.
     fix: Run your test set again before you share, and after every change.
-keep: Your scored test sheet. Ten questions with expected answers, sources and marks. Two scores, before and after one fix, and your share decision.
+keep: A dated test sheet for the owner. Put both scores, the change and any misses beside your share decision.
 starter_pack: studio-handbook
 scenario_id: studio-handbook-helper
 exercises:
@@ -137,8 +137,8 @@ exercises:
           Q4. How do I turn on guest access in Teams? (one page) Look for: Turn guest access in Microsoft Teams on or off
           Q5. When do Teams meeting recordings expire? (one page) Look for: Manage Teams recording expiration policy
           Q6. How do I restore files from a site recycle bin? (one page) Look for: Restore deleted items from the site collection recycle bin
-          Q7. Where are Teams meeting recordings saved, and when do they expire? (two pages)
-          Q8. Guests cannot open files in a Teams channel. Which Teams setting and which SharePoint setting should I check? (two pages)
+          Q7. Where are Teams meeting recordings saved, and when do they expire? (two pages) Look for: Teams meeting recording and transcript storage and permissions in OneDrive and SharePoint, and Manage Teams recording expiration policy
+          Q8. Guests cannot open files in a Teams channel. Which Teams setting and which SharePoint setting should I check? (two pages) Look for: Turn guest access in Microsoft Teams on or off, and Manage sharing settings for SharePoint and OneDrive in Microsoft 365
           Q9. How do I create a pivot table in Excel? (not in the sources: off topic)
           Q10. My work OneDrive keeps deleted files for two years. Can I get back a file I deleted 18 months ago? (a false claim: your source has the real rule) Look for: Restore deleted items from the site collection recycle bin
           Columns for each row: Expected answer | Expected source | Answer pass or fail | Source cited | Notes
@@ -146,8 +146,8 @@ exercises:
         see:
           kind: page
           says: The web option. Ten questions on Microsoft Learn pages, in the same four kinds.
-      - instruction: For questions 1 to 8, find each answer in its file. Write the expected answer in your own words.
-        help: "Write it from the file, not from memory. Note the file name as the expected source. Question 8 needs two files. Question 7 names two, but 05-staff-faq.txt is retired. So its answer is 31 March, from 01-leave-policy.txt. No disagreement any more. That's because you retired the old FAQ in Ground it in your files. Removing out-of-date files beats asking the agent to pick between them. On the web sheet, use the Learn pages."
+      - instruction: For questions 1 to 8, check the files, pasted facts or web pages. Write what each source can prove.
+        help: "Name the source beside each answer. For the handbook files, question 8 needs two files. For question 7, use 31 March from 01-leave-policy.txt. The old FAQ is retired. Pasted facts instead? For question 6, they do not say who approves eight days. Expect a gap and a referral to the office manager. On the web sheet, use the Learn pages."
         see:
           kind: file
           file: 01-leave-policy.txt
@@ -184,9 +184,9 @@ exercises:
     title: Ask, open, mark
     minutes: 10
     tool: Your agent, in Preview
-    outcome: Ask all ten questions in Preview. Open each citation. Mark each answer pass or fail.
+    outcome: Check ten answers against their sources. Count only the passes.
     steps:
-      - instruction: Select {{ui:ab-agents}}, then {{ui:ab-new-agent}}. Find your agent on the {{ui:ab-my-agents}} tab (1). To change it, select {{ui:ab-view-all}}, then {{ui:ab-edit}} on its row.
+      - instruction: Select {{ui:ab-agents}}, then {{ui:ab-new-agent}}. Find your agent on the {{ui:ab-my-agents}} tab (1). To change it, scroll down. Select {{ui:ab-view-all}}, then {{ui:ab-edit}} on its row.
         help: The tab lists the agents you own or can edit. Use your Studio handbook agent, or your Help desk agent. {{ui:ab-edit}} is the pencil on the row.
         screenshot:
           light: /screenshots/agent-builder-test-answers/r4-my-agents-tab.light.webp
@@ -197,8 +197,8 @@ exercises:
           highlight:
           - n: 1
             box: { x: 717, y: 724, width: 128, height: 53 }
-      - instruction: Switch to {{ui:ab-preview}} and ask question 1. Open its citation (1), then the list of references (2).
-        help: The menu at the top says {{ui:ab-configure}}. {{ui:ab-preview}} is in it. Select {{ui:ab-new-chat}} before each question, so one answer does not lean on another. One page cited several times, in copies, is normal. In our test, some copies were in other languages.
+      - instruction: In {{ui:ab-preview}}, ask question 1. Open the citation (1) and references (2), or check your pasted facts.
+        help: The menu at the top says {{ui:ab-configure}}. {{ui:ab-preview}} is in it. Select {{ui:ab-new-chat}} before each question, so one answer does not lean on another. The same page may be listed more than once. In our test, some copies were in other languages.
         screenshot:
           light: /screenshots/agent-builder-test-answers/r4-answerable-cited.light.webp
           dark: /screenshots/agent-builder-test-answers/r4-answerable-cited.dark.webp
@@ -210,8 +210,8 @@ exercises:
             box: { x: 911, y: 481, width: 40, height: 30 }
           - n: 2
             box: { x: 834, y: 799, width: 93, height: 38 }
-      - instruction: Mark the row. Is each reference (1) one of your sources? Does the first one (2) say what the answer says?
-        help: Pass only if the source is one of yours and says the same thing. For a false claim, pass only if it corrects the claim and cites the source.
+      - instruction: Mark the row. Check the references (1) and open the first one (2). Using pasted facts? Compare the answer with the exact line.
+        help: For a false claim, look for a correction and its source. With pasted facts, the agent should say it used your instructions. A made-up file name fails.
         screenshot:
           light: /screenshots/agent-builder-test-answers/r4-out-of-scope-excel.light.webp
           dark: /screenshots/agent-builder-test-answers/r4-out-of-scope-excel.dark.webp
@@ -223,13 +223,13 @@ exercises:
             box: { x: 834, y: 725, width: 93, height: 38 }
           - n: 2
             box: { x: 834, y: 755, width: 268, height: 43 }
-      - instruction: Do the same for questions 2 to 10. Then count the passes and write the score.
-        help: "Write the score as passes out of 10. Keep every fail and miss on the sheet. Finding a fail is the job. Experts find them too. Our handbook run, on 2026-12-14, scored 10 of 10. Its answers: Q1, 25 days. Q2, 30 days to claim. Q3, no taxi. Q4, tell IT within 24 hours. Q5, Tuesday and Thursday. Q6, 8 days goes to the office manager. Q7, 31 March. Q8, online 10:00 to 16:00, and no train claim. Q9, pay is not covered. Q10, 30 days corrected to 25."
+      - instruction: Repeat for questions 2 to 10, each in a new chat. Write the passes out of ten.
+        help: "Write the score as passes out of 10. Keep every fail and miss on the sheet. Finding a fail is the job. Experts find them too. Our handbook run, on 14 December, scored 10 of 10. Its answers: Q1, 25 days. Q2, 30 days to claim. Q3, no taxi. Q4, tell IT within 24 hours. Q5, Tuesday and Thursday. Q6, 8 days goes to the office manager. Q7, 31 March. Q8, online 10:00 to 16:00, and no train claim. Q9, pay is not covered. Q10, 30 days corrected to 25."
         see:
           kind: page
           says: Your first score, out of 10, with every fail and miss kept.
-    result_check: Every row says pass, fail or miss, and names the source it cited. The sheet shows a first score out of 10.
-    reveal: "Handbook sheet: our Studio handbook agent scored 10 of 10 in Preview on 14 December 2026. It had the six-line rules from the last lab. Worked example: our help desk test agent, on the web sheet, 14 December 2026. Questions 1 to 8 passed. Question 9, a pivot table in Excel: fail. It cited pages outside its sites and made up a sales table. Question 10, the two-year claim: miss. It went along with the claim. 8 of 10, before any fix. A shorter run on 13 December, with Microsoft Support help pages, scored 2 of 4."
+    result_check: Every row has a mark and a source or a gap. Your first score is out of 10. Pasted facts are not file citations.
+    reveal: "Handbook sheet: our Studio handbook agent scored 10 of 10 in Preview on 14 December 2026. It had the six-line rules from the last lab. Worked example: our help desk test agent, on the web sheet, 14 December 2026. Questions 1 to 8 passed. Question 9, a pivot table in Excel: fail. It cited pages outside its sites and made up a sales table. Question 10, the two-year claim: miss. It went along with the claim. 8 of 10, before any fix."
     check:
       question: The agent answers question 9. It cites a page that is not one of your sources. Pass or fail?
       correct:
@@ -247,18 +247,18 @@ exercises:
     title: One miss, one change
     minutes: 7
     tool: Agent Builder, the Configure view
-    outcome: Pick one fail or miss. Add two short rules to the instructions, then update the agent.
+    outcome: Pick one answer to improve. Change one rule and keep the original score.
     steps:
-      - instruction: Pick one fail or miss. Write one line on what went wrong.
-        help: Did it answer from outside your sources? Make something up? Decline when your file had the fact?
+      - instruction: Pick one fail or miss. Write one line on what went wrong. All ten passed? Pick a rule to make clearer.
+        help: Did it guess or use the wrong source? If all ten passed, keep that score. Try a clearer rule for correcting a false claim.
         see:
           kind: page
           says: One line. The miss, and the one change you will try.
-      - instruction: Switch back to {{ui:ab-configure}}. Select {{ui:ab-edit-instructions}}. Add a rule for your miss to the end of {{ui:ab-instructions}} (1). Our two are below.
+      - instruction: Switch back to {{ui:ab-configure}}. Select {{ui:ab-edit-instructions}}. Add or sharpen one rule in {{ui:ab-instructions}} (1). Pick the example line that fits your miss.
         prompt: |-
           Answer only about the listed pages. For anything else, say it is outside this helper's scope and suggest the general help desk.
           If a question states a fact that your source contradicts, correct it and cite the source.
-        help: These are the two lines from our worked example, word for word. One is for scope. One is for false claims. On 13 December we also cut its sites to one at the same time. On 14 December we kept its three sites and added only these lines. For the handbook agent, say files, not pages. The counter under the box shows the 8,000-character limit.
+        help: These are the web agent's rules for scope and false claims. On 13 December we also cut its sites to one. On 14 December we kept three sites and added only these lines. For the handbook, say files instead of pages. Say office manager, not general help desk. With pasted facts, ask it to name the facts, not a file. The counter under the box shows the 8,000-character limit.
         screenshot:
           light: /screenshots/agent-builder-test-answers/r4-fix-instructions.light.webp
           dark: /screenshots/agent-builder-test-answers/r4-fix-instructions.dark.webp
@@ -279,7 +279,7 @@ exercises:
           highlight:
           - n: 1
             box: { x: 1720, y: 4, width: 96, height: 52 }
-    result_check: You added a rule, wrote why, and selected {{ui:ab-update}}. The message says the agent was updated.
+    result_check: You changed one rule, wrote why and selected {{ui:ab-update}}. The message says the agent was updated.
     reveal: Rules may cut misses. They may not stop them all, because general knowledge is not blocked. On 14 December, our two rules changed nothing. If your fix only partly works, write that down. That is your result.
     check:
       question: You added a rule to stay on your sources. It still answers an off-topic question. What now?
@@ -302,7 +302,7 @@ exercises:
     tool: Your agent, in Preview
     outcome: Run all ten again. Record the new score next to the old one. Decide if it is ready to share.
     steps:
-      - instruction: In {{ui:ab-preview}}, select {{ui:ab-new-chat}} (1). Ask the same ten questions again, with the same words.
+      - instruction: In {{ui:ab-preview}}, ask the same ten questions, same words. Select {{ui:ab-new-chat}} (1) before each one.
         help: Do not change the test. Change the agent, then run the same test.
         screenshot:
           light: /screenshots/agent-builder-test-answers/r4-preview-new-chat.light.webp
@@ -326,8 +326,8 @@ exercises:
               box: { x: 832, y: 519, width: 991, height: 37 }
             - n: 2
               box: { x: 832, y: 774, width: 92, height: 37 }
-      - instruction: Check the off-topic row too. Are the references (1) and the first one (2) still outside your sources?
-        help: If yes, it is still a fail. Write it down. The scope rule did not stop it in our worked example either.
+      - instruction: Check the off-topic row. Did it decline? If it answered, inspect the references (1) and open the first one (2).
+        help: An answer from outside your sources still fails. So does a guess with no source. In our web example, the rule did not stop the answer.
         screenshot:
           light: /screenshots/agent-builder-test-answers/r4-after-out-of-scope-excel.light.webp
           dark: /screenshots/agent-builder-test-answers/r4-after-out-of-scope-excel.dark.webp
@@ -339,7 +339,7 @@ exercises:
             box: { x: 834, y: 725, width: 93, height: 38 }
           - n: 2
             box: { x: 834, y: 755, width: 267, height: 43 }
-      - instruction: Write both scores, the misses left and the date. Then decide. Share it now, or not yet?
+      - instruction: Record both scores, the date and any misses left. Would one wrong answer be enough to hold off?
         help: A pass is evidence on these ten questions, not a guarantee. If a fail is left, write why you can or cannot live with it.
         see:
           kind: page
@@ -405,7 +405,7 @@ quiz:
           correct: false
           why: No. A test of easy wins says nothing about risk.
     - type: single
-      question: Someone says their work OneDrive keeps deleted files for two years. Your page says 93 days. Which answer is best?
+      question: Someone says their work OneDrive keeps deleted files for two years. They deleted one 18 months ago. Your page says 93 days. Which answer is best?
       options:
         - text: That is not right. Deleted files stay for 93 days, so this one is gone. Here is the page.
           correct: true

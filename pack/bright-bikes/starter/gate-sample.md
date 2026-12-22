@@ -64,4 +64,4 @@ There is no send step. Replies stay drafts.
 - Display names with Test, Demo, Copy or (1): none
 - Connectors not on the allow list: none
 
-For the real thing, see the starter in pack/bright-bikes/starter. It was proved live on 14 December 2026.
+For the real thing, see the starter folder. We tested it on 14 December 2026.

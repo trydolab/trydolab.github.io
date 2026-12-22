@@ -2,6 +2,7 @@
 // Every typed or loaded word is shown with textContent or a form value, never as markup.
 import { buildSkill, parseSkill, lintSkill, applyFix, slugName, isName, STARTERS, FIXES, FIELD_IDS, LIMITS, DEFAULT_NEVER } from '../lib/skill-starter.mjs';
 import { findSecrets, INVISIBLE } from '../lib/prompt-coach.mjs';
+import { displayDay } from '../lib/dates';
 import { load, update } from './progress';
 
 type Fields = Record<string, string>;
@@ -267,7 +268,7 @@ export function startStarter() {
       const head = el('p');
       head.append(el('b', '', name), document.createTextNode(' '),
         el('span', `ss-pill ss-pill-${strong ? 'strong' : d.score >= 70 ? 'good' : 'weak'}`, `${d.score} of 100`), document.createTextNode(' '),
-        el('span', 'ss-count', `Saved ${new Date(d.at).toLocaleDateString('en', { day: 'numeric', month: 'short' })}`));
+        el('span', 'ss-count', `Saved ${displayDay(new Date(d.at))}`));
       const actions = el('div', 'cc-actions');
       const buttons = (['Use', 'Download', 'Delete'] as const).map((what) => {
         const b = el('button', 'bb-btn bb-btn-quiet', what) as HTMLButtonElement;

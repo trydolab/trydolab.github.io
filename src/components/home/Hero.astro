@@ -8,7 +8,7 @@ const isHome = !!hero?.title;
 // The search title says what the home page offers first (the "No sign-in to start" card). Pagefind boosts title
 // matches, so "no sign in" finds home among the long labs (#72 search table). It carries the tagline too: the old
 // name had "Copilot" in it, and without it "what is copilot" no longer opened the home (DoLab rename, trunk #72).
-const searchTitle = `${route.entry.data.title}: Learn Copilot by doing. Start with no sign-in`;
+const searchTitle = `${route.entry.data.title}: What is Copilot? Learn by doing. Start with no sign-in`;
 ---
 
 {!isHome && <Default {...Astro.props}><slot /></Default>}
@@ -16,8 +16,35 @@ const searchTitle = `${route.entry.data.title}: Learn Copilot by doing. Start wi
 {isHome && hero && (
   <section class="bb-front" aria-labelledby="_top">
     <div class="bb-wrap" data-pagefind-meta={`title:${searchTitle}`}>
-      <h1 id="_top">{hero.title}</h1>
-      {hero.tagline && <p class="bb-front-lead" data-front-lead data-pagefind-weight="10">{hero.tagline}</p>}
+      <div>
+        <h1 id="_top">{hero.title}</h1>
+        {hero.tagline && <p class="bb-front-lead" data-front-lead data-pagefind-weight="10">{hero.tagline}</p>}
+      </div>
+      <svg class="bb-delivery" viewBox="0 0 420 128" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="262" cy="49" r="41" fill="var(--bb-yellow)" stroke="none" />
+        <path fill="var(--bb-m365-soft)" stroke="var(--bb-m365-line)" d="M75 108q60-55 134-39 28 6 65-9 56-23 130 47" />
+        <path stroke="var(--bb-m365-line)" d="M78 93q61-48 117-36m-35-29h8a11 11 0 0 1 21-3q10-2 13 6h-29m138-14h17m6 0h4M50 110h351m-275 7h80m116 0h24" />
+        <path stroke-dasharray="3 6" d="M9 97q49 20 73-21c20-34-19-42-12-18s47 12 58-7" />
+        <g transform="rotate(-13 132 42)" fill="var(--bb-card)">
+          <rect x="108" y="25" width="46" height="31" rx="3" />
+          <path d="m109 27 22 17 22-17m-44 27 14-14m29 14-14-14" />
+        </g>
+        <g fill="var(--bb-card)">
+          <path d="M290 109V39h86v70zm10 0V68h21v41m9-41h36v27h-36z" />
+          <path d="M286 35h94l6 19H280z" fill="var(--bb-pp-soft)" />
+          <path d="M280 54h106q-6 14-15 0-7 14-15 0-7 14-15 0-8 14-16 0-7 14-15 0-8 14-15 0-7 14-15 0Z" />
+          <path d="m295 54 4-19m11 19 2-19m13 19 1-19m15 19-1-19m16 19-2-19m17 19-4-19M316 86v5m21-10 7-7m-5 13 9-9" />
+          <path d="M386 109v-29m-9 17q9 0 9 12m13-21q-11 0-13 16" stroke="var(--bb-m365-ink)" />
+        </g>
+        <g stroke-width="3">
+          <g fill="var(--bb-card)">
+            <circle cx="180" cy="86" r="23" /><circle cx="260" cy="86" r="23" />
+          </g>
+          <path d="m180 86 24-31 37-3-21 34h-40m40 0-20-43h-8m68 43-22-50h12m-56 7h14m8 52 8-18m-5 18h-7" />
+          <path fill="var(--bb-mint)" d="M156 57h42m-36 0-5-20h34l-3 20Z" />
+          <path d="M130 90h16m-8-8h10m-30 15h9" stroke-width="2" />
+        </g>
+      </svg>
     </div>
   </section>
 )}

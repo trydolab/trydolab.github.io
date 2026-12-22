@@ -48,6 +48,11 @@ export const LEVELS = [
   { min: 4, name: 'Strong prompt', line: 'All four parts are here. Well done.' },
 ];
 
+/** For a prompt that has words but none of the four parts. LEVELS[0] is only for an empty box. */
+export const NO_PARTS = { min: 0, name: 'Not there yet', line: 'None of the four parts yet. Start with what you want done.' };
+/** All four parts, but the badge rules do not pass yet. It must not read as "Strong". */
+export const ALL_PARTS = { min: 4, name: 'All four parts', line: 'Now fix each line under Make it safer, or add more detail.' };
+
 export const CHECK_INFO = {
   secrets: {
     title: 'No secrets',
@@ -281,11 +286,10 @@ export function analysePrompt(input) {
   if (cut) tips.push(EXTRA_TIPS.cut);
   if (score === 4 && words < MIN_STRONG_WORDS) tips.push(EXTRA_TIPS.short);
   const safe = !checks.some((c) => c.status === 'risk');
-  return {
-    empty, score, level: LEVELS[score], parts, checks, tips, task, safe, words, cut,
-    // The badge needs all four parts, enough words, and every safety check passed, private details too.
-    strong: score === 4 && safe && words >= MIN_STRONG_WORDS && checks.every((c) => c.status === 'ok'),
-  };
+  // The badge needs all four parts, enough words, and every safety check passed, private details too.
+  const strong = score === 4 && safe && words >= MIN_STRONG_WORDS && checks.every((c) => c.status === 'ok');
+  const level = score === 0 ? NO_PARTS : score === 4 && !strong ? ALL_PARTS : LEVELS[score];
+  return { empty, score, level, parts, checks, tips, task, safe, words, cut, strong };
 }
 
 /**
@@ -482,7 +486,7 @@ export const SAMPLES = [
 /** Every sentence a learner can read from this module, for the plain-language audit. */
 export const COACH_TEXT = [
   ...Object.values(PART_INFO).flatMap((p) => [p.ask, p.found, p.missing]),
-  ...LEVELS.flatMap((l) => [l.line]),
+  ...[...LEVELS, NO_PARTS, ALL_PARTS].flatMap((l) => [l.line]),
   ...Object.values(CHECK_INFO).flatMap((c) => Object.values(c)),
   ...Object.values(EXTRA_TIPS),
   ...Object.values(STARTERS).flatMap((s) => Object.values(s)),

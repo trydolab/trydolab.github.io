@@ -105,7 +105,7 @@ const labs = (await getCollection('labs', ({ data }) => !data.sample && data.sta
   <h2>Prompts from the lab steps</h2>
   <p>These are the exact words used in each lab. Open a lab to see when to use them.</p>
   {labs.map((lab) => (
-    <details class="bb-details-box" data-lab-prompts={lab.slug} data-level={lab.level} data-tier={LEVEL_NEEDS[lab.level].floor}>
+    <details class="bb-details-box" data-pagefind-weight="0.1" data-lab-prompts={lab.slug} data-level={lab.level} data-tier={LEVEL_NEEDS[lab.level].floor}>
       <summary>Level {lab.level}: {lab.title}</summary>
       <p><a href={`${base}/labs/${lab.slug}/`}>Open the Level {lab.level} lab</a></p>
       {lab.exercises.map((exercise) => exercise.steps.map((step, index) => step.prompt && (

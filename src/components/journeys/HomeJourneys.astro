@@ -8,12 +8,18 @@ import '../../styles/journeys.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<section class="bb-wrap bb-journeys-home not-content" aria-labelledby="journeys-title" data-home-journeys>
+<section class="bb-wrap bb-journeys-home not-content" id="paths" aria-labelledby="journeys-title" data-home-journeys>
   <h2 id="journeys-title">Which path do you want to learn?</h2>
-  {/* Critic fix 6: one line for "Agent Builder or Copilot Studio?". The first card is the no-sign-in door (fix 5). */}
-  <p class="bb-journeys-agent" data-front-agent>Making an agent? If it answers from your files or sites, start with Agent Builder. If it does tasks or starts by itself, use Copilot Studio.</p>
-  {/* Front-door tester item 6: below the cards it sat under the first screen, so it sits right under the question. */}
-  <p class="bb-journeys-pick"><a href={`${base}/journeys/pick/`} data-picker-link>Not sure? Answer 3 or 4 questions.</a></p>
-  <JourneyCards groupLevel={3} cardLevel={4} />
+  {/* Front-door tester item 6: below the cards it sat under the first screen, so it sits right under the question.
+      The catalogue is the header's first place, Labs, on every screen (navigation round). */}
+  <p class="bb-journeys-pick">
+    <a href={`${base}/journeys/pick/`} data-picker-link>Not sure? Answer 3 or 4 questions.</a>
+    <a href={`${base}/progress/`} data-home-progress hidden>My progress</a>
+  </p>
+  <JourneyCards groupLevel={3} cardLevel={4}>
+    {/* Critic fix 6's one line for "Agent Builder or Copilot Studio?" sits between the two rows, where that choice is
+        made, so the first card's no-sign-in start fits a phone's first screen (owner decision, 21 Dec 2026). */}
+    <p slot="between" class="bb-journeys-agent" data-front-agent><strong>Agent Builder</strong> finds answers in files or sites. <strong>Copilot Studio</strong> can also do tasks or start on its own.</p>
+  </JourneyCards>
   <p class="bb-front-trust" data-front-trust data-pagefind-weight="10">No sign-in to start. Nothing you type is sent. Every email is made up.</p>
 </section>

@@ -13,8 +13,8 @@ export function journeySidebar(): Group[] {
       label: 'Paths',
       items: [
         { label: 'All paths', link: '/journeys/' },
-        { label: 'Not sure? Answer 3 questions', link: '/journeys/pick/' },
-        { label: 'All labs, by level', link: '/labs/' },
+        { label: 'Not sure? Answer 3 or 4 questions', link: '/journeys/pick/' },
+        { label: 'All labs', link: '/labs/' },
       ],
     },
     ...views.map((v) => ({

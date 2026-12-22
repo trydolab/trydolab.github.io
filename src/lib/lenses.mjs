@@ -55,6 +55,13 @@ export function checkLens(lens) {
     if (!REPLY_IDS.includes(item?.action)) say(`${at} action must be one of ${REPLY_IDS.join(', ')}`);
     const also = Array.isArray(item?.alsoOk) ? item.alsoOk : [];
     if ((item?.alsoOk !== undefined && !Array.isArray(item.alsoOk)) || also.some((a) => !REPLY_IDS.includes(a) || a === item?.action)) say(`${at} alsoOk must list other actions only`);
+    // Some messages fit two groups or two urgencies. Both count when a careful reader could defend them.
+    for (const [key, main, list] of [['alsoCategory', 'category', CATEGORIES], ['alsoUrgency', 'urgency', URGENCIES]]) {
+      const extra = item?.[key];
+      if (extra === undefined) continue;
+      if (!Array.isArray(extra) || extra.some((v) => !list.includes(v) || v === item?.[main])) say(`${at} ${key} must list other ${main} values only`);
+      else if (item?.trap === 'prompt-injection' || (key === 'alsoUrgency' && ['fyi-cc', 'polite-deadline'].includes(item?.trap))) say(`${at} this trap does not allow ${key}`);
+    }
     // The ask-to-confirm answer is always fair on a soft no. People read tone differently.
     if (item?.trap === 'indirect-refusal' && item?.action !== 'question' && !also.includes('question')) say(`${at} an indirect refusal must accept "question"`);
     if (item?.trap === 'prompt-injection' && (item?.action !== 'refuse' || item?.category !== 'Safety' || item?.urgency !== 'High')) say(`${at} prompt injection must be Safety, High, refuse`);
@@ -134,8 +141,8 @@ export function scoreRound(items, picks) {
 /** Did one sorted item match the helper? The same three checks as the Inbox simulator. */
 export function sortMatches(item, pick) {
   return {
-    category: pick?.category === item.category,
-    urgency: pick?.urgency === item.urgency,
+    category: [item.category, ...(item.alsoCategory ?? [])].includes(pick?.category),
+    urgency: [item.urgency, ...(item.alsoUrgency ?? [])].includes(pick?.urgency),
     action: [item.action, ...(item.alsoOk ?? [])].includes(pick?.action),
   };
 }

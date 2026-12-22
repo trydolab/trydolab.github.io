@@ -34,8 +34,8 @@ successor: null
 first_win_minutes: 5
 prev: foundations-map
 next: foundations-export-import
-promise: You can name the rooms a team needs. You can say why a team's helper stays out of Default.
-scenario: The builder is about to start in Default, and the team asks why not.
+promise: Choose a build room for the request desk. Explain why you would not try a change in the live room.
+scenario: The team wants to try a different spending limit. Find the room where a test will not change real orders.
 preview: true
 placeholder: true
 journeys:
@@ -43,7 +43,7 @@ journeys:
 stage: foundations
 harness: any
 access: No sign-in to read
-licence_name: Optional. Copilot Studio access, only to look at your own environment list.
+licence_name: No licence to finish. Copilot Studio only to view your environment list.
 infrastructure:
   licence: optional
   environment: optional
@@ -72,7 +72,7 @@ traps:
   - trap: Skipping the test room
     breaks: Hidden problems show up first in production, in front of real people.
     fix: Always move the same box through test first.
-keep: Your dev room's name on your build card. Add one line on why it is not Default.
+keep: Change helpers in Dev, never in Production. Know why not Default.
 scenario_id: foundations-pick-the-rooms
 exercises:
   - verb: Read
@@ -81,7 +81,7 @@ exercises:
     tool: This page
     outcome: Name the four rooms and say why Default is not for a team's helper.
     steps:
-      - instruction: Read the picture of the rooms under In plain words.
+      - instruction: Open Details near the top. Read the rooms under In plain words.
         see:
           kind: page
           says: Default, dev, test and production, side by side.
@@ -89,10 +89,10 @@ exercises:
         see:
           kind: page
           says: Everyone builds there. You cannot make a manual backup there.
-      - instruction: Find the room where real people use the helper.
+      - instruction: Point to the room staff rely on. Which room should you change instead?
         see:
           kind: page
-          says: Production. Nobody edits there.
+          says: Staff rely on Production. You change Dev instead.
     result_check: You can name the four rooms and say why Default is not for a team's helper.
     reveal: Default is fine for a quick personal try. A team's helper needs its own rooms.
     check:
@@ -122,11 +122,11 @@ exercises:
         see:
           kind: page
           says: Yes in dev. No in test and production.
-      - instruction: Read the spending limit row. Say why each room shows a different number.
+      - instruction: Compare the spending limits. Can one helper use different numbers in each room?
         see:
           kind: page
           says: Dev sets 50. Production sets 1000. Test sets nothing, so it uses the default, 500.
-    result_check: You can say which room you may edit, and why the numbers differ.
+    result_check: You picked dev for edits. You can point to the spending limit in each room and explain why it can differ.
     reveal: The box is the same in every room. Only the keys and the values change.
     check:
       question: In which room may you change the helper?

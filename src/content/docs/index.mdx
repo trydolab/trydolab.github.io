@@ -4,7 +4,7 @@ title: DoLab
 head:
   - tag: title
     content: 'DoLab: Learn Copilot by doing'
-description: Learn Copilot by doing. Hands-on labs that teach anyone at work to use Microsoft Copilot and Copilot Studio. Pick a learning path. Start with no sign-in.
+description: Learn Copilot by doing. Try browser simulations or hands-on labs for Microsoft 365 Copilot, Copilot Cowork, Agent Builder and Copilot Studio. Start with no sign-in.
 template: splash
 hero:
   title: DoLab
@@ -20,8 +20,14 @@ import Principles from '../../components/home/Principles.astro';
 import Tools from '../../components/home/Tools.astro';
 import WhatsNew from '../../components/WhatsNew.astro';
 import PracticeShelf from '../../components/home/PracticeShelf.astro';
+import WorkStory from '../../components/visuals/WorkStory.astro';
 
 <HomeJourneys />
+
+{/* One made-up repair ticket, followed through each path to compare them (navigation round, 21 Dec 2026). It is an
+    example to compare, not a lab's own scenario, and it says so. It sits after the choices, outside the fold. */}
+<p class="bb-wrap" data-story-note>What is the difference between the paths? Here is one made-up repair ticket, handled six ways. Each lab has its own story.</p>
+<WorkStory />
 
 {/* "New since you last looked" shows only to a returning learner, once, so it stays outside the fold. */}
 <div data-pagefind-ignore data-home-part="news"><WhatsNew /></div>

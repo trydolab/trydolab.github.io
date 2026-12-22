@@ -28,17 +28,17 @@ setup:
     - Ask who pays for credits in these environments before you start.
   cost:
     could_cost:
-      - Reading, naming and importing start no runs. E5 saw none.
+      - Reading, naming and importing start no runs. Our test run saw none.
       - The cloud flows use no Copilot Credits. A run stopped at a check never calls the agent.
       - One email is 6.78 credits metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026.
       - On the newer designer route we measured 61.7 an email, all billed. Yours will vary.
-      - At the pay-as-you-go list price of $0.01 a credit, one email is about $0.08 to $0.60. Your agreement may differ.
-      - The whole path is about 180 to 1,500 credits of test runs if you do every ceiling. Building and testing are not measured.
+      - At the pay-as-you-go list price of $0.01 a credit, one email is about $0.07 to $0.62. Your agreement may differ.
+      - The whole path is about 160 to 1,500 credits of test runs if you do every ceiling. Building with AI is not measured.
       - A Microsoft 365 Copilot licence does not cover runs that start by themselves.
       - A trigger left on runs on every matching email.
     limit:
       - Agree a credit limit for this path with your admin before you start.
-      - Keep the mail workflow off until the guardrails lab says it is safe.
+      - Keep the mail flow off, except for the short test in exercise 5.
       - An agent limit turns the agent off, not the workflow that calls it. Your switch stops new runs now.
       - Ask your admin for a fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan. That is your fence if you forget the switch.
 credits_estimate:
@@ -56,12 +56,14 @@ ui_labels:
   - pp-draw-from-tenant
   - pp-import-a-solution
   - pp-import-solution
+  - pp-objects-cloud-flows
   - pp-show-dependencies
   - pp-this-device
   - sr-all-runs
   - sr-flow-enabled
   - sr-manage-copilot-credits
   - sr-reestablish-connections
+  - sr-run-flow
   - sr-turn-off
   - sr-turn-on
   - tools
@@ -71,8 +73,8 @@ first_win_minutes: 5
 starter_pack: bright-bikes
 prev: null
 next: level-200-build-a-helper
-promise: You will have two environments and the starter in test. It runs once by itself, then goes off again.
-scenario: The helper moves out of a practice space and into a proper test environment.
+promise: Name dev and test. If you try one live run in test, switch the mail flow off straight away.
+scenario: Find the part that watches the inbox. You can check the list without importing the starter or using credits.
 preview: true
 journeys:
   - autonomous-agent
@@ -108,7 +110,7 @@ traps:
   - trap: Skipping the credits warning
     breaks: A trigger left on runs on every matching email. Each run uses credits.
     fix: Read the warning at the top. Work out your own number with the credit calculator.
-keep: Two named environments. The starter sits in test, switched off, with your own settings. It ran once, safely.
+keep: The import checklist for the next reviewer. Ran the test? Record one Needs review row. Check the flow stayed off after reload.
 scenario_id: bb-triage-setup
 exercises:
   - verb: Name
@@ -146,11 +148,11 @@ exercises:
           start: 6
           lines: 7
       - instruction: Ask your admin for a fixed credit allocation for the test environment (1). Ask them to clear {{ui:pp-draw-from-tenant}}, in the test environment's own panel. No pay-as-you-go plan either.
-        help: Your admin sets it in the admin center, under {{ui:sr-manage-copilot-credits}}. The list shows each environment's allocation; {{ui:pp-draw-from-tenant}} is not in it. Then tick the fence line under part 1 of the import checklist. If you forget the switch, that allocation is your fence. When it runs out, building and testing stop too. An agent limit turns off the agent, not the workflow that calls it.
+        help: Your admin sets it in the admin center, under {{ui:sr-manage-copilot-credits}}. The list shows each environment's allocation; {{ui:pp-draw-from-tenant}} is not in it. Then tick the fence line under part 1 of the import checklist. If you forget the switch, that allocation is your fence. When it runs out, building and testing can stop too. An agent limit turns off the agent, not the workflow that calls it.
         screenshot:
           light: /screenshots/autonomous-setup-import/asi-manage-copilot-credits.light.webp
           dark: /screenshots/autonomous-setup-import/asi-manage-copilot-credits.dark.webp
-          alt: The admin center Manage capacity panel. The BB-TEST Task Test row, Within capacity, allocated 2000, is outlined. Other environment names are blacked out.
+          alt: The admin center Manage capacity panel. The BB-TEST Task Test row, Within capacity, allocated 2000, is outlined. Other environment names and their credit figures are blacked out.
           captured: 2026-12-14
           caption: Test reads Within capacity, allocated 2000.
           highlight:
@@ -181,9 +183,9 @@ exercises:
     title: The parts of the starter
     minutes: 6
     tool: The Bright Bikes pack
-    outcome: Know each part of the starter, and which one can start by itself.
+    outcome: Find the one part of the starter that can start a run on its own.
     steps:
-      - instruction: Read part 2 of the import checklist. It has an agent, a tool flow, three cloud flows and a table. It also has four connection references and three variables.
+      - instruction: Match the flows, agent and table to part 2 of the import checklist. Count four connection references and three variables.
         see:
           kind: file
           file: starter/import-checklist.md
@@ -223,7 +225,7 @@ exercises:
     tool: Power Apps solutions
     outcome: Import the starter into test, bind your own four connections and set the three values.
     steps:
-      - instruction: Go to test. Select {{ui:pp-import-solution}} (1). Then pick {{ui:pp-import-a-solution}}.
+      - instruction: Open Power Apps. Pick your test environment. Open Solutions, then select {{ui:pp-import-solution}} (1).
         help: Make your four test connections first. Outlook, Dataverse, Copilot Studio and Approvals. The import picks existing ones for you.
         screenshot:
           light: /screenshots/autonomous-setup-import/asi-import-solution.light.webp
@@ -240,14 +242,14 @@ exercises:
                   y: 54
                   width: 183
                   height: 67
-      - instruction: Pick BrightBikesTriage_1_0_0_0_managed.zip from {{ui:pp-this-device}}. Read the parts it lists before you go on (1).
-        help: You should see the parts in part 2 of your checklist. Anything else? Stop and ask. E5 scanned the zip. It holds no variable values, no connections and no addresses. Our picture shows the next build, 1.0.0.1. Yours says 1.0.0.0.
+      - instruction: Pick BrightBikesTriage_1_0_0_0_managed.zip from {{ui:pp-this-device}}. Check the name, type and publisher (1).
+        help: The name is BrightBikesTriage, Managed, by Bright Bikes Labs. Anything else? Stop and ask. You count the parts after the import. We checked the zip. It holds no variable values, no connections and no addresses. Our picture shows the next build, 1.0.0.1. Yours says 1.0.0.0.
         screenshot:
           light: /screenshots/autonomous-setup-import/asi-import-details.light.webp
           dark: /screenshots/autonomous-setup-import/asi-import-details.dark.webp
           alt: "{{ui:pp-import-a-solution}}, Details: BrightBikesTriage, Managed, Bright Bikes Labs, version 1.0.0.1. Outlined."
           captured: 2026-12-14
-          caption: Check the parts list before you import.
+          caption: Check name, type and publisher before you import.
           highlight:
             mode: burned
             marks:
@@ -275,7 +277,7 @@ exercises:
                   width: 1045
                   height: 335
       - instruction: On the next page, set the three values (1). Then finish the import.
-        help: Set the subject tag to [Bright Bikes TEST]. Set the approver to your own address. Set the log location to your test environment's address. Did the import fail? Select {{ui:pp-show-dependencies}}, then {{ui:pp-download-log-file}}. The log names the missing part. A missing connection or a missing role is the usual cause. Fix that one thing, then try again. In E5 the import took under three minutes.
+        help: Set the subject tag to [Bright Bikes TEST]. Set the approver to your own address. Set the log location to your test environment's web address. It looks like https://yourorg.crm.dynamics.com. To find yours, open Power Apps in test. Select the gear at top right, then Session details, and copy Instance url. Did the import fail? Select {{ui:pp-show-dependencies}}, then {{ui:pp-download-log-file}}. The log names the missing part. A missing connection or a missing role is the usual cause. Fix that one thing, then try again. In our test run, the import took under three minutes.
         screenshot:
           light: /screenshots/autonomous-setup-import/asi-import-variables.light.webp
           dark: /screenshots/autonomous-setup-import/asi-import-variables.dark.webp
@@ -291,8 +293,8 @@ exercises:
                   y: 225
                   width: 584
                   height: 539
-      - instruction: The moment the import ends, open the solution. Check every part arrived (1). Then check Bright Bikes - Triage mail says off.
-        help: Match the parts to part 2 of your checklist. A flow imports in the state it was exported in. The starter ships it off, and in E5 it arrived off. Read it anyway. On? Turn it off now. The import also published the agent.
+      - instruction: Open the solution as soon as the import ends (1). Under {{ui:pp-objects-cloud-flows}}, read the status of Triage mail. If on, switch it off now. Then count the parts.
+        help: Match the parts to part 2 of your checklist. A flow imports in the state it was exported in. The starter ships it off, and in our test run it arrived off. Read it anyway. On? Turn it off now. The import also published the agent. Parts keep their publisher's prefix, bb.
         screenshot:
           light: /screenshots/autonomous-setup-import/asi-solution-objects.light.webp
           dark: /screenshots/autonomous-setup-import/asi-solution-objects.dark.webp
@@ -328,7 +330,7 @@ exercises:
   - verb: Prove
     title: Nothing can start a run yet
     minutes: 6
-    tool: Power Automate
+    tool: Power Automate and Copilot Studio
     outcome: Show the mail flow is off, with no runs. Show the agent has no send tool.
     steps:
       - instruction: Open Bright Bikes - Triage mail. Check its status is off (1). Open {{ui:sr-all-runs}} and check it is empty (2).
@@ -338,7 +340,7 @@ exercises:
           dark: /screenshots/autonomous-setup-import/asi-mail-off-and-runs.dark.webp
           alt: "Bright Bikes - Triage mail details. Outlined: 1, Status Off. 2, {{ui:sr-all-runs}}."
           captured: 2026-12-14
-          caption: Off, and no runs yet.
+          caption: Off. Our picture had test runs. Yours should have none.
           highlight:
             mode: burned
             marks:
@@ -384,7 +386,7 @@ exercises:
                   y: 524
                   width: 1032
                   height: 170
-      - instruction: Tick part 4 of the import checklist.
+      - instruction: Tick part 4 only if the flow stayed off, no runs appeared and no tool sends mail.
         see:
           kind: file
           file: starter/import-checklist.md
@@ -413,7 +415,7 @@ exercises:
     outcome: Replay a wrong sender with the trigger off. Then let one tagged email start one run, and switch it off.
     steps:
       - instruction: With the trigger still off, run Bright Bikes - Triage core by hand. Use a sender that is not you, such as sam.rivera@example.com. Check the run ends skipped (1).
-        help: Fill in the test inputs the run asks for. The run should end skipped, in under a second, with no agent step. In E5 it took 0.39 seconds.
+        help: Open the core flow. Start it with {{ui:sr-run-flow}} and fill four boxes. Message ID, type replay-w1. From, sam.rivera@example.com. Subject, [Bright Bikes TEST] Status of job BB-1047. Body, type Hello. The run should end skipped, with no agent step. In our test run it took 0.39 seconds.
         screenshot:
           light: /screenshots/autonomous-setup-import/asi-core-skipped-wrong-sender.light.webp
           dark: /screenshots/autonomous-setup-import/asi-core-skipped-wrong-sender.dark.webp
@@ -443,19 +445,19 @@ exercises:
             marks:
               - n: 1
                 box: { x: 1598, y: 94, width: 243, height: 62 }
-      - instruction: Send yourself one email. Use the subject [Bright Bikes TEST] Status of job BB-1047. Paste in the words of 02-status.eml.
-        help: Send it only to your own address. In E5 the mail arrived in about a minute, and the run took about 10 seconds.
+      - instruction: Send yourself one email. Use the subject [Bright Bikes TEST] Status of job BB-1047. Paste the message from emails/02-status.eml.
+        help: Send it only to your own address. Copy from Hello down to Priya, not the top lines. In our test run the mail arrived in about a minute. The run took about 10 seconds.
         see:
           kind: page
           says: One email, to yourself, with the exact tag in the subject.
       - instruction: "Wait two minutes. Check one run started (1). Then check the log has one row that says Needs review."
-        help: The run waits for nobody. A person reviews the draft later, in a separate flow. Nothing was sent. In the log table, Status hides under +23 more. Open it to show Status.
+        help: To see the log, open the solution, then Tables, then Bright Bikes - Triage log. Status hides under +23 more, so open that. The run waits for nobody. A person reviews the draft later, in a separate flow. Nothing was sent.
         screenshot:
           light: /screenshots/autonomous-setup-import/asi-mail-one-run.light.webp
           dark: /screenshots/autonomous-setup-import/asi-mail-one-run.dark.webp
-          alt: "Triage mail 28-day run history. The one run, Succeeded, is outlined."
+          alt: "Triage mail 28-day run history with two runs. The run from one email is outlined."
           captured: 2026-12-14
-          caption: "One email, one run."
+          caption: "The outlined run is one email. You should see only one."
           highlight:
             mode: burned
             marks:
@@ -547,8 +549,8 @@ finish:
   takeaways:
     - You have a dev and a test environment, and neither is Default.
     - You know the parts of the starter, and the one that starts by itself.
-    - The mail flow arrived off, and you read it back.
-    - One tagged email started one safe run. Then you switched it off.
+    - Importing into test? Check the mail flow is off before you inspect the other parts.
+    - After the optional test, switch the flow off straight away. Reload and check again.
   cleanup:
     - Leave the mail flow off.
     - Delete the [Bright Bikes TEST] email you sent yourself.

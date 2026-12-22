@@ -1,5 +1,5 @@
 id: bb-triage-pipeline
 title: A conveyor belt with a gate
-who: More shops want the helper. Each release must go dev, then test, then live, the same way.
-today: Releases depend on one person's import rights. Nobody checks the package before it moves.
-build: A pipeline plan and a deployment identity that is not a person. A gate that fails closed.
+who: The Bright Bikes team wants a second person to review each release.
+today: A package looks ready for test, but an approval still points to a typed address.
+build: A gate that stops the move on a failed check and records the reason.

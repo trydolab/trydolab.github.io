@@ -12,7 +12,7 @@ const headings = [...GROUPS.map((g) => ({ depth: 2, slug: `jr-group-${g.id}`, te
 
 <StarlightPage frontmatter={{ title: 'Learning paths', description: 'Six learning paths in two groups. Each card says the time, the level, the steps and what you need.' }} headings={headings}>
   <p class="jr-page-who">Pick one path. Each one is a short list of steps in order. Every step page shows where you are.</p>
-  <p><a href={`${base}/journeys/pick/`} data-picker-link>Not sure? Answer 3 questions</a>. Prefer levels? See <a href={`${base}/labs/`}>all labs, by level</a>.</p>
+  <p><a href={`${base}/journeys/pick/`} data-picker-link>Not sure? Answer 3 or 4 questions</a>. Already started? <a href={`${base}/progress/`}>See my progress</a>.</p>
   <div data-pagefind-ignore><JourneyCards groupLevel={2} cardLevel={3} pageLinks /></div>
   <div data-pagefind-ignore><SolutionCard /></div>
 </StarlightPage>

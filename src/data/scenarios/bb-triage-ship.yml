@@ -1,5 +1,5 @@
 id: bb-triage-ship
 title: Ship it to test
-who: The helper works in dev. Max wants a second person to try it in test before anyone relies on it.
-today: Copying by hand means test drifts from dev. An edit made in test can hide the next release.
-build: A managed copy in test, with its own connections and settings. Checked layer by layer.
+who: A second tester needs Max's version of the Bright Bikes helper.
+today: Someone fixed a typo in test. That edit can hide the new fix from dev.
+build: A release checklist that checks the version, the top layer and the mail switch.

@@ -19,7 +19,7 @@
   margin: 0; padding: 0.8rem 1rem; border: 2px solid var(--bb-line); border-radius: var(--bb-radius); background: var(--bb-card);
 }
 .sl-markdown-content .gl-stats dt { font-weight: 600; font-size: 0.95rem; }
-.sl-markdown-content .gl-stats dd { margin: 0.2rem 0 0; font-family: var(--bb-font-display); font-weight: 800; font-size: 1.35rem; }
+.sl-markdown-content .gl-stats dd { margin: 0.2rem 0 0; padding: 0; font-family: var(--bb-font-display); font-weight: 800; font-size: 1.35rem; }
 .sl-markdown-content .gl-honest { font-size: 0.95rem; }
 
 .sl-markdown-content .gl-labs { list-style: none; padding: 0; }

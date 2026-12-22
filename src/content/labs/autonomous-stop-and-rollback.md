@@ -20,7 +20,7 @@ setup:
   ceiling:
     summary: Sit with your admin. Look at the backup stops, the credit fence and the helper's credit limit. Read about pipeline redeploy, but do not run it.
     needs:
-      - An admin who can open the Power Platform admin center. The floor does not need one.
+      - An admin who can open the Power Platform admin center. No admin? Skip the admin steps.
       - The pipeline from the pipelines lab, if you want to see where redeploy lives. Optional.
   own_account:
     - Use your own account. Do not use a shared mailbox.
@@ -71,8 +71,8 @@ first_win_minutes: 5
 starter_pack: bright-bikes
 prev: foundations-pipelines
 next: foundations-solution-health
-promise: You will have a timed stop, a fixed version in test and a run book.
-scenario: Monday goes wrong. The helper drafts odd replies after a supplier changed their emails. Stop it. Go back to the last good build. Make sure it cannot run up a bill.
+promise: Time a stop. Restore the last good work as a higher version in test.
+scenario: Stop the mail flow first. Who clears a waiting approval, and who can step in if you cannot reach the switch?
 preview: true
 journeys:
   - autonomous-agent
@@ -88,10 +88,10 @@ infrastructure:
   connection_reference: needed
   environment_variable: needed
   credits: needed
-why: Something will go wrong on a Monday. A stop you have practised takes a minute, not an hour. A saved good build and honest limits turn a bad day into a small one.
+why: Stopping new mail does not clear a waiting approval. A credit warning cannot do that job either. Practise both checks before the next shift.
 model:
   plain: The switch is your brake. The last good build is your spare wheel. You fit the spare as a new, higher version, never an old one. Most spend alerts are a warning light, not a brake.
-  architect: "Stop in this order. First, stop new runs: open the mail flow's \"...\" menu and switch {{ui:sr-flow-enabled}} off. Check it says off after a reload. Mail that arrives while it is off is never processed later. Next, find the runs in flight. Learn says they keep going until they end. Cancel a review run that waits, then cancel its approval. The approval stays open otherwise. Last, clean up and tell people. Admin backups from Learn: block a published agent in the Power Platform admin center inventory. A block can be undone. Or block it in the Microsoft 365 admin center. Recovery rolls forward. Import a managed build with a higher version, as an upgrade. In our live run, the trigger stayed off, and the values and references stayed. Run the core by hand with the trigger off. Then run one bounded self-mail test. A changed variable in the trigger filter needs the trigger off and on again. Pipeline redeploy of an old version is opt-in. It overwrites the newest version and its data. For spend, a fixed allocation with no tenant draw and no pay-as-you-go plan is the fence. {{ui:cs-stop-usage}} turns one agent off at its limit, not the flows that call it. Azure budgets only notify. Monitor shows credits a day late."
+  architect: "Stop in this order. First, stop new runs. If the mail flow says On, open its \"...\" menu and switch {{ui:sr-flow-enabled}} off. Check it says off after a reload. Mail that arrives while it is off is never processed later. Next, find the runs in flight. Learn says they keep going until they end. Cancel a review run that waits, then cancel its approval. The approval stays open otherwise. Last, clean up and tell people. Admin backups from Learn: block a published agent in the Power Platform admin center inventory. A block can be undone. Or block it in the Microsoft 365 admin center. Recovery rolls forward. Import a managed build with a higher version, as an upgrade. In our live run, the trigger stayed off, and the values and references stayed. Run the core by hand with the trigger off. Then run one bounded self-mail test. A changed variable in the trigger filter needs the trigger off and on again. Pipeline redeploy of an old version is opt-in. It overwrites the newest version and its data. For spend, a fixed allocation with no tenant draw and no pay-as-you-go plan is the fence. {{ui:cs-stop-usage}} turns one agent off at its limit, not the flows that call it. Azure budgets only notify. Monitor shows credits a day late."
 traps:
   - trap: Trusting an upgrade to keep your values
     type: mistake
@@ -121,7 +121,7 @@ traps:
     type: mistake
     breaks: Learn says an update needs a higher version. In our live test, the tools accepted an older zip and left a mixed state.
     fix: Roll forward. Rebuild the good source and export it with a higher number.
-keep: A run book with a timed stop, a roll-forward plan and the real limits on spend.
+keep: A run book for the next shift. Include the stop time, the fixed version, who covers for you and which limits only warn.
 scenario_id: bb-triage-stop
 exercises:
   - verb: Stop
@@ -147,12 +147,12 @@ exercises:
                   y: 476
                   width: 1487
                   height: 68
-      - instruction: "Switch the mail flow off: open the \"...\" menu at the top, and select the word {{ui:sr-flow-enabled}}. Our picture shows the older {{ui:sr-turn-off}} button (1)."
-        help: "Already off? Good. Leave it off, and note how fast you reached the switch. You test it live in exercise 2. Learn puts {{ui:sr-turn-off}} on the flow's menu and on its details page. Until 14 December 2026, this was a {{ui:sr-turn-off}} button in the bar, as our picture shows. Now open the \"...\" menu and select the word {{ui:sr-flow-enabled}}, not just its switch. Status changes only after a reload."
+      - instruction: "Check Status. If it says On, open the \"...\" menu at the top. Select the word {{ui:sr-flow-enabled}}. If it says Off, leave it. Our picture shows the older {{ui:sr-turn-off}} button (1)."
+        help: "Already off? Good. Do not select {{ui:sr-flow-enabled}}, or you switch it on. Note how fast you reached the switch. You test it live in exercise 2. Learn puts {{ui:sr-turn-off}} on the flow's menu and on its details page. Our picture shows an older screen with that button in the bar. Newer screens put the switch in the \"...\" menu. Select the word {{ui:sr-flow-enabled}}, not just its switch. Status changes only after a reload."
         screenshot:
           light: /screenshots/autonomous-stop-and-rollback/asr-mail-turn-off.light.webp
           dark: /screenshots/autonomous-stop-and-rollback/asr-mail-turn-off.dark.webp
-          alt: Bright Bikes - Triage mail details, status On, during a bounded capture. {{ui:sr-turn-off}} is outlined. It was turned off at once.
+          alt: Bright Bikes - Triage mail details. Status says On. {{ui:sr-turn-off}} is outlined.
           captured: 2026-12-14
           caption: "{{ui:sr-turn-off}} stops new runs."
           highlight:
@@ -198,7 +198,7 @@ exercises:
                   y: 521
                   width: 1119
                   height: 67
-      - instruction: Write your time and any waiting runs in parts 1 and 2 of the run book. Then tell the owner.
+      - instruction: Record the stop time and any waiting runs in parts 1 and 2. Note what the owner needs to know. If no runs waited, write none.
         see:
           kind: file
           file: starter/run-book.md
@@ -217,7 +217,7 @@ exercises:
         why: Whoops, a wobbly wheel! Off stops new runs. Waiting work needs its own check.
     stuck:
       - problem: I cannot find the switch.
-        fix: Open the Bright Bikes Triage solution, then the mail flow. Open its "..." menu at the top, and select the word {{ui:sr-flow-enabled}}.
+        fix: Open the Bright Bikes Triage solution, then the mail flow. If Status says On, open its "..." menu at the top. Select the word {{ui:sr-flow-enabled}}.
       - problem: It still says it is on after a reload.
         fix: Turn it off again. Reload once more. Still on? Tell your admin now, and write it in the run book.
       - problem: A review request for an odd draft is waiting.
@@ -228,7 +228,7 @@ exercises:
     tool: Power Apps solutions, Power Automate and Copilot Studio
     outcome: Put the fixed build into test as a new, higher version. Prove it with one test email.
     steps:
-      - instruction: Write the last good version, and where its source lives, in part 5 of the run book.
+      - instruction: Find the last good version and its source. Record both in part 5 before you make the fix.
         help: Using the starter? Test runs 1.0.0.0, and the pack's 1.0.0.1 zip is the fixed build. In the run book story, test runs 1.0.0.2 and the last good build was 1.0.0.1. No saved source? That is the trap. Keep every release.
         see:
           kind: file
@@ -237,11 +237,11 @@ exercises:
           start: 52
           lines: 8
       - instruction: In dev, put the last good build back from its source. Export it as managed, with {{ui:pp-version-number}} one higher than test (1).
-        help: Using the starter? Skip this. Its 1.0.0.1 zip is already managed and one higher. Test runs 1.0.0.2? Use 1.0.0.3. Under {{ui:pp-export-as}}, pick managed. Never reuse a number. Export with the mail flow off. A flow imports in the state it was exported in.
+        help: Using the starter? Skip this. Its 1.0.0.1 zip is already managed and one higher. No saved build? Stop and ask your admin. Our picture goes from 1.0.0.1 to 1.0.0.2. Test runs 1.0.0.2? Use 1.0.0.3. Under {{ui:pp-export-as}}, pick managed. Never reuse a number. Export with the mail flow off. A first import keeps the flow's exported state.
         screenshot:
           light: /screenshots/autonomous-stop-and-rollback/asr-export-version.light.webp
           dark: /screenshots/autonomous-stop-and-rollback/asr-export-version.dark.webp
-          alt: Export this solution. {{ui:pp-version-number}}, 1.0.0.2, current version 1.0.0.1, is outlined. The export was cancelled.
+          alt: Export this solution. {{ui:pp-version-number}} says 1.0.0.2, one above the current 1.0.0.1. It is outlined.
           captured: 2026-12-14
           caption: The new number must be higher than test's.
           highlight:
@@ -271,7 +271,7 @@ exercises:
                   width: 183
                   height: 67
       - instruction: Open Bright Bikes - Triage mail. Check it still says off (1). Then run Bright Bikes - Triage core by hand, with row R6 of the replay set.
-        help: In our live roll-forward, the trigger stayed off. The values and the references did not change. Read them back anyway. The import also published the agent by itself. Start the core with {{ui:sr-run-flow}}, and fill in the inputs it asks for. Use your own address as the sender. Expect one row that says Needs review. In the log table, Status hides under +23 more. The run reaches the agent, so it uses credits. Use R6, not R1. An R1 run now would make your R1 email in the next step a duplicate.
+        help: In our live roll-forward, the trigger stayed off. The values and the references did not change. Read them back anyway. The import also published the agent by itself. Start the core with {{ui:sr-run-flow}} and fill four boxes. Message ID, type replay-r6. From, your own address. Subject, copy row R6 from starter/replay-set.csv. Body, type Hello. Expect one row that says Needs review. In the log table, Status hides under +23 more. The run reaches the agent, so it uses credits. Use R6, not R1. An R1 run now would make your R1 email in the next step a duplicate.
         screenshot:
           light: /screenshots/autonomous-stop-and-rollback/asr-mail-status-off.light.webp
           dark: /screenshots/autonomous-stop-and-rollback/asr-mail-status-off.dark.webp
@@ -287,13 +287,13 @@ exercises:
                   y: 254
                   width: 416
                   height: 90
-      - instruction: "Switch the mail flow on: open the \"...\" menu, then select the word {{ui:sr-flow-enabled}}. Send one R1 email to yourself. When one run shows, switch it off the same way. Our picture shows the older {{ui:sr-turn-off}} button (1). Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight."
+      - instruction: "Switch the mail flow on: open the \"...\" menu, then select the word {{ui:sr-flow-enabled}}. Email yourself with row R1's subject. Wait until one run shows. Our picture shows the older {{ui:sr-turn-off}} button (1), for switching it off. Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight."
         caution: credits
-        help: "In our live test, mail that came while it was off was never processed later. Only new mail starts a run. Changed the tag or your address since the last run? Turn the flow off and on again first, or the trigger keeps the old filter. One email is 6.78 credits metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. On the newer designer route we measured 61.7, all billed. Until 14 December 2026, this was a {{ui:sr-turn-off}} button in the bar, as our picture shows. Now open the \"...\" menu and select the word {{ui:sr-flow-enabled}}, not just its switch. Status changes only after a reload."
+        help: "Type any short body, such as Hello. In our live test, mail that came while it was off was never processed later. Only new mail starts a run. Changed the tag or your address since the last run? Turn the flow off and on again first, or the trigger keeps the old filter. One email is 6.78 credits metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. On the newer designer route we measured 61.7, all billed. Our picture shows an older screen with the {{ui:sr-turn-off}} button in the bar. Newer screens put the switch in the \"...\" menu. Select the word {{ui:sr-flow-enabled}}, not just its switch. Status changes only after a reload."
         screenshot:
           light: /screenshots/autonomous-stop-and-rollback/asr-mail-turn-off.light.webp
           dark: /screenshots/autonomous-stop-and-rollback/asr-mail-turn-off.dark.webp
-          alt: Bright Bikes - Triage mail details, status On, during a bounded capture. {{ui:sr-turn-off}} is outlined. It was turned off at once.
+          alt: Bright Bikes - Triage mail details. Status says On. {{ui:sr-turn-off}} is outlined.
           captured: 2026-12-14
           caption: "{{ui:sr-turn-off}} stops new runs."
           highlight:
@@ -338,13 +338,13 @@ exercises:
           start: 70
           lines: 18
       - instruction: With your admin, open {{ui:sr-manage-copilot-credits}}. Find the test environment's allocation (1). Check {{ui:pp-draw-from-tenant}} is clear.
-        help: This is your fence. In our live run, test got 2,000 credits, with no tenant draw and no pay-as-you-go plan. We read it back after. After 3 test runs it showed 2.34 used. That is 3 times 0.78, the billed part of each run in our demo. When the allocation runs out, building and testing stop too. The tenant draw box sits in each environment's own panel. Learn puts it under {{ui:sr-capacity-overages}}. We did not open that panel, so it is TO VERIFY on screen.
+        help: This is your fence. Select the test environment's name to open its panel. In our live run, test got 2,000 credits, with no tenant draw and no pay-as-you-go plan. We read it back after. After 3 test runs it showed 2.34 used. That is 3 times 0.78, the billed part of each run in our demo. When the allocation runs out, building and testing can stop too. The tenant draw box sits in each environment's own panel. Learn puts it under {{ui:sr-capacity-overages}}. We did not open that panel, so it is TO VERIFY on screen.
         screenshot:
           light: /screenshots/autonomous-stop-and-rollback/asr-manage-copilot-credits.light.webp
           dark: /screenshots/autonomous-stop-and-rollback/asr-manage-copilot-credits.dark.webp
-          alt: The admin center Manage capacity panel. The BB-TEST Task Test row, Within capacity, allocated 2000, is outlined. Other environment names are blacked out.
+          alt: The admin center Manage capacity panel. The BB-TEST Task Test row, Within capacity, allocated 2000, is outlined. Other environment names and their credit figures are blacked out.
           captured: 2026-12-14
-          caption: Test has a fixed 2,000 credits. It cannot spend more.
+          caption: Test has 2,000 credits of its own.
           highlight:
             mode: burned
             marks:
@@ -355,11 +355,11 @@ exercises:
                   width: 1128
                   height: 48
       - instruction: "Under {{ui:sr-manage-agents}}, pick the helper. Type its {{ui:cs-capacity-limit}} first. Then, under {{ui:cs-stop-usage}}, tick {{ui:cs-stop-usage-box}} (1)."
-        help: "It is a box to tick, not a switch. It stays greyed until a limit is typed. The list shows only agents with billed use, so a new helper may not be there yet. Our picture shows another demo agent, with its name blacked out (15 December 2026). Learn says the limit turns that agent off, a little late. It does not stop the cloud flows. So the mail flow still starts runs. The core would fail at its Ask the agent step, and leave a row that says Processing. Not tested live."
+        help: "Ask your admin what number to type. It is a box to tick, not a switch. It stays greyed until a limit is typed. Then save. The list shows only agents with billed use, so a new helper may not be there yet. Our picture shows another demo agent, with its name blacked out (15 December 2026). Learn says the limit turns that agent off, a little late. It does not stop the cloud flows. So the mail flow still starts runs. The core would fail at its Ask the agent step, and leave a row that says Processing. Not tested live."
         screenshot:
           light: /screenshots/autonomous-stop-and-rollback/asr-stop-usage.light.webp
           dark: /screenshots/autonomous-stop-and-rollback/asr-stop-usage.dark.webp
-          alt: "The agent limit panel in the Power Platform admin center. Stop Usage, Turn off agent when consumption reaches 100%, is outlined. The box is greyed until a limit is set."
+          alt: "The agent limit panel in the Power Platform admin center. Stop Usage, Turn off agent when consumption reaches 100%, is outlined. The box is greyed until a limit is set. The credit figures are blacked out."
           captured: 2026-12-15
           caption: "Stop Usage turns the agent off at its limit."
           highlight:
@@ -417,7 +417,7 @@ exercises:
     title: The run book, then test it on a teammate
     minutes: 6
     tool: The Bright Bikes pack
-    outcome: A one-page run book that someone else can follow without you.
+    outcome: Write a one-page run book and see if a teammate can stop the flow without help.
     steps:
       - instruction: Fill in part 1. Write who stops it, who covers for them, and where it runs.
         see:
@@ -441,7 +441,7 @@ exercises:
           says: Blocking is a backup, not the first stop. Turn the mail flow off as well.
           start: 44
           lines: 7
-      - instruction: Hand the run book to a teammate. Ask them to walk the drill from the page alone. Do not help.
+      - instruction: Give a teammate only the run book. Watch where they pause in part 1. Do not coach them.
         help: No teammate? Read it aloud tomorrow, as if you never saw it. Every question is a missing line.
         see:
           kind: file
@@ -509,7 +509,7 @@ quiz:
           why: It stops new runs straight away.
         - text: A fixed credit allocation for test, with no tenant draw and no pay-as-you-go
           correct: true
-          why: When its credits run out, new runs stop. That is the fence for a forgotten switch.
+          why: When its credits run out, new runs can stop. That is the fence for a forgotten switch.
         - text: An Azure budget alert
           correct: false
           why: Not quite, a flat pedal! Learn says budgets and alerts send messages but do not stop use.

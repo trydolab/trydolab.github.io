@@ -18,7 +18,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 <div class="bb-site-notes-top" data-site-notes-top>
   <p class="bb-lab-issue" data-site-note>
-    Something wrong or out of date?
+    Something wrong or out of date?{' '}
     <a href={reportStepUrl({ slug: lab.slug, stepId: 'whole-lab', pageUrl, lastVerified })} rel="noopener" data-report-lab>Report an issue with this lab</a>.
   </p>
   {!lab.sample && !lab.placeholder && drawings > 0 && (

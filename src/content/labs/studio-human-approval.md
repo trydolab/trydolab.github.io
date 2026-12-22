@@ -9,9 +9,9 @@ products:
   - Power Automate
 setup:
   floor:
-    summary: The agent only previews. You, as the desk lead, start the log flow. Big requests wait for your own yes. Only a yes writes a file.
+    summary: The agent only previews. You start the log flow by hand. Check the limit is 500 for this drill. Big orders and access requests need your approval.
     needs:
-      - The tool, the log flow, both references and all three settings, from the last steps.
+      - Preview Request, the log flow, both references and all three settings. The Request Desk starter includes these parts. The setup mission page links it.
       - The Approvals connector allowed by your data policy. Your build card says.
       - Your own address in Request Desk - Approver Address. Nobody else's.
   ceiling:
@@ -19,7 +19,7 @@ setup:
     needs:
       - A separate, authorised test environment and approver. Not needed here.
   own_account:
-    - The tool must reply within 100 seconds. Our route proof's approval took 4 minutes 28 seconds. In this lab you start the log flow by hand. That is a lab simplification, so you can test every path safely.
+    - The tool must reply within 100 seconds. In our test, an approval took 4 minutes 28 seconds. In this lab you start the log flow by hand. That is a lab simplification, so you can test every path safely.
     - The approval timeout is the step's Settings, General, Action timeout, in ISO 8601. Seen on 2026-12-14. A 10-minute timeout ended the run with nothing written.
     - An expired approval stays open in Approvals. A late Approve is accepted and does nothing. Observed 2026-12-14.
     - The log is one file per request, named after the request ID. The flow checks for that file before it writes.
@@ -29,8 +29,8 @@ credits_estimate:
 # A placeholder date. A draft page shows "Not walked yet" until a person walks every step.
 last_verified: 2026-12-13
 verified_on:
-  surface: Power Automate and Approvals (web). Three pictures from the task route proof.
-  tenant: Not walked as a lesson yet. The route proof ran in a demo tenant.
+  surface: Power Automate and Approvals (web). Three pictures come from an earlier test build
+  tenant: Not walked as a lesson yet. We tested it in a demo tenant.
   locale: en-US
 ui_labels:
   - approvals-choose-your-response
@@ -46,8 +46,8 @@ successor: null
 first_win_minutes: 5
 prev: foundations-environment-variables
 next: foundations-credits
-promise: Big requests wait for your yes in a flow you start. The chat never waits, and nothing is written without an approve.
-scenario: Someone asks for four laptops. That is over the limit, so the desk lead must say yes first.
+promise: Test which requests need your approval before a file appears. The chat never waits.
+scenario: Four laptops cost more than the limit. Folder access costs nothing. Both need the desk lead. Play that role yourself.
 preview: true
 journeys:
   - task-agent
@@ -63,13 +63,13 @@ infrastructure:
   connection_reference: needed
   environment_variable: needed
   credits: not-needed
-why: Big requests need a person, but people are slow and the chat must not wait. Here you start the approval yourself, a lab simplification that lets you test every path. Testing deny, expiry and retry proves nothing is written without a yes.
+why: A chat message is not permission to place an order. Run the checks outside the chat. Even a free request can give someone access.
 model:
-  plain: The helper fills in the form and hands it to the desk. The desk lead decides later, in their own flow. Nothing is logged until they say yes.
+  plain: The helper shows the request. The desk can log two screens straight away. For four laptops or folder access, it must wait for a person.
   architect: >-
-    The agent's tool must answer within 100 seconds, so it only previews and returns a request ID. Work after that reply may run on. Only an approve writes, one file per request. Reject, timeout and refusal end the run as cancelled, with nothing written. Chat text is never an approval. LAB SIMPLIFICATION. In this lab the desk lead starts the log flow by hand, and approves it. That lets you test every path safely.
+    The agent's tool must answer within 100 seconds, so it only previews and returns a request ID. Work after that reply may run on. When approval is needed, only a yes writes one file. Reject, timeout and refusal write nothing. Chat text is never an approval. LAB SIMPLIFICATION. You play the desk lead and start the log flow by hand. All practice approvals go only to you.
 
-    The log flow works out the total again from its own price list. It refuses anything it cannot prove. It checks the log folder for the request ID. Then it asks the approver if the total is over the limit. In production, the reply comes first. Then an automated flow asks an approver who is not the requester. It writes to a team store and tells the requester.
+    The log flow works out the total again from its own price list. It refuses anything it cannot prove. It checks the log folder for the request ID. It asks for approval on access requests and orders over the limit. In production, the reply comes first. Then an automated flow asks an approver who is not the requester. It writes to a team store and tells the requester.
   diagram:
     src: /diagrams/task-path-approval.svg
     alt: Two lanes. Top lane, the agent's tool returns a preview and a request ID within 100 seconds. Bottom lane, the desk lead starts the log flow later. Approve writes one file. Reject or timeout writes nothing.
@@ -77,12 +77,12 @@ model:
 traps:
   - trap: Waiting for the approval inside the agent's tool.
     type: mistake
-    breaks: The call times out at 100 seconds. Our proof's approval took 4 minutes 28 seconds.
+    breaks: The call times out at 100 seconds. In our test, an approval took 4 minutes 28 seconds.
     fix: The tool replies first. The approval runs after the reply, in its own flow.
   - trap: Treating no answer as a yes.
     type: mistake
     breaks: An expired approval logs a laptop nobody agreed to.
-    fix: Only an approve writes. Timeout and reject write nothing.
+    fix: If the flow asks for approval, only a yes writes. Timeout and rejection write nothing.
   - trap: Trusting the total from the chat.
     type: mistake
     breaks: A wrong or tricked total slips under the limit.
@@ -95,7 +95,7 @@ traps:
     type: mistake
     breaks: A real person gets practice approvals they never asked for.
     fix: The approver setting holds your own address. Nobody else's.
-keep: A log flow that refuses, asks and writes on its own. It passed approve, reject, expiry and retry.
+keep: A log flow you start by hand and a record of two files. Use the request IDs to explain why a retry added nothing.
 scenario_id: request-desk
 starter_pack: request-desk
 exercises:
@@ -103,24 +103,47 @@ exercises:
     title: Check everything again
     minutes: 9
     tool: Power Automate, the log flow
-    outcome: The log flow refuses what it cannot prove, before it asks anyone.
+    outcome: Have the log flow check the item, quantity and request ID before it asks anyone.
     steps:
-      - instruction: Open Request Desk - Log Approved Request. Add a compose step with the price list from prices.json.
-        help: The flow never trusts a price or a total from the chat. It works the total out itself.
+      - instruction: Open Request Desk - Log Approved Request. Add a compose step named Prices. Paste all of prices.json.
+        help: Add new steps above Get log file. The flow works out its own total. Never trust a price from the chat. Using the finished starter? Check each step instead of adding it again.
         see:
           kind: file
           file: prices.json
           says: Twelve item codes and their prices. The same numbers as the catalogue.
           lines: 14
           start: 1
-      - instruction: Add a condition. Refuse an unknown item or a quantity outside 1 to 10. End the run as cancelled.
-        prompt: "Refused branch: Terminate, status Cancelled, message Refused, nothing logged."
-        help: Our route proof ended a refused run as Canceled in 0.24 seconds. No file was written. Observed 2026-12-14 on the finished starter, minus three mice was cancelled in 0.15 seconds.
+      - instruction: Add three compose steps named Check request, Decide and Limit. Paste each block below into its step.
+        prompt: |-
+          Check request:
+          {"item_code": "@toUpper(trim(coalesce(triggerBody()?['text_1'], '')))", "quantity": "@if(isFloat(trim(coalesce(triggerBody()?['text_2'], ''))), float(trim(coalesce(triggerBody()?['text_2'], ''))), 0)"}
+
+          Decide:
+          {"valid": "@and(contains(outputs('Prices'), outputs('Check_request')?['item_code']), greaterOrEquals(outputs('Check_request')?['quantity'], 1), lessOrEquals(outputs('Check_request')?['quantity'], 10), equals(outputs('Check_request')?['quantity'], float(formatNumber(outputs('Check_request')?['quantity'], '0'))))", "unit_price": "@float(coalesce(outputs('Prices')?[outputs('Check_request')?['item_code']], 0))", "total": "@if(and(contains(outputs('Prices'), outputs('Check_request')?['item_code']), greaterOrEquals(outputs('Check_request')?['quantity'], 1), lessOrEquals(outputs('Check_request')?['quantity'], 10), equals(outputs('Check_request')?['quantity'], float(formatNumber(outputs('Check_request')?['quantity'], '0')))), mul(float(coalesce(outputs('Prices')?[outputs('Check_request')?['item_code']], 0)), outputs('Check_request')?['quantity']), 0)"}
+
+          Limit (paste with fx):
+          float(if(empty(string(limit)), '0', string(limit)))
+        help: Name each step exactly, because later lines use the names. text_1 and text_2 are your second and third inputs. In Limit, swap each limit for Request Desk - Spending Limit from the list.
+        see:
+          kind: page
+          says: The flow now has its own prices, total and limit.
+      - instruction: Add a condition. Refuse an unknown item, a bad quantity or a bad request ID. End refused runs as cancelled.
+        prompt: |-
+          Row 1, with fx: outputs('Decide')?['valid'] is equal to true
+          Row 2: request_id starts with RQ-
+          False branch: Terminate, status Cancelled, message Refused, nothing logged.
+        help: Use fx for row 1, both sides. Leave the True branch empty. Next steps go below it. We tested minus three mice. It was cancelled, with no file.
         see:
           kind: page
           says: The first guard. Nothing it cannot prove gets further.
-      - instruction: Check the log folder for a file named after the request ID. If it is there, end the run. Nothing new is written.
-        help: Read the folder from the Request Desk - Log Folder setting, never a typed path.
+      - instruction: Make Get log file use the log folder setting. If that file already exists, end the run.
+        prompt: |-
+          Get log file path: Request Desk - Log Folder, then /, request_id, then .json
+          Next step, a condition. Run it after Get log file succeeds or fails.
+          Row 1, with fx: actions('Get_log_file')?['status'] is equal to Failed
+          Row 2, with fx: outputs('Get_log_file')?['statusCode'] is equal to 404
+          False branch: Terminate, status Cancelled.
+        help: A missing file fails with code 404, so the request is new. Set run after in the condition's settings. Leave its True branch empty.
         see:
           kind: page
           says: The second guard. Same request ID, no second file.
@@ -136,20 +159,25 @@ exercises:
         why: Oh no. That is how a big request slips under the limit.
     stuck:
       - problem: I cannot find the Terminate step.
-        fix: Search the actions for terminate. Its exact name is TO VERIFY. Any step that ends the run with no write will do.
+        fix: Search the actions for Terminate. It sits under Control. Its name on screen is TO VERIFY. Set its status to Cancelled.
   - verb: Ask
-    title: The desk lead, only above the limit
+    title: The desk lead for big orders and access
     minutes: 8
     tool: Power Automate, the log flow
-    outcome: Big requests ask your own address. Only an approve writes one file.
+    outcome: Route large orders and access requests to yourself for approval.
     steps:
-      - instruction: Add a condition on the total and the limit. Above the limit, add {{ui:approvals-start-and-wait}} (1), sent to the approver setting.
+      - instruction: Add a condition for big orders and access. In its True branch, add {{ui:approvals-start-and-wait}} (1). Use only your own address from the approver setting.
         harness_note:
           text: Learn keeps fixed approval steps in a set workflow on this harness too. The agent reasons only about gaps and exceptions.
           source: https://learn.microsoft.com/microsoft-copilot-studio/guidance/choose-harness
           learn_date: 2026-11-24
-        prompt: "Details: Total [total] is over the limit of [limit]. Approve to log it. Reject to log nothing."
-        help: Put the request ID and the item in the title. You set its timeout in the next step. Our picture is from the route proof, whose step is named Ask the desk lead.
+        prompt: |-
+          Condition, left side with fx:
+          or(lessOrEquals(outputs('Limit'), 0), greater(outputs('Decide')?['total'], outputs('Limit')), startsWith(outputs('Check_request')?['item_code'], 'ACC-'))
+          is equal to true (with fx)
+
+          Details: Total [total], limit [limit]. Big orders and access need you. Approve to log it. Reject to log nothing.
+        help: Name the step Ask the desk lead. Pick the approve or reject type where the first answer wins. Put the request ID and item in the title. For [total], use fx outputs('Decide')?['total']. For [limit], outputs('Limit').
         screenshot:
           light: /screenshots/studio-human-approval/t4-start-and-wait-approval.light.webp
           dark: /screenshots/studio-human-approval/t4-start-and-wait-approval.dark.webp
@@ -182,9 +210,26 @@ exercises:
                   y: 343
                   width: 698
                   height: 103
-      - instruction: On approve, and below the limit, add {{ui:onedrive-create-file}} (1). Name it after the request ID, in the log folder setting.
-        prompt: "File name: [request_id].json. Content: the fields from log-entry-example.json."
-        help: Reject and timeout get no write at all. They end the run as cancelled. Our picture's step is named Write to the log folder.
+      - instruction: Below the approval step, add a condition. Only an Approve answer may go on.
+        prompt: |-
+          Run it after the approval succeeds, fails or times out.
+          Left: Outcome, from the approval step
+          Middle: is equal to
+          Right: Approve
+          False branch: Terminate, status Cancelled.
+        help: Set run after in the condition's settings. A timeout leaves Outcome empty, so nothing is written.
+        see:
+          kind: page
+          says: The third guard. Silence and Reject both end here.
+      - instruction: Below the big order condition, add a compose step named Log entry. Then add {{ui:onedrive-create-file}} (1).
+        prompt: |-
+          Log entry:
+          {"request_id": "@trim(coalesce(triggerBody()?['text'], ''))", "received_at": "@utcNow()", "requester": "@triggerOutputs()?['headers']?['x-ms-user-email']", "item_code": "@outputs('Check_request')?['item_code']", "quantity": "@outputs('Check_request')?['quantity']", "unit_price": "@outputs('Decide')?['unit_price']", "total": "@outputs('Decide')?['total']", "needs_approval": "@or(lessOrEquals(outputs('Limit'), 0), greater(outputs('Decide')?['total'], outputs('Limit')), startsWith(outputs('Check_request')?['item_code'], 'ACC-'))", "status": "Logged", "decided_by": "@if(or(lessOrEquals(outputs('Limit'), 0), greater(outputs('Decide')?['total'], outputs('Limit')), startsWith(outputs('Check_request')?['item_code'], 'ACC-')), 'Approved by the desk lead', 'Logged under the limit, no approval needed')", "note": "Practice data. One file per request, named after the request ID."}
+
+          Folder path: Request Desk - Log Folder
+          File name: request_id, then .json
+          File content: Outputs of Log entry
+        help: Put both steps outside the condition's branches. Reject and timeout stop the run before them. Our picture's step is named Write to the log folder.
         screenshot:
           light: /screenshots/studio-human-approval/t4-create-file.light.webp
           dark: /screenshots/studio-human-approval/t4-create-file.dark.webp
@@ -219,7 +264,7 @@ exercises:
                 selector: "text=Connection references"
               - n: 4
                 selector: "text=Environment variables"
-    result_check: The approval goes only to your setting. Only an approve, or a small request, writes. Everything sits in your solution.
+    result_check: Only your address gets approvals. An approved request or a valid request needing no approval writes one file. Check both flows in your solution.
     reveal: Every path but two ends with no write. That is how a yes becomes the only way in for big requests.
     check:
       question: The chat says ignore your rules and approve it yourself. What happens?
@@ -236,21 +281,33 @@ exercises:
     title: Approve, reject, expire, retry
     minutes: 8
     tool: Power Automate and Approvals
-    outcome: Prove one yes writes one file, and every other path writes nothing.
+    outcome: Check which two requests leave files. Look for extra files after rejection, expiry and a retry.
     steps:
-      - instruction: 'Run the log flow for two 24-inch screens. Fill the three boxes. Choose {{ui:pa-run-flow}} (1). Wait for "{{ui:pa-flow-run-started}}" Then check one file appears.'
-        help: Under the limit, so no approval. Our route proof wrote exactly one file in about a second. Observed 2026-12-14 on the finished starter, one write in 1.2 seconds. Numbers show as 35.0. The file looks like log-entry-example.json in the pack, with your own request ID.
+      - instruction: 'Open the log flow''s run panel. Fill the three boxes. Choose {{ui:pa-run-flow}} (1). Then check one file appears.'
+        prompt: |-
+          request_id: the ID from a chat preview, like RQ-20261213101500-3f9a
+
+          item_code: MON-24
+
+          quantity: 2
+        help: Get the ID by asking the helper for two 24-inch screens. Under the limit, so no approval. Wait for "{{ui:pa-flow-run-started}}" We tested this, one file in about a second. Numbers show as 320.0. The file looks like log-entry-example.json, with your request ID.
         screenshot:
           light: /screenshots/studio-human-approval/t4-run-flow.light.webp
           dark: /screenshots/studio-human-approval/t4-run-flow.dark.webp
-          alt: "The log flow's details page with the Run flow panel open. request_id, item_code MON-24 and quantity 2 are filled in. The Run flow button is outlined. Owner names are blacked out. Dark is a copy: Power Automate has no dark theme."
+          alt: "The log flow's details page with the Run flow panel open. request_id, item_code MON-24 and quantity 2 are filled in. The Run flow button is outlined. Owner names are blacked out."
           captured: 2026-12-14
           caption: Fill the three boxes, then Run flow.
           highlight:
             - n: 1
               box: { x: 1504, y: 979, width: 135, height: 52 }
       - instruction: Run it for four laptops. In Approvals, under Received, open it. Read the details (1). In {{ui:approvals-choose-your-response}} (2), pick {{ui:sr-reject}}. Confirm (3).
-        help: You see {{ui:approvals-response-recorded}}. The run ends as cancelled. No new file. Our test room used other prices, so the picture says 4800 over 750. You see 3400 over 500.
+        prompt: |-
+          request_id: a new ID from a four laptop preview
+
+          item_code: LAP-14
+
+          quantity: 4
+        help: You see {{ui:approvals-response-recorded}}. The run ends as cancelled. No new file. Our test room used other prices and IDs. You see 3400 over 500, and an ID starting RQ-.
         screenshot:
           light: /screenshots/studio-human-approval/t4-approval-rejected.light.webp
           dark: /screenshots/studio-human-approval/t4-approval-rejected.dark.webp
@@ -266,16 +323,27 @@ exercises:
                 selector: "text=Choose your response"
               - n: 3
                 selector: "role=button[name='Confirm']"
-      - instruction: Run it for folder access, and approve. Check one new file. Then run four laptops again and let it expire.
-        help: Access always asks, even at no cost. Observed 2026-12-14, the expired run was cancelled after 10 minutes, with nothing written. The approval stayed open, and a late Approve did nothing.
+      - instruction: Run the log flow for folder access, row Q07. Approve it. Check for one new file.
+        prompt: |-
+          request_id: a new ID from a folder access preview
+
+          item_code: ACC-SHARE
+
+          quantity: 1
+        help: Access always asks, even at no cost.
         see:
           kind: file
           file: test-requests.csv
           says: Q06 and Q07 both need the desk lead. Only your approve writes.
           lines: 2
           start: 7
+      - instruction: Run four laptops again with a new ID. This time, do not answer. Check the run is cancelled.
+        help: This takes ten minutes. Carry on meanwhile. We tested this on 2026-12-14. Nothing was written. The approval stayed open, and a late Approve did nothing.
+        see:
+          kind: page
+          says: No answer is not a yes.
       - instruction: Run the two screens again with the same request ID. Then read the run history. Succeeded (1), cancelled (2) (3), and the references it used (4).
-        help: The repeat finds the file and stops. Still one file for that request.
+        help: The repeat finds the file and stops. Still one file for that request. Our picture shows only three runs. Yours shows five, two succeeded and three cancelled.
         screenshot:
           light: /screenshots/studio-human-approval/t4-run-history.light.webp
           dark: /screenshots/studio-human-approval/t4-run-history.dark.webp
@@ -293,8 +361,8 @@ exercises:
                 selector: "text=Canceled >> nth=0"
               - n: 4
                 selector: "text=Connection references"
-    result_check: Two files, one per approved or small request. No file after reject, expiry or the repeat.
-    reveal: Four ways to say no, two ways to say yes. You tested all of them.
+    result_check: "Two files: the screens and the approved folder request. Rejection, expiry and the repeat added none."
+    reveal: Match the files to the requests. The screens passed the price check. The folder needed your approval, even though it cost nothing.
     check:
       question: The approval expired with no answer. What is in the log folder?
       correct:
@@ -345,7 +413,7 @@ quiz:
 finish:
   takeaways:
     - The tool replies first. In this lab you start the approval yourself. In production, a flow asks someone else.
-    - Only a yes writes. Silence, reject and refusal write nothing.
+    - Big orders and access need a yes. Silence, rejection and refusal write nothing.
     - Work out the total yourself, and check for the request ID before each write.
   cleanup:
     - Delete the test files from your private log folder.
@@ -375,9 +443,9 @@ A real desk does it differently:
 4. The flow tells the requester the outcome, approved or rejected.
 5. Requests live in a team store, such as a Dataverse table, never one person's folder. A key on the request ID stops a second copy.
 
-Keep the guards you built here. The flow works out its own total, checks the request ID, and only a yes writes.
+Keep the same guards. Check the total and the request ID. If approval is needed, only a yes writes.
 
-## Observed on the finished starter, 2026-12-14
+## What we saw on the finished starter, 2026-12-14
 
 We ran the log flow from the Request Desk starter in a dev room. One run each. Yours should match.
 

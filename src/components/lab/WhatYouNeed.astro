@@ -3,6 +3,7 @@ import SolutionCard from './SolutionCard.astro';
 import { INFRA_NAMES, INFRA_VALUE_HELP, INFRA_VALUE_NAMES } from '../../data/mission.mjs';
 import { INFRA_ROWS, NO_INFRA_STAGES } from '../../lib/lab-schema.mjs';
 import { expand, loadLabels } from '../../lib/labels.mjs';
+import { PRIOR_AGENT_TAIL } from '../../data/prior-agent.mjs';
 // "What you need" (site-ia.md E6, step 6): the seven rows, each Needed, Optional or Not needed.
 // On use, retrieval and Cowork pages the rows sit in a fold, so a learner with Copilot Chat does not
 // meet five Power Platform words they never need (S7). The licence row names the licence.
@@ -12,8 +13,10 @@ interface Props {
   licenceName?: string;
   /** A path's setup step shows the "Do I need a solution?" card open, at the top (journey-first blueprint, B5). */
   cardOpen?: boolean;
+  /** An agent this step needs from an earlier step (src/data/prior-agent.mjs). */
+  prior?: { what: string; links: { href: string; title: string }[] };
 }
-const { infrastructure, stage, licenceName, cardOpen = false } = Astro.props;
+const { infrastructure, stage, licenceName, cardOpen = false, prior } = Astro.props;
 const x = (t: string) => expand(t, loadLabels());
 const folded = !!stage && NO_INFRA_STAGES.includes(stage);
 const help = (row: string, v: string) => (row === 'licence' && licenceName && v !== 'not-needed' ? x(licenceName) : (INFRA_VALUE_HELP as Record<string, string>)[v]);
@@ -21,7 +24,7 @@ const help = (row: string, v: string) => (row === 'licence' && licenceName && v 
 
 <section class="bb-need" aria-labelledby="need-title" data-what-you-need data-folded={folded ? 'true' : undefined}>
   <h2 id="need-title">What you need</h2>
-  {folded && <p data-need-summary><strong>{licenceName ? x(licenceName) : 'A work or school account.'}</strong> Nothing to build or set up first.</p>}
+  {folded && <p data-need-summary><strong>{licenceName ? x(licenceName) : 'A work or school account.'}</strong> {prior ? <span data-prior-agent>{prior.what} {prior.links.map((l, i) => <>{i > 0 && ' or '}<a href={l.href}>{l.title}</a></>)}. {PRIOR_AGENT_TAIL}</span> : 'Nothing to build or set up first.'}</p>}
   {stage !== 'use' && cardOpen && <SolutionCard stage={stage} />}
   <details class="bb-details-box" open={!folded} data-need-rows>
     <summary>{folded ? 'All seven rows, for the curious' : 'What this step needs, row by row'}</summary>

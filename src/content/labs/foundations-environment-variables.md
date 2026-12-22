@@ -12,7 +12,7 @@ setup:
   floor:
     summary: You make three settings in your solution and have the tool read the limit. You change a value and watch the answer change.
     needs:
-      - The Preview Request tool and the log flow, from the last steps.
+      - The Preview Request tool and the log flow from the connection references lab.
       - Your own work address, for the approver setting. Never anyone else's.
   ceiling:
     summary: Setting values while importing into a test room is the autonomous path's job. This page shows what that screen looks like.
@@ -20,7 +20,7 @@ setup:
       - A second, non-default test environment. Not needed here.
   own_account:
     - Learn's menu path is New, then More, then Environment variable.
-    - Learn shows variables in the dynamic content list of solution flows. Our route proof's agent flow read them too.
+    - Learn shows variables in the dynamic content list of solution flows. Our test agent flow read them too.
     - A flow keeps the old value until it is saved, or turned off and on. Learn says so for cloud flows. We expect agent flows to match. TO VERIFY.
     - A secret uses Azure Key Vault. This lab teaches the idea only. You make no secret.
 credits_estimate:
@@ -28,8 +28,8 @@ credits_estimate:
 # A placeholder date. A draft page shows "Not walked yet" until a person walks every step.
 last_verified: 2026-12-13
 verified_on:
-  surface: Power Apps solutions and Copilot Studio (web). Three pictures from the task route proof.
-  tenant: Not walked as a lesson yet. The route proof ran in a demo tenant.
+  surface: Power Apps solutions and Copilot Studio (web). Three pictures from our test run.
+  tenant: Not walked as a lesson yet. The pictures come from a demo tenant.
   locale: en-US
 ui_labels:
   - cs-test-your-agent
@@ -44,8 +44,8 @@ successor: null
 first_win_minutes: 5
 prev: foundations-connection-references
 next: studio-human-approval
-promise: The limit, the log folder and the approver live in settings. Change a setting, and the answer changes.
-scenario: The desk's limit is 500 today. Next month it may be 300, and the test room needs its own folder and approver.
+promise: Change a limit, not the flow's rules. See when two screens need approval.
+scenario: Two screens cost 320. The desk wants to lower its limit from 500 to 300. Predict the answer at each limit.
 preview: true
 placeholder: true
 journeys:
@@ -69,7 +69,7 @@ model:
   architect: >-
     Environment variables are solution parts that hold settings, so a helper moves while only values change. The default value belongs to the definition. The current value is a separate record, and it wins when both exist. Both can travel in an export, so keep dev current values out of it. Check the export for values before every import, and read the values back after.
 
-    Types include decimal number, text, JSON, two options, data source and secret. Our route proof found a trap. Adding a part with its required parts pulled a dev value back in. Then the import overwrote the test value. In a managed solution, the definition and its current value are read-only on that screen. Learn says the value is an unmanaged part. Change it in the Default Solution, or import again with a settings file. Change the current value, never the default, because an upgrade overwrites the default. A flow sees a changed value only after it is saved, or turned off and on. If a trigger condition reads the value, turn the flow off and on. A secret type points at Azure Key Vault and never holds the secret itself.
+    Types include decimal number, text, JSON, two options, data source and secret. Our test run found a trap. Adding a part with its required parts pulled a dev value back in. Then the import overwrote the test value. In a managed solution, the definition and its current value are read-only on that screen. Learn says the value is an unmanaged part. Change it in the Default Solution, or import again with a settings file. Change the current value, never the default, because an upgrade overwrites the default. A flow sees a changed value only after it is saved, or turned off and on. If a trigger condition reads the value, turn the flow off and on. A secret type points at Azure Key Vault and never holds the secret itself.
 traps:
   - trap: Typing 500 into the flow or the instructions.
     type: mistake
@@ -81,13 +81,13 @@ traps:
     fix: Set Export value to No for each current value before export. Give each target its own values.
   - trap: Adding a part with its required parts, just before export.
     type: mistake
-    breaks: In our route proof it pulled a dev value back into the box. The import overwrote the test value. A later upgrade deleted it, and a settings file did not put it back.
+    breaks: In our test it pulled a dev value back into the box. The import overwrote the test value. A later upgrade deleted it, and a settings file did not put it back.
     fix: Open the export zip before every import. A file named environmentvariablevalues.json means a value is in it. Read each value back after.
   - trap: Putting a password or key in a text variable.
     type: mistake
     breaks: Anyone who can read the solution or a run log can read the secret.
     fix: Use the secret type, which points at Azure Key Vault. Ask your admin. This lab needs none.
-keep: Three settings in your solution and a tool that reads the limit. No dev values travel.
+keep: Three settings and the two screen checks. For the approval drill, put the limit back to 500 and check it in the trace.
 scenario_id: request-desk
 starter_pack: request-desk
 exercises:
@@ -97,7 +97,7 @@ exercises:
     tool: Power Apps solutions
     outcome: Make the spending limit, the log folder and the approver address in your solution.
     steps:
-      - instruction: In your solution, select the new button, then more, then {{ui:pp-environment-variable}} (1).
+      - instruction: In your solution, select New, then More, then {{ui:pp-environment-variable}} (1).
         screenshot:
           light: /screenshots/foundations-environment-variables/f5-new-environment-variable.light.webp
           dark: /screenshots/foundations-environment-variables/f5-new-environment-variable.dark.webp
@@ -114,7 +114,7 @@ exercises:
                   width: 237
                   height: 58
       - instruction: Type Request Desk - Spending Limit in {{ui:pp-ev-display-name}}. Pick {{ui:pp-ev-type-decimal-number}}. Set {{ui:pp-ev-default-value}} to 500 (1). Leave the current value empty. Save.
-        help: The schema name gets your prefix, like rqd_RequestDesk_SpendingLimit.
+        help: The Name box fills itself in. After rqd_, type RequestDesk_SpendingLimit. The starter uses that name.
         screenshot:
           light: /screenshots/foundations-environment-variables/f5-default-value.light.webp
           dark: /screenshots/foundations-environment-variables/f5-default-value.dark.webp
@@ -134,7 +134,7 @@ exercises:
         prompt: |-
           Log Folder, current value in dev: /Request Desk Lab/log
           Approver Address, current value in dev: your own work address
-        help: Your own address only. Never a team or another person. No default means a new room must choose.
+        help: Under {{ui:pp-ev-current-value}}, select New value and type it. Your own address only, never a team.
         see:
           kind: page
           says: Three notes. One has a safe default. Two must be set in every room.
@@ -144,28 +144,28 @@ exercises:
       question: Why leave the approver's default empty?
       correct:
         answer: So every room must choose its own approver on purpose.
-        why: An empty default fails closed. A wrong default sends approvals to the wrong person.
+        why: Each room must choose. A wrong default sends approvals to the wrong person.
       incorrect:
         answer: To save typing.
         why: Not the reason. It stops a room using someone else's address by accident.
     stuck:
       - problem: I cannot find {{ui:pp-environment-variable}} in the menu.
-        fix: Open your solution first, then look under the new button's more menu.
+        fix: Open your solution first. Then look under New, then More.
   - verb: Use
     title: The limit in the tool
     minutes: 6
     tool: Copilot Studio agent flow designer
-    outcome: The Preview Request tool says needs approval when a request is big.
+    outcome: Compare four laptops with two screens in Preview Request. Check which needs approval.
     steps:
       - instruction: Open Preview Request. Pick the limit and the log folder from the environment variables list. Add them to the reply.
-        help: The reply then shows which values were really used. Our route proof read them this way.
+        help: The reply then shows which values were really used.
         see:
           kind: page
           says: Showing the values in the reply makes the effective value easy to check.
-      - instruction: Add a compose step named Limit, after Decide. Then add needs_approval to the reply. Both fail closed.
+      - instruction: Add a compose step named Limit after Decide. Add a yes or no output, needs_approval. When unsure, say yes.
         prompt: |-
           Limit = float(if(empty(string(limit)), '0', string(limit)))
-          needs_approval = or(lessOrEquals(outputs('Limit'), 0), greater(total, outputs('Limit')), startsWith(item_code, 'ACC-'))
+          needs_approval = or(lessOrEquals(outputs('Limit'), 0), greater(outputs('Decide')?['total'], outputs('Limit')), startsWith(outputs('Check_request')?['item_code'], 'ACC-'))
           Replace limit with the Request Desk - Spending Limit variable from the list.
         help: An empty limit becomes 0, so the answer is yes, not an error. We have not run this exact expression in a tenant yet.
         see:
@@ -173,7 +173,7 @@ exercises:
           says: Yes when the total is over the limit. Yes when the limit is missing. Yes for any access request.
       - instruction: Publish. In {{ui:cs-test-your-agent}}, ask for four laptops. Read the answer (1). Then ask for two 24-inch screens.
         prompt: We need four laptops for new starters.
-        help: Four laptops come to 3,400. That is over the 500 limit, so they need approval. Two screens is 320, so needs approval says no. Observed 2026-12-14 on the finished starter, four laptops at 3,400, desk-lead approval required, nothing logged. The flow now runs Prices, Check request, Decide, Limit, then the reply.
+        help: Four laptops come to 3,400. That is over 500, so they need approval. Two screens is 320, so they do not.
         screenshot:
           light: /screenshots/foundations-environment-variables/f5-test-four-laptops.light.webp
           dark: /screenshots/foundations-environment-variables/f5-test-four-laptops.dark.webp
@@ -189,13 +189,13 @@ exercises:
                   y: 539
                   width: 475
                   height: 169
-    result_check: Q06 says needs approval. Q05 does not. The number 500 appears nowhere in the flow.
+    result_check: Four laptops need approval. Two screens do not. The number 500 appears nowhere in the flow.
     reveal: The tool reads a note, not a number. Each room can write a different number on it.
     check:
       question: The limit is empty in a new room. What should the tool do?
       correct:
         answer: Say every request needs approval.
-        why: Fail closed. A person checks when the setting is missing.
+        why: When unsure, a person checks. That is called failing closed.
       incorrect:
         answer: Treat every request as small, because there is no limit.
         why: Oh no. A missing setting would let every big request through.
@@ -209,7 +209,7 @@ exercises:
     outcome: Read the effective values in the tool's trace, then keep dev values out of any export.
     steps:
       - instruction: Ask any request in the test pane. Open the tool's trace. Read the limit (1) and the log folder (2). Read the summary (3).
-        help: Our picture is from the test room, where the limit was 750. Yours shows 500 or your current value.
+        help: Our picture is from the test room, where the limit was 750. Its message is from an older rule, 1 to 20.
         screenshot:
           light: /screenshots/foundations-environment-variables/f5-tool-effective-values.light.webp
           dark: /screenshots/foundations-environment-variables/f5-tool-effective-values.dark.webp
@@ -226,12 +226,12 @@ exercises:
               - n: 3
                 selector: "text=Execution summary"
       - instruction: Set the limit's {{ui:pp-ev-current-value}} to 300. Open Preview Request, then save and publish it. Ask for two screens again. Now it needs approval.
-        help: The current value wins over the default. A flow keeps the old value until it is saved, or turned off and on. Learn says so.
+        help: Under {{ui:pp-ev-current-value}}, select New value and type it. It wins over the default. A flow keeps the old value until it is saved, or turned off and on. Learn says so.
         see:
           kind: page
           says: Default is the fallback. Current is what this room uses.
       - instruction: Edit each setting. Under Advanced, set {{ui:export-value}} to No (1). Do it for all three settings.
-        help: Seen on 2026-12-14. There is no remove button for a current value. Export value No leaves it out of the export. It stays in this dev room.
+        help: Export value No keeps the value out of the export. It stays in this dev room. Do not remove the value from this environment.
         screenshot:
           light: /screenshots/foundations-environment-variables/f5-export-value-off.light.webp
           dark: /screenshots/foundations-environment-variables/f5-export-value-off.dark.webp
@@ -247,7 +247,7 @@ exercises:
                   y: 492
                   width: 400
                   height: 151
-    result_check: The trace showed the values the tool used. With 300, two screens needed approval. No dev value is left in the solution.
+    result_check: At 500, the two screens needed no approval. At 300, they did. The trace shows the limit. Dev values stay out of the export.
     reveal: You proved the effective value, then made sure your dev folder and your address stay home.
     check:
       question: You set Export value to No. Is the current value gone from dev?
@@ -302,7 +302,7 @@ exercises:
                 selector: "text=Default Value"
               - n: 3
                 selector: "text=Current Value"
-      - instruction: Write the rule on your build card. Check the zip before every import. Read every value back after.
+      - instruction: Add two checks to your build card. Inspect the zip before import. Read back each value after.
         see:
           kind: page
           says: A file named environmentvariablevalues.json in the zip means a dev value is travelling. Stop and fix it first.
@@ -312,10 +312,10 @@ exercises:
       question: Your export zip holds environmentvariablevalues.json. What do you do?
       correct:
         answer: Stop. Set Export value to No for each dev value, then export again.
-        why: Our route proof saw that file overwrite a test value on import.
+        why: Our test saw that file overwrite a test value on import.
       incorrect:
         answer: Import it. The test values will win.
-        why: Not in our proof. The import overwrote the test value with the dev one.
+        why: Not in our test. The import overwrote the test value with the dev one.
     stuck:
       - problem: I do not know how to look inside an export.
         fix: An export is a zip file. Open it like any zip and read the file names. The autonomous path walks an export.
@@ -362,7 +362,7 @@ finish:
     - Check the zip before every import. Read the values back after.
   cleanup:
     - Keep all three settings. The approval step reads them.
-    - Set the limit's current value back to empty if you want the default of 500.
+    - For the approval drill, set the current limit back to 500. Save and publish Preview Request again. Check that two screens now need no approval.
 sources:
   - title: Environment variables overview (Microsoft Learn, page dated 2026-10-09)
     url: https://learn.microsoft.com/power-apps/maker/data-platform/environmentvariables
@@ -383,8 +383,8 @@ sources:
 - Give it a safe default, or none. Export no current value.
 - Fail closed. An empty or odd value means a person checks.
 - Before every import, look in the zip for environmentvariablevalues.json. After it, read every value back.
-- A value used in a trigger condition needs the flow turned off and on. Our evidence run saw this on the standard route.
-- A release gate we use reads the values that travel with the package, and fails dev values.
+- A value used in a trigger condition needs the flow turned off and on.
+- A good release check reads the values in the package. It fails dev values.
 
 ## Practise it without a tenant
 

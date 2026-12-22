@@ -1,0 +1,238 @@
+---
+import { GROUPS, JOURNEYS, type Stage } from '../../data/journeys.ts';
+import { SHOP_NEWS } from '../../data/skills-story.mjs';
+import JourneyIcon from '../journeys/JourneyIcon.astro';
+import Workshop from './Workshop.astro';
+import benchCss from './workbench.css?inline';
+
+interface Props {
+  journey?: string;
+}
+
+const { journey } = Astro.props;
+const path = JOURNEYS.find((j) => j.id === journey);
+if (journey !== undefined && !path) throw new Error(`Unknown work story journey: ${journey}`);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Compare the same inbox question at home. On a path, preview its own practice instead.
+const stories: Record<Stage, { action: string; start: string; work: string; check: string }> = {
+  use: {
+    action: 'Draft one reply',
+    start: 'Paste the question and job list into Copilot Chat.',
+    work: 'The draft says Friday. Chat did not see the supplier email.',
+    check: 'Take Friday out of the draft. Say the bike needs a part.',
+  },
+  retrieve: {
+    action: 'Find the source',
+    start: 'Ask an agent you made in Agent Builder to search the shop files.',
+    work: 'The answer says Friday and points to the job list. Is that file current?',
+    check: 'The job list is out of date. Flag the old entry.',
+  },
+  extension: {
+    action: 'Reuse a pickup rule',
+    start: 'Ask Cowork to run your saved skill for pickup requests.',
+    work: 'Your skill flags jobs waiting for parts. This bike gets a flag.',
+    check: 'Keep your rule. It caught a date you cannot promise.',
+  },
+  task: {
+    action: 'Ask for approval',
+    start: 'You ask your Copilot Studio agent to check a pickup.',
+    work: 'The workflow looks up the job. It asks you to approve Friday.',
+    check: 'Decline the Friday pickup. Ask the shop for a new date.',
+  },
+  autonomous: {
+    action: 'Start when mail arrives',
+    start: 'A matching email starts a flow. It calls your Copilot Studio agent.',
+    work: 'The agent drafts a Friday reply. A person starts a separate review.',
+    check: 'Hold the draft. Check the run log to see which email started it.',
+  },
+  foundations: {
+    action: 'Trace who can stop a reply',
+    start: 'Follow the approval step on a solution map. Nothing runs.',
+    work: 'The map shows where the reply waits. Who checks the date in test?',
+    check: 'Check that the test approver can stop the wrong date.',
+  },
+};
+const decisions: Record<Stage, { scene: string; question: string; answer: string }> = {
+  use: {
+    scene: 'Bright Bikes inbox',
+    question: 'The draft quotes $60 for three repairs. Does that include parts?',
+    answer: 'No. The price list says $60 is for labour. Parts cost extra if needed.',
+  },
+  retrieve: {
+    scene: 'The staff handbook',
+    question: 'Use carried-over leave by 30 June or 31 March?',
+    answer: '31 March. The current leave policy replaces the old FAQ. Check the review dates.',
+  },
+  extension: {
+    scene: 'Friday supplier summary',
+    question: 'The update says “Tuesday”. Can your skill write “Tuesday 8 December”?',
+    answer: 'No. Keep “Tuesday”. The supplier gave no date. Add a rule not to guess.',
+  },
+  task: {
+    scene: 'Request Desk',
+    question: 'The agent previews four laptops. Is that enough to log the request?',
+    answer: 'No. The desk lead starts the flow. It writes only after approval.',
+  },
+  autonomous: {
+    scene: 'Bright Bikes inbox trigger',
+    question: 'A reply still has the shop tag. Should it start another run?',
+    answer: 'No. Skip replies to avoid a loop. Check that the run count stayed the same.',
+  },
+  foundations: {
+    scene: 'Move a solution to test',
+    question: 'Does the saved sign-in travel with the solution?',
+    answer: 'No. The connection reference travels. Link it to a connection in test.',
+  },
+};
+const stops = ['Request', 'Work', 'Check'];
+---
+
+{path ? (
+  <details class="not-content stub" data-work-story={path.id} data-group={path.group} data-pagefind-ignore>
+    <summary>
+      <span class="punch"><JourneyIcon name={path.icon} size={28} /></span>
+      <span>
+        <strong>{decisions[path.stage].scene}</strong>
+        <span class="prompt">{decisions[path.stage].question}</span>
+      </span>
+    </summary>
+    <p>{decisions[path.stage].answer}</p>
+  </details>
+) : (
+  <section class="not-content bb-wrap story" data-work-story="home" data-pagefind-ignore aria-labelledby="story-question">
+    {/* Only the comparison needs the controls and rail layout, not each journey. */}
+    <style is:inline set:html={benchCss}></style>
+    <div class="brief">
+      <div>
+        <p class="eyebrow">Bright Bikes inbox &nbsp; / &nbsp; BB-1047</p>
+        <h2 id="story-question">Can I pick up my bike on Friday?</h2>
+      </div>
+      <label>
+        Compare paths
+        <select>
+          {GROUPS.map((group) => (
+            <optgroup label={group.heading} data-group={group.id}>
+              {JOURNEYS.filter((j) => j.group === group.id).map(({ stage, title }) => (
+                <option value={stage}>{title}</option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+    </div>
+    <div class="bench">
+      <div class="track">
+        <Workshop>
+          {JOURNEYS.map(({ stage, icon }) => (
+            <g data-route={stage}><JourneyIcon name={icon} size={46} /></g>
+          ))}
+        </Workshop>
+        <fieldset>
+          <legend class="bb-visually-hidden">Follow the repair ticket</legend>
+          {stops.map((stop, i) => (
+            <label>
+              <input class="bb-visually-hidden" type="radio" name="repair-ticket" value={i + 1} checked={i === 0} />
+              <span>{i + 1}. {stop}</span>
+            </label>
+          ))}
+        </fieldset>
+      </div>
+      <div class="slip" aria-live="polite" aria-atomic="true">
+        <div>
+          {JOURNEYS.map(({ stage }) => (
+            <div data-route={stage}>
+              <strong>{stories[stage].action}</strong>
+              <p data-stop="1">{stories[stage].start}</p>
+              <p data-stop="2">{stories[stage].work}</p>
+              <p data-stop="3">{stories[stage].check}</p>
+            </div>
+          ))}
+          <div class="evidence">
+            <div data-stop="1">
+              <b>Job list: Friday</b> &middot; Waiting for part CP-7731.
+              <p>New supplier email: CP-7731</p>
+            </div>
+            <div data-stop="2">
+              <b>Would you promise Friday?</b>
+              <p>Check the supplier email for CP-7731.</p>
+            </div>
+            <div data-stop="3">
+              <b><s>Friday</s> &nbsp; No date yet</b>
+              <p>Supplier email: {SHOP_NEWS[0]}</p>
+            </div>
+          </div>
+          {JOURNEYS.map(({ stage, id, title }) => (
+            <div data-route={stage}>
+              <a href={`${base}/journeys/${id}/`}>{title} <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <p class="safety">Practice only. Nothing is sent.</p>
+  </section>
+)}
+
+<style>
+  .story, .stub {
+    --tone: var(--bb-m365-ink);
+    --wash: var(--bb-m365-soft);
+    color: var(--sl-color-white);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    container-type: inline-size;
+  }
+  .stub[data-group='power-platform'], .story:has([data-group='power-platform'] :checked) {
+    --tone: var(--bb-pp-ink);
+    --wash: var(--bb-pp-soft);
+  }
+  input:focus-visible + span, .story :is(select, a):focus-visible, .stub summary:focus-visible {
+    outline: 3px solid var(--sl-color-white);
+    outline-offset: 3px;
+  }
+  .stub strong {
+    display: block;
+    font: 750 1.1rem/1.2 var(--bb-font-display);
+  }
+  .stub {
+    background: var(--wash);
+    border: 1px solid var(--bb-line);
+    border-radius: var(--bb-radius-sm);
+    font-size: 0.92rem;
+  }
+  .stub summary {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.8rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .stub summary::-webkit-details-marker { display: none; }
+  .stub summary::before { display: none; }
+  .stub summary:focus-visible { outline-offset: -4px; }
+  .punch {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 3.5rem;
+    background: var(--bb-yellow);
+    color: var(--bb-ink);
+    clip-path: polygon(0 16%, 20% 0, 80% 0, 100% 16%, 100% 100%, 0 100%);
+    transform: rotate(-6deg);
+  }
+  .stub[open] .punch { transform: rotate(6deg); }
+  .prompt { display: block; color: var(--tone); text-decoration: underline; font-weight: 700; }
+  .prompt::after { content: ' +'; }
+  .stub[open] .prompt::after { content: ' −'; }
+  .stub p { margin: 0; padding: 0.8rem; border-top: 2px dashed var(--bb-line); }
+  @media (prefers-reduced-motion: no-preference) {
+    .punch { transition: transform 200ms ease-out; }
+  }
+  @container (max-width: 26rem) {
+    .stub summary { align-items: start; gap: 0.55rem; }
+    .punch { width: 2rem; height: 2.7rem; }
+  }
+</style>

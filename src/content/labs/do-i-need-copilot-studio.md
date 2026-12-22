@@ -20,7 +20,7 @@ credits_estimate:
   floor: None.
 last_verified: 2026-12-13
 verified_on:
-  surface: Microsoft Learn pages only. A decision page, with no product steps.
+  surface: Microsoft Learn pages only. A decision page, with no product steps
   tenant: None. No tenant was used for this page.
   locale: en-US
 ui_labels: []
@@ -29,8 +29,8 @@ successor: null
 first_win_minutes: 5
 prev: agent-builder-share
 next: null
-promise: You have a written decision for the handbook agent. Stay, move or split, with the answers behind it. You listed the parts that would move.
-scenario: Today staff ask the agent to log laptop requests and get them approved. Is Agent Builder still enough?
+promise: Decide who should handle a laptop request. Write down whether to stay, move or split the work.
+scenario: Score two jobs on paper. First, explain the laptop rule. Then log a request and ask for approval.
 preview: true
 placeholder: false
 journeys:
@@ -72,7 +72,7 @@ traps:
     type: mistake
     breaks: Uploaded files, mail and chat sources and the image skill stay behind. The copy answers less.
     fix: List the parts that move and the parts you rebuild first. Test the copy with the same ten questions.
-keep: A decision card. Stay, move or split, the answers that decided it, and the parts that would move.
+keep: A decision for the office manager, with reasons, an owner and a date. If you split the jobs, take the request to the task path.
 scenario_id: studio-move-decision
 exercises:
   - verb: Score
@@ -81,7 +81,7 @@ exercises:
     tool: This page
     outcome: Score the handbook agent today, then the new ask, against eight questions.
     steps:
-      - instruction: Read the eight questions below. Each one is a yes or a no.
+      - instruction: Read the eight questions below. Each one is a yes or a no. Send nothing to Copilot.
         prompt: |-
           1. It must do something, not only answer. For example, add a row to a list.
           2. It must call another system, or run a workflow.
@@ -105,7 +105,7 @@ exercises:
         see:
           kind: page
           says: The new ask says yes to questions 1, 2 and 3.
-      - instruction: Read two things that are not reasons on their own.
+      - instruction: Read these three reasons. None counts on its own. Would more readers change your score?
         prompt: |-
           More people want to use it. Agent Builder can share with a group, with everyone, or through the org catalog.
           More people want to build it. Agent Builder lets several owners edit one agent.
@@ -133,20 +133,28 @@ exercises:
     tool: This page
     outcome: Compare staying with moving. List which parts of your agent would move, and which you would rebuild.
     steps:
-      - instruction: Read the stay or move table below.
+      - instruction: Read the two lists below. Which job can stay, and which needs action? Send nothing to Copilot.
         prompt: |-
-          Question | Stay in Agent Builder | Move to Copilot Studio
-          Its job | Answers from files and sites | Answers, and acts through tools and workflows
-          Approvals | None | A person can approve before it acts
-          Who uses it | People you share with, or the org catalog with admin approval | People inside or outside your organisation, in the places Copilot Studio supports
-          Releases | Update, and people see it | Versions, stages and roll back
-          Cost | Included, or pay-as-you-go for work files | Copilot Credits, plus setup work first
-          Who sets it up | You, in Microsoft Copilot | You, on the task path, after its setup steps
+          Stay in Agent Builder
+          Its job: answers from files and sites.
+          Approvals: none.
+          Who uses it: people you share with, or the org catalog with admin approval.
+          Releases: update, and people see it.
+          Cost: included, or pay-as-you-go for work files.
+          Who sets it up: you, in Microsoft Copilot.
+
+          Move to Copilot Studio
+          Its job: answers, and acts through tools and workflows.
+          Approvals: a person can approve before it acts.
+          Who uses it: people inside or outside your organisation, in the places Copilot Studio supports.
+          Releases: versions, stages and roll back.
+          Cost: Copilot Credits, plus setup work first.
+          Who sets it up: you, on the task path, after its setup steps.
         help: Learn's examples. An onboarding agent fits Agent Builder. An IT request with approvals fits Copilot Studio.
         see:
           kind: page
           says: Stay keeps it simple. Move adds actions, approvals and stages.
-      - instruction: Read which parts move with the copy, and which do not. The copy is a snapshot.
+      - instruction: Read which parts move with the copy, and which do not. The copy is a snapshot. Send nothing to Copilot.
         prompt: |-
           Moves: name, description, instructions, suggested prompts, icon, SharePoint files, folders and sites, websites.
           You rebuild: uploaded files (upload them again), Copilot connectors, Teams chats and meetings, email, and the documents and code skill (turn on code interpreter there).
@@ -158,7 +166,7 @@ exercises:
         see:
           kind: page
           says: Most of the setup moves. You rebuild uploads, mail, chats and one skill.
-      - instruction: Mark each part of your handbook agent. Moves, rebuild or not sure.
+      - instruction: Mark each part of your handbook agent. Moves, rebuild or not sure. Check against this example. Send nothing to Copilot.
         prompt: |-
           Name, description, instructions: moves
           Six-part instructions and any pasted facts: moves
@@ -170,7 +178,7 @@ exercises:
         see:
           kind: page
           says: Most parts move. The OneDrive folder is not sure, and sharing starts again.
-    result_check: You read both tables. Each part of your agent is marked moves, rebuild or not sure.
+    result_check: You read both lists. Each part of your agent is marked moves, rebuild or not sure.
     reveal: A copy saves retyping. It does not save checking. Plan to test it with the same ten questions.
     check:
       question: Your agent reads a OneDrive folder. Does that move with the copy?
@@ -203,7 +211,7 @@ exercises:
         see:
           kind: page
           says: One card. The decision, the yes answers and the owner.
-      - instruction: Compare your card with our worked example below.
+      - instruction: Compare your reasons with the example. Which answer changed your decision? Send nothing to Copilot.
         prompt: |-
           Our decision: split.
           The handbook agent stays in Agent Builder. It only answers, and that works.
@@ -315,4 +323,4 @@ sources:
 ## Where the move starts
 
 This page only plans. If your card says move or split, the next step is the task path, Build a
-task agent. It starts with its own setup mission in Copilot Studio. That path is coming soon.
+task agent. It starts with its own setup mission in Copilot Studio.

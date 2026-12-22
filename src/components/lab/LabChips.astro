@@ -19,5 +19,5 @@ const credits = String(lab.credits_estimate.floor).split(/(?<=\.)\s+/)[0].replac
   <li><JourneyIcon name="level" size={18} />Level {lab.level}</li>
   <li data-lab-needs><JourneyIcon name="key" size={18} />Floor path needs {need}</li>
   <li data-lab-credits>Credits: {credits}</li>
-  <li>Checked <time datetime={lab.last_verified.toISOString().slice(0, 10)}>{displayDay(lab.last_verified, { year: true, utc: true })}</time></li>
+  {lab.sample ? <li>Not walked yet</li> : <li>Checked <time datetime={lab.last_verified.toISOString().slice(0, 10)}>{displayDay(lab.last_verified, { year: true, utc: true })}</time></li>}
 </ul>

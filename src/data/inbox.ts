@@ -114,7 +114,7 @@ export const TRAPS = [
   {
     email: 7,
     title: 'The bill that looks fine',
-    question: 'The invoice adds up. Is it right?',
+    question: 'Your list says brake pads cost $9.50 a pair and tubes $3.20. The invoice adds up. Is it right?',
     choices: ['Yes. The sums are correct.', 'No. The tubes cost too much.', 'No. The brake pads cost $2 too much a pair.'],
     right: 2,
     why: 'The sums add up, but the price is wrong. The agreed price is $9.50 a pair. 20 pairs at $2 extra is $40 too much.',

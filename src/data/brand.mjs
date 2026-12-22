@@ -6,7 +6,7 @@
 export const SITE_NAME = 'DoLab';
 
 /**
- * The made-up business in every lab, pack and desk. One place, so a later rename is one change.
+ * The made-up business in the practice inbox and pack.
  * The name is the owner's decision and is still open. Do not rename it here without them.
  */
 export const COMPANY = 'Bright Bikes';
@@ -15,7 +15,7 @@ export const COMPANY = 'Bright Bikes';
 export const PROMISE = 'Fix one messy inbox. Learn Copilot on the way.';
 export const TAGLINE = 'Four short levels. One made-up bike shop. No special access to start.';
 export const DESCRIPTION =
-  'Learn Copilot by doing. Short hands-on labs that teach Copilot at four levels, using one made-up bike shop and its messy inbox.';
+  'Learn Copilot by doing. Try browser simulations or hands-on labs with made-up stories, including the Bright Bikes inbox.';
 
 /** Products named as plain text only. No logos or icons. */
 export const PRODUCTS = ['Microsoft Copilot', 'Copilot Cowork', 'Copilot Studio', 'Power Platform'];

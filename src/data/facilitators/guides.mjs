@@ -238,7 +238,7 @@ const levelGuides = [
     groupSize: '4 to 12 people. One laptop each. A helper for every 6 people helps.',
     prep: [
       'Ask your admin for an environment with Copilot credits. Not a live one.',
-      'Check the admin rules allow Microsoft Copilot Studio and Approvals. This is TO VERIFY on each tenant.',
+      'Check the admin rules allow Microsoft Copilot Studio and Approvals. Rules differ, so check your own tenant.',
       'Check each person can open Copilot Studio and make an agent flow in their own solution.',
       'Ask each person to keep triage-log.xlsx in their own OneDrive. They fill it by hand as a practice record.',
       'Tell people the sealed starter is the faster way. This lab is for seeing each part, or when the import is not possible.',

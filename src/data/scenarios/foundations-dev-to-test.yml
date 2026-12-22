@@ -1,5 +1,5 @@
 id: foundations-dev-to-test
 title: From dev to test
-who: The request desk helper works in dev. The team wants to try it in test.
-today: Nobody knows what the move takes, or what test will ask for.
-build: A post-import checklist, and one pretend import with no skipped key.
+who: You take over the request desk's first move from dev to test.
+today: The builder has a working copy. The tester has the package but not all the keys.
+build: A practice import that fails, a second that passes and a checklist for the next move.

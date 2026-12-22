@@ -1,11 +1,11 @@
 /* Journeys: the cards on the home page and /journeys/, the journey pages and the path picker.
    Loaded only on those pages, so other pages keep their CSS budget. Colours come from theme.css. */
 
-.jr-group-microsoft-365 { --jr-line: var(--bb-m365-line); --jr-soft: var(--bb-m365-soft); --jr-ink: var(--bb-m365-ink); }
-.jr-group-power-platform { --jr-line: var(--bb-pp-line); --jr-soft: var(--bb-pp-soft); --jr-ink: var(--bb-pp-ink); }
+.jr-group-microsoft-365 { --jr-line: var(--bb-m365-line); --jr-ink: var(--bb-m365-ink); }
+.jr-group-power-platform { --jr-line: var(--bb-pp-line); --jr-ink: var(--bb-pp-ink); }
 
 /* ---------- Groups and cards ---------- */
-.jr-groups { display: grid; gap: 1.3rem; }
+.jr-groups { display: grid; gap: 0.7rem; min-width: 0; }
 .jr-group-head { display: grid; gap: 0.15rem; }
 /* Block, not flex, so a long word can wrap at 200% zoom on a small phone. */
 .jr-groups .jr-group-head :is(h2, h3) {
@@ -28,34 +28,33 @@
 .jr-cards > * { margin: 0; min-width: 0; }
 
 .jr-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  display: grid;
+  grid-template: auto 1fr / 1fr auto;
+  gap: 0.35rem;
   height: 100%;
-  padding: 0.75rem 0.95rem 0.85rem;
-  background: var(--bb-card);
-  border: 2px solid var(--bb-ink);
-  border-top: 7px solid var(--jr-line);
-  border-radius: var(--bb-radius);
-  box-shadow: 4px 4px 0 var(--bb-yellow-deep);
+  padding: 0.7rem 0.85rem 0.85rem;
+  container-type: inline-size;
 }
-:root[data-theme='dark'] .jr-card { border-color: var(--bb-line); border-top-color: var(--jr-line); box-shadow: 4px 4px 0 rgb(255 201 51 / 0.45); }
-.jr-card-soon { border-style: dashed; border-top-style: solid; box-shadow: none; background: transparent; }
-:root[data-theme='dark'] .jr-card-soon { box-shadow: none; }
-.jr-card > * { margin: 0; }
-.jr-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.65rem; }
-.jr-card-head > * { min-width: 0; }
-.jr-card-icon {
-  display: inline-grid; place-items: center; flex: none;
-  width: 2.2rem; height: 2.2rem; border-radius: 0.7rem;
-  background: var(--jr-soft); color: var(--jr-ink);
+.jr-card-soon { border-style: dashed; box-shadow: none; }
+.jr-card > * { margin: 0; grid-column: 1 / -1; }
+.jr-sign { display: flex; align-items: center; gap: 0.5rem; color: var(--bb-route-ink); }
+.jr-sign svg { width: 100%; max-width: 6.6rem; height: auto; }
+.jr-card-head {
+  display: grid;
+  grid-template: auto 1fr / 1fr 29%;
+  gap: 0.2rem;
+  border-bottom: 1px dashed var(--bb-line);
+  padding-bottom: 0.45rem;
 }
+.jr-card-head .jr-sign { display: contents; }
+.jr-card-head svg { grid-area: 1 / 2 / 3; align-self: center; }
 /* A long word hyphenates, or breaks, only when it cannot fit (200% zoom on a small phone). */
-.jr-card .jr-card-title { flex: 1 1 8rem; margin: 0; font-size: 1.15rem; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+.jr-card .jr-card-title { margin: 0; font-size: 1.06rem; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; text-wrap: balance; }
+#jr-card-autonomous-agent { text-wrap: wrap; }
 .jr-card .jr-card-title::after { display: none; }
 .jr-card-lines { color: var(--sl-color-gray-2); font-size: 0.92rem; line-height: 1.4; }
-.jr-card-meta { font-size: 0.86rem; font-weight: 700; line-height: 1.35; color: var(--sl-color-white); }
+.jr-card-meta { font-size: 0.86rem; line-height: 1.35; color: var(--sl-color-white); text-wrap: balance; }
+.jr-card-meta span { white-space: nowrap; }
 
 .jr-meta { display: flex; flex-wrap: wrap; gap: 0.3rem 0.95rem; padding: 0; list-style: none; font-size: 0.9rem; font-weight: 700; color: var(--sl-color-white); }
 .jr-meta li { display: inline-flex; align-items: center; gap: 0.3rem; margin: 0; }
@@ -63,21 +62,25 @@
 .jr-meta-more { font-weight: 400; color: var(--sl-color-gray-2); }
 .jr-meta-soon { color: var(--jr-ink); }
 
-.jr-card-stage { align-self: flex-start; max-width: 100%; overflow-wrap: anywhere; padding: 0.1rem 0.55rem; border-radius: 999px; background: var(--jr-soft); color: var(--jr-ink); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
-.jr-card-access { display: inline-flex; align-items: flex-start; gap: 0.35rem; align-self: flex-start; max-width: 100%; padding: 0.15rem 0.65rem; border: 1.5px solid var(--bb-line); border-radius: 0.9rem; background: var(--bb-chip-bg); font-size: 0.86rem; font-weight: 700; }
-.jr-card-access .bb-icon { flex: none; margin-top: 0.12rem; color: var(--jr-ink); }
+.jr-card-stage { color: var(--jr-ink); font-size: 0.8rem; font-weight: 800; }
+.jr-card-access { display: flex; align-items: flex-start; gap: 0.35rem; color: var(--jr-ink); font-size: 0.86rem; font-weight: 700; }
+.jr-card-access .bb-icon { flex: none; margin-top: 0.12rem; }
 .jr-card-access span { min-width: 0; overflow-wrap: anywhere; }
 
 .jr-card-status { font-size: 0.9rem; font-weight: 700; color: var(--bb-good); }
 .jr-card-status[hidden] { display: none; }
 .jr-card-action { margin-top: auto !important; padding-top: 0.15rem; }
-.jr-card .jr-start { width: 100%; max-width: 100%; min-height: 2.6rem; justify-content: center; text-align: center; padding: 0.45rem 1rem; white-space: normal; overflow-wrap: anywhere; }
+.jr-card .jr-start { width: 100%; max-width: 100%; min-height: 2.6rem; justify-content: space-between; text-align: start; padding: 0.45rem 0.8rem; white-space: normal; overflow-wrap: anywhere; border-radius: var(--bb-radius-sm); box-shadow: none; }
+.jr-card:not([data-journey-card='use-copilot']) .jr-start { background: var(--bb-card); color: var(--jr-ink); border-color: var(--jr-line); }
+.jr-card .jr-start:hover { background: var(--bb-yellow); color: var(--bb-ink); border-color: var(--bb-ink); box-shadow: none; }
+.jr-card[data-journey-state] :is(.jr-try, .jr-card-stage) { display: none; }
 .jr-card .jr-start > span { min-width: 0; }
 .jr-card-more { font-size: 0.9rem; }
 
 /* ---------- One journey page ---------- */
 .jr-page > * + * { margin-top: 1.4rem; }
 .jr-page-who { font-size: 1.1rem; color: var(--sl-color-gray-2); }
+.jr-page .jr-sign + .jr-page-who { margin-top: 0.4rem; }
 .jr-page .jr-meta { font-size: 0.95rem; }
 .jr-page-start { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
 .jr-page-start .bb-button { margin: 0; }
@@ -136,54 +139,7 @@
 .jr-cant > * { margin: 0; }
 .jr-cant > * + * { margin-top: 0.6rem; }
 .jr-cant ul { padding-inline-start: 1.2rem; }
-
-/* ---------- Path picker: one question at a time with JavaScript, a plain table without it ---------- */
-.jr-pick { padding: 1rem 1.1rem 1.1rem; border: 2px solid var(--bb-line); border-radius: var(--bb-radius); background: var(--bb-card); }
-.jr-pick[hidden], .jr-pick-q[hidden], .jr-pick-result[hidden], .jr-pick-static[hidden], .jr-pick-ask[hidden], .jr-needs[hidden] { display: none; }
-/* With JavaScript the questions show from the first paint and the table never does (pick.astro marks the page). */
-html[data-pick-js] .jr-pick[data-picker][hidden] { display: block; }
-html[data-pick-js] .jr-pick-static { display: none; }
-.jr-pick > * { margin: 0; }
-.jr-pick > * + * { margin-top: 0.8rem; }
-.jr-pick-count { font-size: 0.88rem; font-weight: 800; letter-spacing: 0.02em; color: var(--sl-color-gray-2); }
-.jr-pick fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-.jr-pick legend { padding: 0; font-family: var(--bb-font-display); font-size: clamp(1.25rem, 3vw, 1.55rem); font-weight: 800; line-height: 1.25; }
-.jr-pick-hint { margin: 0.3rem 0 0; color: var(--sl-color-gray-2); }
-.jr-pick-options { display: grid; gap: 0.5rem; margin: 0.8rem 0 0; padding: 0; list-style: none; }
-.jr-pick-options li { margin: 0; }
-.jr-pick-options label { display: flex; align-items: center; gap: 0.7rem; min-height: 2.9rem; padding: 0.35rem 0.8rem; border: 1.5px solid var(--bb-line); border-radius: var(--bb-radius-sm); cursor: pointer; overflow-wrap: anywhere; }
-.jr-pick-options input { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--bb-teal); }
-.jr-pick-options label:has(input:checked) { border-color: var(--bb-ink); background: var(--bb-chip-bg); font-weight: 700; }
-:root[data-theme='dark'] .jr-pick-options label:has(input:checked) { border-color: var(--bb-yellow); }
-.jr-pick-say { font-weight: 700; }
-.jr-pick-all { font-size: 0.95rem; }
-.jr-pick-result { padding: 1rem 1.1rem; border: 2px solid var(--bb-ink); border-radius: var(--bb-radius); background: var(--bb-card); box-shadow: 4px 4px 0 var(--bb-yellow-deep); }
-.jr-pick-result > * { margin: 0; }
-.jr-pick-result > * + * { margin-top: 0.75rem; }
-.jr-pick-kicker { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sl-color-gray-2); }
-.jr-pick-result h2 { margin-top: 0.15rem; font-size: clamp(1.35rem, 3.2vw, 1.7rem); }
-.jr-pick-result h2::after, .jr-pick-static h2::after { display: none; }
-.jr-pick-result h3 { font-size: 1.05rem; }
-.jr-pick-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
-.jr-pick-facts div { min-width: 0; }
-.jr-pick-facts dt { font-size: 0.85rem; font-weight: 800; color: var(--sl-color-gray-2); }
-.jr-pick-facts dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
-.jr-pick-notes { margin: 0; padding-inline-start: 1.2rem; }
-.jr-pick-notes[hidden] { display: none; }
-.jr-pick-ask { padding: 0.7rem 0.9rem; border-inline-start: 5px solid var(--bb-yellow-deep); background: var(--sl-color-bg); }
-.jr-pick-ask ul { margin: 0.4rem 0 0; padding-inline-start: 1.2rem; }
-.jr-pick-actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
-/* The verdict button names a page, so it can be long: on a zoomed narrow phone it may break a long word rather than scroll sideways. */
-.jr-pick-actions .bb-button { max-width: 100%; overflow-wrap: anywhere; }
-.jr-pick-static > * { margin: 0; }
-.jr-pick-static > * + * { margin-top: 0.75rem; }
-.jr-pick-table { width: 100%; border-collapse: collapse; }
-.jr-pick-table th, .jr-pick-table td { padding: 0.6rem 0.7rem; vertical-align: top; text-align: start; border-bottom: 1px solid var(--bb-line); overflow-wrap: anywhere; }
-.jr-pick-table th[scope='row'] { width: 45%; font-weight: 700; }
-.jr-pick-table td > a { font-weight: 800; }
-.jr-pick-cell { display: block; margin-top: 0.25rem; font-size: 0.93rem; }
-.jr-pick-table-notes { margin: 0; padding-inline-start: 1.2rem; }
-.jr-pick-table-notes li + li { margin-top: 0.35rem; }
+.jr-needs[hidden] { display: none; }
 /* ---------- Monday morning in 10 minutes (on the "Use Copilot every day" page) ---------- */
 .bb-ten > h2 { font-size: clamp(1.4rem, 3.2vw, 1.9rem); }
 .bb-ten-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.6rem; counter-reset: ten; }
@@ -202,8 +158,21 @@ html[data-pick-js] .jr-pick-static { display: none; }
   .jr-step-num { width: 2.1rem; height: 2.1rem; }
 }
 
+@container (min-width: 14rem) {
+  .jr-card-stage[data-journey-stage] { grid-area: 4 / 2; }
+  .jr-card-stage[data-journey-stage] ~ .jr-card-access { grid-column: 1; }
+}
+@container (min-width: 18rem) {
+  .jr-card-head { min-height: 4.6rem; }
+}
+@container (max-width: 13rem) {
+  .jr-card-head { display: block; }
+  .jr-card-head svg { display: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .jr-card .jr-start { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+  .jr-card :is(.bb-icon-arrow, .jr-result) { transition: transform 0.16s ease; }
+  .jr-card:is(:hover, :focus-within) .bb-icon-arrow { transform: translateX(0.22rem); }
+  .jr-card:is(:hover, :focus-within) .jr-result { transform: translateY(-4px); }
 }
 
 /* Links inside the journey blocks use the theme's link colour (Starlight only colours links in prose). */

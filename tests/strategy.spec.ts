@@ -14,6 +14,9 @@ test('every step on every lab page has exactly one Report this step link with th
     await page.goto(`${BASE}${p.path}`);
     const wholeLab = new URL(await page.locator('a[data-report-lab]').getAttribute('href') ?? '');
     expect(new URL(wholeLab.searchParams.get('page') ?? '').pathname).toBe(`${BASE}${p.path}`);
+    // The question and the link read as two phrases, not "out of date?Report".
+    expect(await page.locator('.bb-lab-issue').evaluate((el) => el.textContent!.replace(/\s+/g, ' ').trim()), p.path)
+      .toBe('Something wrong or out of date? Report an issue with this lab.');
     const steps = await page.locator('.bb-steps > li').evaluateAll((items) => items.map((item) => ({
       stepId: item.id,
       hrefs: Array.from(item.querySelectorAll('a[data-report-step]'), (link) => link.getAttribute('href')),
@@ -49,17 +52,17 @@ test('every report link opens an issue form that exists', () => {
 });
 
 test('freshness chip shows the date, the surface and a word, not just a colour', async ({ page }) => {
-  await page.goto(`${BASE}/labs/sample-placeholder/`);
+  await page.goto(`${BASE}/labs/level-50-see-it/`);
   const chip = page.locator('[data-fresh]');
   await expect(chip).toContainText('Verified');
-  await expect(chip).toContainText('10 December 2026');
-  await expect(chip).toContainText('Copilot Chat (web)');
+  await expect(chip).toContainText('13 December 2026');
+  await expect(chip).toContainText('Copilot Chat (web) and Cowork (web)');
   await expect(chip.locator('[data-fresh-word]')).toHaveText(/Fresh|Check soon|May be out of date/);
 });
 
 test('a lab older than 90 days shows the stale banner', async ({ page }) => {
   await page.clock.install({ time: new Date('2027-06-01T09:00:00Z') });
-  await page.goto(`${BASE}/labs/sample-placeholder/`);
+  await page.goto(`${BASE}/labs/level-50-see-it/`);
   await expect(page.locator('[data-fresh]')).toHaveAttribute('data-state', 'stale');
   await expect(page.getByText('This page may be out of date.')).toBeVisible();
 });

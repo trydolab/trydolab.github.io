@@ -88,6 +88,8 @@
 /* Print just the card, on one page, in black and white friendly colours. */
 @media print {
   @page { margin: 14mm; }
-  .sl-markdown-content > :not(.pc-card), #_top, .pagination-links, .sl-container > footer { display: none !important; }
-  .pc-card { box-shadow: none; margin: 0; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sl-markdown-content > :not(.pc-card), main .content-panel:has(#_top), .bb-reading, .pagination-links, .sl-container > footer { display: none !important; }
+  main .content-panel { padding: 0 !important; }
+  /* A little smaller, so the whole card fits on one A4 or Letter page. */
+  .pc-card { zoom: 0.85; box-shadow: none; margin: 0; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

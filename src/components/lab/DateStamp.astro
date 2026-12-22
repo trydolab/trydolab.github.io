@@ -18,6 +18,6 @@ const word = { fresh: 'Fresh', aging: 'Check soon', stale: 'May be out of date' 
 <span class="bb-chip bb-chip-date bb-fresh" data-fresh data-date={iso} data-green={FRESH_GREEN_DAYS} data-red={FRESH_RED_DAYS} data-state={state}>
   <span class="bb-chip-label">Verified</span>
   <time datetime={iso}>{human}</time>
-  <span>on {surface}.</span>
+  <span>on {surface.replace(/\.\s*$/, '')}.</span>
   <strong data-fresh-word>{word}</strong>
 </span>

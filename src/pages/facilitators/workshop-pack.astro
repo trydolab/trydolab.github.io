@@ -92,10 +92,12 @@ const levelId = (f: any) => f.guide;
     <h2 id="files-h">3. Pick your files</h2>
     <p>We ticked the files for your session. Change any you like.</p>
     <div class="fk-actions">
+      <button type="button" class="bb-btn bb-btn-quiet" data-fk-show aria-controls="fk-file-groups">Show all {files.length} files</button>
       <button type="button" class="bb-btn bb-btn-quiet" data-fk-all>Tick all</button>
       <button type="button" class="bb-btn bb-btn-quiet" data-fk-none>Untick all</button>
       <p class="fk-meta" data-fk-count role="status"></p>
     </div>
+    <div id="fk-file-groups">
     {
       groups.map((grp) => (
         <fieldset class="fk-files-group">
@@ -115,7 +117,7 @@ const levelId = (f: any) => f.guide;
                     data-deck={f.file === 'slides-manager-15.html' ? 'manager-15' : undefined}
                   />
                   <span>
-                    {f.title}
+                    {f.title}{' '}
                     <span class="fk-meta">{f.file}</span>
                   </span>
                 </label>
@@ -125,6 +127,7 @@ const levelId = (f: any) => f.guide;
         </fieldset>
       ))
     }
+    </div>
 
     <h2 id="build-h">4. Build your zip</h2>
     <div class="fk-actions">
@@ -146,12 +149,12 @@ const levelId = (f: any) => f.guide;
   }
 
   <h2 id="all-files">Every file</h2>
-  <p>Open or download one file at a time. Slides open in your browser. Print them to save as PDF.</p>
+  <p>Open a group to get one file at a time. Slides open in your browser. Print them to save as PDF.</p>
   <p>Get the <a href={`${base}/download-pack/`}>Bright Bikes practice pack</a> too. It has the practice emails and lab files.</p>
   {
     groups.map((grp) => (
-      <>
-        <h3>{grp.title}</h3>
+      <details class="fk-every">
+        <summary>{grp.title} ({grp.files.length} files)</summary>
         <ul>
           {grp.files.map((f: any) => (
             <li>
@@ -160,7 +163,7 @@ const levelId = (f: any) => f.guide;
             </li>
           ))}
         </ul>
-      </>
+      </details>
     ))
   }
   </div>

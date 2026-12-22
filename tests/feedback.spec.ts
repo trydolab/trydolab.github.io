@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { BASE } from '../playwright.config';
 import { PUBLIC_EXPORT } from '../scripts/lib/public-export.mjs';
+import { latestNews } from '../src/lib/changelog.mjs';
 import { openStepHelp, pickTheme } from './helpers';
 
 const LAB = `${BASE}/labs/level-50-see-it/`;
@@ -59,8 +60,22 @@ test.describe('header and home', () => {
 });
 
 test.describe('lab cards', () => {
+  test('opening the floor and ceiling keeps the learner on the catalogue', async ({ page, isMobile }) => {
+    await page.goto(`${BASE}/labs/`);
+    await page.locator('#by-level > summary').click();
+    const url = page.url();
+    const fold = page.locator('[data-lab-card]:visible .bb-card-more').first();
+    const summary = fold.locator('summary');
+    if (isMobile) await summary.tap();
+    else await summary.click();
+    await expect(fold.locator('dl')).toBeVisible();
+    await expect(page).toHaveURL(url);
+  });
+
   test('cards show the details and the filters narrow them', async ({ page }) => {
     await page.goto(`${BASE}/labs/`);
+    // Navigation round: the level list is one closed disclosure under the mini labs; open it as a learner would.
+    await page.locator('#by-level > summary').click();
     const cards = page.locator('[data-lab-card]');
     const all = await cards.count();
     expect(all).toBeGreaterThanOrEqual(4);
@@ -201,9 +216,41 @@ test.describe('new pages', () => {
 
   test('changelog lists the releases from CHANGELOG.md', async ({ page }) => {
     await page.goto(`${BASE}/changelog/`);
-    await expect(page.getByRole('heading', { level: 2, name: /Phase 7/ })).toBeVisible();
-    // "Phase 1:" so that the Phase 16 entry does not also match.
-    await expect(page.getByRole('heading', { level: 2, name: /Phase 1:/ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: /feedback and a new header/ })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: /the first build/ })).toBeVisible();
+    // Learners read this page: no build codes, test hooks or unfinished-check marks.
+    await expect(page.locator('main')).not.toContainText(/Phase \d|Release candidate|data-journey-bar|not yet checked/);
+  });
+
+  test('the "what is new" note keeps a quoted question inside its sentence', () => {
+    const md = '## 1.0\n\n### Added\n\n- One question: "Which path?" Pick it on the home page. More.\n';
+    expect(latestNews(md, 1)?.lines).toEqual(['One question: "Which path?" Pick it on the home page.']);
+  });
+});
+
+test.describe('search', () => {
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'Search ranking is the same on every screen.'));
+
+  test('the search box puts an agent lesson before the catalogue', async ({ page }) => {
+    await page.goto(`${BASE}/`);
+    await page.locator('site-search [data-open-modal]').click();
+    const search = page.getByRole('dialog', { name: 'Search' });
+    await search.getByPlaceholder('Search').fill('how do i make an agent');
+    await expect(search.locator('.pagefind-ui__result-title a').first()).toHaveAttribute('href', `${BASE}/labs/studio-create-agent/`);
+  });
+
+  test('a how-to question does not open the fix finder, and an error still does', async ({ page }) => {
+    await page.goto(`${BASE}/`);
+    const top = (q: string) =>
+      page.evaluate(async ({ q, base }) => {
+        const pf = await import(/* @vite-ignore */ `${base}/pagefind/pagefind.js`);
+        // The search box uses Starlight's ranking settings, not Pagefind's own defaults.
+        await pf.options({ ranking: { pageLength: 0.1, termFrequency: 0.1, termSaturation: 2, termSimilarity: 9 } });
+        const s = await pf.search(q);
+        return (await s.results[0].data()).url as string;
+      }, { q, base: BASE });
+    expect(await top('how do i make an agent')).not.toBe(`${BASE}/oops/`);
+    expect(await top('error')).toBe(`${BASE}/oops/`);
   });
 });
 

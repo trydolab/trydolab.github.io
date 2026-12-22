@@ -10,7 +10,7 @@ import sales from './sales.mjs';
  * @typedef {{ math?: { says: string, calc: string }[], facts?: string[], count?: { says: number, of: string[] } }} Checks
  * @typedef {{
  *   id: string, kind: 'email'|'meeting', from: string, subject: string, body: string, note?: string,
- *   trap: Trap, category: string, urgency: 'Low'|'Normal'|'High', action: Action, alsoOk?: Action[],
+ *   trap: Trap, category: string, alsoCategory?: string[], urgency: 'Low'|'Normal'|'High', alsoUrgency?: ('Low'|'Normal'|'High')[], action: Action, alsoOk?: Action[],
  *   why: string, outcome: string, question: string, choices: [string, string, string], right: 0|1|2, checks?: Checks,
  * }} LensItem
  * @typedef {{

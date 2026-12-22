@@ -1,6 +1,7 @@
 // The pack zips that `npm run pack` writes to public/downloads/. One entry per folder in pack/.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { calmText } from '../../src/lib/unchecked.mjs';
 
 export const PACK_ZIPS = [
   { dir: 'pack/bright-bikes', prefix: 'bright-bikes', zip: 'bright-bikes-pack-v1.zip' },
@@ -26,7 +27,8 @@ export function packEntries({ dir, prefix }) {
   const files = {};
   for (const full of walk(dir).sort()) {
     const path = `${prefix}/` + relative(dir, full).split('\\').join('/');
-    files[path] = [readFileSync(full), { mtime: FIXED_DATE, level: 9 }];
+    const data = path.endsWith('.md') ? Buffer.from(calmText(readFileSync(full, 'utf8'))) : readFileSync(full);
+    files[path] = [data, { mtime: FIXED_DATE, level: 9 }];
   }
   return files;
 }

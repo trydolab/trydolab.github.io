@@ -9,7 +9,7 @@ export const FIELDS = [
   { id: 'goal3', label: 'Goal 3', hint: 'For example: Spot stock running low.', max: 80 },
   { id: 'style', label: 'How I like summaries', hint: 'For example: Short bullet points, most urgent first.', max: 100 },
   { id: 'urgent', label: 'What counts as urgent', hint: 'For example: Safety, money, or a customer waiting.', max: 100 },
-  { id: 'never', label: 'What it must never do', hint: 'For example: Never send anything. Never guess prices.', max: 120 },
+  { id: 'never', label: 'What it must never do', hint: 'For example: Never guess prices or dates.', max: 120 },
 ];
 
 export const DEFAULTS = {
@@ -19,7 +19,8 @@ export const DEFAULTS = {
   goal3: 'Spot problems early',
   style: 'Short bullet points, most urgent first',
   urgent: 'Safety, money, or a customer who is waiting',
-  never: 'Never send anything. Never guess facts',
+  // The safety line already says "Do not send anything", so this default adds something new.
+  never: 'Never guess facts or prices',
 };
 
 /** Tidy one answer: trim, one space between words, cut to the limit, no full stop at the end. */
@@ -76,7 +77,7 @@ export function buildBriefing(values = {}) {
     'What: Give me my daily briefing.',
     "Which: Use only my emails and calendar from the last working day, or what I paste below.",
     dont,
-    `Show me: ${v.style}. Put urgent things first. Urgent means: ${v.urgent}. Then one line on what I should check.`,
+    `Show me: ${v.style}.${/urgent/i.test(v.style) ? '' : ' Put urgent things first.'} Urgent means: ${v.urgent}. Then one line on what I should check.`,
   ].join('\n');
   const weekly = [
     context,

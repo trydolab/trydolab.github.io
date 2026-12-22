@@ -299,14 +299,18 @@ test('a help note can be made for a friend', async ({ browser }) => {
 
 test('the Oops finder lists every stuck item and filters', async ({ page }) => {
   await page.goto(`${BASE}/oops/`);
-  const items = readdirSync('src/content/labs')
+  const labs = readdirSync('src/content/labs')
     .filter((f) => f.endsWith('.md'))
-    .flatMap((f) => {
-      const l = parse(/^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(`src/content/labs/${f}`, 'utf8'))![1]);
-      return l.exercises.flatMap((e: any) =>
+    .map((f) => parse(/^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(`src/content/labs/${f}`, 'utf8'))![1]));
+  // Template sample labs are for maintainers, so their placeholder Stuck boxes stay off the learner list.
+  for (const l of labs.filter((x: any) => x.sample)) await expect(page.locator('.bb-oops-list')).not.toContainText(l.title);
+  const items = labs
+    .filter((l: any) => !l.sample)
+    .flatMap((l: any) =>
+      l.exercises.flatMap((e: any) =>
         e.stuck.map((s: any) => `${s.problem} ${s.fix} ${l.title} ${e.verb}: ${e.title}`.toLowerCase()),
-      );
-    });
+      ),
+    );
   await expect(page.locator('[data-oops-item]:visible')).toHaveCount(items.length);
   const matches = items.filter((t: string) => t.includes('price') && t.includes('list')).length;
   expect(matches).toBeGreaterThan(0);
@@ -480,3 +484,95 @@ test('a placeholder\'s "Picture coming" slot describes the picture, not a produc
     }
   }
 });
+
+// Found by reading every lab as a first-time learner. Each of these failed before its fix.
+test.describe('full lab pages', () => {
+  const at = (slug: string) => `${BASE}/labs/${slug}/`;
+
+  test('an opened file card keeps a proper fold marker', async ({ page }) => {
+    await page.goto(at('level-100-catch-up-and-follow-up'));
+    const head = page.locator('details[data-see-more] > summary').first();
+    await head.click();
+    // It must finish at 90deg. The site's own 45deg chevron turn drew a broken corner here.
+    await expect.poll(() => head.evaluate((s) => getComputedStyle(s, '::before').transform)).toBe('matrix(0, 1, -1, 0, 0, 0)');
+  });
+
+  test('a narrow phone keeps file names whole and quiz questions inside the page', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(at('level-100-catch-up-and-follow-up'));
+    const names = page.locator('.bb-see-compact code.bb-see-file-name');
+    expect(await names.count()).toBeGreaterThan(0);
+    for (const name of await names.all()) {
+      expect(await name.evaluate((el) => el.clientWidth > 0 && el.scrollWidth <= el.clientWidth + 1), await name.innerText()).toBe(true);
+    }
+    await page.goto(at('foundations-environment-variables'));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  });
+
+  test('the riding bike is clear of the pinned bar and rides as you scroll', async ({ page }) => {
+    await page.goto(at('foundations-environment-variables'));
+    const bike = page.locator('.bb-ridebar-bike');
+    const start = (await bike.boundingBox())!.x;
+    await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+    const bar = (await page.locator('mobile-starlight-toc nav').boundingBox())!;
+    await expect.poll(async () => (await bike.boundingBox())!.y).toBeGreaterThanOrEqual(bar.y + bar.height - 1);
+    await expect.poll(async () => (await bike.boundingBox())!.x).toBeGreaterThan(start + 100);
+  });
+
+  test('the pinned bar names the exercise on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${BASE}/labs/agent-builder-ground-in-files/`);
+    await page.locator('#exercise-2-step-2').evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'start' }));
+    await expect(page.locator('.bb-lesson-where')).toHaveText(/Exercise 2.*step 2/, { useInnerText: true });
+  });
+
+  test('items that sit side by side line up', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(at('agent-builder-ground-in-files'));
+    const tops = await page.locator('.bb-lanes').first().locator('> *').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+    expect(tops.length).toBe(2);
+    expect(tops[1]).toBe(tops[0]);
+  });
+
+  test('on paper, file lines wrap and the zoom hint is left off', async ({ page }) => {
+    await page.goto(at('level-100-ask-and-delegate'));
+    const cut = () => page.locator('.bb-see-file-box pre:visible').evaluateAll((els) => els.filter((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1).length);
+    expect(await cut()).toBeGreaterThan(0); // on screen these scroll; paper cannot
+    await page.emulateMedia({ media: 'print' });
+    expect(await cut()).toBe(0);
+    await expect(page.locator('.bb-shot-zoom:visible')).toHaveCount(0);
+  });
+
+  test('help and stuck boxes name the tool the lab really uses', async ({ page }) => {
+    await page.goto(at('foundations-solution'));
+    const foundations = page.locator('.bb-stuck').first();
+    await expect(foundations.locator('dt').first()).toHaveText("Can't build this?");
+    await expect(foundations.locator('[data-stuck-practice] a')).toHaveAttribute('href', `${BASE}/solution-explorer/`);
+    await page.goto(at('studio-create-agent'));
+    await expect(page.locator('.bb-stuck dt').first()).toHaveText("Can't open Copilot Studio?");
+  });
+
+  test('a lab that only costs credits above the floor says so', async ({ page }) => {
+    await page.goto(at('cowork-projects'));
+    await expect(page.locator('.bb-chip-credits-v2')).toContainText('None on the floor path');
+  });
+
+  test('a picture with one outline and no number gets no "(1)" marker', async ({ page }) => {
+    await page.goto(at('studio-workflow-tool'));
+    const step = page.locator('#exercise-2-step-1');
+    await expect(step.locator('.bb-step-text')).toContainText('Add a tool');
+    await expect(step.locator('.bb-marker')).toHaveCount(0);
+    await expect(step.locator('.bb-step-text')).not.toContainText('(1)');
+  });
+
+  test('no stray full stop after a question, and table regions have their own names', async ({ page }) => {
+    await page.goto(at('level-100-catch-up-and-follow-up'));
+    await expect(page.locator('.bb-verify')).toContainText('What did I miss?');
+    await expect(page.locator('.bb-verify')).not.toContainText('?.');
+    await page.goto(at('level-100-ask-and-delegate'));
+    const names = await page.locator('.bb-pack-md-table').evaluateAll((els) => els.map((el) => el.getAttribute('aria-label')));
+    expect(names.length).toBeGreaterThan(1);
+    expect(new Set(names).size).toBe(names.length);
+  });
+});
+

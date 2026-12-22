@@ -465,6 +465,11 @@ test.describe('Pick up where you left off', () => {
     await expect(page.locator('[data-resume]')).toBeHidden();
     await page.locator('#exercise-1-step-2').scrollIntoViewIfNeeded();
     await page.evaluate(() => document.getElementById('exercise-1-step-2')!.scrollIntoView({ block: 'center' }));
+    // A scroll the page made is not reading (tester P2, navigation round); the learner's own scroll is.
+    await page.waitForTimeout(1200);
+    expect((await stored(page))?.labs?.['level-50-see-it']?.at).toBeUndefined();
+    await page.mouse.move(100, 300);
+    await page.mouse.wheel(0, 8);
     await expect.poll(async () => (await stored(page))?.labs?.['level-50-see-it']?.at, { timeout: 5000 }).toBe('exercise-1-step-2');
     expect((await stored(page)).days).toEqual([]);
   });

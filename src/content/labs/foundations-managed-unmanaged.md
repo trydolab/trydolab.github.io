@@ -16,7 +16,7 @@ setup:
   ceiling:
     summary: Export the triage solution from dev as managed. Import it into test with its mail flow off. Then check it layer by layer.
     needs:
-      - These steps follow the standard route, proven live on 14 December 2026. On the newer workflow designer, a live upgrade dropped a connection binding and a variable. Move the helper on the standard route only.
+      - These steps follow the standard route, which we tested on 14 December 2026. On the newer workflow designer, our upgrade dropped a connection binding and a variable. Move the helper on the standard route only.
       - The triage solution in dev, from the setup lab or the build lab. Its mail flow, Bright Bikes - Triage mail, is off.
       - A test environment that is not Default. It needs Dataverse. Ask your admin.
       - The right to export in dev and import in test. Learn names roles such as System Customizer. Check your own roles. TO VERIFY.
@@ -27,7 +27,7 @@ setup:
     - Ask who pays for credits in test before you start.
   cost:
     could_cost:
-      - Exporting and importing start no runs. In our live run, the mail flow arrived off.
+      - Exporting and importing start no runs. In our test, the mail flow arrived off.
       - This lab runs nothing. A test email later is 6.78 credits metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. On the newer designer route we measured 61.7, all billed.
       - A mail flow left on in test runs on every matching email.
     limit:
@@ -36,12 +36,12 @@ setup:
       - Ask your admin for a fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan.
 credits_estimate:
   floor: None measured. The floor is reading and paper practice. It starts no runs.
-  ceiling: Export and import start no runs. In our live run the mail flow arrived off. This lab runs nothing. A later test email is 6.78 credits metered, 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026.
+  ceiling: Export and import start no runs. In our test the mail flow arrived off. This lab runs nothing. A later test email is 6.78 credits metered, 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026.
 # A draft: nobody has walked this page yet. It shows "Not walked yet".
 last_verified: 2026-12-13
 verified_on:
   surface: Power Apps solutions, Power Automate and Copilot Studio (not walked on screen yet)
-  tenant: The steps follow the E5 live run on 14 December 2026, done through the API with no browser. Not walked on screen yet.
+  tenant: Our test run on 14 December 2026. Not walked on screen yet.
   locale: en-US
 ui_labels:
   - pp-advanced-settings
@@ -67,8 +67,8 @@ first_win_minutes: 4
 starter_pack: bright-bikes
 prev: level-300-measure-and-scale
 next: foundations-pipelines
-promise: You will know which box goes where. The helper ships to test as a sealed box, switched off.
-scenario: The helper works in dev. Now a second person wants to try it in test.
+promise: Check which version runs in test. Keep the mail flow off.
+scenario: Trace the layers on paper first. If you import the managed copy, can the tester see Max's fix or an older edit?
 preview: true
 journeys:
   - autonomous-agent
@@ -88,15 +88,15 @@ infrastructure:
 why: Test proves the helper works in a room where you did not build it. A sealed box stops quick fixes that drift away from dev. Checking the layers shows that what runs is what you shipped.
 model:
   plain: Unmanaged is the box you are still packing. Managed is the sealed box you ship. You can look inside a sealed box, but you do not change it there.
-  architect: Build unmanaged in dev. Export it as managed for test. You cannot export a managed solution. You cannot import it where its unmanaged source lives. Managed properties can let some parts change in test. This lab forbids that. Most parts take the top layer. Model-driven apps, forms and site maps merge. An edit in test adds an unmanaged layer that hides later releases. Deleting a managed solution removes its parts, and the data in its custom tables. Deleting an unmanaged one removes only the box. Upgrade removes parts the new version drops. {{ui:pp-stage-for-upgrade}} keeps both until you apply it. Update leaves dropped parts behind. Keep each release zip and the last good source. Recover by rolling forward with a higher version. An older managed zip is not a general way back. A flow imports in the state it was exported in. Export with the trigger off, and read the state back after every import. In our live run, the import also published the agent by itself.
+  architect: Build unmanaged in dev. Export it as managed for test. You cannot export a managed solution. You cannot import it where its unmanaged source lives. Managed properties can let some parts change in test. This lab forbids that. Most parts take the top layer. Model-driven apps, forms and site maps merge. An edit in test adds an unmanaged layer that hides later releases. Deleting a managed solution removes its parts, and the data in its custom tables. Deleting an unmanaged one removes only the box. Upgrade removes parts the new version drops. {{ui:pp-stage-for-upgrade}} keeps both until you apply it. Update leaves dropped parts behind. Keep each release zip and the last good source. Recover by rolling forward with a higher version. An older managed zip is not a general way back. On a first import, a flow arrives in the state it was exported in. Later updates keep the state it has in test. Export with the trigger off, and read the state back after every import. In our test, the import also published the agent by itself.
 traps:
   - trap: Upgrading with the trigger on
     type: mistake
     breaks: The new version could run on real mail before you check it.
-    fix: Switch the trigger off before you upgrade. In our live test, a flow turned off stayed off across the upgrade.
+    fix: Switch the trigger off in test before you upgrade. In our test, a flow turned off stayed off across the upgrade.
   - trap: Importing an older zip to undo a change
     type: mistake
-    breaks: In our live test, the tools accepted an older zip and left a mixed state.
+    breaks: In our test, the tools accepted an older zip and left a mixed state.
     fix: Fix it in dev and ship a higher version. Roll forward, never back.
   - trap: Fixing a bug straight in test
     type: mistake
@@ -111,16 +111,17 @@ traps:
     breaks: It removes its parts, and any data in its custom tables.
     fix: Roll forward from dev with a higher version. Delete only on purpose.
   - trap: Keeping only the managed zip
+    type: mistake
     breaks: You cannot edit or export a sealed box. An older zip is not a safe way back.
     fix: Keep the unmanaged source in dev, and every release zip. Practise recovery with a higher version.
   - trap: Exporting with the trigger on
     type: mistake
-    breaks: A flow imports in the state it was exported in. The mail flow would wake in test on the first tagged email.
+    breaks: On a first import, a flow arrives as exported. The mail flow would wake on the first tagged email.
     fix: Turn the mail flow off in dev before you export. Read its state back after every import.
   - trap: Skipping the off check after import
     breaks: The mail flow could wake on test mail. Each run that reaches the agent uses credits.
     fix: Check the mail flow says off before any test. Reload and check again.
-keep: The triage solution, managed, in test. The managed zip, saved with its version. A filled post-import checklist.
+keep: A checklist for the tester. If you moved a copy, keep its versioned zip. Record that mail stayed off after reload.
 scenario_id: bb-triage-ship
 exercises:
   - verb: Sort
@@ -129,7 +130,7 @@ exercises:
     tool: This page
     outcome: Say which box goes in dev, and which goes in test.
     steps:
-      - instruction: Read the plain words box near the top of this page.
+      - instruction: Meet Max, our made-up builder. Open Details near the top. Which box can Max still edit?
         see:
           kind: page
           says: Unmanaged is the open box you are still packing. Managed is the sealed box you ship.
@@ -157,7 +158,7 @@ exercises:
         why: Oops, a slipped chain! A fix in test hides the next release.
     stuck:
       - problem: I cannot find the plain words box.
-        fix: Scroll to the top of this page. It sits under the finish line.
+        fix: Scroll to the top. Open Details, then look for In plain words.
   - verb: Stack
     title: Read the layers, on paper
     minutes: 8
@@ -172,10 +173,10 @@ exercises:
         see:
           kind: page
           says: The edit on top. It is an unmanaged layer, so it wins.
-      - instruction: Now Max ships 1.0.0.2 with a fix. The test edit is still on top. Does the fix show?
+      - instruction: Put version 1.0.0.2 below the test edit. Which layer wins now?
         see:
           kind: page
-          says: No. The old edit still wins. Learn has a command to remove that layer. It cannot be undone, so ask first. Then fix only in dev.
+          says: The test edit still wins. Learn has a command to remove that layer. It cannot be undone, so ask first. Then fix only in dev.
       - instruction: Find the layers row in part 3 of the post-import checklist. You check it after every import.
         see:
           kind: file
@@ -183,7 +184,7 @@ exercises:
           says: The row asks for no unmanaged layer on top.
           start: 37
           lines: 1
-    result_check: You can read a stack and say which layer runs. You know why an edit in test hides a release.
+    result_check: The test edit still sits on top. It hides the fix in 1.0.0.2. Make the fix in dev.
     reveal: Most parts take the top layer. Model-driven apps, forms and site maps merge instead. A flow is not one of those, so the top wins.
     check:
       question: Your new release is in test, but the old behaviour still shows. What is the likely cause?
@@ -203,7 +204,7 @@ exercises:
     outcome: Export the triage solution from dev as managed, with a higher version.
     steps:
       - instruction: In dev, open the Bright Bikes Triage solution. Check Bright Bikes - Triage mail says off (1).
-        help: Export it off. Learn says a flow imports in the state it was exported in. In our live run, it left dev off and arrived in test off. On? Turn it off with {{ui:sr-turn-off}} first. No dev, or no triage solution? Read these steps. Then fill part 1 of the checklist with what you expect. That is the floor.
+        help: Export it off. Learn says a first import keeps that state. In our test, it arrived in test off. On? Turn it off first, with {{ui:sr-turn-off}} or the {{ui:sr-flow-enabled}} switch. No dev, or no triage solution? Read these steps. Then fill part 1 of the checklist with what you expect. That is the floor.
         screenshot:
           light: /screenshots/foundations-managed-unmanaged/fmu-dev-mail-off.light.webp
           dark: /screenshots/foundations-managed-unmanaged/fmu-dev-mail-off.dark.webp
@@ -219,8 +220,8 @@ exercises:
                   y: 436
                   width: 1487
                   height: 68
-      - instruction: In the solutions list, pick Bright Bikes Triage and export the solution. In {{ui:pp-before-you-export}}, select {{ui:pp-publish-all-changes}} (1). Then move on.
-        help: Only published parts are exported. Does this step change the mail flow's state? TO VERIFY. You check it again at the end. In our run, the button said Export solution.
+      - instruction: Pick Bright Bikes Triage, then export. In {{ui:pp-before-you-export}}, under {{ui:pp-publish-all-changes}} (1), use the publish button. Then select Next.
+        help: Only published parts are exported. Whether this changes the mail flow's state is TO VERIFY. You check it again at the end. In our test, the button said Export solution.
         screenshot:
           light: /screenshots/foundations-managed-unmanaged/fmu-before-you-export.light.webp
           dark: /screenshots/foundations-managed-unmanaged/fmu-before-you-export.dark.webp
@@ -264,7 +265,7 @@ exercises:
         screenshot:
           light: /screenshots/foundations-managed-unmanaged/fmu-run-checker-ticked.light.webp
           dark: /screenshots/foundations-managed-unmanaged/fmu-run-checker-ticked.dark.webp
-          alt: Export this solution. {{ui:pp-run-solution-checker-on-export}}, ticked, is outlined. The export was cancelled.
+          alt: Export this solution. {{ui:pp-run-solution-checker-on-export}}, ticked, is outlined.
           captured: 2026-12-14
           caption: Tick the checker, then finish the export.
           highlight:
@@ -307,7 +308,7 @@ exercises:
     outcome: Import the managed zip into test, with your own test connections and values.
     steps:
       - instruction: Fill part 2 of the post-import checklist before you import. It proves nothing can start a live run.
-        help: Make your four test connections before you import. They are Outlook, Dataverse, Copilot Studio and Approvals. The import picks existing connections. It cannot make them for you. Then look inside the zip for environmentvariablevalues.json. Dev values in it can overwrite your test values. An upgrade can also delete a value. Read every value back after every import.
+        help: Make your four test connections before you import. They are Outlook, Dataverse, Copilot Studio and Approvals. The import can also make one, but check first. Then look inside the zip for environmentvariablevalues.json. Dev values in it can overwrite your test values. An upgrade can also delete a value. Read every value back after every import.
         see:
           kind: file
           file: starter/post-import-checklist.md
@@ -332,7 +333,7 @@ exercises:
                   width: 183
                   height: 67
       - instruction: "Bind each connection reference to your own test connection (1). Then set the three values for test, on the next page."
-        help: At {{ui:sr-reestablish-connections}}, the import picks your existing connections. Check each of the four references uses your test connection. Use the values from part 2. Is there an option under {{ui:pp-advanced-settings}} to turn flows on after import? Leave it clear. TO VERIFY on screen.
+        help: Under {{ui:sr-reestablish-connections}} check each of the four references. Each one needs your own test connection. Use the values from part 2. See an option under {{ui:pp-advanced-settings}} to turn flows on? Leave it clear. TO VERIFY on screen.
         screenshot:
           light: /screenshots/foundations-managed-unmanaged/fmu-import-connections.light.webp
           dark: /screenshots/foundations-managed-unmanaged/fmu-import-connections.dark.webp
@@ -345,11 +346,11 @@ exercises:
               - n: 1
                 box: { x: 829, y: 384, width: 1045, height: 335 }
       - instruction: "Finish the import. Did it fail? Select {{ui:pp-show-dependencies}}, then \"{{ui:pp-download-log-file}}\" (1). The log names the missing part. Add it to the solution, or import its own solution first. Done? Check the mail flow says off at once."
-        help: "A failed import shows a red bar: it failed due to missing dependencies. {{ui:pp-show-dependencies}} opens {{ui:pp-missing-dependencies}}, where {{ui:pp-download-log-file}} sits. Our picture comes from a made-up solution that needs a table that does not exist (15 December 2026). A missing connection or a missing role is the other usual cause. Fix that one thing, then try again. A flow arrives in the state it was exported in. In our live run, the mail flow arrived off. The import also published the agent by itself. On? Switch it off now. Step 3 of the next exercise checks it again."
+        help: "A failed import shows a red bar: it failed due to missing dependencies. {{ui:pp-show-dependencies}} opens {{ui:pp-missing-dependencies}}, where {{ui:pp-download-log-file}} sits. Our picture comes from a made-up solution that needs a table that does not exist (15 December 2026). A missing connection or a missing role is the other usual cause. Fix that one thing, then try again. On a first import, a flow arrives as exported. In our test, the mail flow arrived off. The import also published the agent by itself. On? Switch it off now. Step 3 of the next exercise checks it again."
         screenshot:
           light: /screenshots/foundations-managed-unmanaged/fmu-download-log.light.webp
           dark: /screenshots/foundations-managed-unmanaged/fmu-download-log.dark.webp
-          alt: "The Missing dependencies dialog for a test solution that needs a missing table, with Close and Download log. Download log is outlined."
+          alt: "The Missing dependencies dialog for a test solution. Download log is outlined."
           captured: 2026-12-15
           caption: "Download log saves the reasons the import failed."
           highlight:
@@ -357,7 +358,7 @@ exercises:
             marks:
               - n: 1
                 box: { x: 874, y: 984, width: 176, height: 52 }
-    result_check: The import finished in test. Each of the four references uses your own test connection. Read back, the three values match part 2.
+    result_check: The import finished in test. Each of the four references uses your own test connection. Open each environment variable in the solution. Each value matches part 2.
     reveal: This was a first install. Next time, the import offers Upgrade, {{ui:pp-stage-for-upgrade}} and Update. Upgrade is the default. It removes parts you dropped in dev.
     check:
       question: You removed a part in dev. Which import can remove it from test too, if nothing else needs it?
@@ -371,7 +372,7 @@ exercises:
       - problem: The import says the solution is already there as unmanaged.
         fix: You are in dev, not test. A managed copy cannot go where its open box lives. Go to test.
       - problem: I never saw a screen for the values.
-        fix: Learn says that screen shows only when no value is set yet. Check the values after the import. Where is TO VERIFY.
+        fix: Learn says that screen shows only when no value is set yet. After the import, open each environment variable in the solution. The exact place is TO VERIFY.
       - problem: The import says I lack a role.
         fix: Ask your admin which role lets you import into test. Write down the error words.
   - verb: Prove
@@ -404,7 +405,7 @@ exercises:
           dark: /screenshots/foundations-managed-unmanaged/fmu-see-solution-layers.dark.webp
           alt: The mail flow row menu, Advanced. {{ui:pp-see-solution-layers}} is outlined.
           captured: 2026-12-14
-          caption: One managed layer, and nothing unmanaged on top.
+          caption: "The row menu: Advanced, then See solution layers."
           highlight:
             mode: burned
             marks:
@@ -414,8 +415,8 @@ exercises:
                   y: 800
                   width: 299
                   height: 58
-      - instruction: "In test, open Bright Bikes - Triage mail. Check it says off (1). Reload the page and check again."
-        help: It should be off, because you exported it off. Do not turn it on in this lab. Read the three values back too. An import can change them.
+      - instruction: "Open Bright Bikes - Triage mail in test. If on, turn it off now. Check it says off (1) after a reload."
+        help: It should be off, because you exported it off. Do not turn it on in this lab. Open each environment variable too. An import can change the values.
         screenshot:
           light: /screenshots/foundations-managed-unmanaged/fmu-test-mail-off.light.webp
           dark: /screenshots/foundations-managed-unmanaged/fmu-test-mail-off.dark.webp
@@ -446,7 +447,7 @@ exercises:
         why: Oops, a loose spoke! An unmanaged layer means a change made in test.
     stuck:
       - problem: The mail flow is on in test.
-        fix: Switch it off now. Open the "..." menu, and select the word {{ui:sr-flow-enabled}}. Reload and check again. A flow keeps its exported state, so check it was off in dev too.
+        fix: Switch it off now. Open the "..." menu, and select the word {{ui:sr-flow-enabled}}. Reload and check again. A first import keeps the exported state, so check dev too.
       - problem: I cannot find the layers.
         fix: Open the menu on the mail flow's row. Then open Advanced. Write down what you see.
 quiz:
@@ -509,7 +510,7 @@ finish:
     - The top layer wins. An edit in test hides your next release.
     - Upgrade removes dropped parts. Update leaves them behind.
     - Keep each release zip and your open box in dev. Roll forward, not back.
-    - A flow imports in the state it was exported in. Read it back after every import.
+    - A first import keeps a flow's exported state. Read it back after every import.
   cleanup:
     - Leave the mail flow off in test.
     - Keep the managed solution in test. The next labs use it.

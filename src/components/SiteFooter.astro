@@ -21,6 +21,8 @@ const u = (p: string) => `${base}${p}`;
       <h2 id="bb-foot-learn">Learn</h2>
       <ul>
         <li><a href={u('/how-to-use/')}>Start here</a></li>
+        <li><a href={u('/try-one/')}>Try one email</a></li>
+        <li><a href={u('/progress/')}>My progress</a></li>
         <li><a href={u('/labs/')}>All labs</a></li>
         <li><a href={u('/download-pack/')}>Download the sample pack</a></li>
         <li><a href={u('/glossary/')}>Glossary</a></li>
@@ -62,7 +64,7 @@ const u = (p: string) => `${base}${p}`;
       Your progress and votes stay in this browser's local storage. <a href={u('/privacy/')}>Read the privacy page</a>.
     </p>
     <p><strong>Replies:</strong> {READ_NOTE}</p>
-    <p>{DISCLAIMER} <span class="bb-tbc">(Draft wording, to confirm.)</span></p>
+    <p>{DISCLAIMER}</p>
     <p>{LICENCE_NOTE} &copy; {SITE_NAME} contributors.</p>
   </div>
 </footer>

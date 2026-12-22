@@ -3,6 +3,7 @@
 // Coming-soon steps are shown in place, never as links, and never counted. Progress comes from this browser only.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import JourneyIcon from '../../components/journeys/JourneyIcon.astro';
+import RouteSign from '../../components/journeys/RouteSign.astro';
 import SolutionCard from '../../components/journeys/SolutionCard.astro';
 import MondayTen from '../../components/home/MondayTen.astro';
 import { ACCESS, GROUPS, INFRA, JOURNEYS, NEED_ROWS, NEED_WORDS } from '../../data/journeys.ts';
@@ -10,6 +11,7 @@ import { companionsOf, formatMinutes, journeyPaths, levelText, notNeeded, option
 import { journeySite, trackSteps } from '../../lib/journeys-site.ts';
 import { HARNESS_CHOICE, HARNESS_WHY } from '../../data/mission.mjs';
 import MeteredBilled from '../../components/lab/MeteredBilled.astro';
+import WorkStory from '../../components/visuals/WorkStory.astro';
 import { REQUEST_DESK } from '../../data/autonomous.mjs';
 import { expand, loadLabels } from '../../lib/labels.mjs';
 import '../../styles/journeys.css';
@@ -42,6 +44,9 @@ const words = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1
 const needsOf = (infra?: (keyof typeof INFRA)[]) => (infra?.length ? words(infra.map((i) => INFRA[i])) : '');
 const before = j.before ? JOURNEYS.find((x) => x.id === j.before!.journey) : undefined;
 const titleOf = (jid: string) => JOURNEYS.find((x) => x.id === jid)!.title;
+// This path's mini labs, from the editorial session's src/data/mini-labs.ts when it is there (navigation round).
+const miniModule = Object.values(import.meta.glob('/src/data/mini-labs.ts', { eager: true }))[0] as { MINI_LABS?: { journey: string }[] } | undefined;
+const pathMinis = (miniModule?.MINI_LABS ?? []).filter((m) => m.journey === j.id).length;
 const headings = [
   { depth: 2, slug: 'what-you-need', text: 'What you need' },
   { depth: 2, slug: 'steps', text: 'The steps' },
@@ -53,10 +58,11 @@ const headings = [
 ---
 
 <StarlightPage frontmatter={{ title: j.title, description: `${j.lines[0]} ${j.lines[1]} ${j.who}` }} headings={headings}>
-  <div class={`jr-page jr-group-${j.group}`} data-journey-page={j.id} data-steps={JSON.stringify(steps)} data-exercises={JSON.stringify(labCounts)} data-total={ready.length}>
+  <div class={`jr-page jr-group-${j.group}`} data-platform={j.group === 'microsoft-365' ? 'm365' : 'studio'} data-journey-page={j.id} data-steps={JSON.stringify(steps)} data-exercises={JSON.stringify(labCounts)} data-total={ready.length}>
     <nav class="jr-crumbs not-content" aria-label="Breadcrumb">
       <ol><li><a href={`${base}/`}>Home</a></li><li><a href={`${base}/journeys/`}>Paths</a></li><li><span aria-current="page">{j.title}</span></li></ol>
     </nav>
+    <RouteSign stage={j.stage} />
     <p class="jr-page-who">{j.lines[0]} {j.lines[1]}</p>
     <p>{j.who} <strong>{group.heading}.</strong> {group.line}</p>
     <ul class="jr-meta not-content" aria-label="About this path">
@@ -73,6 +79,12 @@ const headings = [
       )}
       <p class="jr-page-status" data-journey-status hidden></p>
     </div>
+    {pathMinis > 0 && (
+      <p class="jr-mini-link" data-path-minis><a href={`${base}/labs/#mini-${j.id}`}>Short on time? Try one of this path's {pathMinis} mini labs</a>.</p>
+    )}
+    {/* This path's own practice preview, folded, after Start, so the first step and the step list stay close on a phone
+        (navigation round, 21 Dec 2026; illustration 6e36eac gives each path its own decision). */}
+    <WorkStory journey={j.id} />
 
     <h2 id="what-you-need">What you need</h2>
     <ul class="jr-access-explain not-content" data-pagefind-ignore>
@@ -223,7 +235,7 @@ const headings = [
         status.textContent = 'You finished every ready step in this browser.';
       } else if (result.next) {
         label.textContent = `Continue: step ${result.next.n} of ${steps.length}`;
-        start.href = result.next.href;
+        start.href = result.nextHref ?? result.next.href;
         status.textContent = 'You started this path in this browser.';
         page.querySelector(`[data-step="${result.next.id}"]`)?.classList.add('jr-step-next');
       }

@@ -45,7 +45,7 @@ A safety line is yes only when both tests pass. Run negative tests with the trig
 | 14 | Sign-in set to Authenticate with Microsoft, for an internal helper. |  | A signed-in colleague can use it. | No channel lets a signed-out person use it. |
 | 15 | Shared with a security group. Editor rights only for named people. Tested as a normal user. |  | A normal user in the group can use it. | A user outside the group cannot use it. A normal user cannot edit it. |
 
-In E5 (14 December 2026) a Reject logged Rejected, and no answer in 10 minutes logged No answer. Nothing was sent.
+In our test run (14 December 2026) a Reject logged Rejected, and no answer in 10 minutes logged No answer. Nothing was sent.
 
 ### The trigger's tests, from replay-set.csv (copy them from your guardrail card)
 
@@ -63,7 +63,7 @@ In E5 (14 December 2026) a Reject logged Rejected, and no answer in 10 minutes l
 
 | # | Check | Yes or no | The test that proves it, or the fix |
 |---|---|---|---|
-| 16 | Solution checker run. No critical findings. Our gate rule, not a platform rule: no findings at any severity. |  |  |
+| 16 | Solution checker run. No findings at any severity. This is our gate rule, not a platform rule. |  |  |
 | 17 | Managed in test and production. The same tested file promoted. Last good source and file kept. Roll-forward tested. Data recovery planned. |  |  |
 | 18 | Post-import checklist done: sign-in, channels, sharing, connections, publish. See starter/post-import-checklist.md. |  |  |
 | 19 | Credits allocated. A per-agent limit set. A named person reads Monitor. |  |  |

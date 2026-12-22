@@ -14,15 +14,15 @@ setup:
       - The environment from your build card. Not Default.
       - The publisher Request Desk Team, from the publisher step.
   own_account:
-    - Our route proof saw the form on screen. Display name, Name, Publisher, Version, Set as your preferred solution, and a Create button.
+    - The New solution form has Display name, Name, Publisher and Version. It also has Set as your preferred solution and Create.
     - Learn says the solution's name cannot change after you save it. The display name can.
 credits_estimate:
   floor: None. Making a solution uses no credits.
 # A placeholder date. A draft page shows "Not walked yet" until a person walks every step.
 last_verified: 2026-12-13
 verified_on:
-  surface: Power Apps solutions (web). Form labels seen on screen in the task route proof.
-  tenant: Not walked as a lesson yet. The route proof ran in a demo tenant.
+  surface: Power Apps solutions (web). Form labels were seen on screen.
+  tenant: Not walked as a lesson yet. The pictures come from a demo tenant.
   locale: en-US
 ui_labels:
   - pp-new-solution
@@ -33,8 +33,8 @@ successor: null
 first_win_minutes: 5
 prev: foundations-publisher
 next: studio-create-agent
-promise: You make an empty solution called Request Desk Helper. It uses your publisher and catches new parts by default.
-scenario: The desk gets one labelled box for the helper, before anything goes in it.
+promise: Create an empty solution for Request Desk Helper. Check its publisher, version and preferred mark.
+scenario: The desk needs to move the whole helper to test later. Give its parts one home before anyone builds them.
 preview: true
 placeholder: true
 journeys:
@@ -52,7 +52,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: not-needed
-why: A solution is how one helper moves to another environment as one piece. Parts made outside it are easy to leave behind. Building inside it from the first click means nothing gets lost on the way to test.
+why: A missing part can stop a move to test. Check your own solution, not just the list of everything in the room.
 model:
   plain: A solution is a labelled moving box. Everything for one helper goes in the same box. Then you carry it to another room in one trip.
   architect: >-
@@ -62,7 +62,7 @@ model:
 traps:
   - trap: Skipping the solution until the agent works.
     type: skip
-    breaks: Parts made outside keep the default prefix. Some, like connections, never join a solution at all.
+    breaks: Parts made with no solution get the default prefix, for good. Connections never go in a solution.
     fix: Make the solution first. Then make every part from inside it.
   - trap: Thinking your agent is lost because it shows in the Default Solution.
     type: mistake
@@ -72,7 +72,7 @@ traps:
     type: mistake
     breaks: The same box travels to test and production. A name like Dev Helper misleads everyone later.
     fix: Name it for what it does, like Request Desk Helper.
-keep: An empty, preferred solution called Request Desk Helper, version 1.0.0.0, under Request Desk Team.
+keep: Request Desk Helper, version 1.0.0.0, under Request Desk Team. Pick this solution before you create the agent.
 scenario_id: request-desk
 starter_pack: request-desk
 exercises:
@@ -89,7 +89,7 @@ exercises:
           dark: /screenshots/foundations-solution/f3-new-solution.dark.webp
           alt: The Solutions page with Request Desk Helper listed. New solution is outlined.
           captured: 2026-12-14
-          caption: New solution, at the top of the list.
+          caption: New solution, at the top. Yours is not listed yet.
           highlight:
             mode: burned
             marks:
@@ -130,7 +130,7 @@ exercises:
                   width: 396
                   height: 51
       - instruction: Tick {{ui:pp-set-as-your-preferred-solution}} (1). Then create the solution.
-        help: Preferred means new parts made outside a solution land here. You still build inside it on purpose.
+        help: Preferred means new parts made outside a solution land here. Our picture's name ends Lab. Yours does not.
         screenshot:
           light: /screenshots/foundations-solution/f3-preferred-ticked.light.webp
           dark: /screenshots/foundations-solution/f3-preferred-ticked.dark.webp
@@ -168,7 +168,7 @@ exercises:
     outcome: See that your solution is the preferred one, and that it is empty.
     steps:
       - instruction: In the solutions list, find Request Desk Helper (1). Look for the mark that says it is preferred.
-        help: Seen on 2026-12-14. A Preferred tag sits beside the name. A Current preferred solution card sits above the list.
+        help: A Preferred tag sits beside the name. A Current preferred solution card sits above the list.
         screenshot:
           light: /screenshots/foundations-solution/f3-preferred-mark.light.webp
           dark: /screenshots/foundations-solution/f3-preferred-mark.dark.webp
@@ -184,14 +184,14 @@ exercises:
                   y: 557
                   width: 1562
                   height: 69
-      - instruction: Open Request Desk Helper. Check it holds no parts yet. The objects list on the left counts each kind.
+      - instruction: Open Request Desk Helper. Select Objects on the left. Every count should be 0.
         screenshot:
           light: /screenshots/foundations-solution/f3-empty-solution.light.webp
           dark: /screenshots/foundations-solution/f3-empty-solution.dark.webp
           alt: Request Desk Helper, All objects. Every count is 0. The list says We didn't find anything to show here.
           captured: 2026-12-14
           caption: An empty solution. The agent comes next.
-      - instruction: Write the solution name, the version and preferred yes on your build card.
+      - instruction: Find the Solution row on your build card. If marked, write Preferred beside it.
         see:
           kind: file
           file: build-card.md
@@ -218,7 +218,7 @@ exercises:
     outcome: See that the Default Solution lists everything, and why that is normal.
     steps:
       - instruction: Go back to the solutions list. Open the Default Solution.
-        help: It is called Default Solution, from Default Publisher for your environment. Seen on 2026-12-14. It holds every part in this environment.
+        help: It is called Default Solution, from Default Publisher for your environment. It holds every part in this environment.
         screenshot:
           light: /screenshots/foundations-solution/f3-default-solution.light.webp
           dark: /screenshots/foundations-solution/f3-default-solution.dark.webp
@@ -229,11 +229,11 @@ exercises:
         see:
           kind: page
           says: The Default Solution is a view of the whole room, not a box you can carry.
-      - instruction: Close it. From now on, check your own solution, never this one.
+      - instruction: Select the back arrow. Open Request Desk Helper to check what will move.
         see:
           kind: page
           says: Your agent will show in both places. Membership of your own box is what counts.
-    result_check: You can say why a part shows in the Default Solution, and where to check instead.
+    result_check: The Default Solution shows work from across the room. Your own solution is still empty.
     reveal: Every part in the environment shows in the Default Solution. That is normal. It cannot be exported, so it is never your box.
     check:
       question: Your agent shows in the Default Solution. Is it lost?
@@ -323,9 +323,9 @@ Your box comes in two kinds. You build in one and ship the other.
 - **Managed is the sealed box.** You export your work as managed, then import it into test and production. Nobody edits it there.
 - **Layers.** Each import stacks a managed layer. A change made by hand in test sits on top, as an unmanaged layer. It wins over your release, and the next import may not remove it.
 - **Why.** Dev stays the one place where changes are made. Test and production get exactly what you tested, and nothing else.
-- **Move forward, never back.** Raise the version for every release. Never import an older zip over a newer one. Our route proof saw that leave a mix of old and new.
+- **Move forward, never back.** Raise the version for every release. Never import an older zip over a newer one. That can leave a mix of old and new.
 
-The path ends by pointing you to the step that ships this box to test.
+The Managed or unmanaged lab ships a box like this to test.
 
 ## Best practice
 
@@ -334,7 +334,7 @@ The path ends by pointing you to the step that ships this box to test.
 - Your own publisher on every solution. Never the default one.
 - Name it for what it does. Never for a stage like Dev, Test or Demo.
 - Start at version 1.0.0.0 and raise it on every release.
-- A release gate we use fails a solution with a placeholder name, such as Test, Demo or Copy.
+- A good release check fails names like Test, Demo or Copy.
 
 ## Practise it without a tenant
 

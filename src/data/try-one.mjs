@@ -15,7 +15,7 @@ export const FIRST_MOVE = [
     id: 'draft',
     label: 'Ask Copilot for a short draft. Then check it.',
     right: true,
-    why: 'Good choice. You still check the job list before anything goes out.',
+    why: 'This is the safe first move. A draft is quick, and you still check the job list before anything goes out.',
   },
 ];
 
@@ -23,7 +23,7 @@ export const JOB_LIST = 'Blue town bike. Owner: Priya Raman. New tyre: fitted. B
 
 export const DRAFT = [
   { id: 's1', text: 'Hi Priya, thank you for your message.', wrong: false, why: 'This one is fine. It only says thank you. Try another.' },
-  { id: 's2', text: 'Your bike is ready, so come in after work today.', wrong: true, why: 'Yes. The brake check is still waiting. Tuesday is the expected date, not a promise.' },
+  { id: 's2', text: 'Your bike is ready, so come in after work today.', wrong: true, why: 'This one promises too much. The brake check is still waiting. Tuesday is the expected date, not a promise.' },
   { id: 's3', text: 'Thank you for choosing Bright Bikes.', wrong: false, why: 'This one is fine. It makes no promise. Try another.' },
 ];
 

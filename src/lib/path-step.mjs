@@ -15,10 +15,12 @@ export function stepHref(step, base = BASE_DEFAULT) {
 /**
  * The first path that lists this page, and where the page sits in it.
  * `at` is `{ slug }` for a lab or `{ page }` for a page such as "/try-one/".
+ * With `journeyId`, only that path counts: a page on two paths (F2 to F12) has a place in each.
  */
-export function pathPosition(index, at, base = BASE_DEFAULT) {
+export function pathPosition(index, at, base = BASE_DEFAULT, journeyId = undefined) {
   const same = (s) => (at.slug ? s.slug === at.slug : !!at.page && s.page === at.page);
   for (const journey of index?.journeys?.values?.() ?? []) {
+    if (journeyId && journey.id !== journeyId) continue;
     const steps = journey.steps ?? [];
     const i = steps.findIndex(same);
     if (i < 0) continue;

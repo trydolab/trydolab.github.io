@@ -1,0 +1,101 @@
+<svg class="shop" viewBox="0 0 520 258" fill="none" stroke="var(--bb-ink)" stroke-width="3.5"
+  stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <g stroke="none" fill="var(--tone)" opacity=".13">
+    <circle cx="98" cy="156" r="84" />
+    <circle cx="260" cy="152" r="75" />
+    <circle cx="422" cy="156" r="84" />
+    <rect x="6" y="229" width="508" height="11" rx="6" />
+  </g>
+  <path d="M17 235H502M69 244h45m255 0h28m7 0h6" stroke="var(--tone)" stroke-width="2" />
+
+  <!-- The shop rail has one stop above each control. -->
+  <path d="M27 21H493" stroke-width="9" />
+  <path d="M27 21H493" stroke="#fff9ec" stroke-dasharray="1 9" stroke-width="2" />
+  { [94, 260, 426].map((x) => <circle cx={x} cy="21" r="8" fill="#fff9ec" />) }
+  <g class="carrier">
+    <circle cx="94" cy="21" r="11" fill="var(--bb-yellow)" />
+    <g transform="rotate(-6 94 21)">
+      <path d="M56 50l15-14h46l15 14v34H56z" fill="var(--bb-yellow)" />
+      <circle cx="94" cy="46" r="5" fill="#fff9ec" />
+      <path d="M94 21v24" />
+      <text x="94" y="74" text-anchor="middle" fill="var(--bb-ink)" stroke="none">1047</text>
+    </g>
+  </g>
+
+  <!-- The green commuter bike from the job list. -->
+  { [48, 147].map((x) => (
+    <g>
+      <circle cx={x} cy="200" r="33" fill="#fff9ec" stroke-width="6" />
+      <path transform={`translate(${x} 200)`} d="M0-30v60m-30-30h60m-51-21 42 42m0-42-42 42" opacity=".35" stroke-width="2" />
+    </g>
+  )) }
+  <path d="M13 159h54l-19 41-26-41m53-14-7-17m65 22-9-28 17-6" />
+  <path d="M54 126q-5 10 19 7l12-4q5-6-7-6z" fill="var(--bb-ink)" />
+  <path d="M147 200l-19-59-38 59H48l27-56 15 56m-15-56 56 9" stroke-width="9" />
+  <path d="M147 200l-19-59-38 59H48l27-56 15 56m-15-56 56 9" stroke="var(--bb-mint)" stroke-width="4" />
+  <circle cx="90" cy="200" r="10" fill="#fff9ec" />
+  <path d="M90 200l10 14h8m35-98h-7" stroke-width="5" />
+  <path d="M139 134h37l-5 21h-26z" fill="var(--bb-yellow)" />
+  <path d="M144 142h28m-22-7 3 19m10-19-1 19" stroke-width="2" />
+
+  <!-- The tool changes with the path. Its paper comes out at the work stop. -->
+  <path d="M207 206v27m106-27v27" stroke-width="10" />
+  <rect x="193" y="193" width="134" height="14" rx="4" fill="var(--bb-yellow)" />
+  <rect x="204" y="107" width="112" height="86" rx="13" fill="var(--bb-mint)" />
+  <rect x="214" y="116" width="92" height="54" rx="8" fill="var(--bb-ink)" />
+  <svg x="237" y="120" width="46" height="46" color="var(--bb-yellow)">
+    <slot />
+  </svg>
+  <path d="M228 181h64" stroke-width="7" />
+  <circle cx="216" cy="181" r="4" fill="#fff9ec" stroke-width="2" />
+  <g class="print">
+    <path d="M232 181h56v47l-7-4-7 4-7-4-7 4-7-4-7 4-7-4-7 4z" fill="#fff9ec" />
+    <path d="M243 193h34m-34 9h34m-34 9h18" stroke-width="3" />
+    <path d="M196 122l-13-7m18-3-10-14m133 24 13-7m-18-3 10-14" stroke="var(--tone)" />
+  </g>
+
+  <!-- A person holds the reply against the supplier note. -->
+  <path d="M383 168q-23-13-11-39-2-23 18-23 12-20 32-6 22-5 26 14 20 8 10 29 11 22-14 26z" fill="var(--bb-ink)" />
+  <path d="M403 148v24l16 18 17-19-7-30" fill="#d8885d" />
+  <path d="M389 118q20 11 32-4 1 15 12 18c16-12 19 13 1 12-7 23-38 26-45 1z" fill="#efa679" />
+  <path d="M404 131l-6 10h6m5 8q6 0 9-5" stroke-width="2.5" />
+  <g stroke-width="3">
+    <circle cx="393" cy="132" r="9" />
+    <circle cx="417" cy="132" r="9" />
+    <path d="M402 131h6m18 0 10-2m-42 3v1m22-1v1" />
+  </g>
+  <path d="M354 227q3-50 49-61 13 22 31-1 50 10 51 62z" fill="var(--bb-yellow)" />
+  <path d="M389 227v-39l-6-14 10-5 8 21h38l6-21 10 5-6 17v36" fill="var(--bb-teal)" />
+  <path d="M371 220l-25-50 53-6 23 52z" fill="#fff9ec" />
+  <path d="M360 167l-3-6 23-3 3 6" fill="var(--bb-mint)" />
+  <path d="M361 180l32-4m-27 14 20-3m-15 13 15-2" stroke-width="2.5" />
+  <path d="M394 185l40 17-3 7-37-20z" fill="var(--bb-yellow)" />
+  <path d="M450 202l-29 2q-16-18-22-5t15 21l46 4" fill="#efa679" />
+  <path d="M349 223h141v11H349z" fill="#fff9ec" />
+  <g class="mail">
+    <rect x="450" y="103" width="42" height="29" rx="4" fill="#fff9ec" />
+    <path d="M452 106l19 15 19-15" />
+    <circle cx="492" cy="103" r="7" fill="var(--bb-yellow)" />
+  </g>
+  <g class="review">
+    <circle cx="470" cy="117" r="21" fill="var(--bb-mint)" />
+    <path d="M460 117l7 7 13-15" stroke-width="5" />
+    <path d="M485 92l6-9m3 19 11-5" stroke="var(--tone)" />
+  </g>
+</svg>
+
+<style>
+  .shop { display: block; width: 100%; }
+  :global([data-theme='dark']) .shop > g:first-child { opacity: 0.38; }
+  text { font: 800 28px var(--bb-font-display); }
+  .carrier { transform: translateX(var(--travel, 0px)); }
+  .print { transform-origin: 260px 181px; transform: scaleY(var(--print, 0)); }
+  .mail { opacity: calc(1 - var(--review, 0)); }
+  .review { transform-origin: 470px 117px; transform: scale(var(--review, 0)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .carrier { transition: transform 480ms cubic-bezier(.3, .7, .3, 1); }
+    .print, .review { transition: transform 230ms ease-out; }
+    .print { transition-delay: calc(var(--print, 0) * 300ms); }
+    .review { transition-delay: calc(var(--review, 0) * 300ms); }
+  }
+</style>

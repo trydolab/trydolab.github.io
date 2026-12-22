@@ -1,0 +1,135 @@
+[data-work-story='home'] {
+  margin-bottom: 2rem;
+
+  p, h2 { margin: 0; }
+  h2 { font-size: clamp(1.4rem, 4cqi, 2rem); }
+  h2::after { display: none; }
+  .brief {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tone);
+    font-weight: 700;
+  }
+  .brief label { min-width: 0; font-size: 0.9rem; font-weight: 700; }
+  select {
+    display: block;
+    width: 100%;
+    min-height: 2.6rem;
+    margin-top: 0.2rem;
+    padding-inline: 0.6rem;
+    border: 2px solid var(--tone);
+    border-radius: var(--bb-radius-sm);
+    background: var(--bb-card);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+  .bench {
+    display: grid;
+    grid-template-columns: 56% 1fr;
+    background: var(--wash);
+    border: 1px solid var(--bb-line);
+    border-radius: var(--bb-radius);
+    box-shadow: var(--bb-shadow);
+  }
+  .track {
+    align-self: center;
+    padding: 0.75rem clamp(0.5rem, 2cqi, 1.5rem) 1rem;
+  }
+  fieldset {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    gap: 0.4rem;
+  }
+  fieldset span {
+    display: grid;
+    place-items: center;
+    min-height: 2.6rem;
+    height: 100%;
+    font-weight: 700;
+    color: var(--tone);
+    background: var(--bb-card);
+    border: 1px solid;
+    border-radius: var(--bb-radius-sm);
+    cursor: pointer;
+  }
+  fieldset span:hover { text-decoration: underline; }
+  input:checked + span {
+    color: var(--bb-ink);
+    background: var(--bb-yellow);
+    border: 2px solid;
+    box-shadow: 0 3px var(--bb-ink);
+  }
+  .slip {
+    display: grid;
+    align-items: center;
+    border-inline-start: 2px dashed var(--bb-line);
+    border-radius: 0 var(--bb-radius) var(--bb-radius) 0;
+    background: var(--bb-card);
+    padding: clamp(1rem, 3.5cqi, 2.75rem);
+  }
+  .slip strong {
+    display: block;
+    margin-bottom: 0.45rem;
+    font: 750 clamp(1.25rem, 3cqi, 1.65rem)/1.15 var(--bb-font-display);
+  }
+  .slip a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    color: var(--tone);
+    font-weight: 700;
+    text-underline-offset: 0.15em;
+  }
+  .evidence {
+    margin-block: 0.8rem 0.35rem;
+    padding: 0.45rem 0.7rem;
+    background: var(--bb-warn-bg);
+    border-inline-start: 4px solid var(--bb-warn-line);
+    font-size: 0.92rem;
+    text-wrap: balance;
+  }
+  &:has(input[value='3']:checked) .evidence { border-color: var(--tone); background: var(--wash); }
+  .safety { margin-top: 0.55rem; font-size: 0.9rem; color: var(--sl-color-gray-2); }
+
+  /* Native controls move the ticket and reveal the matching text without JavaScript. */
+  @supports selector(:has(:checked)) {
+    [data-route], [data-stop] { display: none; }
+    &:has(option[value='use']:checked) [data-route='use'],
+    &:has(option[value='retrieve']:checked) [data-route='retrieve'],
+    &:has(option[value='extension']:checked) [data-route='extension'],
+    &:has(option[value='task']:checked) [data-route='task'],
+    &:has(option[value='autonomous']:checked) [data-route='autonomous'],
+    &:has(option[value='foundations']:checked) [data-route='foundations'],
+    &:has(input[value='1']:checked) [data-stop='1'],
+    &:has(input[value='2']:checked) [data-stop='2'],
+    &:has(input[value='3']:checked) [data-stop='3'] { display: block; }
+    &:has(input[value='2']:checked) { --travel: 166px; --print: 1; }
+    &:has(input[value='3']:checked) { --travel: 332px; --review: 1; }
+  }
+  @container (max-width: 47rem) {
+    .bench { grid-template-columns: 100%; }
+    .track { width: min(100%, 30rem); margin-inline: auto; }
+    .slip { border-inline-start: 0; border-top: 2px dashed var(--bb-line); border-radius: 0 0 var(--bb-radius) var(--bb-radius); }
+  }
+  @container (max-width: 26rem) {
+    .brief label { width: 100%; }
+    fieldset { font-size: 0.85rem; }
+  }
+  @media (forced-colors: active) {
+    input:checked + span { border: 4px double Highlight; }
+  }
+}

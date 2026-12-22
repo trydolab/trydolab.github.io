@@ -92,32 +92,32 @@ screenshots:
     lab: agent-builder-ground-in-files
     step: exercise-1-step-1
     kind: page
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     on_page: true
   - id: agent-builder-ground-in-files/exercise-1-step-2
     lab: agent-builder-ground-in-files
     step: exercise-1-step-2
     kind: file
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     file: studio-handbook/01-leave-policy.txt
   - id: agent-builder-ground-in-files/exercise-1-step-3
     lab: agent-builder-ground-in-files
     step: exercise-1-step-3
     kind: file
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     file: studio-handbook/01-leave-policy.txt
   - id: agent-builder-ground-in-files/exercise-1-step-4
     lab: agent-builder-ground-in-files
     step: exercise-1-step-4
     kind: file
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     file: studio-handbook/05-staff-faq.txt
   - id: agent-builder-ground-in-files/exercise-2-step-1
     lab: agent-builder-ground-in-files
     step: exercise-2-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-ground-in-files/r2-describe-box.light.webp
@@ -127,7 +127,7 @@ screenshots:
     step: exercise-2-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-ground-in-files/r2-three-switches-off.light.webp
@@ -137,7 +137,7 @@ screenshots:
     step: exercise-2-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-ground-in-files/r2-attach-cloud-files.light.webp
@@ -147,7 +147,7 @@ screenshots:
     step: exercise-2-step-4
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-ground-in-files/r2-ceiling-instructions.light.webp
@@ -157,7 +157,7 @@ screenshots:
     step: exercise-2-step-5
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-ground-in-files/r2-floor-instructions.light.webp
@@ -167,7 +167,7 @@ screenshots:
     step: exercise-3-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-ground-in-files/r2-knowledge-folder.light.webp
@@ -177,7 +177,7 @@ screenshots:
     step: exercise-3-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-ground-in-files/r2-expenses-cited.light.webp
@@ -187,7 +187,7 @@ screenshots:
     step: exercise-3-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-ground-in-files/r2-leave-old-faq.light.webp
@@ -197,7 +197,7 @@ screenshots:
     step: exercise-3-step-4
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-ground-in-files/r2-dog-gap.light.webp
@@ -206,32 +206,32 @@ screenshots:
     lab: agent-builder-ground-in-files
     step: exercise-3-step-5
     kind: page
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     on_page: true
   - id: agent-builder-ground-in-files/exercise-4-step-1
     lab: agent-builder-ground-in-files
     step: exercise-4-step-1
     kind: page
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     on_page: true
   - id: agent-builder-ground-in-files/exercise-4-step-2
     lab: agent-builder-ground-in-files
     step: exercise-4-step-2
     kind: file
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     file: studio-handbook/05-staff-faq.txt
   - id: agent-builder-ground-in-files/exercise-4-step-3
     lab: agent-builder-ground-in-files
     step: exercise-4-step-3
     kind: file
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     file: studio-handbook/01-leave-policy.txt
   - id: agent-builder-ground-in-files/exercise-4-step-4
     lab: agent-builder-ground-in-files
     step: exercise-4-step-4
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-ground-in-files/r2-leave-after-retire.light.webp
@@ -368,7 +368,7 @@ screenshots:
     step: exercise-1-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-share/r5-share-menu.light.webp
@@ -378,7 +378,7 @@ screenshots:
     step: exercise-1-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-share/r5-people-list.light.webp
@@ -388,7 +388,7 @@ screenshots:
     step: exercise-1-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-share/r5-org-switch-chat-link.light.webp
@@ -398,7 +398,7 @@ screenshots:
     step: exercise-1-step-4
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-share/r5-name-box-empty.light.webp
@@ -407,50 +407,50 @@ screenshots:
     lab: agent-builder-share
     step: exercise-2-step-1
     kind: page
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     on_page: true
   - id: agent-builder-share/exercise-2-step-2
     lab: agent-builder-share
     step: exercise-2-step-2
     kind: page
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     on_page: true
   - id: agent-builder-share/exercise-2-step-3
     lab: agent-builder-share
     step: exercise-2-step-3
     kind: page
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     on_page: true
   - id: agent-builder-share/exercise-3-step-1
     lab: agent-builder-share
     step: exercise-3-step-1
     kind: page
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     on_page: true
   - id: agent-builder-share/exercise-3-step-2
     lab: agent-builder-share
     step: exercise-3-step-2
     kind: file
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     file: studio-handbook/01-leave-policy.txt
   - id: agent-builder-share/exercise-3-step-3
     lab: agent-builder-share
     step: exercise-3-step-3
     kind: page
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     on_page: true
   - id: agent-builder-share/exercise-4-step-1
     lab: agent-builder-share
     step: exercise-4-step-1
     kind: file
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     file: studio-handbook/test-set.csv
   - id: agent-builder-share/exercise-4-step-2
     lab: agent-builder-share
     step: exercise-4-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     placeholder: false
     dark_status: real
     light: /screenshots/agent-builder-share/r5-update-button.light.webp
@@ -459,13 +459,13 @@ screenshots:
     lab: agent-builder-share
     step: exercise-4-step-3
     kind: page
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     on_page: true
   - id: agent-builder-share/exercise-4-step-4
     lab: agent-builder-share
     step: exercise-4-step-4
     kind: page
-    surface: Microsoft Learn pages only. Not walked in a live agent yet.
+    surface: Agent Builder on the web, and Microsoft Learn pages
     on_page: true
   - id: agent-builder-test-answers/exercise-1-step-1
     lab: agent-builder-test-answers
@@ -1952,69 +1952,69 @@ screenshots:
     lab: do-i-need-copilot-studio
     step: exercise-1-step-1
     kind: page
-    surface: Microsoft Learn pages only. A decision page, with no product steps.
+    surface: Microsoft Learn pages only. A decision page, with no product steps
     on_page: true
   - id: do-i-need-copilot-studio/exercise-1-step-2
     lab: do-i-need-copilot-studio
     step: exercise-1-step-2
     kind: page
-    surface: Microsoft Learn pages only. A decision page, with no product steps.
+    surface: Microsoft Learn pages only. A decision page, with no product steps
     on_page: true
   - id: do-i-need-copilot-studio/exercise-1-step-3
     lab: do-i-need-copilot-studio
     step: exercise-1-step-3
     kind: page
-    surface: Microsoft Learn pages only. A decision page, with no product steps.
+    surface: Microsoft Learn pages only. A decision page, with no product steps
     on_page: true
   - id: do-i-need-copilot-studio/exercise-1-step-4
     lab: do-i-need-copilot-studio
     step: exercise-1-step-4
     kind: page
-    surface: Microsoft Learn pages only. A decision page, with no product steps.
+    surface: Microsoft Learn pages only. A decision page, with no product steps
     on_page: true
   - id: do-i-need-copilot-studio/exercise-2-step-1
     lab: do-i-need-copilot-studio
     step: exercise-2-step-1
     kind: page
-    surface: Microsoft Learn pages only. A decision page, with no product steps.
+    surface: Microsoft Learn pages only. A decision page, with no product steps
     on_page: true
   - id: do-i-need-copilot-studio/exercise-2-step-2
     lab: do-i-need-copilot-studio
     step: exercise-2-step-2
     kind: page
-    surface: Microsoft Learn pages only. A decision page, with no product steps.
+    surface: Microsoft Learn pages only. A decision page, with no product steps
     on_page: true
   - id: do-i-need-copilot-studio/exercise-2-step-3
     lab: do-i-need-copilot-studio
     step: exercise-2-step-3
     kind: page
-    surface: Microsoft Learn pages only. A decision page, with no product steps.
+    surface: Microsoft Learn pages only. A decision page, with no product steps
     on_page: true
   - id: do-i-need-copilot-studio/exercise-3-step-1
     lab: do-i-need-copilot-studio
     step: exercise-3-step-1
     kind: page
-    surface: Microsoft Learn pages only. A decision page, with no product steps.
+    surface: Microsoft Learn pages only. A decision page, with no product steps
     on_page: true
   - id: do-i-need-copilot-studio/exercise-3-step-2
     lab: do-i-need-copilot-studio
     step: exercise-3-step-2
     kind: page
-    surface: Microsoft Learn pages only. A decision page, with no product steps.
+    surface: Microsoft Learn pages only. A decision page, with no product steps
     on_page: true
   - id: do-i-need-copilot-studio/exercise-3-step-3
     lab: do-i-need-copilot-studio
     step: exercise-3-step-3
     kind: page
-    surface: Microsoft Learn pages only. A decision page, with no product steps.
+    surface: Microsoft Learn pages only. A decision page, with no product steps
     on_page: true
   - id: foundations-connection-references/exercise-1-step-1
     lab: foundations-connection-references
     step: exercise-1-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions and Power Automate (web). Two steps seen on screen
-      in the task route proof.
+    surface: Power Apps solutions and Power Automate (web). Two steps were seen on
+      screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-connection-references/f8-new-connection-reference.light.webp
@@ -2024,8 +2024,8 @@ screenshots:
     step: exercise-1-step-2
     kind: screenshot
     captured_at: 2026-12-13
-    surface: Power Apps solutions and Power Automate (web). Two steps seen on screen
-      in the task route proof.
+    surface: Power Apps solutions and Power Automate (web). Two steps were seen on
+      screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-connection-references/f4-connection-reference.light.webp
@@ -2034,23 +2034,23 @@ screenshots:
     lab: foundations-connection-references
     step: exercise-1-step-3
     kind: page
-    surface: Power Apps solutions and Power Automate (web). Two steps seen on screen
-      in the task route proof.
+    surface: Power Apps solutions and Power Automate (web). Two steps were seen on
+      screen.
     on_page: true
   - id: foundations-connection-references/exercise-2-step-1
     lab: foundations-connection-references
     step: exercise-2-step-1
     kind: page
-    surface: Power Apps solutions and Power Automate (web). Two steps seen on screen
-      in the task route proof.
+    surface: Power Apps solutions and Power Automate (web). Two steps were seen on
+      screen.
     on_page: true
   - id: foundations-connection-references/exercise-2-step-2
     lab: foundations-connection-references
     step: exercise-2-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions and Power Automate (web). Two steps seen on screen
-      in the task route proof.
+    surface: Power Apps solutions and Power Automate (web). Two steps were seen on
+      screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-connection-references/f8-read-log-folder-step.light.webp
@@ -2060,8 +2060,8 @@ screenshots:
     step: exercise-2-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions and Power Automate (web). Two steps seen on screen
-      in the task route proof.
+    surface: Power Apps solutions and Power Automate (web). Two steps were seen on
+      screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-connection-references/f8-step-uses-reference.light.webp
@@ -2071,8 +2071,8 @@ screenshots:
     step: exercise-3-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions and Power Automate (web). Two steps seen on screen
-      in the task route proof.
+    surface: Power Apps solutions and Power Automate (web). Two steps were seen on
+      screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-connection-references/f8-connection-references-list.light.webp
@@ -2081,16 +2081,16 @@ screenshots:
     lab: foundations-connection-references
     step: exercise-3-step-2
     kind: page
-    surface: Power Apps solutions and Power Automate (web). Two steps seen on screen
-      in the task route proof.
+    surface: Power Apps solutions and Power Automate (web). Two steps were seen on
+      screen.
     on_page: true
   - id: foundations-connection-references/exercise-3-step-3
     lab: foundations-connection-references
     step: exercise-3-step-3
     kind: screenshot
     captured_at: 2026-12-13
-    surface: Power Apps solutions and Power Automate (web). Two steps seen on screen
-      in the task route proof.
+    surface: Power Apps solutions and Power Automate (web). Two steps were seen on
+      screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-connection-references/f4-import-connections.light.webp
@@ -2222,8 +2222,8 @@ screenshots:
     step: exercise-1-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions and Copilot Studio (web). Three pictures from the
-      task route proof.
+    surface: Power Apps solutions and Copilot Studio (web). Three pictures from our
+      test run.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-environment-variables/f5-new-environment-variable.light.webp
@@ -2233,8 +2233,8 @@ screenshots:
     step: exercise-1-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions and Copilot Studio (web). Three pictures from the
-      task route proof.
+    surface: Power Apps solutions and Copilot Studio (web). Three pictures from our
+      test run.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-environment-variables/f5-default-value.light.webp
@@ -2243,30 +2243,30 @@ screenshots:
     lab: foundations-environment-variables
     step: exercise-1-step-3
     kind: page
-    surface: Power Apps solutions and Copilot Studio (web). Three pictures from the
-      task route proof.
+    surface: Power Apps solutions and Copilot Studio (web). Three pictures from our
+      test run.
     on_page: true
   - id: foundations-environment-variables/exercise-2-step-1
     lab: foundations-environment-variables
     step: exercise-2-step-1
     kind: page
-    surface: Power Apps solutions and Copilot Studio (web). Three pictures from the
-      task route proof.
+    surface: Power Apps solutions and Copilot Studio (web). Three pictures from our
+      test run.
     on_page: true
   - id: foundations-environment-variables/exercise-2-step-2
     lab: foundations-environment-variables
     step: exercise-2-step-2
     kind: page
-    surface: Power Apps solutions and Copilot Studio (web). Three pictures from the
-      task route proof.
+    surface: Power Apps solutions and Copilot Studio (web). Three pictures from our
+      test run.
     on_page: true
   - id: foundations-environment-variables/exercise-2-step-3
     lab: foundations-environment-variables
     step: exercise-2-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions and Copilot Studio (web). Three pictures from the
-      task route proof.
+    surface: Power Apps solutions and Copilot Studio (web). Three pictures from our
+      test run.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-environment-variables/f5-test-four-laptops.light.webp
@@ -2276,8 +2276,8 @@ screenshots:
     step: exercise-3-step-1
     kind: screenshot
     captured_at: 2026-12-13
-    surface: Power Apps solutions and Copilot Studio (web). Three pictures from the
-      task route proof.
+    surface: Power Apps solutions and Copilot Studio (web). Three pictures from our
+      test run.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-environment-variables/f5-tool-effective-values.light.webp
@@ -2286,16 +2286,16 @@ screenshots:
     lab: foundations-environment-variables
     step: exercise-3-step-2
     kind: page
-    surface: Power Apps solutions and Copilot Studio (web). Three pictures from the
-      task route proof.
+    surface: Power Apps solutions and Copilot Studio (web). Three pictures from our
+      test run.
     on_page: true
   - id: foundations-environment-variables/exercise-3-step-3
     lab: foundations-environment-variables
     step: exercise-3-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions and Copilot Studio (web). Three pictures from the
-      task route proof.
+    surface: Power Apps solutions and Copilot Studio (web). Three pictures from our
+      test run.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-environment-variables/f5-export-value-off.light.webp
@@ -2305,8 +2305,8 @@ screenshots:
     step: exercise-4-step-1
     kind: screenshot
     captured_at: 2026-12-13
-    surface: Power Apps solutions and Copilot Studio (web). Three pictures from the
-      task route proof.
+    surface: Power Apps solutions and Copilot Studio (web). Three pictures from our
+      test run.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-environment-variables/f5-import-variables.light.webp
@@ -2316,8 +2316,8 @@ screenshots:
     step: exercise-4-step-2
     kind: screenshot
     captured_at: 2026-12-13
-    surface: Power Apps solutions and Copilot Studio (web). Three pictures from the
-      task route proof.
+    surface: Power Apps solutions and Copilot Studio (web). Three pictures from our
+      test run.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-environment-variables/f5-default-vs-current.light.webp
@@ -2326,8 +2326,8 @@ screenshots:
     lab: foundations-environment-variables
     step: exercise-4-step-3
     kind: page
-    surface: Power Apps solutions and Copilot Studio (web). Three pictures from the
-      task route proof.
+    surface: Power Apps solutions and Copilot Studio (web). Three pictures from our
+      test run.
     on_page: true
   - id: foundations-environments/exercise-1-step-1
     lab: foundations-environments
@@ -2916,30 +2916,26 @@ screenshots:
     lab: foundations-publisher
     step: exercise-1-step-1
     kind: file
-    surface: Power Apps solutions (web). One step seen on screen in the task route
-      proof.
+    surface: Power Apps solutions (web). The publisher form was seen on screen.
     file: request-desk/build-card.md
   - id: foundations-publisher/exercise-1-step-2
     lab: foundations-publisher
     step: exercise-1-step-2
     kind: page
-    surface: Power Apps solutions (web). One step seen on screen in the task route
-      proof.
+    surface: Power Apps solutions (web). The publisher form was seen on screen.
     on_page: true
   - id: foundations-publisher/exercise-1-step-3
     lab: foundations-publisher
     step: exercise-1-step-3
     kind: page
-    surface: Power Apps solutions (web). One step seen on screen in the task route
-      proof.
+    surface: Power Apps solutions (web). The publisher form was seen on screen.
     on_page: true
   - id: foundations-publisher/exercise-2-step-1
     lab: foundations-publisher
     step: exercise-2-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions (web). One step seen on screen in the task route
-      proof.
+    surface: Power Apps solutions (web). The publisher form was seen on screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-publisher/f2-solutions-page.light.webp
@@ -2949,8 +2945,7 @@ screenshots:
     step: exercise-2-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions (web). One step seen on screen in the task route
-      proof.
+    surface: Power Apps solutions (web). The publisher form was seen on screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-publisher/f2-new-solution.light.webp
@@ -2960,8 +2955,7 @@ screenshots:
     step: exercise-2-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions (web). One step seen on screen in the task route
-      proof.
+    surface: Power Apps solutions (web). The publisher form was seen on screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-publisher/f2-new-publisher-link.light.webp
@@ -2971,8 +2965,7 @@ screenshots:
     step: exercise-2-step-4
     kind: screenshot
     captured_at: 2026-12-13
-    surface: Power Apps solutions (web). One step seen on screen in the task route
-      proof.
+    surface: Power Apps solutions (web). The publisher form was seen on screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-publisher/f2-publisher-form.light.webp
@@ -2982,8 +2975,7 @@ screenshots:
     step: exercise-3-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions (web). One step seen on screen in the task route
-      proof.
+    surface: Power Apps solutions (web). The publisher form was seen on screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-publisher/f2-publisher-list.light.webp
@@ -2993,8 +2985,7 @@ screenshots:
     step: exercise-3-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions (web). One step seen on screen in the task route
-      proof.
+    surface: Power Apps solutions (web). The publisher form was seen on screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-publisher/f2-default-publisher.light.webp
@@ -3003,8 +2994,7 @@ screenshots:
     lab: foundations-publisher
     step: exercise-3-step-3
     kind: page
-    surface: Power Apps solutions (web). One step seen on screen in the task route
-      proof.
+    surface: Power Apps solutions (web). The publisher form was seen on screen.
     on_page: true
   - id: foundations-solution-health/exercise-1-step-1
     lab: foundations-solution-health
@@ -3167,8 +3157,7 @@ screenshots:
     step: exercise-1-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions (web). Form labels seen on screen in the task
-      route proof.
+    surface: Power Apps solutions (web). Form labels were seen on screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-solution/f3-new-solution.light.webp
@@ -3178,8 +3167,7 @@ screenshots:
     step: exercise-1-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions (web). Form labels seen on screen in the task
-      route proof.
+    surface: Power Apps solutions (web). Form labels were seen on screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-solution/f3-display-name.light.webp
@@ -3189,8 +3177,7 @@ screenshots:
     step: exercise-1-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions (web). Form labels seen on screen in the task
-      route proof.
+    surface: Power Apps solutions (web). Form labels were seen on screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-solution/f3-publisher-version.light.webp
@@ -3200,8 +3187,7 @@ screenshots:
     step: exercise-1-step-4
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions (web). Form labels seen on screen in the task
-      route proof.
+    surface: Power Apps solutions (web). Form labels were seen on screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-solution/f3-preferred-ticked.light.webp
@@ -3211,8 +3197,7 @@ screenshots:
     step: exercise-2-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions (web). Form labels seen on screen in the task
-      route proof.
+    surface: Power Apps solutions (web). Form labels were seen on screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-solution/f3-preferred-mark.light.webp
@@ -3222,8 +3207,7 @@ screenshots:
     step: exercise-2-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions (web). Form labels seen on screen in the task
-      route proof.
+    surface: Power Apps solutions (web). Form labels were seen on screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-solution/f3-empty-solution.light.webp
@@ -3232,16 +3216,14 @@ screenshots:
     lab: foundations-solution
     step: exercise-2-step-3
     kind: file
-    surface: Power Apps solutions (web). Form labels seen on screen in the task
-      route proof.
+    surface: Power Apps solutions (web). Form labels were seen on screen.
     file: request-desk/build-card.md
   - id: foundations-solution/exercise-3-step-1
     lab: foundations-solution
     step: exercise-3-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Apps solutions (web). Form labels seen on screen in the task
-      route proof.
+    surface: Power Apps solutions (web). Form labels were seen on screen.
     placeholder: false
     dark_status: real
     light: /screenshots/foundations-solution/f3-default-solution.light.webp
@@ -3250,15 +3232,13 @@ screenshots:
     lab: foundations-solution
     step: exercise-3-step-2
     kind: page
-    surface: Power Apps solutions (web). Form labels seen on screen in the task
-      route proof.
+    surface: Power Apps solutions (web). Form labels were seen on screen.
     on_page: true
   - id: foundations-solution/exercise-3-step-3
     lab: foundations-solution
     step: exercise-3-step-3
     kind: page
-    surface: Power Apps solutions (web). Form labels seen on screen in the task
-      route proof.
+    surface: Power Apps solutions (web). Form labels were seen on screen.
     on_page: true
   - id: level-100-ask-and-delegate/exercise-1-step-1
     lab: level-100-ask-and-delegate
@@ -3918,7 +3898,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-agent-flow-choice.light.webp
@@ -3929,7 +3909,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-trigger-box.light.webp
@@ -3940,7 +3920,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-respond-box.light.webp
@@ -3951,7 +3931,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-add-an-input.light.webp
@@ -3962,7 +3942,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-flow-name.light.webp
@@ -3973,7 +3953,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-category-description.light.webp
@@ -3984,7 +3964,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-add-an-output.light.webp
@@ -3995,7 +3975,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-15
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-output-expression.light.webp
@@ -4006,7 +3986,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-async-off.light.webp
@@ -4017,7 +3997,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-15
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-new-connection-reference.light.webp
@@ -4028,7 +4008,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-15
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-review-trigger-inputs.light.webp
@@ -4039,7 +4019,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-approval-type-connection.light.webp
@@ -4050,7 +4030,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-review-flow-whole.light.webp
@@ -4060,7 +4040,7 @@ screenshots:
     step: exercise-3-step-5
     kind: file
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     file: bright-bikes/triage-log.csv
   - id: level-200-build-a-helper/exercise-4-step-1
     lab: level-200-build-a-helper
@@ -4068,7 +4048,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-publish-button.light.webp
@@ -4079,7 +4059,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-15
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-test-run-panel.light.webp
@@ -4090,7 +4070,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-15
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-needs-clarification.light.webp
@@ -4101,7 +4081,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-review-run-panel.light.webp
@@ -4112,7 +4092,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/at-approvals-received.light.webp
@@ -4123,7 +4103,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-other-ways-to-build.light.webp
@@ -4134,7 +4114,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-generative-orchestration.light.webp
@@ -4145,7 +4125,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/ag-agent-instructions.light.webp
@@ -4156,7 +4136,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-tools-add-and-check.light.webp
@@ -4167,7 +4147,7 @@ screenshots:
     kind: screenshot
     captured_at: 2026-12-14
     surface: Copilot Studio (standard agent and agent flows), Power Automate and
-      Approvals. Not walked on screen yet.
+      Approvals. Not walked on screen yet
     placeholder: false
     dark_status: real
     light: /screenshots/level-200-build-a-helper/l200-test-email-01.light.webp
@@ -5008,30 +4988,37 @@ screenshots:
     lab: studio-human-approval
     step: exercise-1-step-1
     kind: file
-    surface: Power Automate and Approvals (web). Three pictures from the task route
-      proof.
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
     file: request-desk/prices.json
   - id: studio-human-approval/exercise-1-step-2
     lab: studio-human-approval
     step: exercise-1-step-2
     kind: page
-    surface: Power Automate and Approvals (web). Three pictures from the task route
-      proof.
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
     on_page: true
   - id: studio-human-approval/exercise-1-step-3
     lab: studio-human-approval
     step: exercise-1-step-3
     kind: page
-    surface: Power Automate and Approvals (web). Three pictures from the task route
-      proof.
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
+    on_page: true
+  - id: studio-human-approval/exercise-1-step-4
+    lab: studio-human-approval
+    step: exercise-1-step-4
+    kind: page
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
     on_page: true
   - id: studio-human-approval/exercise-2-step-1
     lab: studio-human-approval
     step: exercise-2-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Automate and Approvals (web). Three pictures from the task route
-      proof.
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
     placeholder: false
     dark_status: real
     light: /screenshots/studio-human-approval/t4-start-and-wait-approval.light.webp
@@ -5041,8 +5028,8 @@ screenshots:
     step: exercise-2-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Automate and Approvals (web). Three pictures from the task route
-      proof.
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
     placeholder: false
     dark_status: real
     light: /screenshots/studio-human-approval/t4-approval-timeout-setting.light.webp
@@ -5050,21 +5037,28 @@ screenshots:
   - id: studio-human-approval/exercise-2-step-3
     lab: studio-human-approval
     step: exercise-2-step-3
-    kind: screenshot
-    captured_at: 2026-12-14
-    surface: Power Automate and Approvals (web). Three pictures from the task route
-      proof.
-    placeholder: false
-    dark_status: real
-    light: /screenshots/studio-human-approval/t4-create-file.light.webp
-    dark: /screenshots/studio-human-approval/t4-create-file.dark.webp
+    kind: page
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
+    on_page: true
   - id: studio-human-approval/exercise-2-step-4
     lab: studio-human-approval
     step: exercise-2-step-4
     kind: screenshot
+    captured_at: 2026-12-14
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
+    placeholder: false
+    dark_status: real
+    light: /screenshots/studio-human-approval/t4-create-file.light.webp
+    dark: /screenshots/studio-human-approval/t4-create-file.dark.webp
+  - id: studio-human-approval/exercise-2-step-5
+    lab: studio-human-approval
+    step: exercise-2-step-5
+    kind: screenshot
     captured_at: 2026-12-13
-    surface: Power Automate and Approvals (web). Three pictures from the task route
-      proof.
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
     placeholder: false
     dark_status: real
     light: /screenshots/studio-human-approval/t4-solution-objects.light.webp
@@ -5074,8 +5068,8 @@ screenshots:
     step: exercise-3-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Power Automate and Approvals (web). Three pictures from the task route
-      proof.
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
     placeholder: false
     dark_status: real
     light: /screenshots/studio-human-approval/t4-run-flow.light.webp
@@ -5085,8 +5079,8 @@ screenshots:
     step: exercise-3-step-2
     kind: screenshot
     captured_at: 2026-12-13
-    surface: Power Automate and Approvals (web). Three pictures from the task route
-      proof.
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
     placeholder: false
     dark_status: real
     light: /screenshots/studio-human-approval/t4-approval-rejected.light.webp
@@ -5095,16 +5089,23 @@ screenshots:
     lab: studio-human-approval
     step: exercise-3-step-3
     kind: file
-    surface: Power Automate and Approvals (web). Three pictures from the task route
-      proof.
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
     file: request-desk/test-requests.csv
   - id: studio-human-approval/exercise-3-step-4
     lab: studio-human-approval
     step: exercise-3-step-4
+    kind: page
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
+    on_page: true
+  - id: studio-human-approval/exercise-3-step-5
+    lab: studio-human-approval
+    step: exercise-3-step-5
     kind: screenshot
     captured_at: 2026-12-13
-    surface: Power Automate and Approvals (web). Three pictures from the task route
-      proof.
+    surface: Power Automate and Approvals (web). Three pictures come from an earlier
+      test build
     placeholder: false
     dark_status: real
     light: /screenshots/studio-human-approval/t4-run-history.light.webp
@@ -5301,23 +5302,23 @@ screenshots:
     lab: studio-workflow-tool
     step: exercise-1-step-1
     kind: page
-    surface: Copilot Studio (web), standard harness and agent flows. The route proof
-      built this tool.
+    surface: Copilot Studio (web), standard harness and agent flows. Our test build
+      made this tool
     on_page: true
   - id: studio-workflow-tool/exercise-1-step-2
     lab: studio-workflow-tool
     step: exercise-1-step-2
     kind: file
-    surface: Copilot Studio (web), standard harness and agent flows. The route proof
-      built this tool.
+    surface: Copilot Studio (web), standard harness and agent flows. Our test build
+      made this tool
     file: request-desk/test-requests.csv
   - id: studio-workflow-tool/exercise-1-step-3
     lab: studio-workflow-tool
     step: exercise-1-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness and agent flows. The route proof
-      built this tool.
+    surface: Copilot Studio (web), standard harness and agent flows. Our test build
+      made this tool
     placeholder: false
     dark_status: real
     light: /screenshots/studio-workflow-tool/t3-generative-orchestration.light.webp
@@ -5327,8 +5328,8 @@ screenshots:
     step: exercise-2-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness and agent flows. The route proof
-      built this tool.
+    surface: Copilot Studio (web), standard harness and agent flows. Our test build
+      made this tool
     placeholder: false
     dark_status: real
     light: /screenshots/studio-workflow-tool/t3-add-a-tool.light.webp
@@ -5338,8 +5339,8 @@ screenshots:
     step: exercise-2-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness and agent flows. The route proof
-      built this tool.
+    surface: Copilot Studio (web), standard harness and agent flows. Our test build
+      made this tool
     placeholder: false
     dark_status: real
     light: /screenshots/studio-workflow-tool/t3-trigger-inputs.light.webp
@@ -5349,8 +5350,8 @@ screenshots:
     step: exercise-2-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness and agent flows. The route proof
-      built this tool.
+    surface: Copilot Studio (web), standard harness and agent flows. Our test build
+      made this tool
     placeholder: false
     dark_status: real
     light: /screenshots/studio-workflow-tool/t3-add-condition.light.webp
@@ -5360,8 +5361,8 @@ screenshots:
     step: exercise-2-step-4
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness and agent flows. The route proof
-      built this tool.
+    surface: Copilot Studio (web), standard harness and agent flows. Our test build
+      made this tool
     placeholder: false
     dark_status: real
     light: /screenshots/studio-workflow-tool/t3-respond-to-agent.light.webp
@@ -5371,8 +5372,8 @@ screenshots:
     step: exercise-2-step-5
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness and agent flows. The route proof
-      built this tool.
+    surface: Copilot Studio (web), standard harness and agent flows. Our test build
+      made this tool
     placeholder: false
     dark_status: real
     light: /screenshots/studio-workflow-tool/t3-async-off-publish.light.webp
@@ -5382,8 +5383,8 @@ screenshots:
     step: exercise-3-step-1
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness and agent flows. The route proof
-      built this tool.
+    surface: Copilot Studio (web), standard harness and agent flows. Our test build
+      made this tool
     placeholder: false
     dark_status: real
     light: /screenshots/studio-workflow-tool/t3-test-keyboard.light.webp
@@ -5393,8 +5394,8 @@ screenshots:
     step: exercise-3-step-2
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness and agent flows. The route proof
-      built this tool.
+    surface: Copilot Studio (web), standard harness and agent flows. Our test build
+      made this tool
     placeholder: false
     dark_status: real
     light: /screenshots/studio-workflow-tool/t3-test-minus-three.light.webp
@@ -5404,8 +5405,8 @@ screenshots:
     step: exercise-3-step-3
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness and agent flows. The route proof
-      built this tool.
+    surface: Copilot Studio (web), standard harness and agent flows. Our test build
+      made this tool
     placeholder: false
     dark_status: real
     light: /screenshots/studio-workflow-tool/t3-trace.light.webp
@@ -5415,8 +5416,8 @@ screenshots:
     step: exercise-3-step-4
     kind: screenshot
     captured_at: 2026-12-14
-    surface: Copilot Studio (web), standard harness and agent flows. The route proof
-      built this tool.
+    surface: Copilot Studio (web), standard harness and agent flows. Our test build
+      made this tool
     placeholder: false
     dark_status: real
     light: /screenshots/studio-workflow-tool/t3-flow-in-solution.light.webp

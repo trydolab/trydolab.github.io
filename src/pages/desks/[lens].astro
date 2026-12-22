@@ -5,6 +5,7 @@
 // Nothing is saved. Nothing is sent. It never ticks a lab.
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import DeskPicker from '../../components/DeskPicker.astro';
+import SortGroups from '../../components/practice/SortGroups.astro';
 import { LENSES } from '../../data/lenses/index.mjs';
 import { TRAPS, roundItems, COMPANY } from '../../lib/lenses.mjs';
 import { REPLIES } from '../../data/inbox';
@@ -25,8 +26,10 @@ const wrong = t.draft.find((s) => s.wrong)!;
 const round = roundItems(lens);
 const who = lens.title === lens.title.toUpperCase() ? lens.title : lens.title[0].toLowerCase() + lens.title.slice(1);
 const replyLabel = Object.fromEntries(REPLIES.map((r) => [r.id, r.label]));
+const alsoFine = (list?: string[]) => (list?.length ? ` (also fine: ${list.join('; ')})` : '');
 const data = JSON.stringify(lens.items.map((i) => ({
-  id: i.id, category: i.category, urgency: i.urgency, action: i.action, alsoOk: i.alsoOk ?? [], right: i.right, outcome: i.outcome,
+  id: i.id, category: i.category, urgency: i.urgency, action: i.action, alsoOk: i.alsoOk ?? [],
+  alsoCategory: i.alsoCategory ?? [], alsoUrgency: i.alsoUrgency ?? [], right: i.right, outcome: i.outcome,
 }))).replace(/</g, '\\u003c');
 ---
 
@@ -162,8 +165,9 @@ const data = JSON.stringify(lens.items.map((i) => ({
     <section class="dk-section" id="sort" aria-labelledby="dk-sort-title" data-desk-sort>
       <h2 id="dk-sort-title">Sort all five</h2>
       <DeskPicker surface="sort" current={lens.id} />
-      <p>Sort every message on your desk. Pick a category, how urgent it is, and what happens to the reply. Then check. Your first check counts.</p>
+      <p>Sort every message on your desk. Pick a category, how urgent it is, and what happens to the reply. Then check. One point for each pick, 15 in all. Your first check counts.</p>
       <p class="bb-nojs-note" data-sort-nojs>Turn on JavaScript to sort and check. You can still open each answer below.</p>
+      <SortGroups />
       <form data-sort-form novalidate>
         {lens.items.map((item, n) => (
           <div class="dk-card" data-sort-item={item.id}>
@@ -194,7 +198,7 @@ const data = JSON.stringify(lens.items.map((i) => ({
             <ul class="dk-match" data-sort-match hidden></ul>
             <details class="dk-answer" data-sort-answer data-pagefind-ignore>
               <summary>Show the helper's answer</summary>
-              <p><strong>Category:</strong> {item.category}. <strong>Urgency:</strong> {item.urgency}. <strong>The reply:</strong> {replyLabel[item.action]}{item.alsoOk?.length ? ` (also fine: ${item.alsoOk.map((a) => replyLabel[a]).join('; ')})` : ''}.</p>
+              <p><strong>Category:</strong> {item.category}{alsoFine(item.alsoCategory)}. <strong>Urgency:</strong> {item.urgency}{alsoFine(item.alsoUrgency)}. <strong>The reply:</strong> {replyLabel[item.action]}{alsoFine(item.alsoOk?.map((a) => replyLabel[a]))}.</p>
               <p><strong>Why:</strong> {item.why}</p>
               <p class="dk-trap"><strong>The trap:</strong> {TRAPS[item.trap]}.</p>
               <p><strong>What you keep:</strong> {item.outcome}</p>

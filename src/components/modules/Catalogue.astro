@@ -1,0 +1,243 @@
+---
+import { modules } from '../../data/modules';
+import { platformAnchor, platformNames, platformsFor, routeFamily, searchTerms } from '../../lib/module-catalogue';
+import TaskSketch from './TaskSketch.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const products = platformNames;
+// Let a learner sample different products before a second card from the same one.
+const cards = products.flatMap((p) => modules.filter((m) => m.platform === p).map((m, rank) => ({
+  m, rank, tags: platformsFor(m),
+}))).sort((a, b) => a.rank - b.rank);
+const topics = [...new Set(modules.flatMap((m) => m.topics))].sort();
+---
+
+<section class="finder not-content" id="modules" aria-labelledby="modules-title" data-pagefind-ignore>
+  <h2 id="modules-title">Browse by platform</h2>
+  <nav aria-label="Filter modules by platform">
+    <a href="#modules" data-filter="">All modules</a>
+    {products.map((product) => (
+      <a href={`#${platformAnchor(product)}`} data-filter={platformAnchor(product)} data-platform={routeFamily(product)}>
+        {product}
+      </a>
+    ))}
+    <button type="button" data-expand aria-expanded="false" hidden>All {products.length} platforms</button>
+  </nav>
+  <div data-results>
+    <div class="tools" hidden>
+      <label for="topic">Find a topic</label>
+      <input type="search" id="topic" list="topics" autocomplete="off" placeholder="Find a topic" />
+      <datalist id="topics">{topics.map((t) => <option value={t} />)}</datalist>
+      <button type="button" data-clear>Clear filters</button>
+    </div>
+    <p role="status" aria-atomic="true" tabindex="-1"></p>
+    <ul>
+      {cards.map(({ m, tags, rank }) => (
+        <li class="bb-task-card" data-platform={routeFamily(m.platform)} data-primary={platformAnchor(m.platform)} data-products={tags.map(platformAnchor).join(' ')}
+          data-module={m.slug} data-terms={searchTerms(m)}>
+          {rank === 0 && <span id={platformAnchor(m.platform)} class="land"></span>}
+          <div class="top">
+            <span class="bb-platform">{m.platform}</span>
+            <h3><a href={`${base}/modules/${m.slug}/`}>{m.title} <span class="go">Start <span aria-hidden="true">→</span></span></a></h3>
+            <TaskSketch slug={m.slug} />
+          </div>
+          <p>{m.outcome}</p>
+          {tags.length > 1 && <small>Also uses: {tags.filter((p) => p !== m.platform).join(' · ')}</small>}
+          <div class="facts">
+            <span>{m.minutes} min</span>
+            <span>Level {m.level}</span>
+            <span>{m.exercises.length} {m.exercises.length === 1 ? 'exercise' : 'exercises'}</span>
+          </div>
+          <span class="access">No sign-in</span>
+        </li>
+      ))}
+    </ul>
+    <button type="button" data-more hidden>Show more modules</button>
+  </div>
+</section>
+
+<script>
+  const finder = document.querySelector<HTMLElement>('#modules')!;
+  const links = [...finder.querySelectorAll<HTMLAnchorElement>('[data-filter]')];
+  const expand = finder.querySelector<HTMLButtonElement>('[data-expand]')!;
+  const allProducts = expand.textContent;
+  expand.hidden = false;
+  expand.addEventListener('click', () => {
+    const open = expand.getAttribute('aria-expanded') === 'false';
+    expand.setAttribute('aria-expanded', String(open));
+    expand.textContent = open ? 'Fewer platforms' : allProducts;
+    if (open) links[5]?.focus();
+  });
+  const panel = finder.querySelector<HTMLElement>('[data-results]')!;
+  const tools = panel.querySelector<HTMLElement>('.tools')!;
+  const topic = panel.querySelector<HTMLInputElement>('#topic')!;
+  const status = panel.querySelector<HTMLElement>('[role=status]')!;
+  const cards = [...panel.querySelectorAll<HTMLElement>('[data-module]')];
+  const list = panel.querySelector('ul')!;
+  const more = panel.querySelector<HTMLButtonElement>('[data-more]')!;
+  const batch = 6;
+  let limit = batch;
+  let current: HTMLAnchorElement | undefined;
+
+  function filter() {
+    const words = topic.value.toLowerCase().trim().split(/\s+/);
+    const product = current?.dataset.filter;
+    let count = 0;
+    let primary = 0;
+    for (const card of list.querySelectorAll<HTMLElement>('[data-module]')) {
+      const match = (!product || card.dataset.products!.split(' ').includes(product))
+        && words.every((word) => card.dataset.terms!.includes(word));
+      if (match) count++;
+      if (match && product === card.dataset.primary) primary++;
+      card.hidden = !match || count > limit;
+    }
+    const name = current?.textContent?.trim();
+    const breakdown = product ? `${name}: ${primary} primary · ${count - primary} related. ` : '';
+    status.textContent = count ? `${breakdown}Showing ${Math.min(limit, count)} of ${count} ${count === 1 ? 'module' : 'modules'}.`
+      : `No modules found${product ? ` for ${name}` : ''}. Try another topic or clear filters.`;
+    more.hidden = count <= limit;
+  }
+
+  function restore() {
+    const selected = links.find((a) => a.hash === location.hash);
+    if (selected && current !== selected) {
+      const primary = (card: HTMLElement) => card.dataset.primary === selected.dataset.filter;
+      list.append(...cards.filter(primary), ...cards.filter((card) => !primary(card)));
+    }
+    current = selected;
+    panel.hidden = !current;
+    for (const a of links) {
+      if (a === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+    if (!current) {
+      topic.value = '';
+      return;
+    }
+    // Keep typed terms out of addresses and referrers, but restore them on Back.
+    topic.value = history.state?.moduleTopic ?? '';
+    limit = history.state?.moduleLimit ?? batch;
+    filter();
+  }
+
+  function select(link: HTMLAnchorElement) {
+    history.pushState({ moduleTopic: topic.value }, '', link.hash);
+    restore();
+    if (link.dataset.filter) status.focus({ preventScroll: true });
+    (link.dataset.filter ? panel : finder).scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  for (const a of links) a.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    select(a);
+  });
+  topic.addEventListener('input', () => {
+    limit = batch;
+    history.replaceState({ ...history.state, moduleTopic: topic.value, moduleLimit: limit }, '');
+    filter();
+  });
+  panel.querySelector('[data-clear]')!.addEventListener('click', () => {
+    topic.value = '';
+    select(links[0]);
+    topic.focus({ preventScroll: true });
+  });
+  more.addEventListener('click', () => {
+    const firstNew = limit;
+    limit += batch;
+    history.replaceState({ ...history.state, moduleLimit: limit }, '');
+    filter();
+    panel.querySelectorAll<HTMLAnchorElement>('li:not([hidden]) a')[firstNew].focus();
+  });
+  tools.hidden = false;
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-module] a, [data-mini-link]')) {
+    a.addEventListener('click', () => {
+      history.replaceState({ ...history.state, catalogueCard: a.pathname, catalogueScroll: scrollY }, '');
+    });
+  }
+  restore();
+  addEventListener('popstate', restore);
+  addEventListener('pageshow', (event) => {
+    restore();
+    const path = history.state?.catalogueCard;
+    if (!path) {
+      // A product link would land on a card and hide the chosen filter. Show the filter instead.
+      const [arrival] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+      if (!event.persisted && arrival?.type === 'navigate' && current?.dataset.filter) {
+        finder.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      return;
+    }
+    const card = [...document.querySelectorAll<HTMLAnchorElement>('[data-module] a, [data-mini-link]')].find((a) => a.pathname === path);
+    requestAnimationFrame(() => {
+      if (!card) return;
+      card.focus({ preventScroll: true });
+      scrollTo({ top: history.state.catalogueScroll, behavior: 'instant' });
+      // A resized window can move the card, so centre it if the old position now hides it.
+      const box = card.getBoundingClientRect();
+      if (box.top < document.querySelector('header')!.getBoundingClientRect().bottom || box.bottom > innerHeight) {
+        card.scrollIntoView({ block: 'center', behavior: 'instant' });
+      }
+    });
+  });
+</script>
+
+<style>
+  /* The shell already adds a rem above anchors. Keep the preceding jump links out of view. */
+  .finder { scroll-margin-top: -1rem; padding-top: 0.8rem; margin-bottom: 0.8rem; line-height: 1.35; }
+  .finder [hidden] { display: none; }
+  .finder h2 { margin: 0 0 0.6rem; font-size: 1.5rem; }
+  .finder h2::after { display: none; }
+  nav, .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+  nav a, button, input {
+    display: inline-flex; align-items: center; padding: 0.4rem 0.75rem; min-height: 2.55rem;
+    font: inherit; font-weight: 700; text-decoration: none; border-radius: var(--bb-radius-sm);
+    color: var(--sl-color-white); border: 1px solid var(--bb-line); background: var(--bb-card);
+  }
+  nav a, button { cursor: pointer; }
+  [data-expand] { display: none; }
+  nav a:hover, button:hover, li:is(:hover, :focus-within) { border-color: var(--bb-accent-text); }
+  nav a[aria-current] { color: var(--bb-route-ink); background: var(--bb-route-soft); border-color: currentColor; box-shadow: inset 0 -3px currentColor; }
+  .tools { margin-block: 0.9rem 0.45rem; font-weight: 700; gap: 0.6rem; }
+  input { min-width: 0; flex: 1 1 14rem; font-weight: 400; border-color: var(--sl-color-gray-4); }
+  input::placeholder { color: var(--sl-color-gray-3); }
+  p, ul, li, h3 { margin: 0; }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 0.9rem; list-style: none; padding: 0; margin-top: 0.65rem; }
+  li { position: relative; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.8rem 0.9rem; overflow-wrap: anywhere; }
+  .bb-platform, .facts, .go { font-weight: 700; }
+  h3 { font-size: 1.08rem; line-height: 1.2; text-wrap: balance; }
+  li > p { font-size: 0.94rem; color: var(--sl-color-gray-2); }
+  h3 a { color: var(--sl-color-white); text-decoration: none; }
+  h3 a::before { position: absolute; inset: 0; content: ''; }
+  li:has(a:focus-visible) { outline: 3px solid var(--bb-accent-text); outline-offset: 3px; }
+  .facts, .access, small, [role='status'] { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+  .facts { display: flex; flex-wrap: wrap; gap: 0.3rem 0; margin-top: auto; padding-top: 0.65rem; border-top: 1px solid var(--bb-line); }
+  .facts span + span { border-inline-start: 1px solid var(--bb-line); padding-left: 0.55rem; margin-left: 0.55rem; }
+  .access { padding-block: 0.5rem; padding-inline-end: 6rem; }
+  .go { position: absolute; bottom: 0.8rem; right: 1rem; padding: 0.45rem 0.85rem; font: 700 1rem/1.35 var(--sl-font); background: var(--bb-yellow); color: var(--bb-ink); border-radius: var(--bb-radius-sm); }
+  li:hover .go { background: var(--bb-yellow-deep); }
+  [data-more] { margin-top: 0.9rem; }
+  .land { position: absolute; top: 0; }
+  @media (max-width: 40rem) {
+    nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3rem; }
+    nav a, nav [data-expand] { display: flex; padding: 0.3rem; font-size: 0.88rem; min-height: 2.3rem; justify-content: center; text-align: center; overflow-wrap: anywhere; }
+    nav a:first-child, [data-expand] { order: 1; }
+    nav:has([data-expand][aria-expanded="false"]:not([hidden])) a:nth-child(n+6):not([aria-current]) { display: none; }
+    .finder h2 { font-size: 1.3rem; }
+    .finder { padding-top: 0.55rem; margin-bottom: 0.45rem; }
+    .tools { margin-block: 0.6rem 0.3rem; gap: 0.4rem; }
+    .tools label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    input { flex-basis: 9rem; }
+    .tools button { font-size: 0.9rem; padding-inline: 0.5rem; }
+    li { padding: 0.7rem 0.8rem; gap: 0.45rem; }
+    .finder .top { display: block; }
+    .finder .top :global(svg) { display: none; }
+    .top .bb-platform { display: flex; align-items: center; min-height: 2.25rem; margin-inline-end: 5.6rem; margin-bottom: 0.3rem; }
+    .bb-platform { font-size: 1rem; }
+    .go { top: 0.65rem; bottom: auto; right: 0.8rem; }
+    .access { padding: 0; }
+  }
+  @media (max-width: 19rem) {
+    .top .bb-platform { margin-inline-end: 0; }
+    .go { position: static; display: table; margin-top: 0.5rem; }
+  }
+</style>

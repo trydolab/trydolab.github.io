@@ -1,0 +1,64 @@
+---
+import type { MiniLab } from '../../data/mini-labs';
+import TaskSketch from '../modules/TaskSketch.astro';
+import MiniTask from './MiniTask.astro';
+
+interface Props {
+  slug: string;
+  mini: Pick<MiniLab, 'task' | 'result' | 'action' | 'hint' | 'why' | 'situation' | 'evidence'> & { steps?: string[] };
+  exercise?: number;
+}
+const { mini, slug, exercise } = Astro.props;
+const Heading = exercise ? 'h3' : 'h2';
+---
+
+<div class="desk">
+  <div class="brief">
+    <div class="source">
+      <div class="label">
+        <Heading data-pagefind-ignore>Evidence</Heading>
+        <TaskSketch slug={slug} />
+      </div>
+      <p>{mini.situation}</p>
+      <dl>
+        {mini.evidence.map(([name, fact]) => <div><dt>{name}</dt><dd>{fact}</dd></div>)}
+      </dl>
+    </div>
+    {mini.steps && (
+      <div class="guide">
+        <h3>What to do</h3>
+        <ol>{mini.steps.map((step) => <li>{step}</li>)}</ol>
+      </div>
+    )}
+  </div>
+  <MiniTask mini={mini} exercise={exercise} />
+</div>
+
+<style>
+  .desk { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 0.85rem; border: 1px solid var(--bb-line); border-radius: var(--bb-radius); background: var(--bb-card); }
+  .brief { border-radius: var(--bb-radius) var(--bb-radius) 0 0; border-bottom: 1px dashed var(--bb-line); background: var(--bb-card-strong); padding: 0.85rem 1.1rem; }
+  .label { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.35rem; }
+  .label :global(svg) { width: 4.6rem; height: auto; color: var(--bb-route-ink); }
+  .brief :is(h2, h3) { margin: 0; font-size: 1.3rem; }
+  .brief h2::after { display: none; }
+  .brief p { margin: 0 0 0.7rem; font-size: 1.05rem; }
+  dl, dd, ol { margin: 0; }
+  dl div { padding-block: 0.55rem; border-top: 1px solid var(--bb-line); }
+  dt { color: var(--bb-accent-text); font-weight: 700; }
+  .guide { border-top: 1px solid var(--bb-line); padding-top: 0.75rem; }
+  ol { padding-left: 1.25rem; }
+  li { margin-top: 0.3rem; }
+  li::marker { font-weight: 700; color: var(--bb-accent-text); }
+  @media (min-width: 52rem) {
+    .desk { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
+    .brief { border-radius: var(--bb-radius) 0 0 var(--bb-radius); border: 0; border-inline-end: 1px dashed var(--bb-line); }
+  }
+  @media (max-width: 32rem) {
+    .brief { padding: 0.55rem 0.8rem; }
+    .label :global(svg) { width: 3.6rem; }
+    .brief p { font-size: 1rem; margin-bottom: 0.4rem; }
+    dl div { padding-block: 0.35rem; }
+    dt, dd { display: inline; }
+    dt::after { content: ': '; }
+  }
+</style>

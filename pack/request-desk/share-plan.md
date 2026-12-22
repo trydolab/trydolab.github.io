@@ -23,5 +23,5 @@ Fill this in during the publish, share and secure step. It is a plan. You send n
 
 - Editors are named people, never a group.
 - Users can be a small group, but only after an approved release.
-- Sharing the agent never shares the log folder, and never gives a data role.
+- Sharing the agent does not share the log folder. Read the share notice for roles.
 - No invitation is sent in the lab.

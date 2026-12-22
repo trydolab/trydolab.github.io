@@ -1,0 +1,72 @@
+---
+import { STAGE_PRODUCT, type Stage } from '../../data/journeys';
+
+interface Props { stage: Stage }
+const { stage } = Astro.props;
+---
+
+<div class="jr-sign" data-pagefind-ignore>
+  <svg width="128" height="84" viewBox="0 0 128 84" fill="var(--bb-card)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path fill="var(--bb-route-soft)" stroke="none" d="M13 59Q1 31 38 20T98 15Q129 35 112 62T63 73Q22 78 13 59Z" />
+    <path d="M5 71h103m6 0h7M42 77h36" fill="none" stroke-width="1.5" />
+    {stage === 'use' && <>
+      <path d="M14 39 44 15l31 24v32H14z" />
+      <path d="M22 57V23h45v34zM30 31h22m-22 8h14" />
+      <path d="m14 39 30 18 31-18v32H14zm0 32 24-18m37 18L51 53" />
+      <path d="M84 62q22 4 27-17" fill="none" stroke-dasharray="2 5" />
+      <g class="jr-result">
+        <path fill="var(--bb-yellow)" stroke="var(--bb-ink)" d="M61 9h54v32H88L73 52V41H61z" />
+        <path stroke="var(--bb-ink)" d="M71 19h33m-33 10h20" />
+      </g>
+    </>}
+    {stage === 'retrieve' && <>
+      <path d="M13 24h19l6 8h50v39H13z" />
+      <path d="M31 59V10h39l12 13v36zm39-49v13h12M40 23h19m-19 9h23m-23 8h15" />
+      <path d="M13 71l9-23h72l-8 23Z" />
+      <g class="jr-result">
+        <path d="m95 48 18 17" stroke-width="8" />
+        <circle cx="81" cy="33" r="21" fill="var(--bb-yellow)" stroke="var(--bb-ink)" />
+        <path d="M69 30h24M69 38h14" stroke="var(--bb-ink)" stroke-width="4" />
+      </g>
+    </>}
+    {stage === 'extension' && <>
+      <path d="M12 21h51v50H12zm9-9h51v52H21zM28 8v9M40 8v9M52 8v9M64 8v9" />
+      <path d="m30 29 3 3 6-7m-9 16 3 3 6-7m6-8h17m-17 12h10m-25 12h19" fill="none" />
+      <path d="M77 12q22-6 29 15m-10-3 10 3 3-10" fill="none" />
+      <path d="M60 65h51v6H60z" />
+      <g class="jr-result">
+        <path d="M66 49h40l6 10H60z" />
+        <path fill="var(--bb-yellow)" stroke="var(--bb-ink)" d="M77 49c9-15-8-13-2-25 4-8 19-8 22 0 6 12-11 10-2 25Z" />
+      </g>
+    </>}
+    {stage === 'task' && <>
+      <circle cx="26" cy="21" r="10" />
+      <path d="M9 48q1-15 17-15t17 15zm11 8v6h24m-6-6 6 6-6 6" fill="none" />
+      <rect x="53" y="14" width="48" height="57" rx="4" />
+      <path d="M65 9h24v11H65zm-3 21h27m-27 8h19" />
+      <path d="M61 58q13-24 9-2l7-4 2 5h9" fill="none" />
+      <g class="jr-result" stroke="var(--bb-ink)">
+        <path d="m86 52 20-35 10 6-21 35-12 7z" fill="var(--bb-yellow)" />
+        <path d="m86 52 9 6m7-34 10 6" />
+      </g>
+    </>}
+    {stage === 'autonomous' && <>
+      <path d="M5 39h11M9 47h7m4-18h42v30H20zm1 1 20 16 20-16" />
+      <path d="M42 22Q46 8 66 13" stroke-dasharray="2 5" fill="none" />
+      <g class="jr-result">
+        <path d="M87 19v-6m17 11 7-7m-1 18h9M68 24l-6-7" fill="none" />
+        <path fill="var(--bb-yellow)" stroke="var(--bb-ink)" d="M61 57q7-4 7-17c0-26 37-26 37 0q0 13 8 17zm20 0a6 6 0 0 0 12 0z" />
+        <path d="M77 39q0-8 7-10" stroke="var(--bb-ink)" fill="none" />
+      </g>
+    </>}
+    {stage === 'foundations' && <>
+      <path d="M19 28v24m90-24v24M64 36v23" stroke-dasharray="2 4" />
+      <path d="m19 51 45-18 45 18-45 20zm0-13 45-18 45 18-45 20z" />
+      <g class="jr-result">
+        <path d="M19 25 64 7l45 18-45 20Z" fill="var(--bb-yellow)" stroke="var(--bb-ink)" />
+        <path d="m45 15 43 19m-47 1 22-10m9-4 14-5" fill="none" stroke="var(--bb-ink)" />
+      </g>
+    </>}
+  </svg>
+  <span class="bb-platform">{STAGE_PRODUCT[stage]}</span>
+</div>

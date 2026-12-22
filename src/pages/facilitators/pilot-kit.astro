@@ -76,7 +76,10 @@ const files = [
       ))
     }
   </ol>
-  <p class="fk-meta">Lab times: {guides.map((g: any) => `Level ${g.level} about ${g.lab.duration} minutes`).join('. ')}.</p>
+  <details class="fk-every">
+    <summary>How long each lab takes ({guides.length} labs)</summary>
+    <ul>{guides.map((g: any) => <li>{g.title}: about {g.lab.duration} minutes</li>)}</ul>
+  </details>
 
   <h2 id="observe">4. Watch and write</h2>
   <p>Use one observation sheet for each tester. Write a number, not a name.</p>

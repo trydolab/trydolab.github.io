@@ -46,8 +46,8 @@ successor: null
 first_win_minutes: 3
 prev: null
 next: level-100-learn-create-use-skills
-promise: In 10 minutes you will know if Cowork works for you, and where your skills will live.
-scenario: Before Cowork learns the Friday summary, check that you can open it.
+promise: Check access to Cowork before Friday. Find your skills folder or draft a note for IT.
+scenario: Try one harmless task. If Cowork opens, note the credits it used before you try the weekly job.
 preview: true
 placeholder: false
 sample: false
@@ -81,7 +81,7 @@ traps:
   - trap: Skipping the test prompt
     breaks: The switch can show while work cannot start. You find out halfway through a lab.
     fix: Send the safe test prompt first. It reads nothing of yours.
-keep: Your verdict. Cowork works for you, or your note to IT is sent.
+keep: Your test cost and skills folder location. Blocked? Keep the draft for IT and practise with the pack.
 scenario_id: cowork-friday-summary
 exercises:
   - verb: Open
@@ -117,14 +117,14 @@ exercises:
           captured: 2026-12-13
           placeholder: false
           dark_status: real
-          caption: Your prompt goes in the box. The arrow sends it.
+          caption: This prompt is different. Use the words in the Copy box.
           highlight:
             - n: 1
               box: { x: 361, y: 408, width: 868, height: 157 }
             - n: 2
               box: { x: 1182, y: 573, width: 57, height: 57 }
       - instruction: Read the answer. Then type /cost in the box (1) and send it. Write down the credits.
-        help: /cost shows the rough credits this task used so far. Learn says typing it is free. It is not your bill. In our one test, a supplier summary task used 5 credits.
+        help: /cost shows the rough credits this task used so far. Learn says typing it is free. It is not your bill. Our picture shows another task, which used 5 credits. We did not measure this one.
         screenshot:
           light: /screenshots/cowork-check/c0-cost-typed.light.webp
           dark: /screenshots/cowork-check/c0-cost-typed.dark.webp
@@ -132,7 +132,7 @@ exercises:
           captured: 2026-12-14
           placeholder: false
           dark_status: real
-          caption: Type /cost here to see the credits so far.
+          caption: This shows another task. Type /cost here to check yours.
           highlight:
             - n: 1
               box: { x: 446, y: 866, width: 943, height: 180 }
@@ -172,8 +172,8 @@ exercises:
           highlight:
             - n: 1
               box: { x: 4, y: 320, width: 298, height: 53 }
-      - instruction: Open the filter next to the search bar. Pick {{ui:cw-skills-filter}} (1).
-        help: The filter also offers All and Plugins. Now the page shows skills only. A new account may show none of your own yet. That is fine.
+      - instruction: Open the filter next to the search bar. Keep {{ui:cw-skills-filter}} (1) ticked. Clear the {{ui:cowork-plugins}} box.
+        help: The filter also offers All. With plugins cleared, you should see skills only. A new account may show none of your own yet. That is fine.
         screenshot:
           light: /screenshots/cowork-check/c0-skills-filter.light.webp
           dark: /screenshots/cowork-check/c0-skills-filter.dark.webp
@@ -181,12 +181,12 @@ exercises:
           captured: 2026-12-14
           placeholder: false
           dark_status: real
-          caption: The Skills filter shows skills only.
+          caption: Keep Skills ticked in the filter.
           highlight:
             - n: 1
               box: { x: 1392, y: 490, width: 326, height: 63 }
       - instruction: Open OneDrive. Go to Documents, then Cowork, then skills (1).
-        help: Each skill you save gets its own folder here, with a SKILL.md file inside. Folder missing? Your first saved skill goes there.
+        help: Each skill you save gets its own folder here, with a SKILL.md file inside. Folder missing? Cowork makes it when you save your first skill.
         screenshot:
           light: /screenshots/cowork-check/c0-onedrive-skills-folder.light.webp
           dark: /screenshots/cowork-check/c0-onedrive-skills-folder.dark.webp
@@ -219,7 +219,7 @@ exercises:
     tool: This page
     outcome: Write one verdict and your next step.
     steps:
-      - instruction: Find the What you need table on this page. Read the top row first.
+      - instruction: Under What you need, open All seven rows. Read the top row first.
         see:
           kind: page
           says: The top row says Needed. The five build rows say Not needed.
@@ -227,11 +227,11 @@ exercises:
         see:
           kind: page
           says: The note asks IT to check three things for your account.
-      - instruction: Write your verdict and your next step on a sticky note.
+      - instruction: "Write one next step in a note. Try a skill, or practise with the pack."
         see:
           kind: page
           says: Cowork works? Do the skills lab in Cowork. No Cowork yet? Do the skills lab with the pack. No sign-in needed.
-    result_check: You wrote one verdict. Cowork works, or your note to IT is ready to send.
+    result_check: Your note says what worked or what stopped you. If you need IT, the draft is ready.
     reveal: Either way you keep going. The skills lab has a path with no sign-in.
     check:
       question: Your admin put you in a spending policy with a tiny credit limit. Can you use Cowork?
@@ -270,7 +270,7 @@ quiz:
           why: Yes. Each skill gets its own folder there.
         - text: In a solution
           correct: false
-          why: Not on this path. A skill is a file in your OneDrive. Solutions start at the task path.
+          why: Not on this path. A skill is a file in your OneDrive.
         - text: On my laptop only
           correct: false
           why: Not quite! Cowork saves it to OneDrive, so it follows you.
@@ -282,13 +282,13 @@ quiz:
           why: That is all the Cowork path needs.
         - text: An environment
           correct: false
-          why: Not on this path. Environments start at the task path in Copilot Studio.
+          why: Not on this path. Task agents in Copilot Studio use environments.
         - text: A solution
           correct: false
           why: Not on this path. Your own skills save to your OneDrive.
         - text: A publisher
           correct: false
-          why: Not on this path. Publishers start at the task path.
+          why: Not on this path. Task agents in Copilot Studio use publishers.
 finish:
   takeaways:
     - Cowork needs the licence, usage-based billing and a spending policy that includes you.

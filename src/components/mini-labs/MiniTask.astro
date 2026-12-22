@@ -1,0 +1,189 @@
+---
+import type { MiniLab } from '../../data/mini-labs';
+
+interface Props {
+  mini: Pick<MiniLab, 'task' | 'result' | 'action' | 'hint' | 'why'>;
+  exercise?: number;
+}
+const { mini, exercise } = Astro.props;
+const titleId = exercise ? `task-title-${exercise}` : 'task-title';
+const Heading = exercise ? 'h3' : 'h2';
+const { task } = mini;
+const worked = task.kind === 'keep'
+  ? task.rows.filter((row) => row.keep).map((row) => row.text)
+  : task.kind === 'order'
+    ? [...task.steps].sort((a, b) => a.position - b.position).map((step) => step.text)
+    : task.fields.map((field) => field.kind === 'line' ? field.answer
+      : `${field.label}: ${field.answer}${field.kind === 'number' ? ` ${field.unit}` : ''}`);
+---
+
+<form data-mini-task autocomplete="off" aria-labelledby={titleId} data-pagefind-ignore>
+  <span class="answer-label">Your answer</span>
+  <Heading id={titleId}>{mini.result}</Heading>
+  <p>{mini.action}</p>
+  <div class="choices" data-kind={task.kind}>
+    {task.kind === 'build' && task.fields.map((field, i) => field.kind === 'line' ? (
+      <fieldset data-answer={field.answer} data-clue={field.clue}>
+        <legend>{field.label}</legend>
+        {field.options.map((line) => (
+          <label class="option"><input type="radio" name={`line-${i}`} value={line} />{line}</label>
+        ))}
+      </fieldset>
+    ) : (
+      <label class="row" data-answer={field.answer} data-clue={field.clue}>
+        <span>{field.label}</span>
+        {field.kind === 'number' ? (
+          <span class="amount"><input type="text" inputmode="numeric" /> {field.unit}</span>
+        ) : (
+          <select>
+            <option value="">Choose</option>
+            {field.options.map((option) => <option>{option}</option>)}
+          </select>
+        )}
+      </label>
+    ))}
+    {task.kind === 'keep' && task.rows.map((row) => (
+      <label class="option" data-answer={String(row.keep)} data-clue={row.clue}>
+        <input type="checkbox" />{row.text}
+      </label>
+    ))}
+    {task.kind === 'order' && task.steps.map((step) => (
+      <label class="row" data-answer={step.position} data-clue={step.clue}>
+        <select>
+          <option value="">–</option>
+          {task.steps.map((_, i) => <option>{i + 1}</option>)}
+        </select>
+        <span>{step.text}</span>
+      </label>
+    ))}
+  </div>
+  <details class="hint">
+    <summary>Show a hint</summary>
+    <p>{mini.hint}</p>
+  </details>
+  <div class="actions">
+    <button type="submit" class="bb-btn" disabled hidden>Check my work</button>
+    <button type="reset" class="bb-btn bb-btn-quiet">Start over</button>
+  </div>
+  <p role="status" aria-atomic="true"></p>
+  <details class="worked">
+    <summary><span>Compare with a worked answer</span><span>{mini.result} · checked</span></summary>
+    <ol>{worked.map((line) => <li>{line}</li>)}</ol>
+    <p>{mini.why}</p>
+  </details>
+</form>
+
+<script>
+  type Saved = { values: (string | boolean)[]; checked: boolean };
+  const forms = [...document.querySelectorAll<HTMLFormElement>('[data-mini-task]')];
+  const controls = (form: HTMLFormElement) => [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('.choices :is(input, select)')];
+  const ticks = (c: HTMLInputElement | HTMLSelectElement): c is HTMLInputElement => c.type === 'checkbox' || c.type === 'radio';
+  // Answers live in this history entry, so a reload keeps them without adding browser storage.
+  const save = () => {
+    const practice: Saved[] = forms.map((form) => ({
+      values: controls(form).map((c) => (ticks(c) ? c.checked : c.value)),
+      checked: !!form.dataset.result,
+    }));
+    try { history.replaceState({ ...history.state, practice }, ''); } catch { /* Some browsers limit rapid saves. */ }
+  };
+  for (const [index, form] of forms.entries()) {
+    const check = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const status = form.querySelector<HTMLElement>('[role=status]')!;
+    const worked = form.querySelector<HTMLDetailsElement>('.worked')!;
+    const rows = Array.from(form.querySelectorAll<HTMLElement>('[data-answer]'));
+    // Give feedback on the first missed safety step, not the first card on screen.
+    if (form.querySelector('[data-kind=order]')) {
+      rows.sort((a, b) => Number(a.dataset.answer) - Number(b.dataset.answer));
+    }
+    const clear = () => {
+      status.textContent = '';
+      worked.open = false;
+      delete form.dataset.result;
+    };
+    const grade = () => {
+      const miss = rows.find((row) => {
+        const box = row.querySelector<HTMLInputElement>('input[type=checkbox]');
+        const field = row.querySelector<HTMLInputElement | HTMLSelectElement>('input[type=text], input:checked, select');
+        const value = box ? String(box.checked) : field?.value.trim();
+        return value !== row.dataset.answer;
+      });
+      form.dataset.result = miss ? 'retry' : 'correct';
+      status.textContent = miss ? `Not yet. ${miss.dataset.clue}` : 'That matches the evidence.';
+      worked.open = !miss;
+    };
+    form.addEventListener('input', () => {
+      clear();
+      save();
+    });
+    form.addEventListener('reset', () => {
+      clear();
+      form.querySelector<HTMLDetailsElement>('.hint')!.open = false;
+      // The browser empties the fields after this event.
+      setTimeout(save);
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      grade();
+      save();
+      status.scrollIntoView({ block: 'nearest' });
+    });
+    check.disabled = false;
+    check.hidden = false;
+    const saved: Saved | undefined = history.state?.practice?.[index];
+    if (saved) {
+      for (const [i, c] of controls(form).entries()) {
+        if (ticks(c)) c.checked = saved.values[i] === true;
+        else c.value = String(saved.values[i] ?? '');
+      }
+      if (saved.checked) grade();
+    }
+  }
+  // Each exercise link adds a history entry, so copy the answers into it.
+  addEventListener('hashchange', save);
+</script>
+
+<style>
+  form { min-width: 0; padding: 1.1rem 1.25rem; }
+  .answer-label { font-size: var(--sl-text-sm); font-weight: 700; color: var(--bb-accent-text); }
+  form :is(h2, h3) { font-size: 1.3rem; margin: 0 0 0.25rem; }
+  form :is(h2, h3)::after { display: none; }
+  .choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.55rem; margin-top: 0.8rem; }
+  fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
+  legend, .row span:first-child { font-weight: 700; }
+  .option, .row, .amount, .actions { display: flex; gap: 0.5rem; align-items: center; }
+  .actions, .row, .amount { flex-wrap: wrap; }
+  [data-kind='build'] .row { justify-content: space-between; }
+  [data-kind='order'] .row span { flex: 1 1 7rem; }
+  label, summary, select { cursor: pointer; }
+  .option { padding: 0.4rem 0.6rem; min-height: 2.5rem; border: 1px solid var(--bb-line); border-radius: var(--bb-radius-sm); }
+  .option:hover, .option:focus-within { border-color: var(--bb-accent-text); }
+  fieldset .option { margin-top: 0.35rem; }
+  .option:has(:checked) { background: var(--bb-m365-soft); border-color: var(--bb-m365-line); }
+  input { accent-color: var(--bb-teal); }
+  input:not([type='text']) { flex: none; width: 1.25rem; height: 1.25rem; }
+  input[type='text'], select {
+    max-width: 100%; min-height: 2.5rem; border-radius: var(--bb-radius-sm);
+    font: inherit; color: var(--sl-color-white); background: var(--bb-paper);
+    border: 1px solid var(--sl-color-gray-4); padding: 0.35rem 0.55rem;
+  }
+  input[type='text'] { width: 5rem; }
+  select { min-width: 3.25rem; }
+  summary { min-height: 2.5rem; padding-block: 0.6rem; font-weight: 700; color: var(--bb-accent-text); }
+  .actions { margin-block: 0.4rem 0.65rem; }
+  .actions [hidden] { display: none; }
+  .actions button { max-width: 100%; overflow-wrap: anywhere; }
+  [role='status']:not(:empty) { padding: 0.75rem; background: var(--bb-warn-bg); border-inline-start: 0.25rem solid var(--bb-warn-line); scroll-margin-bottom: 4rem; }
+  [data-result='correct'] [role='status'] { background: var(--bb-m365-soft); border-color: var(--bb-m365-line); color: var(--bb-m365-ink); font-weight: 700; }
+  .worked { border-top: 1px solid var(--bb-line); }
+  [data-result='correct'] .worked { padding-inline: 0.75rem; border: 1px solid var(--bb-m365-line); border-top: 0; border-radius: 0 0 var(--bb-radius-sm) var(--bb-radius-sm); }
+  [data-result='correct'] .worked[open] { padding-bottom: 0.75rem; }
+  form:not([data-result='correct']) .worked summary span:last-child,
+  [data-result='correct'] .worked summary span:first-child { display: none; }
+  .worked ol { margin: 0 0 0.45rem; padding-inline-start: 1.4rem; }
+  @media (max-width: 32rem) {
+    form { padding: 0.75rem; }
+    .actions button { padding-inline: 0.7rem; }
+    /* Leaves long options room on narrow phones. Below 16px, iOS zooms in on focus. */
+    select { font-size: max(16px, 0.89rem); }
+  }
+</style>

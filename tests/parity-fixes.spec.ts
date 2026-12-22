@@ -223,6 +223,7 @@ test.describe('Final parity re-score fixes', () => {
 
   test('issue 9: the learner lab list has no template sample labs', async ({ page }) => {
     await page.goto(`${BASE}/labs/`);
+    await page.locator('#by-level > summary').click();
     await expect(page.locator('[data-lab-card]').first()).toBeVisible();
     const samples = readdirSync('src/content/labs').filter((f) => /^sample: true\s*$/m.test(readFileSync(`src/content/labs/${f}`, 'utf8'))).map((f) => f.replace(/\.md$/, ''));
     expect(samples.length).toBeGreaterThan(0);

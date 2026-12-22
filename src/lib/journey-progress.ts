@@ -25,6 +25,20 @@ export interface JourneyProgress<S extends TrackStep = TrackStep> {
   done: boolean;
   /** Where "Continue" goes. Null before the journey starts, and when it is done. */
   next: S | null;
+  /** The next step's address, with the place to pick up inside it when you left it half done. */
+  nextHref: string | null;
+}
+
+/**
+ * Where to pick up an unfinished lab (critic, navigation round): the step you last read, else the first exercise
+ * not ticked. Null for a lab not started or done, so "Start" and "Next" keep their own targets.
+ */
+export function resumeTarget(lab: LabMarks | undefined, exercises: number): { hash: string; exercise: number } | null {
+  if (labState(lab, exercises).state !== 'in-progress') return null;
+  const at = lab?.at?.match(/^exercise-(\d+)-step-\d+$/);
+  if (at && Number(at[1]) <= exercises) return { hash: `#${lab!.at}`, exercise: Number(at[1]) };
+  for (let i = 1; i <= exercises; i++) if (lab?.ticks?.[`exercise-${i}`] !== true) return { hash: `#exercise-${i}-title`, exercise: i };
+  return null;
 }
 
 export function journeyProgress<S extends TrackStep>(ready: S[], progress: ProgressLike, exercises: Record<string, number>): JourneyProgress<S> {
@@ -43,5 +57,6 @@ export function journeyProgress<S extends TrackStep>(ready: S[], progress: Progr
       next = required.find((s) => tracked.indexOf(s) > last && stateOf(s) !== 'done') ?? required.find((s) => stateOf(s) !== 'done') ?? null;
     }
   }
-  return { states, started, done, next };
+  const resume = next?.lab ? resumeTarget(progress.labs?.[next.lab], exercises[next.lab] ?? 0) : null;
+  return { states, started, done, next, nextHref: next ? `${next.href}${resume?.hash ?? ''}` : null };
 }

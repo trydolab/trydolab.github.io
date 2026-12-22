@@ -104,6 +104,9 @@ test('a learner can follow the lab ladder and make a certificate for every earne
 
 test('lab index and exact lab prompts follow the access choice', async ({ page }) => {
   await page.goto(`${BASE}/labs/`);
+  // Navigation round: the level list and its access check are folds; a learner opens both.
+  await page.locator('#by-level > summary').click();
+  await page.locator('[data-cat-access] > summary').click();
   const studio = page.locator('input[name="tier"][value="studio"]');
   const makerLabs = brightBikes.filter(({ level }) => level === 200 || level === 300);
   expect(makerLabs.map(({ level }) => level)).toEqual([200, 300]);
@@ -128,6 +131,9 @@ test('the download contains every file named in the pack inventory', async ({ re
   const response = await request.get(`${BASE}/downloads/bright-bikes-pack-v1.zip`);
   expect(response.ok()).toBe(true);
   const archive = unzipSync(new Uint8Array(await response.body()));
+  for (const [name, bytes] of Object.entries(archive)) {
+    if (name.endsWith('.md')) expect(new TextDecoder().decode(bytes), name).not.toContain('TO VERIFY');
+  }
   const inventory = readFileSync('src/content/docs/download-pack.mdx', 'utf8');
   const declared = [...inventory.matchAll(/^\| `([^`]+)`(?: to `([^`]+)`)? \|/gm)]
     .flatMap(([, first, last]) => last ? [first, last] : [first]);

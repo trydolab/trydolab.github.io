@@ -573,18 +573,19 @@ ${renderDeck(deck)}
 
 /* ---------- the kit: every downloadable file ---------- */
 
-/** Pack files copied into the kit as they are. */
-export const PACK_COPIES = [
-  'answer-key.md',
-  'l300-answer-key.md',
-  'pilot-decision-card.md',
-  'governance-checklist.md',
-  'l300-stopwatch-sheet.md',
-  'l200-test-set.csv',
-  'helper-knowledge.md',
-  'catch-up/answer-key.md',
-  'skills/answer-key.md',
-];
+/** Pack files copied into the kit as they are, with the name a facilitator reads. */
+const PACK_TITLES = {
+  'answer-key.md': 'Answer key for the practice emails',
+  'l300-answer-key.md': 'Level 300 answer key',
+  'pilot-decision-card.md': 'Pilot decision card',
+  'governance-checklist.md': 'Governance checklist',
+  'l300-stopwatch-sheet.md': 'Level 300 stopwatch sheet',
+  'l200-test-set.csv': 'Level 200 test set (spreadsheet)',
+  'helper-knowledge.md': 'Bright Bikes helper rules',
+  'catch-up/answer-key.md': 'Catch-up answer key',
+  'skills/answer-key.md': 'Skills lab answer key',
+};
+export const PACK_COPIES = Object.keys(PACK_TITLES);
 
 /**
  * Every generated document. kind: guide, runsheet, poll, slides, manager, pilot, pack.
@@ -610,7 +611,7 @@ export function kitFiles(labs = loadLabs()) {
     { file: 'pilot-results-template.md', title: 'Pilot results template', kind: 'pilot', text: resultsTemplateMarkdown() },
     { file: 'pilot-invitation.md', title: 'Tester invitation', kind: 'pilot', text: invitationMarkdown() },
   );
-  for (const f of PACK_COPIES) out.push({ file: f, title: `Pack: ${f}`, kind: 'pack', level: null });
+  for (const f of PACK_COPIES) out.push({ file: f, title: PACK_TITLES[f], kind: 'pack', level: null });
   return out;
 }
 

@@ -54,7 +54,29 @@ export function startSelfCheck() {
     }
   };
 
+  // A short message in the result box, for input we cannot check row by row.
+  const say = (head: string, summary: string, next = '') => {
+    out.hidden = false;
+    out.dataset.state = 'fix';
+    $('[data-sc-head]').textContent = head;
+    $('[data-sc-summary]').textContent = summary;
+    for (const g of ['problems', 'flags', 'notes']) fill(g, []);
+    $('[data-sc-next]').textContent = next;
+    live.textContent = `${head}. ${summary}`;
+    $('[data-sc-head]').focus();
+  };
+
   const run = (text: string, source: string, own: boolean) => {
+    if (!text.trim()) {
+      say('Nothing to check yet', `${source}: there is no text in it.`, 'Paste your log or choose your triage-log.csv file.');
+      return;
+    }
+    const first = text.trim().split('\n')[0];
+    const split = first.includes(',') ? '' : first.includes('\t') ? 'tabs' : first.includes(';') ? 'semicolons' : '';
+    if (split) {
+      say('Nearly there', `${source}: the cells are split by ${split}, not commas.`, 'Save it from your spreadsheet as a CSV file with commas. Then choose that file here.');
+      return;
+    }
     const r = checkLog(parseCsv(text));
     const flags: Item[] = r.flags ?? [];
     const pass = r.ok && r.rows > 0;
@@ -84,14 +106,7 @@ export function startSelfCheck() {
   const readFile = async (file: File | undefined) => {
     if (!file) return;
     if (file.size > MAX_BYTES) {
-      out.hidden = false;
-      out.dataset.state = 'fix';
-      $('[data-sc-head]').textContent = 'That file is too big';
-      $('[data-sc-summary]').textContent = 'A triage log is small. Pick the triage-log.csv file.';
-      for (const g of ['problems', 'flags', 'notes']) fill(g, []);
-      $('[data-sc-next]').textContent = '';
-      live.textContent = 'That file is too big. Pick the triage-log.csv file.';
-      $('[data-sc-head]').focus();
+      say('That file is too big', 'A triage log is small. Pick the triage-log.csv file.');
       return;
     }
     try {

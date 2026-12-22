@@ -32,8 +32,11 @@ const { views, exercises } = await journeySite();
 const bars = barsForPath(views, path);
 // Pilot preview (#72): the top bar, above the title on every step, also carries the U0/U1 path bar's parts
 // (data-path-step, "Step n of N", the Practice tag and "All steps"), so it replaces that bar instead of stacking.
+// Each path's bar has its own parts: a page on two paths (F2 to F12) is step 5 of 13 on one and step 7 of 14 on the
+// other, and its All steps links keep that path's ?journey= (navigation round, 21 Dec 2026).
 const labSlug = /^\/labs\/([a-z0-9-]+)\/$/.exec(path)?.[1];
-const pos = position === 'top' ? pathPosition(journeyIndex({ tsModule: { JOURNEYS } }), labSlug ? { slug: labSlug } : { page: path }, base) : undefined;
+const index = journeyIndex({ tsModule: { JOURNEYS } });
+const posOf = (id: string) => (position === 'top' ? pathPosition(index, labSlug ? { slug: labSlug } : { page: path }, base, id) : undefined);
 // Critic fix 3: on a step you have not started, the bright button starts this step; it never skips it.
 const beginHref = labSlug ? '#exercise-1-title' : path === '/try-one/' ? '#step-1' : null;
 const kindNote = (s: { kind: string; optional: boolean; comingSoon: boolean }) =>
@@ -48,10 +51,11 @@ const label = position === 'top' ? 'Your path' : 'Your path: what is next';
   const page = `${base}/journeys/${b.journey}/`;
   const ready = viewOf(b.journey).ready;
   const here = b.mode === 'step' ? ready.find((s) => s.n === b.step.n) : undefined;
-  // Moving along a path from a lab remembers it. A practice, a tool, a desk or a lab offered meanwhile never writes anything.
-  const remember = here?.kind === 'lab';
-  // Only the bar for the path that pathPosition found carries the path-bar parts.
-  const ps = pos && pos.journey.id === b.journey ? pos : undefined;
+  // Moving along a path from one of its steps remembers it: a lab, a setup, a foundation or a decision step.
+  // A practice, a tool, a desk or a lab offered meanwhile never writes anything.
+  const remember = !!here && here.kind !== 'practice';
+  // Each bar carries the path-bar parts for its own path.
+  const ps = posOf(b.journey);
   // Only a step page's own top bar starts the step; a practice or helper page keeps Next.
   const begin = position === 'top' && b.mode === 'step' && beginHref ? beginHref : null;
   // The part before the step name. "Step n of N:" and "Not a step:" are never cut on screen (--jr-keep characters).
@@ -75,7 +79,7 @@ const label = position === 'top' ? 'Your path' : 'Your path: what is next';
             right below, so it is read out here but not shown twice. The end bar keeps the full words, cut at the end. */}
         {ps && b.mode === 'step'
           ? <span class="jr-bar-step" data-journey-where><span data-path-n>Step {b.step.n} of {b.total}</span><span class="bb-visually-hidden">: {b.step.title}</span></span>
-          : <span class="jr-bar-step" data-journey-where style={`--jr-keep: ${keep.length}`}>{where}</span>}
+          : <span class:list={['jr-bar-step', { 'jr-bar-practice': b.mode === 'with' }]} data-journey-where style={`--jr-keep: ${keep.length}`}>{where}</span>}
         {ps && ps.step.kind === 'practice' && <span class="bb-pathstep-tag" data-path-practice>Practice</span>}
         <span class="bb-visually-hidden" data-journey-done></span>
       </p>
@@ -107,7 +111,7 @@ const label = position === 'top' ? 'Your path' : 'Your path: what is next';
             <ol>
               {ps.steps.map((s) => (
                 <li aria-current={s.current ? 'step' : undefined} data-path-item={s.id}>
-                  {s.current ? <strong>{s.title} (you are here)</strong> : s.href ? <a href={s.href} data-path-prev={s.n === ps.n - 1 ? '' : undefined} data-path-next={s.n === ps.n + 1 ? '' : undefined}>{s.title}</a> : <span>{s.title}</span>}
+                  {s.current ? <strong>{s.title} (you are here)</strong> : s.href ? <a href={withJourney(s.href, b.journey)} data-path-prev={s.n === ps.n - 1 ? '' : undefined} data-path-next={s.n === ps.n + 1 ? '' : undefined}>{s.title}</a> : <span>{s.title}</span>}
                   {kindNote(s) && <span class="bb-pathstep-note"> {kindNote(s)}.</span>}
                 </li>
               ))}

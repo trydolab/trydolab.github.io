@@ -2,6 +2,7 @@
 import {
   QUESTION_IDS, EXAMPLES, VERDICTS, scoreWorth, breakEven, finalVerdict, resultLines, chartSvg, chartRows, chartTimeText, weeksText,
 } from '../lib/skill-worth.mjs';
+import { displayDay } from '../lib/dates';
 import { load, update } from './progress';
 
 const $ = <T extends HTMLElement = HTMLElement>(s: string, root: ParentNode = document) => root.querySelector<T>(s)!;
@@ -163,7 +164,7 @@ export function startWorth() {
     result.before(printMarker);
     document.body.append(result);
     document.body.classList.add('sw-printing');
-    $('[data-out-date]').textContent = new Date().toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric' });
+    $('[data-out-date]').textContent = displayDay(new Date(), { year: true });
   });
   window.addEventListener('afterprint', () => {
     printMarker.replaceWith(result);

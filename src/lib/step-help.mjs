@@ -3,7 +3,7 @@
 
 /** One plain line per file type. "What is this file and what do I do with it." */
 export const FILE_KIND = {
-  zip: 'One download holding all the practice files. Open it to see them.',
+  zip: 'Files packed into one. Open the file the step names.',
   eml: 'A saved email. Read it as plain words, not in your mail app.',
   csv: 'A table file. Excel opens it. So does any text app.',
   md: 'Plain text notes. Any text app opens it.',
@@ -63,7 +63,7 @@ export function cardText(svg) {
 /** One plain line for a step that keeps the chat or starts an empty one. Null when the step says neither. */
 export function chatSwitch(instruction) {
   const t = String(instruction ?? '');
-  if (/\b(fresh|new) chat\b/i.test(t)) return { kind: 'new', text: 'Start an empty chat. Copilot forgets what you pasted before. Paste only what this step says.' };
+  if (/\b(fresh|new) chat\b/i.test(t)) return { kind: 'new', text: 'Start an empty chat. Earlier messages are not in this one. Paste only what this step says.' };
   if (/\bsame chat\b/i.test(t)) return { kind: 'same', text: 'Keep the chat you already have. Copilot still has what you pasted. Do not paste it again.' };
   return null;
 }

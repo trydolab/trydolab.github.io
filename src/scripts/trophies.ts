@@ -180,7 +180,7 @@ export function startTrophyExtras(p: Progress, printCert: (kind: CertKind, what:
     badges.length ? `Badges: ${badges.join(', ')}.` : 'First badge coming soon.',
     'Made-up shop, made-up emails. A person checks every reply before it goes.',
   ].join('\n');
-  $('[data-share-make]').addEventListener('click', async () => {
+  const drawCard = async () => {
     const { drawShareCard } = await import('./share-card');
     const first = $<HTMLInputElement>('[data-share-name]').checked ? (load().name ?? '').split(/\s+/)[0] : '';
     const url = drawShareCard({ receipts: did, badges, name: first });
@@ -189,8 +189,16 @@ export function startTrophyExtras(p: Progress, printCert: (kind: CertKind, what:
     img.alt = `Share card. ${first ? `${first}. ` : ''}${did.length ? `What I did: ${did.slice(0, 3).join('. ')}. ` : ''}${badges.length} badge${badges.length === 1 ? '' : 's'}${badges.length ? `: ${badges.join(', ')}` : ''}.`;
     $<HTMLAnchorElement>('[data-share-download]').href = url;
     $('[data-share-out]').hidden = false;
+    return img;
+  };
+  $('[data-share-make]').addEventListener('click', async () => {
+    const img = await drawCard();
     img.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
+  // A card already on screen must follow the name choice, so an unticked name never stays in the file.
+  for (const s of ['[data-share-name]', '#cert-name']) {
+    $(s).addEventListener('change', () => !$('[data-share-out]').hidden && void drawCard());
+  }
   $('[data-share-copy]').addEventListener('click', async () => {
     $('[data-share-status]').textContent = (await copyText(text)) ? 'Copied. Paste it with your picture.' : 'Select the words and copy them yourself.';
   });

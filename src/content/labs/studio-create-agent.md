@@ -14,7 +14,6 @@ setup:
       - The solution Request Desk Helper, under the publisher Request Desk Team.
   own_account:
     - Seen on 2026-12-14. There is no New experience switch. The route is More options, then Open classic experience, then Skip feedback.
-    - The task route proof may correct a label or a step on this page. Until then, the pictures are placeholders.
     - Learn lists three harnesses. The New agent menu offered Agent, Customer conversation agent, and Agent with a Standard tag.
 credits_estimate:
   floor: None. Making an agent uses no credits.
@@ -37,8 +36,8 @@ successor: null
 first_win_minutes: 5
 prev: foundations-solution
 next: studio-knowledge-instructions
-promise: You make the Request Desk Helper agent inside your solution. Its schema name starts with rqd_, and you can prove it.
-scenario: The helper must follow the desk's rules every time. You pick its engine, then make it inside the box.
+promise: Create Request Desk Helper in your solution. Prove it belongs there by finding its rqd_ name.
+scenario: The desk already has a publisher and a solution. Check both before you give the new agent a name.
 preview: true
 journeys:
   - task-agent
@@ -54,7 +53,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: not-needed
-why: This is the moment the agent gets its name for good. Pick the harness on purpose, and put the agent in your box first. Then every later step builds on solid ground.
+why: Two helpers can look alike in a list. The name inside the solution tells the next builder which one to edit.
 model:
   plain: A harness is the engine inside the agent. You pick one engine and keep it for the whole build.
   architect: >-
@@ -78,7 +77,7 @@ traps:
     type: mistake
     breaks: It can overwork the job and cost more credits for the same answer.
     fix: Pick the smaller harness that does the job well.
-keep: The Request Desk Helper agent, inside your solution, with a schema name that starts with rqd_.
+keep: The agent's schema name on your build card. Find that same agent when you add the catalogue.
 scenario_id: request-desk
 starter_pack: request-desk
 exercises:
@@ -88,11 +87,11 @@ exercises:
     tool: This page
     outcome: Write which harness this path uses, and one reason in your own words.
     steps:
-      - instruction: Read How to choose a harness, under the chips at the top of this page.
+      - instruction: Open How to choose a harness, near the top of this page. Read it.
         see:
           kind: page
           says: The card names two harnesses and the job each one fits.
-      - instruction: Read the job again. Check a request against a catalogue, then call one workflow.
+      - instruction: "Match the harness to the job: check a catalogue, then call one workflow."
         see:
           kind: page
           says: The job is short and bounded. It follows the desk's rules every time.
@@ -120,7 +119,7 @@ exercises:
     outcome: Make a blank agent called Request Desk Helper, with your solution picked before it is made.
     steps:
       - instruction: Open {{ui:copilot-studio}} in your build room. Select {{ui:more-options}}. Then pick {{ui:open-classic-experience}} (1).
-        help: More options is the three dots at the bottom left. A short form asks for feedback first. Choose {{ui:skip-feedback}}. Then the home page for standard agents opens.
+        help: More options is the three dots at the bottom left. A short form may ask for feedback. If you see it, choose {{ui:skip-feedback}}. Then the home page for standard agents opens.
         screenshot:
           light: /screenshots/studio-create-agent/t1-open-classic-experience.light.webp
           dark: /screenshots/studio-create-agent/t1-open-classic-experience.dark.webp
@@ -174,7 +173,7 @@ exercises:
                   width: 207
                   height: 38
       - instruction: Open the solution box. It starts at Default Solution. Then pick Request Desk Helper (1). Check that {{ui:cs-schema-name}} starts with rqd_ (2).
-        help: Seen on 2026-12-14. The box said Default Solution and new_, even with our solution preferred. The solution sets the first part of the schema name.
+        help: Seen on 2026-12-14. The box said Default Solution and new_, even with our solution preferred. The solution sets the first part of the schema name. Our ending, Helper2, may differ from yours.
         screenshot:
           light: /screenshots/studio-create-agent/t1-solution-and-schema.light.webp
           dark: /screenshots/studio-create-agent/t1-solution-and-schema.dark.webp
@@ -196,7 +195,7 @@ exercises:
                   y: 681
                   width: 701
                   height: 53
-      - instruction: Now make the agent. Wait for the green message (1) and its overview page.
+      - instruction: Now make the agent with the form's create button. Wait for the green message (1) and its overview page.
         help: The solution and schema name are fixed from this moment. If either looks wrong, stop here and read the stuck box.
         screenshot:
           light: /screenshots/studio-create-agent/t1-agent-overview.light.webp
@@ -225,12 +224,13 @@ exercises:
       - problem: The schema name does not start with rqd_.
         fix: Do not make the agent. Pick the solution again. If it still looks wrong, ask the desk lead or your trainer.
   - verb: Prove
-    title: It is in the box
+    title: Which solution holds the agent
     minutes: 8
     tool: Copilot Studio
     outcome: Find the agent inside your solution, and write down its schema name.
     steps:
-      - instruction: In the side bar, go to the solutions page. Open Request Desk Helper (1).
+      - instruction: Open Power Apps in the same environment. Select Solutions. Open Request Desk Helper (1).
+        help: Go to make.powerapps.com. Check the environment name at the top of the page.
         screenshot:
           light: /screenshots/studio-create-agent/t1-solutions-page.light.webp
           dark: /screenshots/studio-create-agent/t1-solutions-page.dark.webp
@@ -247,7 +247,7 @@ exercises:
                   width: 1562
                   height: 69
       - instruction: Find the agent in the list (1). Its name column shows the display name. Only the schema name starts with rqd_.
-        help: You will also find it in the Default Solution. That is normal. This list is the one that travels.
+        help: Two rows share the name. Pick the row with type Agent. You will also find it in the Default Solution. That is normal. This list is the one that travels.
         screenshot:
           light: /screenshots/studio-create-agent/t1-agent-in-solution.light.webp
           dark: /screenshots/studio-create-agent/t1-agent-in-solution.dark.webp
@@ -263,8 +263,8 @@ exercises:
                   y: 751
                   width: 1481
                   height: 68
-      - instruction: Open the agent's settings. Find {{ui:cs-schema-name}} (1). Write it on your build card.
-        help: Settings, then Advanced, then Metadata, as Learn says. Seen on 2026-12-14. Copy the schema name, not the IDs above it.
+      - instruction: Go back to Copilot Studio. Open the agent's settings. Copy {{ui:cs-schema-name}} (1) to your card.
+        help: Settings, then Advanced, then Metadata, as Learn says. Seen on 2026-12-14. Copy the schema name, not the IDs above it. Check it starts with rqd_. Your ending may differ from ours.
         screenshot:
           light: /screenshots/studio-create-agent/t1-schema-name.light.webp
           dark: /screenshots/studio-create-agent/t1-schema-name.dark.webp

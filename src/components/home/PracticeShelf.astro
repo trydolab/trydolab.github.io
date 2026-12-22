@@ -1,7 +1,7 @@
 ---
 // Home shelf: one signed-out practice per level that needs a work account.
 import PracticeCard from '../practice/PracticeCard.astro';
-import { PRACTICES } from '../../data/practices.mjs';
+import { ALL_PRACTICES, PRACTICES } from '../../data/practices.mjs';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
@@ -11,5 +11,5 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <div class="px-shelf">
     {PRACTICES.map((p) => <PracticeCard practice={p} as="h3" />)}
   </div>
-  <p><a href={`${base}/practice/`}>See all four practices</a>.</p>
+  <p><a href={`${base}/practice/`}>See all {ALL_PRACTICES.length} practices</a>.</p>
 </section>

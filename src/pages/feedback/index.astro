@@ -40,3 +40,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <p>{READ_NOTE}</p>
   <p>See <a href={`${base}/you-said-we-did/`}>what we changed after feedback</a> and the <a href={`${base}/roadmap/`}>roadmap</a>.</p>
 </StarlightPage>
+
+<style>
+  /* Keeps Save and Clear level with each other. */
+  .bb-feedback-actions { align-items: flex-start; }
+  .bb-feedback-actions > * { margin-top: 0; }
+</style>

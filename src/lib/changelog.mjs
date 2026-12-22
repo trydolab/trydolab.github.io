@@ -47,7 +47,7 @@ export function latestNews(md, count = 3) {
   const items = r.groups.find((g) => /added|for learners/i.test(g.title))?.items ?? r.groups[0]?.items ?? [];
   const lines = items.slice(0, count).map((t) => {
     const plain = t.replace(/[`*]/g, '');
-    const first = /^(.+?[.!?])(\s|$)/.exec(plain)?.[1] ?? plain;
+    const first = /^((?:[^.!?"]|"[^"]*"|[.!?](?!\s|$))+[.!?])(\s|$)/.exec(plain)?.[1] ?? plain;
     return first.replace(/:$/, '.');
   });
   return { id: r.title, lines };

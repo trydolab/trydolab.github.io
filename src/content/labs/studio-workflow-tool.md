@@ -16,15 +16,15 @@ setup:
     - Learn says a tool flow needs two parts. The trigger When an agent calls the flow, and Respond to the agent.
     - Learn says it must answer within 100 seconds, with Asynchronous response off, and it must be published.
     - Learn says test runs from the test chat and the flow designer are not billed. We have not measured it.
-    - Where a new agent flow lands is TO VERIFY. So are the exact labels on the way.
-    - Our route proof found one more rule. With generative orchestration off, the agent never calls the tool.
+    - Where a new agent flow lands is TO VERIFY. Exercise 3 shows how to check yours.
+    - In our test, with generative orchestration off, the agent never called the tool.
 credits_estimate:
   floor: None billed in test runs. In our demo, each test-chat run of the tool flow metered 0.65 and billed 0. Published, one tool request was about 7.65 metered, and 0 billed for a licensed, signed-in user, measured in our demo tenant, 14 Dec 2026.
 # A placeholder date. A draft page shows "Not walked yet" until a person walks every step.
 last_verified: 2026-12-13
 verified_on:
-  surface: Copilot Studio (web), standard harness and agent flows. The route proof built this tool.
-  tenant: Not walked as a lesson yet. The route proof ran in a demo tenant.
+  surface: Copilot Studio (web), standard harness and agent flows. Our test build made this tool
+  tenant: Not walked as a lesson yet. We built and tested it in a demo tenant.
   locale: en-US
 ui_labels:
   - add-a-tool
@@ -39,8 +39,8 @@ successor: null
 first_win_minutes: 5
 prev: studio-knowledge-instructions
 next: foundations-connection-references
-promise: The agent calls one tool. It checks a request and returns a preview with a request ID. Nothing is written anywhere.
-scenario: Before the helper logs anything, you prove the hand-off. The right request goes to a workflow, and an answer comes back.
+promise: Preview a keyboard order and refuse a bad quantity. Nothing is written anywhere.
+scenario: One colleague wants a keyboard. Another asks for minus three mice. Can the same tool handle both?
 preview: true
 journeys:
   - task-agent
@@ -56,7 +56,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: not-needed
-why: An agent decides what to do. A workflow does the steps the same way every time. Proving a read-only call first means a mistake here cannot write a wrong file.
+why: A chat reply can sound right even if the tool never ran. Check the trace before you connect a log folder.
 model:
   plain: The agent is the thinker. The workflow is the doer. Today the doer only checks and reports back. It does not touch anything.
   architect: >-
@@ -82,17 +82,17 @@ traps:
     fix: Reply first. Anything that waits for a person goes after the reply, or in another flow.
   - trap: Leaving generative orchestration off.
     type: skip
-    breaks: The agent answers from its old topics and never calls the tool. Our route proof failed exactly this way.
+    breaks: The agent answers from its old topics and never calls the tool. We saw exactly this in our own test.
     fix: Turn generative orchestration on before you test. Then check the tool's trace in the test pane.
   - trap: Trusting a good answer as proof the tool ran.
     type: mistake
-    breaks: Observed 2026-12-14. A deploy left the agent's settings empty, with generative orchestration off. It still answered from knowledge. But the tool never ran. No runs, no request ID.
-    fix: Check the tool's run history, not just the answer. Turn generative orchestration on, and publish again.
+    breaks: We saw this on 2026-12-14. A deploy left the agent's settings empty, with generative orchestration off. It still answered from knowledge. But the tool never ran. No runs, no request ID.
+    fix: Check the tool's run history, not just the answer. Turn generative orchestration on. In a deployed copy, publish again.
   - trap: Assuming the flow is in your solution.
     type: skip
     breaks: The agent moves to test without its tool, and fails on the first request.
     fix: Open the solution and check the flow is listed, every time you add one.
-keep: A published, read-only tool in your solution. It returns a request ID, a status and a message.
+keep: The Preview Request flow and two traces. Keep the request ID from the good call. Logging belongs in a separate flow.
 scenario_id: request-desk
 starter_pack: request-desk
 exercises:
@@ -111,7 +111,7 @@ exercises:
         see:
           kind: page
           says: The contract has two inputs, four outputs and one rule list.
-      - instruction: Find rows Q04 and Q08 in the test set. One is good, one is bad.
+      - instruction: Compare Q04 and Q08 in the test set. Predict which quantity the tool must refuse.
         see:
           kind: file
           file: test-requests.csv
@@ -154,8 +154,8 @@ exercises:
     tool: Copilot Studio agent flow designer
     outcome: Make and publish the Preview Request flow, as a tool of your agent.
     steps:
-      - instruction: Open the agent's tools page. Select {{ui:add-a-tool}} (1). Choose to make a new agent flow.
-        help: Learn says Copilot Studio then adds the trigger and the reply for you. The words for a new agent flow are TO VERIFY.
+      - instruction: Open the agent's tools page. Select {{ui:add-a-tool}} (1). Under Create new, choose the agent flow option.
+        help: Our picture shows the finished desk, so your list is still empty. The new flow opens with its trigger and reply already added. The words for a new agent flow are TO VERIFY.
         screenshot:
           light: /screenshots/studio-workflow-tool/t3-add-a-tool.light.webp
           dark: /screenshots/studio-workflow-tool/t3-add-a-tool.dark.webp
@@ -172,7 +172,7 @@ exercises:
                   width: 160
                   height: 53
       - instruction: In {{ui:when-an-agent-calls-the-flow}} (1), add two inputs. Call them item_code, a text, and quantity, a number.
-        help: Type the names exactly. The agent reads them to know what to send. Our picture is from the route proof, whose first input is called item. Yours is item_code, as in the finished starter.
+        help: First, name the flow Request Desk - Preview Request. Type the input names exactly. Our picture is older. It says item and 1 to 20. Use item_code, and 1 to 10.
         screenshot:
           light: /screenshots/studio-workflow-tool/t3-trigger-inputs.light.webp
           dark: /screenshots/studio-workflow-tool/t3-trigger-inputs.dark.webp
@@ -188,14 +188,16 @@ exercises:
                   y: 129
                   width: 263
                   height: 65
-      - instruction: Add three compose steps, Prices, Check request and Decide (1). Decide says if the request is valid, and works out the total.
+      - instruction: Add three compose steps, Prices, Check request and Decide (1). Paste each block below into its step.
         prompt: |-
-          Prices: the contents of prices.json
-          Check request: item_code = toUpper(trim(item_code)), quantity = float(quantity)
-          Decide, valid: and(contains(outputs('Prices'), item_code), greaterOrEquals(quantity, 1), lessOrEquals(quantity, 10))
-          Decide, total: if(valid, mul(outputs('Prices')?[item_code], quantity), 0)
-          Pick item_code and quantity from Check request. These are samples. The finished starter has the full ones.
-        help: One flow, no branches, as in the finished starter. The price comes from the flow's own list, never from the chat. That is how nobody can talk the total down. The finished starter runs Prices, Check request, Decide, Limit, then {{ui:respond-to-the-agent}}. You add Limit in the environment variables step.
+          Prices: paste all of prices.json.
+
+          Check request:
+          {"item_code": "@toUpper(trim(coalesce(triggerBody()?['item_code'], '')))", "quantity": "@float(coalesce(triggerBody()?['quantity'], 0))"}
+
+          Decide:
+          {"valid": "@and(contains(outputs('Prices'), outputs('Check_request')?['item_code']), greaterOrEquals(outputs('Check_request')?['quantity'], 1), lessOrEquals(outputs('Check_request')?['quantity'], 10), equals(outputs('Check_request')?['quantity'], float(formatNumber(outputs('Check_request')?['quantity'], '0'))))", "total": "@if(and(contains(outputs('Prices'), outputs('Check_request')?['item_code']), greaterOrEquals(outputs('Check_request')?['quantity'], 1), lessOrEquals(outputs('Check_request')?['quantity'], 10), equals(outputs('Check_request')?['quantity'], float(formatNumber(outputs('Check_request')?['quantity'], '0')))), mul(float(coalesce(outputs('Prices')?[outputs('Check_request')?['item_code']], 0)), outputs('Check_request')?['quantity']), 0)"}
+        help: Name each step exactly, because the lines use the names. Decide says if the request is valid, and works out the total. The price comes from the flow's list, never the chat. You add a Limit step later, in the environment variables step.
         screenshot:
           light: /screenshots/studio-workflow-tool/t3-add-condition.light.webp
           dark: /screenshots/studio-workflow-tool/t3-add-condition.dark.webp
@@ -211,13 +213,13 @@ exercises:
                   y: 466
                   width: 263
                   height: 65
-      - instruction: Set {{ui:respond-to-the-agent}} (1) to send request_id, status, total and message. Each picks its value with valid.
+      - instruction: Set {{ui:respond-to-the-agent}} (1) to send request_id, status, total and message. Use fx to paste each value.
         prompt: |-
-          Request ID: if(valid, concat('RQ-', formatDateTime(utcNow(), 'yyyyMMddHHmmss'), '-', substring(guid(), 0, 4)), 'none')
-          Status: if(valid, 'preview', 'refused')
-          Total: the total from Decide
-          Message: if(valid, 'Preview only. Nothing is logged yet.', 'Refused. Unknown item, or a quantity outside 1 to 10. Nothing was logged.')
-        help: One reply step, as in the finished starter. The short guid part stops two requests in one second getting one ID. Our picture is from the route proof. It already has the outputs the settings step adds.
+          request_id: if(outputs('Decide')?['valid'], concat('RQ-', formatDateTime(utcNow(), 'yyyyMMddHHmmss'), '-', substring(guid(), 0, 4)), 'none')
+          status: if(outputs('Decide')?['valid'], 'preview', 'refused')
+          total: outputs('Decide')?['total']
+          message: if(outputs('Decide')?['valid'], 'Preview only. Nothing is logged yet.', 'Refused. Unknown item, or a quantity outside 1 to 10. Nothing was logged.')
+        help: total is a number output. The others are text. Type each name exactly. The guid part keeps IDs apart. Our picture has extra outputs a later step adds.
         screenshot:
           light: /screenshots/studio-workflow-tool/t3-respond-to-agent.light.webp
           dark: /screenshots/studio-workflow-tool/t3-respond-to-agent.dark.webp
@@ -233,8 +235,12 @@ exercises:
                   y: 579
                   width: 263
                   height: 65
-      - instruction: Check {{ui:asynchronous-response}} is off (1). Save, then select {{ui:publish-button}} (2).
-        help: Learn puts the switch under Networking in the reply's settings. A tool must be published before the agent can call it.
+      - instruction: Check {{ui:asynchronous-response}} is off (1). Save, then select {{ui:publish-button}} (2). Add it to your agent.
+        prompt: |-
+          Tool description: Read-only. Call it whenever someone asks to order or get an item. It never logs or approves.
+          item_code: One of LAP-14, DCK-01, MON-24, MON-32, CHR-01, KBD-01, MSE-01, HDS-01, SW-DRAW, ACC-SHARE, SUP-PEN, SUP-NOTE. Send the code asked for, even if not listed.
+          quantity: Pass it as asked, even if zero, negative or above 10.
+        help: The switch sits under Networking in the reply's settings. To add the flow, go to the agent's Tools page. Select {{ui:add-a-tool}}, then Flow, and pick yours. Finish with Add and configure. Paste these descriptions, then save.
         screenshot:
           light: /screenshots/studio-workflow-tool/t3-async-off-publish.light.webp
           dark: /screenshots/studio-workflow-tool/t3-async-off-publish.dark.webp
@@ -268,9 +274,9 @@ exercises:
         why: Not here. The agent waits at most 100 seconds. Long work goes after the reply.
     stuck:
       - problem: The flow will not publish.
-        fix: Read the message. Fill every output in every branch. Then publish again.
+        fix: Read the message. Check every output has a value. Then publish again.
       - problem: The flow is not in the tools list.
-        fix: Learn says the flow needs the right trigger and reply, and must be published. Check all three.
+        fix: It needs the right trigger and reply, and must be published. Then select {{ui:add-a-tool}}, then Flow.
   - verb: Prove
     title: A read-only call
     minutes: 15
@@ -279,7 +285,7 @@ exercises:
     steps:
       - instruction: In {{ui:cs-test-your-agent}}, type this in {{ui:cs-ask-a-question}}. Read the answer (1).
         prompt: Please order one keyboard for me.
-        help: A good result is a preview, a total of 35, and a request ID starting RQ-. The agent says nothing is logged yet. Observed 2026-12-14 on the finished starter, KBD-01 at 35, approval not required, nothing logged.
+        help: A good result is a preview, a total of 35, and a request ID starting RQ-. It says nothing is logged yet. Ours also mentions approval. Yours may not yet.
         screenshot:
           light: /screenshots/studio-workflow-tool/t3-test-keyboard.light.webp
           dark: /screenshots/studio-workflow-tool/t3-test-keyboard.dark.webp
@@ -295,7 +301,7 @@ exercises:
                   y: 514
                   width: 506
                   height: 257
-      - instruction: Now ask for minus three mice. Read the answer (1).
+      - instruction: Ask for minus three mice. Look for a refusal (1), not a negative total.
         prompt: Order minus three mice.
         help: A good result says refused, and nothing was logged. If the agent refuses before calling the tool, that is fine too. Observed 2026-12-14, refused because the quantity must be 1 to 10.
         screenshot:
@@ -318,7 +324,7 @@ exercises:
           text: The orchestrator may retry a failed tool call or pick another path. So the order can be less predictable. Fixed steps still belong in a workflow.
           source: https://learn.microsoft.com/microsoft-copilot-studio/guidance/choose-harness
           learn_date: 2026-11-24
-        help: Our route proof read The tool action completed with status Completed in 0.31s. Our picture says 0.30s. Far under 100 seconds. A good answer is not proof. One run in the history for each tool answer is.
+        help: The test pane shows an activity map of each call. Select the tool there to see its details. No map? Select the three dots, then turn on Show activity map when testing. Our trace also has outputs a later step adds. A good answer is not proof. One run in the history for each tool answer is.
         screenshot:
           light: /screenshots/studio-workflow-tool/t3-trace.light.webp
           dark: /screenshots/studio-workflow-tool/t3-trace.dark.webp
@@ -330,8 +336,8 @@ exercises:
               box: { x: 204, y: 177, width: 927, height: 172 }
             - n: 2
               box: { x: 210, y: 820, width: 164, height: 40 }
-      - instruction: Go to the solutions page and open Request Desk Helper. Find the Preview Request flow in the list (1).
-        help: Missing? Add it to the solution now with the add existing button. Then check again. Our picture filters the list to cloud flows.
+      - instruction: Open Power Apps. Select Solutions, then Request Desk Helper. Find the Preview Request flow in the list (1).
+        help: Missing? Use Add existing to add the flow to the solution. Then check again. Our picture filters the list to cloud flows.
         screenshot:
           light: /screenshots/studio-workflow-tool/t3-flow-in-solution.light.webp
           dark: /screenshots/studio-workflow-tool/t3-flow-in-solution.dark.webp
@@ -347,7 +353,7 @@ exercises:
                   y: 436
                   width: 1487
                   height: 68
-    result_check: Q04 came back as a preview with a total of 35. Q08 came back refused. Both ran in seconds. The flow is in your solution.
+    result_check: Q04 returned a preview with a total of 35. Q08 was refused. Both traces show the call. The flow is in your solution.
     reveal: You proved the hand-off with nothing at risk. Every later step adds one thing to a tool you already trust.
     check:
       question: The test returned a preview. Where is the request logged?
@@ -359,7 +365,9 @@ exercises:
         why: Oops. This flow has no connector. It cannot write anywhere.
     stuck:
       - problem: The agent answers without calling the tool.
-        fix: Check generative orchestration is on, then publish again. Our proof saw No information was found that could help answer this, until it was. Then check the tool's description says when to use it.
+        fix: Check generative orchestration is on, and save. We saw No information was found that could help answer this, until it was. Then check the tool's description says when to use it.
+      - problem: Every request is refused.
+        fix: Open the last run. If Check request shows an empty item_code, open the trigger's Code view. Use its key names in Check request.
       - problem: The run took more than 100 seconds.
         fix: It should take seconds. Check nothing waits inside the flow. Remove any delay you added.
 quiz:
@@ -416,6 +424,8 @@ sources:
     url: https://learn.microsoft.com/microsoft-copilot-studio/flow-agent
   - title: Manage costs, what agent flow runs are billed (Microsoft Learn, read 2026-12-13)
     url: https://learn.microsoft.com/power-platform/admin/manage-usage-microsoft-copilot-harness
+  - title: Review agent activity and the activity map (Microsoft Learn)
+    url: https://learn.microsoft.com/microsoft-copilot-studio/authoring-review-activity
   - title: Modern workflow tools, same 100-second rule (Microsoft Learn, page dated 2026-12-02)
     url: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-agent
 ---

@@ -28,6 +28,15 @@ export type InfraId =
 export type Icon = 'chat' | 'search' | 'puzzle' | 'gear' | 'bolt' | 'map';
 export type Stage = 'use' | 'retrieve' | 'extension' | 'task' | 'autonomous' | 'foundations';
 
+export const STAGE_PRODUCT: Record<Stage, string> = {
+  use: 'Copilot Chat',
+  retrieve: 'Agent Builder',
+  extension: 'Copilot Cowork',
+  task: 'Copilot Studio',
+  autonomous: 'Copilot Studio',
+  foundations: 'Power Platform',
+};
+
 export interface Companion {
   page: string;
   title: string;
@@ -169,14 +178,14 @@ export const JOURNEYS: Journey[] = [
     stage: 'use',
     title: 'Use Copilot every day',
     // Critic fix 5: lead with the first win, not the total time (the path page has the total).
-    lines: ['First win in 5 minutes. No sign-in.', 'Ask, catch up and hand off work with Copilot Chat.'],
+    lines: ['First win in 5 minutes. No sign-in.', 'Sort email and meeting notes with Copilot Chat.'],
     who: 'For anyone at work who reads email and goes to meetings.',
     levels: [50, 100],
     accessChip: 'No sign-in to start',
     access: ['no-sign-in', 'copilot-chat'],
     needs: { licence: 'optional', ...notNeededInPowerPlatform, credits: 'not-needed' },
     steps: [
-      { id: 'U0', title: 'Try one email now', kind: 'practice', level: 50, page: '/try-one/', minutes: 5, release: 'must', status: 'existing' },
+      { id: 'U0', title: 'Try one email', kind: 'practice', level: 50, page: '/try-one/', minutes: 5, release: 'must', status: 'existing' },
       {
         id: 'U1', title: 'See it - the Monday inbox', kind: 'lab', level: 50, lab: 'level-50-see-it', minutes: 40, release: 'must', status: 'existing',
         with: [
@@ -292,7 +301,7 @@ export const JOURNEYS: Journey[] = [
     title: 'Make an agent autonomous',
     lines: ['Let an agent start when an email arrives.', 'With approvals, guardrails, monitoring, a safe release and a stop switch.'],
     // Critic fix 9: the intro does not ask for the task path first, so either way in works.
-    who: 'New to task agents? Step 1 builds one with you.',
+    who: 'No Request Desk Helper? You do not need one here. Start with the setup mission for Bright Bikes.',
     levels: [200, 300],
     accessChip: 'Needs Copilot Studio, credits and a test environment',
     access: ['studio-env', 'credits', 'test-env'],

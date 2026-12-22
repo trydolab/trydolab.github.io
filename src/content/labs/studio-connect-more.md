@@ -47,8 +47,8 @@ successor: null
 first_win_minutes: 5
 prev: studio-agent-skill
 next: null
-promise: You can say when to add an MCP server, a second agent or the other harness. You know what each one costs in rules, credits and sign-in.
-scenario: The desk wants more. Answers from product docs, a second team's agent, a newer engine. You decide what to add, and what to leave for now.
+promise: Choose how to handle four desk requests. Decide which need a tool and which can stay with one agent.
+scenario: The desk wants help with product guides. Does a keyboard order need the same connection as a question about Copilot Chat?
 preview: true
 journeys:
   - task-agent
@@ -70,7 +70,7 @@ model:
   architect: >-
     Pick the smallest thing that does the job. One connector action for one known call. A flow for fixed steps under your rules. An MCP server when a trusted service offers many tools and keeps them current. A connected agent when a job needs its own team, settings or release.
 
-    Copilot Studio reaches an MCP server through a Power Platform connector. So a data policy that covers connectors covers the server too, per Learn. The server's tool names and descriptions steer your agent, and its owner can change them. Only add servers you trust. Turn off the allow-all switch, the unlabelled one at the top of the tool list. Keep only the tools you need; new tools then start off. A server signs in with none, an API key or OAuth 2.0. With OAuth, each user signs in as themselves. The MCP wizard makes a custom connector, and it joins the agent's solution. It also adds a connection reference with no display name. Both move with the solution, and each environment sets its own connection at import. A child agent lives inside your agent, for one team, with no separate settings or release. A connected agent is a separate, published agent in the same environment, set to allow connections. Learn's rule of thumb: split past 30 to 40 choices, or when picks go wrong. Each hop adds time, testing and governance. You may need to share the connected agent with your users. The standard harness follows your topics and rules, and its test chat is not billed. The Microsoft Copilot harness reasons through longer work, with skills, memory and files. A skill did not travel in our solution export. Keep its file in source control, and upload it after each import. Building and testing there use credits. Admins govern it with roles, data policies, sharing controls and agent spend limits. Standard and Microsoft Copilot harness agents cannot call each other today. We teach the standard harness first because its route passed our dev-to-test proof on 2026-12-13. The modern workflow route did not. Its upgrade report said everything carried over. It had dropped a connection binding, a variable and the reply values, and publishing failed.
+    Copilot Studio reaches an MCP server through a Power Platform connector. So a data policy that covers connectors covers the server too, per Learn. The server's tool names and descriptions steer your agent, and its owner can change them. Only add servers you trust. Turn off the allow-all switch, the unlabelled one at the top of the tool list. Keep only the tools you need; new tools then start off. A server signs in with none, an API key or OAuth 2.0. With OAuth, each user signs in as themselves. The MCP wizard makes a custom connector, and it joins the agent's solution. It also adds a connection reference with no display name. Both move with the solution, and each environment sets its own connection at import. A child agent lives inside your agent, for one team, with no separate settings or release. A connected agent is a separate, published agent in the same environment, set to allow connections. Learn's rule of thumb: split past 30 to 40 choices, or when picks go wrong. Each hop adds time, testing and governance. You may need to share the connected agent with your users. The standard harness follows your topics and rules, and its test chat is not billed. The Microsoft Copilot harness reasons through longer work, with skills, memory and files. A skill did not travel in our solution export. Keep its file in source control, and upload it after each import. Building and testing there use credits. Admins govern it with roles, data policies, sharing controls and agent spend limits. Standard and Microsoft Copilot harness agents cannot call each other today. We teach the standard harness first. Its flow moved from dev to test cleanly on 2026-12-13. The modern workflow route did not. Its upgrade report said everything carried over. It had lost a link to a connection, a variable and the reply values. Publishing failed.
 traps:
   - trap: Adding an MCP server you do not trust.
     type: mistake
@@ -95,8 +95,8 @@ traps:
   - trap: Forgetting the data policy in the next environment.
     type: skip
     breaks: The MCP tool works in dev, then is blocked in test or on launch day.
-    fix: Check the connector's policy group in every environment first. The data policy step shows how.
-keep: One written decision for MCP, a second agent and the harness. If you did the try-it, a read-only docs tool on your helper. Keep it off until you need it.
+    fix: Check the connector's policy group in every environment first. The lab Why a connector can be blocked shows how.
+keep: A decision for the desk lead on MCP, a second agent and the harness. If you tried the docs tool, leave it off.
 scenario_id: request-desk
 starter_pack: request-desk
 exercises:
@@ -104,22 +104,23 @@ exercises:
     title: MCP server, connector or flow?
     minutes: 5
     tool: This page
-    outcome: Pick the right way for four requests. Know the rule, the cost and the sign-in for an MCP server.
+    outcome: Match four jobs to a connector, a flow or an MCP server. Note the rules, credits and sign-in.
     steps:
-      - instruction: Read the three ways an agent reaches another service.
+      - instruction: Compare the three options below. Which one fits a job with fixed steps?
         see:
           kind: page
           says: A connector action does one known thing. A flow does fixed steps under your rules. An MCP server offers many tools, and can change them.
-      - instruction: Read the four requests below. Pick a way for each before you read on.
+      - instruction: Pick a route for each request before you look at the answers.
         prompt: |-
           1. Answer how-to questions from Microsoft's public docs.
           2. Check a price and return a request ID, the same way every time.
           3. Read one row from one list.
           4. Look things up in a system whose team runs an MCP server your IT trusts.
+        help: "Good answers: 1 MCP server, 2 flow, 3 connector action, 4 MCP server."
         see:
           kind: page
-          says: "Good answers: 1 MCP server, 2 flow, 3 connector action, 4 MCP server."
-      - instruction: Read the three costs of an MCP server. The rule, the credits and the sign-in.
+          says: Decide all four first. Then open Help for the answers.
+      - instruction: Note the data rule, credit use and sign-in for the MCP option.
         see:
           kind: page
           says: A data policy on connectors covers it. Test chat is not billed. It signs in with none, an API key or OAuth.
@@ -140,9 +141,9 @@ exercises:
     title: One agent or two, and which harness?
     minutes: 5
     tool: This page
-    outcome: Know when to split into a second agent. Know what the Microsoft Copilot harness changes. Know why this path starts on the standard one.
+    outcome: Decide when a second agent is worth the work. Compare the two harnesses.
     steps:
-      - instruction: Read when Learn says to split an agent.
+      - instruction: Find one reason to split the work in the guidance below.
         see:
           kind: page
           says: Past 30 to 40 choices, or when it picks the wrong one. Or when teams need their own settings or release.
@@ -150,10 +151,10 @@ exercises:
         see:
           kind: page
           says: Standard follows your rules, and its test chat is free. The Microsoft Copilot harness reasons, with skills and files, and tests use credits.
-      - instruction: Read what our proof found, and why the path starts on the standard harness.
+      - instruction: Read What our test found, below. Why did the desk keep the standard harness?
         see:
           kind: page
-          says: The standard route passed dev to test. The modern workflow route lost its binding, a variable and its replies.
+          says: The standard route moved from dev to test. The modern workflow route lost a connection, a variable and its replies.
       - instruction: Read the checklist for a connected agent. Tick what you have today.
         prompt: |-
           [ ] The second agent is in the same environment as the helper.
@@ -246,7 +247,7 @@ exercises:
                   width: 133
                   height: 53
       - instruction: On the server's page, find the tools list. Turn off the switch at the right of its header row (1). Switch off the code samples tool. Save, then publish the agent.
-        help: The switch has no words beside it. Learn calls it the allow-all switch, and says new tools then start off. Learn also says to publish, so the agent sees the change. We tested without publishing again, and the tool still ran. The publish step is TO VERIFY.
+        help: The switch has no words beside it. Learn calls it the allow-all switch, and says new tools then start off. Learn also says to publish, so the agent sees the change. In our test chat, the tool ran before we published again. Whether you must publish again is TO VERIFY.
         screenshot:
           light: /screenshots/studio-connect-more/t6-allow-all-off.light.webp
           dark: /screenshots/studio-connect-more/t6-allow-all-off.dark.webp
@@ -292,7 +293,7 @@ exercises:
         why: Only while the allow-all switch is on.
     stuck:
       - problem: The wizard or the tool says it is blocked.
-        fix: A data policy may block the connector. Read the data policy step, then ask IT which group it is in.
+        fix: A data policy may block the connector. Read the lab Why a connector can be blocked. Then ask IT which group it is in.
       - problem: The agent answers the docs question without the tool.
         fix: Sharpen the server description. Say exactly when to use it. Publish again and retest.
       - problem: The connect link opens a different site or account.
@@ -330,9 +331,9 @@ quiz:
     - type: single
       question: Why does this path build on the standard harness first?
       options:
-        - text: Its route passed our dev-to-test proof, and its test chat is not billed.
+        - text: Its flow moved from dev to test cleanly, and test chat is not billed.
           correct: true
-          why: The modern workflow route failed the same proof on 2026-12-13.
+          why: The modern workflow route failed the same test on 2026-12-13.
         - text: The Microsoft Copilot harness is retired.
           correct: false
           why: No. It is the newer harness, with skills and memory.
@@ -357,9 +358,10 @@ finish:
     - Every new connection brings a rule, a cost and a sign-in.
     - Start with one agent on one harness. Split only when tests say so.
   cleanup:
-    - When you finish, turn off {{ui:cs-mcp-tool-enabled}} on the docs tool's page, and save. The helper's answers then match the pack again.
+    - When you finish, turn off {{ui:cs-mcp-tool-enabled}} on the docs tool's page. Save, then publish again.
     - Do not want the docs server? Delete it from the tools page.
-    - Delete the connection you made for it too, if you no longer need it.
+    - Delete its connection too, if you no longer need it.
+    - The wizard also added a connector and a connection reference. Delete them from your solution too.
 sources:
   - title: Connect your agent to an existing MCP server (Microsoft Learn, page dated 2026-11-18)
     url: https://learn.microsoft.com/microsoft-copilot-studio/mcp-add-existing-server-to-agent
@@ -389,12 +391,13 @@ Each way to connect more brings three questions. Which rule covers it, what it c
 | A connected agent | Each agent keeps its own connectors and rules. | Each hop runs its own orchestration. Expect more use per answer. | It may need sharing with your users. A main agent with token passthrough sign-in cannot call one that needs sign-in. |
 | The Microsoft Copilot harness | Data policies and advanced connector policies, per Learn. | Building and testing use credits. Admins can set agent spend limits. | Security roles decide who builds. Sharing controls decide who uses it. |
 
-## What our proof found
+## What our test found
 
 On 2026-12-13 we built the Request Desk Helper in dev and moved it to test.
-The standard route passed every gate: references, values, the tool call and the stop switch.
+The standard route passed every check: references, values, the tool call and the stop switch.
 The modern workflow route failed the same test. Its upgrade report said everything carried over.
-It had dropped a connection binding, a variable and the reply values. Publishing failed until a hand fix.
+It had lost a link to a connection, a variable and the reply values.
+We could not publish until we fixed it by hand.
 So this path teaches the standard harness first. We will test the newer route again, built new, not upgraded.
 
 ## Try it when ready: a connected agent

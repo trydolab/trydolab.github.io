@@ -5,6 +5,7 @@ import { CATEGORIES, URGENCIES } from '../lib/triage-log.mjs';
 import '../styles/sim.css';
 import ByoInbox from '../components/ByoInbox.astro';
 import DeskPicker from '../components/DeskPicker.astro';
+import SortGroups from '../components/practice/SortGroups.astro';
 
 const emails = inbox();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -88,6 +89,7 @@ const data = emails.map((e) => ({
 
     <section id="sort" class="sim-section" aria-labelledby="sort-title">
       <h2 id="sort-title">Sort by hand</h2>
+      <SortGroups shop />
 
       <div class="sim-start" data-start hidden>
         <div>

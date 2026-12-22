@@ -2,14 +2,16 @@
 
 **Learn Copilot by doing.**
 
-Short, hands-on labs for Microsoft 365 Copilot, Cowork, Agent Builder and Copilot Studio. Every lab uses one made-up bike shop, **Bright Bikes**, and its messy inbox.
+Try a simulation in your browser without signing in. Sort the **Bright Bikes** inbox or check a theatre booking. The stories and data are made up.
+
+Hands-on labs show what you need to work in each product.
 
 Open the site: <https://trydolab.github.io/>
 
 ## What the labs cover
 
-- **Use Copilot.** Ask, sum up and draft with Copilot Chat.
-- **Cowork.** Give Cowork standing rules, skills, plugins and safe approvals.
+- **Microsoft 365 Copilot.** Ask, sum up and draft with Copilot Chat.
+- **Copilot Cowork.** Set rules, add skills and check requests before approving them.
 - **Agent Builder.** Build a small agent that answers from your files and the web.
 - **Copilot Studio.** Build agents with tools, approvals, solutions and safe sharing.
 

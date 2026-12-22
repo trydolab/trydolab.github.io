@@ -44,8 +44,8 @@ successor: null
 first_win_minutes: 5
 prev: null
 next: foundations-publisher
-promise: You leave with a filled build card. It names a safe place to build, your rights, the data rules and who pays.
-scenario: The desk lead wants the helper built properly, not in a corner. You get ready first.
+promise: Fill in the Request Desk build card. Decide whether to build, ask IT or practise first.
+scenario: Before a single request lands, find a private home for the log. Who can build there and who pays?
 preview: true
 journeys:
   - task-agent
@@ -61,7 +61,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: not-needed
-why: A helper built in the wrong place is hard to move, share or clean up. Ten minutes of checks now saves a rebuild later. You also find out early if IT must turn something on.
+why: An order log should not be open to the whole office. Check the folder and the rules before you put any files there.
 model:
   plain: An environment is a room where your helper and its data live. You build in a quiet practice room, not the busy shared one.
   architect: Each environment has zero or one Dataverse database. Copilot Studio lists only environments with one, where you can create. Default is shared by every licensed maker. You cannot make a manual backup of it. Its system backup cannot be restored over it. So build in a non-default sandbox or a managed developer environment. Check four things first. Your rights, the data policy, who pays, and a private place for sample files. The connection itself comes later, in the connection references step.
@@ -86,7 +86,7 @@ traps:
     type: skip
     breaks: Your workflow can be blocked the day you add a second connector.
     fix: Ask which connectors sit in the same group before you build. The message in exercise 2 asks for you.
-keep: Your build card. It names one environment, your rights, the data policy, who pays, and a private folder.
+keep: A build card with your environment, rights, data rules, funding and private folder. Use it when you name the team that owns the helper.
 scenario_id: request-desk
 starter_pack: request-desk
 exercises:
@@ -129,8 +129,8 @@ exercises:
         see:
           kind: page
           says: The trap list below explains why Default and old developer environments are crossed out.
-      - instruction: Pick one sandbox or managed developer environment that is left. Select it (1). Write its name on your build card.
-        help: The page reloads in that environment. Every later step happens here. If none is left, pick the ask IT verdict in exercise 3.
+      - instruction: Pick a sandbox or managed developer environment from the list (1). Note its name for your build card.
+        help: The page reloads in that environment. Every later step happens here. The list does not show if a developer environment is managed. Unsure? Ask IT. If none is left, pick the ask IT verdict in exercise 3.
         screenshot:
           light: /screenshots/studio-setup-mission/t0-pick-environment.light.webp
           dark: /screenshots/studio-setup-mission/t0-pick-environment.dark.webp
@@ -146,7 +146,7 @@ exercises:
                   y: 777
                   width: 406
                   height: 63
-    result_check: Your build card names one environment. It is not Default, and it shows in the {{ui:copilot-studio}} list.
+    result_check: You noted one environment name. It is not Default, and it shows in the {{ui:copilot-studio}} list.
     reveal: If an environment shows in that list, it has Dataverse and you can create there. That is most of the setup done.
     check:
       question: Only one environment shows, and it is marked default. What do you do?
@@ -167,14 +167,15 @@ exercises:
     tool: The build card and a message to IT
     outcome: Know whether you may build here, which connectors you may use, and who pays for credits.
     steps:
-      - instruction: Find build-card.md in the pack. Fill in the part called Where you build.
+      - instruction: Unzip the Request Desk pack from Before you start. In build-card.md, fill in Where you build.
         see:
           kind: file
           file: build-card.md
           says: The card has a short table for each check. The first one is Where you build.
           lines: 10
           start: 6
-      - instruction: Copy this message. Put your environment name in it. Send it to your IT admin.
+      - instruction: Draft this note for IT. Add your environment name and check the questions before you use it.
+        help: No environment yet? Change the first line. Ask IT to make you a sandbox with Dataverse.
         prompt: |-
           Hi. I am starting the Request Desk lab in Copilot Studio, in the environment named [your environment].
           Please can you confirm three things?
@@ -211,8 +212,8 @@ exercises:
     tool: OneDrive in a browser
     outcome: Make a log folder only you can open.
     steps:
-      - instruction: Download the Request Desk pack from Before you start. Unzip it on your computer.
-        help: The pack has eight files. The catalogue is for the agent. The price list is for the flows.
+      - instruction: Find the unzipped Request Desk pack. If you need it, the download is in Before you start.
+        help: The pack has nine files. The catalogue is for the agent. The price list is for the flows.
         see:
           kind: page
           says: The download link sits in Before you start, under the two paths.
@@ -241,7 +242,7 @@ exercises:
           says: The verdict has three choices. Go, Ask IT or Practise.
           lines: 7
           start: 50
-    result_check: The log folder sits in a private place. Your card ends with one verdict.
+    result_check: Only you can open the log folder. Your card ends with Go, Ask IT or Practise.
     reveal: Ask IT and Practise are good results. They stop you building something you would have to throw away.
     check:
       question: Where should the practice log live?
@@ -287,10 +288,10 @@ quiz:
         - text: It is suspended from 15 December, then deleted from 15 January 2027
           correct: true
           why: Learn lists these dates for the old, unmanaged kind. Do not build the lab in one.
-        - text: They turn into sandbox environments
+        - text: It turns into a sandbox environment
           correct: false
-          why: No. They are suspended. Only managed developer environments carry on.
-        - text: Nothing changes for them
+          why: No. It is suspended. Only managed developer environments carry on.
+        - text: Nothing changes for it
           correct: false
           why: Not so. Learn lists the suspension and deletion dates.
 finish:
@@ -318,7 +319,7 @@ sources:
 
 Want to see where the path ends before you build? Import the finished Request Desk Helper. It uses this path's names, prices and test set. Import it only into a spare sandbox, never your build room. Make the OneDrive and Approvals connections there first. The README lists the values to set and the checks to run. Then build your own, step by step, from the next page.
 
-We built and tested it in dev on 2026-12-14. A managed import into a second environment has not been run yet.
+We built and tested it in a dev room on 2026-12-14. A managed import into a second environment has not been run yet.
 
 <ul class="bb-starter-files">
 <li><a href="../../downloads/request-desk-starter/RequestDeskHelper_1_0_0_0_managed.zip" download>The managed solution, for a sandbox or test room</a><br><small class="file-hint" data-file-hint>A solution file. Import it in Power Apps. Do not open the ZIP.</small></li>

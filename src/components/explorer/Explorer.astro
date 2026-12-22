@@ -29,8 +29,9 @@ const fromWords: Record<string, string> = { current: 'set in this room', default
 const kindClass = (k: string) => k.toLowerCase().replace(/\s+/g, '-');
 ---
 
-<div class="sx-page" data-explorer data-sample={s.id}>
-  <p class="sx-kicker"><span class="sx-badge">Practice</span> Architect's tour. Tenant-free.</p>
+{/* A lower search weight: this practice tool should not outrank the agent labs for "how do I" searches. */}
+<div class="sx-page" data-explorer data-sample={s.id} data-pagefind-weight="0.5">
+  <p class="sx-kicker"><span class="sx-badge">Practice</span> Architect's tour. No work account needed.</p>
   <p class="sx-lead" data-pagefind-weight="5"><strong>Finish line:</strong> say what moves in a solution, what stays in each room, and why.</p>
   <ul class="sx-facts" aria-label="Before you start">
     <li>About 20 minutes</li>
@@ -266,7 +267,7 @@ const kindClass = (k: string) => k.toLowerCase().replace(/\s+/g, '-');
         <li><strong>After you import:</strong> read each value back in test. Check whether each workflow is on or off.</li>
       </ul>
     </div>
-    <p class="sx-verify" data-live-checked><strong>Checked live on the standard harness.</strong> The import picks keys that already exist in test. It lists every note, with its default filled in. Each workflow keeps the state it was exported in. <strong>TO VERIFY:</strong> the modern workflow route. Does the import ever offer a key picker?</p>
+    <p class="sx-verify" data-live-checked><strong>Checked live on the standard harness.</strong> The import picks keys that already exist in test. It lists every note, with its default filled in. Each workflow keeps the state it was exported in. <strong>TO VERIFY:</strong> import with the modern workflow route. Its screens may differ.</p>
   </section>
 
   <section class="sx-part" aria-labelledby="layers" data-part="layers">
@@ -364,7 +365,7 @@ const kindClass = (k: string) => k.toLowerCase().replace(/\s+/g, '-');
         <p>A pipeline only deploys managed solutions, in stage order. Put test before production, and nobody skips it. The same tested file moves on.</p>
         <p data-delegated><strong>Delegated deployment is opt-in.</strong> Without it, the pipeline deploys as the maker who asks. With a service principal, makers need no import rights in test or production. A stage-owner delegate cannot deploy OAuth connection references. <a href="https://learn.microsoft.com/power-platform/alm/delegated-deployments-setup" rel="noopener">Set up delegated deployments</a>.</p>
         <p data-managed-envs><strong>Test and production must be Managed Environments</strong> to use a pipeline. Microsoft Learn says enforcement began rolling out in October 2026. <a href="https://learn.microsoft.com/power-platform/alm/admin-deployment-hub#managed-environments-enforcement-for-pipelines" rel="noopener">Managed Environments enforcement for pipelines</a>.</p>
-        <p class="sx-verify"><strong>TO VERIFY:</strong> the pipeline's own screens and approval words. The live proof run did not use a pipeline.</p>
+        <p class="sx-verify"><strong>TO VERIFY:</strong> the pipeline's own screens and approval words. Our test run did not use a pipeline.</p>
       </>
     ) : (
       <p>The gate practice uses the Request Desk export. <a href={`${base}${main.page}#gate`}>Go to the gate practice</a>.</p>

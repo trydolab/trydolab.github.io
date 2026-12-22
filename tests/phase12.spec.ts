@@ -240,6 +240,7 @@ test.describe('A signed-out learner meets the practice where they would get stuc
     await openHomeMore(page);
     const shelf = page.locator('[data-practice-shelf]');
     await expect(shelf.locator('[data-practice-card]')).toHaveCount(4);
+    const allPractices = await shelf.locator(`a[href="${BASE}/practice/"]`).innerText();
     for (const h of hrefs) await expect(shelf.locator(`a[href="${h}"]`)).toHaveCount(1);
     const form = page.locator('#access-home');
     await form.getByRole('button', { name: 'I have Chat only' }).click();
@@ -247,6 +248,7 @@ test.describe('A signed-out learner meets the practice where they would get stuc
     await expect(chat.locator(`a[href="${BASE}/practice/approver-chair/"]`)).toHaveCount(1);
     await expect(chat.locator(`a[href="${BASE}/practice/broken-total/"]`)).toHaveCount(1);
     await page.goto(`${BASE}/practice/`);
+    expect(allPractices).toBe(`See all ${await page.locator('[data-practice-list] [data-practice-card]').count()} practices`);
     for (const h of hrefs) await expect(page.locator(`main a[href="${h}"]`).first()).toBeVisible();
     const axe = await new AxeBuilder({ page }).withTags(TAGS).analyze();
     expect(axe.violations).toEqual([]);
@@ -271,11 +273,11 @@ test.describe('Beginner search', () => {
   ];
 
   const urls = (page: Page, q: string) =>
-    page.evaluate(async (q) => {
-      const pf = await import(/* @vite-ignore */ `${location.pathname.split('/').slice(0, 2).join('/')}/pagefind/pagefind.js`);
+    page.evaluate(async ({ q, base }) => {
+      const pf = await import(/* @vite-ignore */ `${base}/pagefind/pagefind.js`);
       const s = await pf.search(q);
       return Promise.all(s.results.slice(0, 3).map(async (r: { data: () => Promise<{ url: string }> }) => (await r.data()).url));
-    }, q);
+    }, { q, base: BASE });
 
   test(`${QUERIES.length} beginner queries open on a learner page, with no Level 200 or 300 page in the top three`, async ({ page }) => {
     await page.goto(`${BASE}/`);

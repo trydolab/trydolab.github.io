@@ -19,7 +19,9 @@
 @media (min-width: 42rem) { .sk-facts { grid-template-columns: 1fr 1fr; } }
 .sk-fact { margin: 0 !important; padding: 0.55rem 0.75rem; border-radius: var(--bb-radius-sm); background: var(--bb-card); border: 1px solid var(--bb-line); }
 .sk-fact dt { font-weight: 800; margin: 0; }
-.sk-fact dd { margin: 0.15rem 0 0; }
+.sk-fact dd { margin: 0.15rem 0 0; padding: 0; }
+.sl-markdown-content .sk-fact dd { margin-top: 0.15rem; }
+.sl-markdown-content :is(.sw-result, .sk-explain) > :first-child { margin-top: 0; }
 .sk-lab { font-weight: 700; }
 .sk-sources a, .sk-lab a { overflow-wrap: anywhere; }
 
@@ -145,6 +147,7 @@
 @media (min-width: 60rem) { .ss-results { grid-template-columns: minmax(14rem, 0.8fr) 1.2fr; } }
 .ss-results > section { margin: 0; padding: 0.9rem 1rem; border: 1px solid var(--bb-line); border-radius: var(--bb-radius-sm); background: var(--sl-color-black); min-width: 0; }
 .ss-results > section > * { margin-top: 0; }
+.sl-markdown-content .ss-results > section { margin-top: 0; }
 .ss-results h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
 .ss-wide { grid-column: 1 / -1; }
 .ss-score-line { margin: 0; font-family: var(--bb-font-display); }

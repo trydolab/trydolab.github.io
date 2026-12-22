@@ -1,0 +1,183 @@
+---
+// The lesson bar (navigation round, 21 Dec 2026). On a lab page the one-line "On this page" bar under the header
+// is Starlight's. This adds to it, with JavaScript only, so reading without JavaScript is unchanged:
+// - where you are, as you read: "Exercise 3 of 7, step 2 of 4" (Starlight's own label stayed blank on long labs);
+// - on a laptop, your path and step as plain words ("Use Copilot every day, step 3 of 4");
+// - Next step, labelled, only once every exercise here is ticked: it never pulls you out of an unfinished lab;
+// - in the open list: your path, the step after this lab and "Copy a link to where you are".
+// It reads the path bar the page already shows, so a page on two paths (F2 to F12) keeps the path you came from.
+// It writes nothing. Its CSS is src/styles/lesson.css, which only lab pages load (the 30 KB CSS budget).
+import JourneyIcon from '../journeys/JourneyIcon.astro';
+
+interface Props {
+  /** Step count of each exercise, in order. */
+  steps: number[];
+}
+const { steps } = Astro.props;
+const total = steps.reduce((n, s) => n + s, 0);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="bb-lesson" data-lesson data-lesson-steps={JSON.stringify(steps)} hidden>
+  <span class="bb-lesson-where" data-lesson-where>{steps.length} exercises, {total} steps</span>
+  <span class="bb-lesson-tools" data-lesson-tools>
+    <span class="bb-lesson-path" data-lesson-path hidden></span>
+    <a class="bb-lesson-next" data-lesson-next href="#" hidden><span>Next step</span><JourneyIcon name="arrow" size={16} /></a>
+  </span>
+  <div class="bb-lesson-head" data-lesson-head>
+    <p data-lesson-path-line hidden></p>
+    <p><button type="button" class="bb-lesson-copy" data-lesson-copy>Copy a link to where you are</button> <span data-lesson-said role="status"></span> <a href={`${base}/progress/`}>My progress</a></p>
+  </div>
+</div>
+
+<script>
+  import { load } from '../../scripts/progress';
+  import { labState } from '../../lib/journey-progress';
+  const root = document.querySelector<HTMLElement>('[data-lesson]');
+  const nav = document.querySelector<HTMLElement>('mobile-starlight-toc nav');
+  const summary = nav?.querySelector<HTMLElement>('summary');
+  const drop = nav?.querySelector<HTMLElement>('.dropdown');
+  const lab = document.querySelector<HTMLElement>('[data-lab]');
+  if (root && nav && summary && drop && lab) {
+    const steps: number[] = JSON.parse(root.dataset.lessonSteps ?? '[]');
+    const where = root.querySelector<HTMLElement>('[data-lesson-where]')!;
+    const tools = root.querySelector<HTMLElement>('[data-lesson-tools]')!;
+    const head = root.querySelector<HTMLElement>('[data-lesson-head]')!;
+    const start = where.textContent ?? '';
+    // Starlight's label fills only when a heading passes, so a long lab showed nothing. This label replaces it.
+    summary.querySelector<HTMLElement>('.display-current')?.setAttribute('hidden', '');
+    summary.append(where);
+    nav.append(tools);
+    drop.prepend(head);
+    nav.classList.add('bb-lesson-bar');
+
+    // Your path, from the path bar this page shows (it already picked the path: ?journey=, then the one you last used).
+    // The bar names the path as plain words: it never promotes leaving. Next appears only once every exercise here is
+    // ticked (independent review, navigation round); until then the top bar's "Resume exercise N" is the one action.
+    const bar = document.querySelector<HTMLElement>('[data-journey-place="top"]:not([hidden])');
+    const pathText = tools.querySelector<HTMLElement>('[data-lesson-path]')!;
+    const nextLink = tools.querySelector<HTMLAnchorElement>('[data-lesson-next]')!;
+    const line = head.querySelector<HTMLElement>('[data-lesson-path-line]')!;
+    const name = bar?.querySelector<HTMLAnchorElement>('[data-journey-name]');
+    let nextHref = '';
+    if (bar && name) {
+      const title = name.textContent?.trim() ?? '';
+      const n = (bar.querySelector('[data-path-n]')?.textContent ?? bar.querySelector('[data-journey-where]')?.textContent?.split(':')[0] ?? '').trim();
+      const step = n.replace(/^Step/, 'step');
+      pathText.textContent = step ? `${title}, ${step}` : title;
+      pathText.hidden = false;
+      const next = bar.querySelector<HTMLAnchorElement>('[data-journey-next], [data-journey-end]');
+      const nextTitle = next?.querySelector('.jr-move-title')?.textContent?.replace(/^:\s*/, '') ?? '';
+      if (next) {
+        nextHref = next.href;
+        nextLink.href = next.href;
+        nextLink.setAttribute('aria-label', `Next step: ${nextTitle}`);
+      }
+      const a = (href: string, text: string) => Object.assign(document.createElement('a'), { href, textContent: text });
+      line.append('Your path: ', a(name.href, title), step ? `, ${step}.` : '.');
+      if (next && nextTitle) line.append(' After this lab: ', a(next.href, nextTitle), '.');
+      line.hidden = false;
+    } else {
+      // A lab that no path lists keeps its own Next lab card.
+      const next = document.querySelector<HTMLAnchorElement>('.bb-prevnext .bb-next');
+      if (next) {
+        nextHref = next.href;
+        nextLink.href = next.href;
+        nextLink.setAttribute('aria-label', `Next lab: ${next.lastChild?.textContent ?? ''}`);
+      }
+    }
+    const showNext = () => {
+      const done = labState(load().labs[lab.dataset.slug ?? ''], steps.length).state === 'done';
+      nextLink.hidden = !(done && nextHref);
+    };
+    showNext();
+    // Ticking the last exercise brings Next; unticking takes it away.
+    lab.addEventListener('change', () => setTimeout(showNext, 0));
+    // Starlight closes the list when one of its own links is used; ours close it too.
+    const details = nav.querySelector('details');
+    for (const l of head.querySelectorAll('a')) l.addEventListener('click', () => details && (details.open = false));
+
+    // Where you are: the last heading or step above a reading line, a quarter of the way down the screen.
+    let marks: { el: HTMLElement; top: number }[] = [];
+    let dirty = true;
+    let here: HTMLElement | null = null;
+    const measure = () => {
+      const els = [...lab.querySelectorAll<HTMLElement>('h2[id], .bb-exercise ol.bb-steps > li[id]')];
+      marks = els.map((el) => ({ el, top: el.getBoundingClientRect().top + scrollY })).sort((p, q) => p.top - q.top);
+      dirty = false;
+    };
+    const links = [...drop.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const label = (el: HTMLElement | null) => {
+      const step = el?.id.match(/^exercise-(\d+)-step-(\d+)$/);
+      const ex = el?.id.match(/^exercise-(\d+)-title$/);
+      // On a phone the totals go, not the word: "Exercise 3, step 2" reads alone, "3 of 4" did not.
+      const of = (n: number | string) => `<span class="bb-lesson-long"> of ${n}</span>`;
+      if (step) return `Exercise ${step[1]}${of(steps.length)}, step ${step[2]}${of(steps[Number(step[1]) - 1] ?? '?')}`;
+      if (ex) return `Exercise ${ex[1]} of ${steps.length}`;
+      return el ? (el.textContent ?? '').trim().replace(/[&<>]/g, '') : start;
+    };
+    const update = () => {
+      if (dirty) measure();
+      const lineY = scrollY + nav.getBoundingClientRect().bottom + (innerHeight - nav.getBoundingClientRect().bottom) / 4;
+      let found: HTMLElement | null = null;
+      for (const m of marks) {
+        if (m.top <= lineY) found = m.el;
+        else break;
+      }
+      if (found === here) return;
+      here = found;
+      where.innerHTML = label(found);
+      // In the list, mark the section you are in: the exercise for a step, else the heading itself.
+      const section = found?.closest('.bb-exercise')?.querySelector('h2[id]') ?? found;
+      for (const l of links) l.toggleAttribute('data-lesson-here', !!section && l.hash === `#${section.id}`);
+    };
+    let queued = false;
+    const soon = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        update();
+      });
+    };
+    addEventListener('scroll', soon, { passive: true });
+    addEventListener('resize', () => ((dirty = true), soon()));
+    // Pictures load and folds open: the marks move, so measure again.
+    new ResizeObserver(() => ((dirty = true), soon())).observe(lab);
+    update();
+
+    // Copy a link to the step you are on. It keeps the path, so the link opens on the same path.
+    const said = head.querySelector<HTMLElement>('[data-lesson-said]')!;
+    head.querySelector('[data-lesson-copy]')!.addEventListener('click', async () => {
+      const url = new URL(location.href);
+      if (bar?.dataset.journey && !url.searchParams.has('journey')) url.searchParams.set('journey', bar.dataset.journey);
+      url.hash = here?.id ?? '';
+      try {
+        await navigator.clipboard.writeText(url.href);
+        said.textContent = 'Link copied.';
+      } catch {
+        history.replaceState(history.state, '', url.href);
+        said.textContent = 'The link is in the address bar.';
+      }
+    });
+    root.remove();
+  }
+
+  // A link to a part inside a fold (the architect's view, or anything in the phone fold) opens the folds around it,
+  // then shows it. Without JavaScript the link still lands on the fold's own line.
+  const openTo = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id ? document.getElementById(id) : null;
+    if (!el) return;
+    let opened = false;
+    for (let d: HTMLDetailsElement | null = el.matches('details') ? (el as HTMLDetailsElement) : el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) {
+      if (!d.open && !d.closest('mobile-starlight-toc')) {
+        d.open = true;
+        opened = true;
+      }
+    }
+    if (opened) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+  };
+  openTo();
+  addEventListener('hashchange', openTo);
+</script>

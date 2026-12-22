@@ -15,7 +15,7 @@ export const pilot = {
     'Each tester thinks out loud while they work.',
     'The watcher stays quiet. Only help if a tester is stuck for 3 minutes.',
     'Use the practice pack only. Never real mail.',
-    'Pilot size and the scoring scale are TO VERIFY. We may change them after the first round.',
+    'The pilot size and scoring scale are a first guess. We may change them after the first round.',
   ],
   invitation: {
     guidance: 'Use this as a draft. The address is made up. Do not send it to the example address.',

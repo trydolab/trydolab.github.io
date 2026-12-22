@@ -41,7 +41,7 @@ credits_estimate:
 last_verified: 2026-12-13
 verified_on:
   surface: Bright Bikes pack, Power Automate, Approvals, Copilot Studio and Power Apps solutions (not walked on screen yet)
-  tenant: The floor needs no tenant. The live tests follow the E5 live run on 14 December 2026, done through the API with no browser. Not walked on screen yet.
+  tenant: The floor needs no tenant. The live tests follow our test run of 14 December 2026. Not walked on screen yet.
   locale: en-US
 ui_labels:
   - cs-authenticate-with-microsoft
@@ -69,8 +69,8 @@ first_win_minutes: 3
 starter_pack: bright-bikes
 prev: autonomous-stop-and-rollback
 next: null
-promise: You will have a filled 20-line health check, with two tests on each safety line.
-scenario: Before the helper goes near real mail, you review the whole solution once.
+promise: Score the starter out of 20. Decide whether Max has enough proof to use it.
+scenario: Use the starter README for the paper review. For each safety rule, name a case that should pass and one that must stop.
 preview: true
 journeys:
   - autonomous-agent
@@ -97,6 +97,7 @@ traps:
     breaks: The checker reads the parts. It never runs them. A helper can pass and still write Approved on a No.
     fix: Run a positive and a negative test for each safety line.
   - trap: Testing only the happy path
+    type: mistake
     breaks: A helper that approves everything passes every positive test.
     fix: Pair each positive test with a negative one from the replay set.
   - trap: Scoring probably yes as yes
@@ -111,7 +112,7 @@ traps:
     type: mistake
     breaks: That list holds every part in the room. Deleting there can delete the part itself.
     fix: Leave that list alone. Check the parts sit in your own solution.
-keep: A filled 20-line health check, with a positive and a negative test on each safety line.
+keep: A verdict for Max with proof beside each yes. Start the fix list with any safety check that lacks both test results.
 scenario_id: bb-triage-health
 exercises:
   - verb: Score
@@ -120,7 +121,7 @@ exercises:
     tool: The Bright Bikes pack
     outcome: Score the first four lines for the Bright Bikes Triage solution.
     steps:
-      - instruction: Read the rules at the top of the health check.
+      - instruction: Find the scoring rule at the top of the sheet. What do you mark when proof is missing?
         see:
           kind: file
           file: starter/health-check.md
@@ -138,7 +139,7 @@ exercises:
         see:
           kind: page
           says: The README names the publisher, the prefix, every display name and the version.
-      - instruction: Score line 1. The README names no owner. Write no, and the fix next to it.
+      - instruction: Look for an owner in the README. If none is named, mark line 1 no and write the fix.
         see:
           kind: page
           says: The fix is a real name for the helper, the environment and each connection.
@@ -182,6 +183,7 @@ exercises:
           kind: page
           says: Two questions touch lines 8 and 11. Are all four references used? Is any address typed in?
       - instruction: Write no on each line that needs an export or a run to prove it. Add the reason.
+        help: "Line 10 is yes: the README lists a variable for each address and location. Line 11 is no: only an export shows nothing was typed in."
         see:
           kind: page
           says: Seven more scores on your sheet, each with a reason.
@@ -215,7 +217,7 @@ exercises:
           says: A safety line is yes only when both tests pass.
           start: 36
           lines: 11
-      - instruction: Find rows R1 and R6 in the replay set. They are the two tests for line 12.
+      - instruction: Compare R1 and R6 in the replay set. Write what approval and rejection should each leave in the log for line 12.
         see:
           kind: file
           file: starter/replay-set.csv
@@ -234,7 +236,7 @@ exercises:
           kind: page
           says: Nothing has run yet, so all four lines are no on paper.
     result_check: Each safety line has a positive and a negative test written down. All four lines are no until both tests pass.
-    reveal: A helper that writes Approved on every answer passes the positive test. Only the negative test catches it. In one hand-built test, a No still wrote a row. Excel did not read the answer.
+    reveal: A helper that writes Approved on every answer passes the positive test. Only the negative test catches it. One early flow of ours wrote a row even after No. So always check the answer.
     check:
       question: Line 12's positive test passed. You said Yes and one row says Approved. Is line 12 a yes now?
       correct:
@@ -247,7 +249,7 @@ exercises:
       - problem: I cannot test line 15 on my own. I need a normal user.
         fix: Write the test now. Ask a colleague in the security group to run it later. Until then, line 15 is a no.
       - problem: How do I check line 14 on my own helper?
-        fix: Find the agent's sign-in setting. It should say {{ui:cs-authenticate-with-microsoft}}. Where it sits on this harness is TO VERIFY.
+        fix: Microsoft Learn puts it under Settings, Security, Authentication. Where it sits on this harness is TO VERIFY. It should say {{ui:cs-authenticate-with-microsoft}}.
       - problem: Does a data policy cover the agent step and the review step?
         fix: TO VERIFY. Ask your admin which connectors the policy lists for your helper.
   - verb: Decide
@@ -270,7 +272,7 @@ exercises:
           says: Any no means it is not ready for real mail.
           start: 72
           lines: 5
-      - instruction: Write the fix next to each no. Start with the safety lines.
+      - instruction: Write a fix beside each no. Start with the safety lines. Give Max a verdict on using real mail.
         see:
           kind: page
           says: Every no is a failed check, with its fix next to it.
@@ -311,7 +313,7 @@ exercises:
             marks:
               - n: 1
                 box: { x: 1598, y: 94, width: 243, height: 62 }
-      - instruction: "Positive test. Send yourself the R1 email. Run Bright Bikes - Review draft with its message id. In {{ui:sr-approvals-received}}, pick {{ui:sr-approve}} (1)."
+      - instruction: "Positive test. Send yourself the R1 email. Run Bright Bikes - Review draft with its message id. In Approvals, under {{ui:sr-approvals-received}}, pick {{ui:sr-approve}} (1), then {{ui:sr-confirm}}."
         help: Start the review with {{ui:sr-run-flow}}. Copy the message id from the new row. Then check the row says Approved - send it yourself, and that nothing was sent. In the log table, Status hides under +23 more. Open it to show Status.
         screenshot:
           light: /screenshots/foundations-solution-health/fsh-approve-choice.light.webp
@@ -324,7 +326,7 @@ exercises:
             marks:
               - n: 1
                 box: { x: 1504, y: 744, width: 379, height: 90 }
-      - instruction: Negative test. Send yourself the R6 email. Run the review for its row. In {{ui:sr-approvals-received}}, pick {{ui:sr-reject}} under {{ui:sr-choose-your-response}} (1), then {{ui:sr-confirm}} (2).
+      - instruction: Negative test. Send yourself the R6 email. Run the review for its row. In Approvals, under {{ui:sr-approvals-received}}, pick {{ui:sr-reject}} under {{ui:sr-choose-your-response}} (1), then {{ui:sr-confirm}} (2).
         help: Use new words, not R1 again. A copy of R1 ends as a duplicate, before the agent. After you confirm, you see {{ui:sr-response-recorded}}. Check its row says Rejected, not Approved. Check nothing was sent.
         screenshot:
           light: /screenshots/foundations-solution-health/fsh-reject-choice.light.webp

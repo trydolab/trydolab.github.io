@@ -22,6 +22,8 @@ const setup = `${base}/labs/${AUTONOMOUS_SETUP}/#credits-warning`;
 const pathPoints = variant === 'path' ? pathWarningPoints() : [];
 // The calculator ships with the autonomous path; until it is built, the path box links nothing that is missing.
 const hasCalc = Object.keys(import.meta.glob('../../pages/autonomous/credits.astro')).length > 0;
+// Secondary billing detail on the full box: what cloud flows cost, the list price in money and what a licence covers.
+const SECONDARY = new Set([CONTROLS.flows, PRICE.line, CONTROLS.licence]);
 ---
 
 {variant === 'banner' && (
@@ -40,16 +42,22 @@ const hasCalc = Object.keys(import.meta.glob('../../pages/autonomous/credits.ast
   <aside class="bb-credits-warn" id="credits-warning" aria-labelledby="credits-warning-title" data-credits-warning="full">
     <h2 id="credits-warning-title">{W.title}</h2>
     <p class="bb-credits-one"><strong>If you only read one thing:</strong> {W.oneThing}</p>
-    <ul>{W.points.map((p) => <li>{p}</li>)}</ul>
+    {/* The cost, the test-only rules and what stops a run stay in view. The billing arithmetic, the licence detail and
+        our demo's metered and billed evidence sit in one fold below (independent review, navigation round): all kept. */}
+    <ul>{W.points.filter((p) => !SECONDARY.has(p)).map((p) => <li>{p}</li>)}</ul>
     <p><strong>{W.path}</strong></p>
-    <p class="bb-credits-basis">
-      {STANDARD.label}: {STANDARD.parts.action} for the agent's tool call, {STANDARD.parts.answer} for its answer and {STANDARD.parts.flow} for the tool flow.
-      Only the {STANDARD.billed} was billed in our demo. A test email with a generative answer can reach about {STANDARD.upTo}. {STANDARD.note}.
-      {MODERN.label}: {MODERN.total} over {MODERN.runs} runs, all billed, {MODERN.measured}. That is about {RATIO.metered} times the metered figure and about {RATIO.billed} times the billed one.
-      Learn sources: <a href={PRICE.source} rel="noopener">the list price</a>, <a href={CONTROLS.learn.licence} rel="noopener">what a licence covers</a>{' and '}<a href={CONTROLS.learn.agentLimit} rel="noopener">what an agent limit stops</a>.
-    </p>
-    <MeteredBilled id="credits-warning-mb" />
     <p><a href={calc} data-credits-calc-link>Work out your own number with the credit calculator</a>. It needs no sign-in.</p>
+    <details class="bb-details-box" data-credits-more>
+      <summary>The numbers behind this: metered and billed, prices and licences</summary>
+      <ul>{W.points.filter((p) => SECONDARY.has(p)).map((p) => <li>{p}</li>)}</ul>
+      <p class="bb-credits-basis">
+        {STANDARD.label}: {STANDARD.parts.action} for the agent's tool call, {STANDARD.parts.answer} for its answer and {STANDARD.parts.flow} for the tool flow.
+        Only the {STANDARD.billed} was billed in our demo. A test email with a generative answer can reach about {STANDARD.upTo}. {STANDARD.note}.
+        {MODERN.label}: {MODERN.total} over {MODERN.runs} runs, all billed, {MODERN.measured}. That is about {RATIO.metered} times the metered figure and about {RATIO.billed} times the billed one.
+        Learn sources: <a href={PRICE.source} rel="noopener">the list price</a>, <a href={CONTROLS.learn.licence} rel="noopener">what a licence covers</a>{' and '}<a href={CONTROLS.learn.agentLimit} rel="noopener">what an agent limit stops</a>.
+      </p>
+      <MeteredBilled id="credits-warning-mb" />
+    </details>
   </aside>
 )}
 {variant === 'short' && (

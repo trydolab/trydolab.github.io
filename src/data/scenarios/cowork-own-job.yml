@@ -1,5 +1,5 @@
 id: cowork-own-job
 title: Your Friday supplier summary
-who: You are an office manager. Every Friday you write the same supplier summary.
-today: You do it by hand, the same way each week. You are not sure a skill would save time.
-build: A skill tested on practice messages that have answers. Then a skill for your Friday summary, timed fairly.
+who: You are the office manager who writes the Friday supplier summary.
+today: A supplier says an order is on the way. There is no date or order number to put in the report.
+build: A skill that flags thin updates for a person, plus a fair timing check.

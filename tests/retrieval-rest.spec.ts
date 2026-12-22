@@ -39,7 +39,18 @@ test.describe('The rest of the retrieval path', () => {
       await expect(page.locator('[data-mission-chips] [data-last-verified] time')).toHaveAttribute('datetime', l.last_verified.toISOString().slice(0, 10));
       const line = page.locator('[data-need-line]');
       await expect(line).toContainText(`You need: ${l.licence_name}`);
-      await expect(line).toContainText('Nothing to build or set up first.');
+      if (slug === R3 || slug === R5) {
+        // Integration critic (navigation round): these work on an agent you made earlier, so they say which, with links back.
+        const prior = line.locator('[data-prior-agent]');
+        await expect(prior).toHaveText(slug === R3
+          ? 'The handbook agent you made in Ground it in your files. No Power Platform setup.'
+          : 'An Agent Builder agent you made in Build a web research agent or Ground it in your files. No Power Platform setup.');
+        await expect(prior.locator('a').last()).toHaveAttribute('href', `${BASE}/labs/${R2}/?journey=retrieval-agent`);
+        await expect(line).not.toContainText('Nothing to build');
+        await expect(page.locator('[data-need-summary] [data-prior-agent]')).toHaveText(await prior.innerText());
+      } else {
+        await expect(line).toContainText('Nothing to build or set up first.');
+      }
       const rows = page.locator('[data-what-you-need] [data-need-rows]');
       await expect(rows).not.toHaveAttribute('open', '');
       for (const row of ['environment', 'solution', 'publisher', 'connection_reference', 'environment_variable']) {

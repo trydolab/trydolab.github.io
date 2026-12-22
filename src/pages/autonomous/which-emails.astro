@@ -37,7 +37,7 @@ const count = WORDS[SORTER_EMAILS.length] ?? String(SORTER_EMAILS.length);
       <li class="bb-sorter-card" data-sorter-card={e.id} data-answer={e.outcome}>
         <fieldset>
           <legend><span class="bb-sorter-id">{e.id}</span> {e.subject}</legend>
-          <p class="bb-sorter-meta"><span>From: {e.from}</span> <span>Folder: {e.folder}</span></p>
+          <p class="bb-sorter-meta"><span>From: {e.from}</span> <span>Folder: {e.folder}</span> {'note' in e && <span>{e.note}</span>}</p>
           <div class="bb-sorter-choices">
             {order.map((k) => (
               <label><input type="radio" name={`sorter-${e.id}`} value={k} data-sorter-choice /> {OUTCOMES[k]}</label>

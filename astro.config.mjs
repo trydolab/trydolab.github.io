@@ -75,7 +75,7 @@ export default defineConfig({
             { label: 'Your progress', link: '/progress/' },
             { label: 'Try it with a colleague', link: '/colleague/' },
             { label: 'Oops finder', link: '/oops/' },
-            { label: 'Sample lab (placeholder)', link: '/labs/sample-placeholder/' },
+            // The placeholder sample lab stays built for maintainers, but not in learner menus (navigation round).
           ],
         },
         {

@@ -20,6 +20,9 @@ const access = lab.access ? x(lab.access) : lab.infrastructure ? `Licence: ${(IN
 const showChoice = lab.harness && lab.harness !== 'none';
 // A draft (a sample, or a v2 placeholder) has never been walked, so it shows no "Last verified" date.
 const walked = !isDraft(lab);
+// A bare "None" next to a path that does use credits reads as "free", so say which path it covers.
+const floor = lab.credits_estimate.floor;
+const credits = floor === 'None' && !/^none\b/i.test(String(lab.credits_estimate.ceiling ?? 'None')) ? 'None on the floor path' : floor;
 ---
 
 <section class="bb-mission-meta" aria-label="About this step" data-mission-chips>
@@ -28,7 +31,7 @@ const walked = !isDraft(lab);
     {lab.stage && <li><StageChip stage={lab.stage} /></li>}
     <li><span class="bb-chip"><span class="bb-chip-label">Level</span> {lab.level}</span></li>
     <li><span class="bb-chip"><span class="bb-chip-label">Time</span> {lab.duration} min</span></li>
-    <li><span class="bb-chip bb-chip-credits-v2"><span class="bb-chip-label">Credits</span> {lab.credits_estimate.floor}</span></li>
+    <li><span class="bb-chip bb-chip-credits-v2"><span class="bb-chip-label">Credits</span> {credits}</span></li>
     {lab.harness && lab.harness !== 'none' && <li><HarnessChip harness={lab.harness} /></li>}
     <li><span class="bb-chip"><span class="bb-chip-label">Products</span> {lab.products.join(', ')}</span></li>
     {access && <li><span class="bb-chip" data-access><span class="bb-chip-label">Access</span> {access}</span></li>}

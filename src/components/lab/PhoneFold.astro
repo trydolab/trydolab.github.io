@@ -1,9 +1,9 @@
 ---
 // On a phone, everything between a v2 mission page's story and step 1 (chips, why and plain words, lab details, what
 // you need, before you start) sits in one closed "Details" box, so step 1 comes within three screens (the Cowork
-// builder's idea, widened by parity critic fix 1, trunk #72). On a wider screen the box stays open and its summary is
-// hidden, so the page looks as before. The box is open in the HTML and a small inline script closes it on a phone
-// before the first paint; without JavaScript it stays open and reads. Use pages already fold this into MissionDetails.
+// builder's idea, widened by parity critic fix 1, trunk #72). Since the navigation round (independent review, 21 Dec 2026)
+// it folds on a laptop too, so step 1 is never four to nine screens down. The box is open in the HTML and a small inline
+// script closes it before the first paint; without JavaScript it stays open and reads. Use pages fold into MissionDetails.
 interface Props {
   fold: boolean;
 }
@@ -26,15 +26,10 @@ const { fold } = Astro.props;
     (() => {
       const fold = document.currentScript && document.currentScript.previousElementSibling;
       if (!fold || !fold.matches('[data-phone-fold]')) return;
-      const phone = matchMedia('(max-width: 49.99rem)');
-      // On a phone the outer box is the only fold: the "Lab details" box inside it opens with it.
+      // The outer box is the only fold: the "Lab details" box inside it opens with it.
       const inner = fold.querySelector('[data-lab-details-fold]');
-      const apply = () => {
-        fold.open = !phone.matches;
-        if (inner && phone.matches) inner.open = true;
-      };
-      apply();
-      phone.addEventListener('change', apply);
+      fold.open = false;
+      if (inner) inner.open = true;
       // A link to a heading inside the closed box (the "On this page" list, or a step) opens the box first.
       const reveal = () => {
         const id = decodeURIComponent(location.hash.slice(1));
@@ -65,18 +60,5 @@ const { fold } = Astro.props;
   }
   .bb-phone-fold-body {
     padding: 0 1rem 0.5rem;
-  }
-  @media (min-width: 50rem) {
-    .bb-phone-fold {
-      margin-block: 0;
-      border: 0;
-      background: none;
-    }
-    .bb-phone-fold > summary {
-      display: none;
-    }
-    .bb-phone-fold-body {
-      padding: 0;
-    }
   }
 </style>

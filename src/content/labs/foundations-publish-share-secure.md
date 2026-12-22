@@ -11,7 +11,7 @@ setup:
   floor:
     summary: You check four separate things, keep sign-in on, and rehearse sharing without sending anything. You publish nothing.
     needs:
-      - The Request Desk Helper and its two flows, from the last steps.
+      - Request Desk Helper with its preview and log flows. Use your build, or the setup mission's finished starter.
       - share-plan.md from the Request Desk pack.
   ceiling:
     summary: Publishing to a channel and sharing with a small group happen only in an approved release.
@@ -19,9 +19,9 @@ setup:
       - A licence that can publish. Learn says a trial licence cannot.
       - Your admin's yes, and a test environment for the release.
   own_account:
-    - Learn says new standard agents are set up for Microsoft Entra ID sign-in. In our route proof, one agent had no sign-in until we set it.
-    - Learn names two sharing roles, editor and viewer. Seen on 2026-12-14, the share dialog did not show them with no name typed. TO VERIFY.
-    - Who needs a licence to chat with a shared agent is TO VERIFY. Two Learn pages disagree.
+    - Learn says new standard agents are set up for Microsoft Entra ID sign-in. One of ours was not, so check.
+    - Learn names a chat-only user role and an editor role. They show once you add a person. In our test they did not show with no name typed. TO VERIFY.
+    - Who needs a licence to chat is TO VERIFY. Learn pages disagree. Ask your admin.
 credits_estimate:
   floor: None. Checking settings and rehearsing a share uses no credits.
 # A placeholder date. A draft page shows "Not walked yet" until a person walks every step.
@@ -38,8 +38,8 @@ successor: null
 first_win_minutes: 5
 prev: foundations-credits
 next: foundations-data-policies
-promise: You have a share plan that keeps four checks apart. Sign-in stays on, and nothing is sent.
-scenario: The office team wants to use the helper next week. Before anyone else gets in, the desk checks who can do what.
+promise: Draft a share plan for the desk. Keep sign-in on. Publish nothing and send no invitations.
+scenario: A new colleague needs to ask for a laptop. Does that mean they should be able to edit the helper or open its log?
 preview: true
 placeholder: true
 journeys:
@@ -57,7 +57,7 @@ infrastructure:
   connection_reference: needed
   environment_variable: not-needed
   credits: not-needed
-why: A helper can work for you and fail, or leak, for everyone else. Each of the four checks fails in its own way. Checking them one by one, before anyone else gets in, is the cheap moment.
+why: A person who asks for a laptop should not see everyone else's orders. Check each kind of access separately.
 model:
   plain: Publishing puts your helper on the shelf. Sharing says who may take it off the shelf. Roles say who may build on it.
   architect: >-
@@ -81,7 +81,7 @@ traps:
     type: skip
     breaks: Your users find the bugs, in front of the whole team.
     fix: Publish to yourself first and test. Then share with a small group, after approval.
-keep: A share plan with four separate answers, sign-in kept on, and no invitation sent.
+keep: A plan for the desk lead. Name who can chat, edit or read data. Show whose connection runs.
 scenario_id: request-desk
 starter_pack: request-desk
 exercises:
@@ -89,7 +89,7 @@ exercises:
     title: Four checks, not one
     minutes: 7
     tool: The share plan
-    outcome: Answer four questions that look alike but fail in different ways.
+    outcome: Separate the right to chat from the rights to edit, read data and run a connection.
     steps:
       - instruction: Find share-plan.md in the pack. Read the four checks.
         see:
@@ -103,11 +103,11 @@ exercises:
           kind: page
           says: In the lab, both answers are you. Nobody else needs the log folder either.
       - instruction: Fill the last two rows. Whose connection do the flows use? Who may chat, and how do they sign in?
-        help: A flow acts as the owner of the connection bound to each reference. The Plan line on the flow page is the licence, not the identity. In the lab, both connections are yours.
+        help: A flow acts as whoever owns the connection it uses. A flow page's Plan line shows its licence, not this. In the lab, both connections are yours.
         see:
           kind: page
           says: A good answer names the connection's owner, and says nobody else may chat yet.
-    result_check: The four rows have four different answers. The connector row names whose connection runs.
+    result_check: Each of the four rows has its own answer. The connector row names whose connection runs.
     reveal: The connector row surprises most people. Sharing the agent could let everyone act as you.
     check:
       question: Your colleague may build in the environment. Can they read your log folder?
@@ -119,15 +119,15 @@ exercises:
         why: Not so. A maker can build. Reading data is a separate grant.
     stuck:
       - problem: I do not know whose connection the flows use.
-        fix: Look at the connection reference from the connections step. Its connection names an owner.
+        fix: Open the connection reference you made in the connection references lab. Its connection names an owner.
   - verb: Check
     title: Who can get in
     minutes: 7
     tool: Copilot Studio agent settings
-    outcome: Sign-in is on. You know which channels exist, and you publish nothing.
+    outcome: Check sign-in and the channel list without publishing.
     steps:
       - instruction: Open the agent's settings, then its sign-in settings. Check {{ui:cs-authenticate-with-microsoft}} is chosen (1).
-        help: It is Settings, then Security, then Authentication. Seen on 2026-12-14. Learn says new agents start this way. Check anyway. Our route proof found one with no sign-in.
+        help: Open Settings, then Security, then Authentication. New agents should start this way. Check anyway. One of ours did not.
         screenshot:
           light: /screenshots/foundations-publish-share-secure/f9-authenticate-with-microsoft.light.webp
           dark: /screenshots/foundations-publish-share-secure/f9-authenticate-with-microsoft.dark.webp
@@ -143,14 +143,14 @@ exercises:
                   y: 316
                   width: 691
                   height: 83
-      - instruction: Look at the agent's channels page. Read the list. Do not publish.
-        help: A trial licence cannot publish. Even with a full licence, publishing waits for an approved release. Seen on 2026-12-14, with Microsoft sign-in, only Teams and Microsoft 365, and SharePoint, are offered.
+      - instruction: Open Channels at the top. See where staff could chat. Do not publish.
+        help: A trial licence cannot publish. Even with a full licence, publishing waits for an approved release. With Microsoft sign-in, only Teams, Microsoft 365 and SharePoint are offered.
         screenshot:
           light: /screenshots/foundations-publish-share-secure/f9-channels.light.webp
           dark: /screenshots/foundations-publish-share-secure/f9-channels.dark.webp
           alt: The Channels page. With Microsoft authentication, only Teams and Microsoft 365 and SharePoint are available.
           captured: 2026-12-14
-          caption: The channels, read only. Nothing published.
+          caption: Our test agent was published before. Yours stays unpublished.
       - instruction: Write sign-in on and channels none yet in the plan.
         see:
           kind: file
@@ -175,10 +175,10 @@ exercises:
     title: Sharing, without sending
     minutes: 6
     tool: Copilot Studio share dialog
-    outcome: See the sharing roles, then close the dialog with nothing sent.
+    outcome: See the share warning, then close the dialog with nothing sent.
     steps:
-      - instruction: Open the agent's share dialog (1). Read its warning about the author's credentials.
-        help: Seen on 2026-12-14. It warns that the agent's tools use the author's credentials. That is the connector check. Learn names two roles, editor and viewer. They did not show with no name typed.
+      - instruction: Select the three dots (…) at the top, then Share. Read the warning about the author's credentials (1).
+        help: The warning says people you share with can use your sign-in. That is the connector check. Roles only show after you add a person.
         screenshot:
           light: /screenshots/foundations-publish-share-secure/f9-share-dialog.light.webp
           dark: /screenshots/foundations-publish-share-secure/f9-share-dialog.dark.webp
@@ -208,10 +208,10 @@ exercises:
     result_check: The dialog closed with nothing sent. The plan names editors as people and users as a later group.
     reveal: A rehearsal finds the questions before an invitation makes them urgent.
     check:
-      question: A colleague should test answers but not change the agent. Which role fits?
+      question: A colleague should chat with the helper, not change it. Which role fits?
       correct:
-        answer: Viewer.
-        why: A viewer can use it without changing it. An editor can change it.
+        answer: A user role, for chat only.
+        why: They can chat. They cannot edit.
       incorrect:
         answer: Editor, so they can fix things they find.
         why: Not here. Editing is more than they need. Give the least that works.
@@ -248,9 +248,9 @@ quiz:
     - type: single
       question: Does sharing the agent give users access to the data?
       options:
-        - text: No. Data access is granted on its own.
+        - text: Not directly. But tools that use your sign-in can act for them.
           correct: true
-          why: Sharing never opens your log folder. It may add the Environment Maker role, so read the share notice.
+          why: Sharing never opens your log folder. A tool may still write to it as you. Read the share notice.
         - text: Yes. Sharing covers everything the agent uses.
           correct: false
           why: Not so. Check who can read the data, and whose key runs, one by one.
@@ -281,8 +281,8 @@ sources:
 - Editors are named people. Users can be a small group.
 - Keep sign-in on for an internal helper.
 - Write down whose connection each flow runs as, and why. The Plan line on a flow is its licence, not its identity.
-- After you import into another room, publish the agent there. Our route proof had to.
-- After any deploy, check the tool's run history, not just an answer. Observed 2026-12-14, a deploy emptied the agent's settings. It still answered, but the tool never ran.
+- After you import into another room, publish the agent there. We had to.
+- After any deploy, check the tool's run history, not just an answer. We once saw a deploy empty the agent's settings. It still answered, but the tool never ran.
 - Sharing is its own check, every release. A solution gate cannot see who you shared with.
 
 ## Practise it without a tenant

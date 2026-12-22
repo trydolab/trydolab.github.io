@@ -3,7 +3,7 @@
 // Read aloud uses the browser's own voice. No text leaves the device. It hides itself if the browser has no voice.
 ---
 
-<div class="bb-reading" data-reading-tools data-pagefind-ignore hidden>
+<div class="bb-reading" data-reading-tools data-start-closed={Astro.locals.starlightRoute.entry.id === '404' ? '' : undefined} data-pagefind-ignore hidden>
   {/* One button, not three (critic-front-door.md, fix 2): Read aloud, Speed and Easy reading open from it. */}
   <details class="bb-reading-fold" data-reading-fold>
   <summary>Reading tools</summary>
@@ -60,7 +60,9 @@
     const show = () => easy.setAttribute('aria-pressed', String(html.dataset.reading === 'easy'));
     show();
     // Easy reading stays on between pages: keep its switch in view, so turning it off is one click.
-    if (html.dataset.reading === 'easy') tools.querySelector<HTMLDetailsElement>('[data-reading-fold]')!.open = true;
+    if (html.dataset.reading === 'easy' && !tools.hasAttribute('data-start-closed')) {
+      tools.querySelector<HTMLDetailsElement>('[data-reading-fold]')!.open = true;
+    }
     easy.addEventListener('click', () => {
       const on = html.dataset.reading !== 'easy';
       if (on) html.dataset.reading = 'easy';

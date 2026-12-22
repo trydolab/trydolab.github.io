@@ -71,18 +71,53 @@ const { slug } = Astro.props;
     }
 
     // Save the step in the middle of the screen. Reading is not "learning" for the weekly rhythm.
+    // Only a learner's own input counts as reading (tester P2, navigation round): landing on a deep link, an automatic
+    // scroll or a reflow saves nothing, so it cannot start a lab or overwrite a saved place. Scroll keys, the wheel, a
+    // touch scroll, keys and presses in the lesson, and a jump inside this page count. Leaving links, the header, the
+    // sidebar and dialogs (search) do not.
     let timer = 0;
     let seen = '';
+    let engaged = false;
+    const save = () => {
+      clearTimeout(timer);
+      if (!engaged) return;
+      timer = window.setTimeout(() => {
+        if (seen && seen !== labOf(load(), slug).at) update((q) => (labOf(q, slug).at = seen), false);
+      }, 800);
+    };
+    const SCROLL_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
+    const counts = (e: Event) => {
+      const t = e.target instanceof Element ? e.target : document.body;
+      if (t.closest('header, dialog, site-search, .sidebar-pane')) return false;
+      // Scrolling over a linked picture reads the page; it doesn't follow the link.
+      if (e.type === 'wheel' || e.type === 'touchmove') return true;
+      if (e instanceof KeyboardEvent) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return false;
+        if (SCROLL_KEYS.has(e.key)) return true;
+      }
+      const a = t.closest<HTMLAnchorElement>('a[href]');
+      if (a) {
+        const u = new URL(a.href, location.href);
+        if (u.origin !== location.origin || u.pathname !== location.pathname) return false;
+      }
+      const inLesson = !!t.closest('[data-lab]');
+      return inLesson || (e.type === 'pointerdown' && !!a);
+    };
+    const kinds = ['keydown', 'wheel', 'touchmove', 'pointerdown'] as const;
+    const engage = (e: Event) => {
+      if (!counts(e)) return;
+      engaged = true;
+      for (const k of kinds) removeEventListener(k, engage, true);
+      save();
+    };
+    for (const k of kinds) addEventListener(k, engage, { capture: true, passive: true });
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) seen = (e.target as HTMLElement).id;
           else if (e.target.id === seen) seen = '';
         }
-        clearTimeout(timer);
-        timer = window.setTimeout(() => {
-          if (seen && seen !== labOf(load(), slug).at) update((q) => (labOf(q, slug).at = seen), false);
-        }, 800);
+        save();
       },
       { rootMargin: '-45% 0px -45% 0px' },
     );

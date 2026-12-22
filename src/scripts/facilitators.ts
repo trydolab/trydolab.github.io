@@ -93,7 +93,7 @@ export function startPrint(root: ParentNode = document) {
   });
   const opened: HTMLDetailsElement[] = [];
   window.addEventListener('beforeprint', () => {
-    document.querySelectorAll<HTMLDetailsElement>('details.fk-answers:not([open])').forEach((d) => {
+    document.querySelectorAll<HTMLDetailsElement>('details:is(.fk-answers, .fk-every):not([open])').forEach((d) => {
       d.open = true;
       opened.push(d);
     });
@@ -121,6 +121,17 @@ export function startWorkshopPack(form: HTMLFormElement | null) {
     lengthOptions.querySelectorAll<HTMLInputElement>('input').forEach((input) => (input.checked = input.value === savedLength));
   }
 
+  // Only this session's files show until the learner asks for all of them.
+  const showButton = form.querySelector<HTMLButtonElement>('[data-fk-show]');
+  const groups = [...form.querySelectorAll<HTMLElement>('.fk-files-group')];
+  let session = new Set<HTMLInputElement>();
+  let showAll = false;
+  const reveal = () => {
+    files.forEach((f) => (f.closest('li')!.hidden = !(showAll || session.has(f) || f.checked)));
+    groups.forEach((g) => (g.hidden = !g.querySelector('li:not([hidden])')));
+    if (showButton) showButton.textContent = showAll ? 'Show fewer files' : `Show all ${files.length} files`;
+  };
+
   const previews = [...document.querySelectorAll<HTMLElement>('[data-fk-sheet-preview]')];
   const finishes = [...form.querySelectorAll<HTMLElement>('[data-fk-finish]')];
   const finishNow = () => finishes.find((p) => !p.hidden);
@@ -145,6 +156,8 @@ export function startWorkshopPack(form: HTMLFormElement | null) {
     finishes.forEach((p) => (p.hidden = !(p.dataset.level === lv && p.dataset.length === len)));
     const none = document.querySelector<HTMLElement>('[data-fk-sheet-none]');
     if (none) none.hidden = previews.some((p) => !p.hidden);
+    session = new Set(files.filter((f) => f.checked));
+    reveal();
     counted();
   };
   const counted = () => {
@@ -160,8 +173,14 @@ export function startWorkshopPack(form: HTMLFormElement | null) {
     }
     else if (t.name === 'file') counted();
   });
+  showButton?.addEventListener('click', () => {
+    showAll = !showAll;
+    reveal();
+  });
   form.querySelector('[data-fk-all]')?.addEventListener('click', () => {
     files.forEach((f) => (f.checked = true));
+    showAll = true;
+    reveal();
     counted();
   });
   form.querySelector('[data-fk-none]')?.addEventListener('click', () => {

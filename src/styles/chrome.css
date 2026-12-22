@@ -1,9 +1,8 @@
-/* Site chrome: header, level bar, footer, lab cards, filters and feedback.
+/* Site chrome: header, level bar, footer and feedback.
    Colours come from theme.css so light and dark both stay at WCAG AA. */
 
 /* ---------- Header ---------- */
-/* One row on wide screens: name, the four places, search, theme.
-   Narrower: the four places move to a second row, so they stay one tap away on every page. */
+/* One row on wide screens. On phones only the main navigation moves to row two. */
 :root {
   --bb-row1: 2.6rem;
   --sl-nav-pad-y: 0.6rem;
@@ -14,19 +13,24 @@ html {
   scroll-padding-top: calc(var(--sl-nav-height) + 1rem);
 }
 
+/* Leave the catalogue jump links whole below the fixed header. */
+#modules { scroll-margin-top: 2.75rem; }
+
+/* At extreme text zoom, let keyboard focus reach wrapped controls. */
+header.header { overflow: auto; }
+
 .bb-header {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  height: 100%;
+  min-height: 100%;
 }
 
 .bb-header-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  column-gap: var(--sl-nav-gap);
-  row-gap: 0.2rem;
+  gap: 0 clamp(0.3rem, 1vw, 1rem);
   min-width: 0;
 }
 
@@ -36,8 +40,12 @@ html {
   margin: -0.25rem;
   min-width: 0;
   min-height: var(--bb-row1);
-  flex: 0 1 auto;
   align-items: center;
+}
+
+/* The home link fills the row, so it stays easy to tap when the phone hides the logo. */
+.bb-header .site-title {
+  min-height: var(--bb-row1);
 }
 
 .bb-header-search {
@@ -46,8 +54,19 @@ html {
   min-width: 0;
 }
 
-.bb-header-theme {
+.bb-header-theme, .bb-footer-theme {
   display: none;
+}
+
+.bb-modules {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.2rem;
+  padding-inline: 0.65rem;
+  color: var(--bb-m365-ink);
+  font: 700 0.9rem/1.15 var(--bb-font-display);
+  text-decoration: none;
 }
 
 .bb-places {
@@ -69,9 +88,7 @@ html {
   display: inline-flex;
   align-items: center;
   min-height: 2.2rem;
-  padding: 0.1rem 0.75rem;
-  border: 1.5px solid transparent;
-  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
   color: var(--sl-color-gray-2);
   font-family: var(--bb-font-display);
   font-size: 0.95rem;
@@ -80,20 +97,12 @@ html {
   white-space: nowrap;
 }
 
-.bb-places a:hover {
-  border-color: var(--bb-line);
+.bb-header a:hover,
+html:has(#modules:target) .bb-modules,
+html:not(:has(#modules:target)) .bb-places a[aria-current] {
   color: var(--sl-color-white);
-}
-
-.bb-places a[aria-current='true'] {
-  border-color: var(--sl-color-gray-4);
-  color: var(--sl-color-white);
-}
-
-.bb-places a[aria-current='page'] {
-  background: var(--bb-yellow);
-  border-color: var(--bb-ink);
-  color: var(--bb-ink);
+  text-decoration: underline 0.17em var(--bb-m365-line);
+  text-underline-offset: 0.32em;
 }
 
 /* The phone menu button lines up with the first row, not the middle of the taller header. */
@@ -102,6 +111,7 @@ button.sl-menu-button {
 }
 
 @media (max-width: 49.99rem) {
+  .bb-header-top { row-gap: 0.2rem; }
   /* The second row does not need room for the menu button, which sits on the first row. */
   :root[data-has-sidebar] .bb-places { margin-inline-end: calc(-1 * (var(--sl-nav-gap) + var(--sl-menu-button-size))); }
   .bb-places ul { flex-wrap: nowrap; gap: 0.1rem 0.2rem; overflow-x: auto; scrollbar-width: thin; }
@@ -109,11 +119,14 @@ button.sl-menu-button {
 }
 
 @media (max-width: 30rem) {
+  .bb-modules { font-size: 0.8rem; padding-inline: 0.4rem; }
+  .bb-modules svg { display: none; }
   .bb-header .site-title {
     font-size: 0.95rem;
     gap: 0.4rem;
     line-height: 1.05;
   }
+
   .bb-header .site-title span {
     white-space: normal;
   }
@@ -126,11 +139,20 @@ button.sl-menu-button {
   }
 }
 
+@media (max-width: 25rem) {
+  /* Five places fit whole on a 360 to 400 px screen, even beside a desktop scrollbar. */
+  :root[data-has-sidebar] .bb-header .site-title img { display: none; }
+  .bb-places ul { gap: 0.1rem; }
+  .bb-places a { padding-inline: 0.3rem; font-size: 0.8rem; }
+}
+@media (max-width: 22rem) {
+  .bb-modules { max-width: 6rem; }
+  .bb-header .site-title img { display: none; }
+  .bb-places a { padding-inline: 0.06rem; }
+}
+
 @media (max-width: 49.99rem) {
   /* Pages with no sidebar have no phone menu, so the theme picker sits in the footer. */
-  .bb-footer-theme {
-    display: none;
-  }
   :root:not([data-has-sidebar]) .bb-footer-theme {
     display: flex;
     margin-block: 1rem;
@@ -138,9 +160,6 @@ button.sl-menu-button {
 }
 
 @media (min-width: 50rem) {
-  .bb-footer-theme {
-    display: none;
-  }
   .bb-header-theme {
     display: flex;
   }
@@ -215,10 +234,6 @@ button.sl-menu-button {
   line-height: 1.6;
   display: grid;
   gap: 0.5rem;
-}
-
-.bb-footer-legal .bb-tbc {
-  font-style: italic;
 }
 
 /* ---------- Was this helpful? ---------- */
@@ -362,232 +377,6 @@ button.sl-menu-button {
   display: none;
   font-size: 0.9rem;
   color: var(--sl-color-gray-2);
-}
-
-/* ---------- Lab cards ---------- */
-.bb-filters {
-  display: grid;
-  gap: 0.8rem;
-  margin: 1.5rem 0;
-  padding: 1rem 1.2rem;
-  border: 1px solid var(--bb-line);
-  border-radius: var(--bb-radius);
-  background: var(--bb-card);
-}
-
-.bb-filters fieldset {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.bb-filters legend {
-  float: left;
-  margin-inline-end: 0.5rem;
-  font-weight: 700;
-  font-size: 0.9rem;
-  min-width: 3.5rem;
-}
-
-.bb-filter-opt {
-  position: relative;
-}
-
-.bb-filter-opt input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-}
-
-.bb-filter-opt span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.2rem;
-  padding: 0.15rem 0.85rem;
-  border: 1.5px solid var(--sl-color-gray-4);
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.bb-filter-opt input:checked + span {
-  background: var(--bb-yellow);
-  border-color: var(--bb-ink);
-  color: var(--bb-ink);
-}
-
-.bb-filter-opt input:focus-visible + span {
-  outline: 3px solid var(--bb-yellow-deep);
-  outline-offset: 3px;
-}
-
-.bb-filter-status {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--sl-color-gray-2);
-}
-
-.bb-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  gap: 1.2rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sl-markdown-content .bb-cards > li + li,
-.bb-cards > li + li {
-  margin-top: 0;
-}
-
-.bb-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  height: 100%;
-  padding: 1.2rem 1.25rem 1.1rem;
-  border: 2px solid var(--bb-ink);
-  border-radius: var(--bb-radius);
-  background: var(--bb-card);
-  box-shadow: 5px 5px 0 var(--bb-yellow-deep);
-}
-
-/* A long word ("Environments:") may break at 200% zoom on a phone, so the page never scrolls sideways. */
-.bb-cards .bb-card :is(h3, h3 a, .bb-chip > span) {
-  overflow-wrap: anywhere;
-}
-
-:root[data-theme='dark'] .bb-card {
-  border-color: var(--bb-line);
-  box-shadow: 5px 5px 0 var(--bb-yellow);
-}
-
-.bb-card:focus-within {
-  outline: 3px solid var(--bb-yellow-deep);
-  outline-offset: 3px;
-}
-
-.bb-card-top {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--sl-color-gray-2);
-}
-
-.bb-card-top .bb-bib {
-  --bib: 2.6rem;
-}
-
-.bb-card h2,
-.bb-card h3 {
-  margin: 0;
-  font-size: 1.3rem;
-  line-height: 1.2;
-  /* Long title words must not widen the card at 200 percent zoom on a phone. */
-  overflow-wrap: anywhere;
-  hyphens: auto;
-}
-
-.bb-card h2::after,
-.bb-card h3::after {
-  display: none;
-}
-
-.bb-card h2 a,
-.bb-card h3 a {
-  color: var(--sl-color-white);
-  text-decoration: none;
-}
-
-/* The whole card is a click target; the title link stays the only tab stop. */
-.bb-card h2 a::after,
-.bb-card h3 a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--bb-radius);
-}
-
-.bb-card h2 a:focus-visible,
-.bb-card h3 a:focus-visible {
-  outline: none;
-}
-
-.bb-card p {
-  margin: 0;
-}
-
-.bb-card-promise {
-  color: var(--sl-color-gray-2);
-  font-size: 0.95rem;
-}
-
-.bb-card dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.25rem 0.8rem;
-  margin: 0;
-  font-size: 0.9rem;
-}
-
-.bb-card dt {
-  font-weight: 700;
-  color: var(--sl-color-gray-3);
-}
-
-.bb-card dd {
-  margin: 0;
-}
-
-.bb-card-need {
-  padding: 0.6rem 0.75rem;
-  border-radius: var(--bb-radius-sm);
-  background: var(--bb-card-strong);
-  font-size: 0.9rem;
-}
-
-.bb-card-need strong {
-  display: block;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--bb-accent-text);
-}
-
-.bb-card-foot {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: auto;
-  padding-top: 0.4rem;
-  position: relative;
-  z-index: 1;
-}
-
-.bb-card-foot .bb-chip {
-  font-size: 0.8rem;
-}
-
-/* A long word in a card title ("instructions" at 200 percent zoom) must wrap, not push the page sideways. */
-.bb-card h3 {
-  overflow-wrap: anywhere;
-}
-
-.bb-card[hidden],
-.bb-filters[hidden],
-.bb-lab-index-level[hidden] {
-  display: none;
 }
 
 /* ---------- Lab hero extras ---------- */
@@ -764,18 +553,13 @@ button.sl-menu-button {
    instead of scrolling sideways. Media queries do not see zoom, so this cannot wait for a narrow-screen rule. */
 .jr-bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; flex: 0 0 auto; min-width: 0; }
 .jr-track { display: flex; align-items: center; gap: 4px; flex: 0 1 auto; min-width: 0; overflow: hidden; margin: 0; padding: 0 2px; list-style: none; }
-.jr-track li { flex: 0 1 10px; min-width: 4px; height: 10px; margin: 0; border: 2px solid var(--sl-color-gray-3); border-radius: 50%; background: transparent; }
+.jr-track li { width: 10px; aspect-ratio: 1; margin: 0; border: 2px solid var(--sl-color-gray-3); border-radius: 50%; background: transparent; }
+.sl-markdown-content .jr-track li { margin-top: 0; }
 .jr-track li.is-open { border-color: var(--bb-accent-text); }
 .jr-track li.is-done { border-color: var(--bb-accent-text); background: var(--bb-accent-text); }
 .jr-track li.is-here { display: grid; place-items: center; flex: 0 0 14px; height: 14px; border: 0; color: var(--bb-yellow-deep); }
 :root[data-theme='dark'] .jr-track li.is-here { color: var(--bb-yellow); }
 .jr-track li.is-here svg { width: 100%; height: 100%; }
-/* On a phone a long path (the autonomous path's nine steps, the task path's twelve) keeps its bar within the contract's
-   104 px: the dots take only the room left over, and Previous shows its arrow (its name is still read out). */
-@media (max-width: 30rem) {
-  .jr-bar-steps:has(.jr-track li:nth-child(7)) .jr-track { flex: 1 1 0; gap: 2px; }
-  .jr-bar-steps:has(.jr-track li:nth-child(7)) .jr-move-prev .jr-move-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
 .jr-move {
   position: relative;
   display: inline-flex;
@@ -819,9 +603,14 @@ button.sl-menu-button {
 .jr-move-prev .jr-move-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Phones: the names on one line, the moves on the next. */
 @media (max-width: 40rem) {
-  .jr-bar { flex-wrap: wrap; padding: 5px 8px 5px 10px; }
+  .jr-bar { flex-wrap: wrap; padding: 4px 8px 4px 10px; }
   .jr-bar-where { flex-basis: 100%; }
+  .jr-bar-where:has(.jr-bar-practice) { flex-wrap: wrap; row-gap: 0; }
+  .jr-bar-practice { flex-basis: 100%; }
   .jr-bar-row { flex: 1 1 100%; }
+  .jr-bar-steps .jr-bar-row { row-gap: 2px; justify-content: space-between; }
+  /* Long paths need their own row or the action buttons clip the last dots. */
+  .jr-bar-steps .jr-track:has(li:nth-child(7)) { order: -1; flex: 0 0 100%; justify-content: center; }
   .jr-move { min-height: 36px; min-width: 36px; }
   .jr-move-back { margin-inline-start: auto; }
 }
@@ -855,20 +644,6 @@ button.sl-menu-button {
 
 .bb-feedback-actions[hidden],
 .bb-fb-summary [hidden] { display: none; }
-
-/* Level sections on /labs/: the text column fills the row so cards are not squeezed. */
-.bb-lab-index-body { flex: 1; min-width: 0; }
-.sl-markdown-content .bb-card dl,
-.sl-markdown-content .bb-card dt,
-.sl-markdown-content .bb-card dd { margin: 0; padding: 0; }
-.sl-markdown-content .bb-cards { margin-top: 0.9rem; }
-
-@media (max-width: 40rem) {
-  .bb-lab-index-level:has(.bb-cards) { flex-direction: column; gap: 0.6rem; padding-inline: 1rem; }
-  .bb-card { padding-inline: 1rem; }
-  .bb-card dl { grid-template-columns: 1fr; }
-  .sl-markdown-content .bb-card dd { margin-bottom: 0.35rem; }
-}
 
 /* ---------- Journey pages: one calm column (critic-front-door.md, fix 1) ----------
    Path pages and steps have no left menu (route-middleware.ts). On a laptop the right "On this page" rail

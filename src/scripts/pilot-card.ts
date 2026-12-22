@@ -42,8 +42,9 @@ export function startPilotCard(form: HTMLFormElement) {
     const v = values();
     const x: PilotInput = pilotFromSaved(v);
     const r = pilotNumbers(x);
-    out('team').textContent = `Team: ${v.team || 'Bright Bikes front desk'}`;
-    out('owner').textContent = `Owner: ${v.owner || 'Max'}`;
+    // A card marked as real numbers must never show made-up names.
+    out('team').textContent = `Team: ${v.team || (x.real ? '________' : 'Bright Bikes front desk')}`;
+    out('owner').textContent = `Owner: ${v.owner || (x.real ? '________' : 'Max')}`;
     out('date').textContent = displayDay(new Date(), { year: true });
     out('stamp').textContent = x.real
       ? 'You said these come from a real pilot run. Keep the notes that show it.'

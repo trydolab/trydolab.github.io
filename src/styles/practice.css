@@ -42,6 +42,7 @@
 .px-row dl { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 0.15rem 0.8rem; margin: 0.4rem 0 0; }
 .px-row dt { font-weight: 700; }
 .px-row dd { margin: 0; }
+.sl-markdown-content .px-row dl > *, .sl-markdown-content .px-rows > li { margin-top: 0; }
 .px-draft-card { border: 2px solid var(--bb-line); border-radius: 12px; padding: 0.9rem 1.1rem; background: var(--bb-card); }
 .px-draft-card > * + * { margin-top: 0.6rem; }
 .px-changes { font-weight: 700; }

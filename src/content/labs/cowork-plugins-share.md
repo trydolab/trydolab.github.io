@@ -21,11 +21,11 @@ setup:
     - Learn says an uploaded skill saves to your OneDrive.
     - You can save up to 50 custom skills. A SKILL.md file can be up to 1 MB.
     - Learn says sharing with specific people needs no admin approval. Only sharing with the whole organization waits for an admin.
-    - If your work account uses information barriers, Learn says skill uploads and sharing are blocked.
+    - If your work uses information barriers, Learn says some skill uploads are blocked.
     - A plugin connector asks each person to sign in. Your admin cannot sign in for you.
   cost:
     could_cost:
-      - Testing the skill in Cowork uses Copilot Credits. Not measured for this lab. In our demo on 2026-12-14, two skill checks used 118 and 131 credits, and one supplier summary used 5.
+      - Testing the skill in Cowork uses Copilot Credits. Your number may differ. In our demo on 2026-12-14, two skill checks used 118 and 131 credits, and one supplier summary used 5.
     limit:
       - Type /cost in the task to see the rough credits used. It is free.
       - Test on the short practice notes, not on a big inbox.
@@ -57,8 +57,8 @@ successor: null
 first_win_minutes: 5
 prev: level-100-learn-create-use-skills
 next: cowork-projects
-promise: You will make one private skill that passes its checks. Then you judge one plugin with care.
-scenario: Start with one of the three jobs, the follow-up list. Keep it private until it is tested.
+promise: Turn notes into a four-row follow-up list. Keep the skill private and decide whether a plugin belongs on the team.
+scenario: Start with the practice notes. Can a new colleague see who does what without giving a plugin more access?
 preview: true
 placeholder: false
 sample: false
@@ -67,7 +67,7 @@ journeys:
 stage: extension
 harness: none
 access: The Skill Starter is enough. Cowork for live steps.
-licence_name: Optional. Microsoft 365 Copilot and Cowork access for the live steps.
+licence_name: No licence to finish. Live steps need Microsoft 365 Copilot and Cowork.
 infrastructure:
   licence: optional
   environment: not-needed
@@ -76,7 +76,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: optional
-why: A team saves the most time when good skills travel. But a skill is orders to the AI, and a plugin reaches further. Share and add with care.
+why: A skill tells Cowork how to read the notes. A plugin may also connect to other data. Check both before sharing anything.
 model:
   plain: A skill is a recipe. A plugin is a package that can hold skills, connectors to other services, or both. Your skills live in your OneDrive. Plugins come from the Plugins page and your admin.
   architect: Cowork plugins use the Microsoft 365 app package, like Teams apps and agents. Admins deploy or block them under Agents, then Tools. Sharing with specific people needs no admin approval. Sharing with the whole organization waits for one. Each person signs in to a connector, and sharing gives no one new access.
@@ -96,7 +96,7 @@ traps:
     type: mistake
     breaks: Sharing with named people goes live at once. No admin looks at it first.
     fix: You are the check. Test the skill well before you add anyone.
-keep: A private skill you tested, and a plugin review note with a clear decision.
+keep: A private follow-up skill and a plan for the team lead. Record whether to use the plugin, leave it off or ask IT.
 scenario_id: cowork-team-skills
 exercises:
   - verb: Learn
@@ -105,12 +105,12 @@ exercises:
     tool: This page; Cowork is optional
     outcome: Say what a plugin can hold, and find who added one.
     steps:
-      - instruction: Read the In plain words box near the top of this page.
+      - instruction: Compare a skill with a plugin in the In plain words box. Which one can include a connector?
         see:
           kind: page
           says: A skill is a recipe. A plugin is a package. It can hold skills, connectors, or both.
       - instruction: Open {{ui:cowork-plugins}} (1). Find {{ui:cw-added}} (2) and {{ui:cw-discover}} (3).
-        help: "{{ui:cw-added}} lists plugins you or your admin added. Learn says {{ui:cw-discover}} shows Marketplace plugins and ones you published. Learn also says a plugin your admin deployed shows {{ui:cw-managed-by-your-organization}}. We did not see that label in our test. No Cowork? Read the sample plugin card on this page instead."
+        help: "{{ui:cw-added}} lists plugins you or your admin added. Learn says {{ui:cw-discover}} shows Marketplace plugins and ones you published. Learn also says a plugin your admin deployed shows {{ui:cw-managed-by-your-organization}}. No Cowork? Read the sample plugin card on this page instead."
         screenshot:
           light: /screenshots/cowork-plugins-share/c3-plugins-added-discover.light.webp
           dark: /screenshots/cowork-plugins-share/c3-plugins-added-discover.dark.webp
@@ -151,7 +151,7 @@ exercises:
     outcome: Make a follow-up-list skill that passes its checks, then try it once.
     steps:
       - instruction: In the Skill Starter, write a skill named follow-up-list. Fix every red line. Then download SKILL.md.
-        help: The link is in the practice box at the end of this page. In the description, say what it does. Say when to use it, like when I paste meeting notes. Add 4 or 5 phrases in quotes and a "Do NOT use for" line. Short on time? Use your supplier summary skill from the last lab. Our pictures show that one.
+        help: The link is in the practice box at the end of this page. In the description, say what it does. Say when to use it, like when I paste meeting notes. Add 4 or 5 phrases in quotes and a "Do NOT use for" line. Our pictures show the supplier summary skill. Use follow-up-list for this lab.
         see:
           kind: page
           says: The Skill Starter runs in this browser. No sign-in. A green checker means safe to try, not right.
@@ -207,7 +207,7 @@ exercises:
           Which: Use only the notes below.
           Don't: Do not send, book or post anything. Do not guess dates.
           Show me: A table with who, what and by when. Then name the skill you used.
-        help: The side panel is called Workspace. Then check every row against the expected list on this page. A made-up date is a miss.
+        help: The practice notes are in the Practice box at the end. The side panel is called Workspace. Check every row against the expected list there. A made-up date is a miss.
         screenshot:
           light: /screenshots/cowork-plugins-share/c3-skill-chip.light.webp
           dark: /screenshots/cowork-plugins-share/c3-skill-chip.dark.webp
@@ -244,8 +244,8 @@ exercises:
     tool: Cowork, or paper
     outcome: See both share choices, keep the skill private, and write a share plan.
     steps:
-      - instruction: Open your skill's page. Select {{ui:cowork-skill-share}} (1).
-        help: No Cowork? Read the two choices in the next step. They are the same for everyone.
+      - instruction: Open {{ui:cowork-plugins}} and pick your skill. Select {{ui:cowork-skill-share}} (1) at top right.
+        help: Cannot see your skill? Filter the list to Skills. Share is the arrow button beside the three dots. No Cowork? Read the two choices in the next step.
         screenshot:
           light: /screenshots/cowork-plugins-share/c3-skill-share-button.light.webp
           dark: /screenshots/cowork-plugins-share/c3-skill-share-button.dark.webp
@@ -285,7 +285,7 @@ exercises:
           highlight:
             - n: 1
               box: { x: 1255, y: 389, width: 53, height: 53 }
-      - instruction: Write a share plan. Say who, when, and after which test.
+      - instruction: Name who might use the skill. Write which test must pass first and when to review it.
         help: Learn says people you share with get your edits only when you share again. Put that in your plan.
         see:
           kind: page
@@ -312,7 +312,7 @@ exercises:
     outcome: Write a plugin review note with a clear decision.
     steps:
       - instruction: Open a plugin under {{ui:cw-added}} (1).
-        help: Pick one that was there before this lab. No such plugin? Use the sample plugin card on this page. Do not add a new plugin for this lab.
+        help: Pick a plugin, not your own skill. Choose one that was there before this lab. No such plugin? Use the sample plugin card on this page. Do not add a new plugin for this lab.
         screenshot:
           light: /screenshots/cowork-plugins-share/c3-added-plugin-card.light.webp
           dark: /screenshots/cowork-plugins-share/c3-added-plugin-card.dark.webp
@@ -350,7 +350,7 @@ exercises:
           highlight:
             - n: 1
               box: { x: 1596, y: 96, width: 83, height: 58 }
-      - instruction: Fill in the plugin review note at the end of this page.
+      - instruction: "Fill in the review note below. Give one reason for your choice: use it, leave it off or ask IT."
         see:
           kind: page
           says: Who added it, who made it, its skills, its connectors, what they reach, and your decision.
@@ -417,13 +417,13 @@ quiz:
           why: That is all. The Skill Starter needs no account at all.
         - text: An environment
           correct: false
-          why: Not on this path. Environments start at the task path in Copilot Studio.
+          why: Not on this path. Task agents in Copilot Studio use environments.
         - text: A solution
           correct: false
           why: Not on this path. Your own skills save to your OneDrive. Plugins come from the Plugins page and your admin.
         - text: A publisher
           correct: false
-          why: Not on this path. Publishers start at the task path.
+          why: Not on this path. Task agents in Copilot Studio use publishers.
 finish:
   takeaways:
     - A plugin can hold skills, connectors, or both. A skill alone adds steps, not access.
@@ -512,5 +512,5 @@ From Microsoft Learn, checked on 14 December 2026. Your tenant settings decide t
 - Sharing with the whole organization waits until an admin approves it. ([Manage plugins for Cowork](https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins))
 - There is no single tenant setting that turns off plugin sharing for every user. You can block or unpublish a plugin after it is shared.
 - A plugin your admin deploys starts turned off. Each person turns it on. Learn calls the place Sources & Skills. On 14 December 2026 we found the switch on each plugin's own page.
-- Information barriers block uploading and publishing skills and plugins.
+- Information barriers can block uploading or publishing some skills and plugins. ([Manage plugins for Cowork](https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins))
 - Plugins also show under Agents, then All agents, in the Microsoft 365 admin center.

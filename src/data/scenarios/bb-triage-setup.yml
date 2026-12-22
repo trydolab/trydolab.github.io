@@ -1,5 +1,5 @@
 id: bb-triage-setup
 title: Bring the helper home
-who: Max runs Bright Bikes, a small bike shop. About thirty emails reach the shop inbox each day.
-today: The triage helper lives in someone's practice space. Nobody is sure what it needs, or whether it could start by itself.
-build: A dev and a test environment, with the starter in dev. Proof that nothing can start a run yet.
+who: Max runs the Bright Bikes front desk. You have a copy of the inbox helper.
+today: One part can start work as soon as mail arrives. Max needs to know which part before you import anything.
+build: A checklist for dev and test. If you import, the starter goes in test with the mail flow off.

@@ -12,19 +12,19 @@ setup:
     summary: A dry run. You look at the share dialog and review who can open each file. Then you write a share note. You add nobody, and no invitation is sent.
     needs:
       - Any agent you own. We use the Studio handbook agent. The help desk agent works too.
-      - Your scored sheet from the test lab, run with the handbook test set.
+      - Your scored sheet from Test it and catch made-up answers. Use the sheet for your agent.
       - About 20 minutes.
   own_account:
     - You share nothing in this lab. Your agent stays private to you.
     - The same steps work for any agent you own, the help desk agent included.
     - Paper Kite Studio is made up. So are its people, rules and addresses.
     - Your admin may limit sharing. Then some options look grey. That is fine for a dry run.
-    - Our pictures are placeholders until a test agent is captured. Nobody has walked this lab in a live agent yet.
+    - Pictures show our test agent. Your screen may differ.
 credits_estimate:
   floor: None. A dry run shares nothing and uses no credits.
 last_verified: 2026-12-14
 verified_on:
-  surface: Microsoft Learn pages only. Not walked in a live agent yet.
+  surface: Agent Builder on the web, and Microsoft Learn pages
   tenant: A demo work account with the Microsoft 365 Copilot licence (capture pass wave 3 on 14 December 2026, a dry run with nothing shared)
   locale: en-US
 ui_labels:
@@ -34,7 +34,6 @@ ui_labels:
   - ab-can-edit
   - ab-configure
   - ab-copy-chat-link
-  - ab-describe-your-agent
   - ab-edit
   - ab-more
   - ab-my-agents
@@ -50,8 +49,8 @@ first_win_minutes: 5
 starter_pack: studio-handbook
 prev: agent-builder-test-answers
 next: do-i-need-copilot-studio
-promise: You have a share note and a permission review for the handbook agent. You know both ways to take access back, and you sent no invitation.
-scenario: Today the office manager wants everyone to use the agent. You plan who gets it, and what they will see.
+promise: Plan access to the handbook agent and its files. Show how to undo both. Check that you sent no invitation.
+scenario: Suppose a new starter can open the agent. Can they read the leave policy too? Check both lists without changing either.
 preview: true
 placeholder: false
 journeys:
@@ -68,7 +67,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: not-needed
-why: Sharing turns your private test into something people trust. Each person gets answers only from files they can open. A short note and a permission review stop most surprises before anyone is added.
+why: The agent and its linked files have separate access lists. A chat link alone does not tell you what a new starter can read.
 model:
   plain: Two locks. One lets people chat with the agent. The other lets them read each file. Give and take back each one on its own.
   architect: Agent Builder sharing has two roles. {{ui:ab-can-chat}} users use the agent. {{ui:ab-can-edit}} users are owners, with equal rights. A group can only chat. Answers from SharePoint and OneDrive respect each user's own permissions and sensitivity labels. The share dialog can also share selected SharePoint files and folders, if you may share them. Removing someone from the agent does not remove that file access. Uploaded files are embedded, so anyone who can use the agent can get answers from them. Org-wide sharing and the org catalog are separate paths, and admins control both. People see edits only after an update.
@@ -97,7 +96,7 @@ traps:
     type: skip
     breaks: Colleagues find the made-up answers before you do.
     fix: Run the ten-question test sheet first. Share only if you can live with the misses left.
-keep: A share note and a permission review for the handbook agent. Nobody got an invitation.
+keep: A draft share note and a file review for the office manager. Flag the gap before anyone gets access.
 scenario_id: studio-handbook-helper
 exercises:
   - verb: Look
@@ -106,7 +105,7 @@ exercises:
     tool: Agent Builder, the share dialog
     outcome: Open the share dialog. See who has access, the org-wide switch and the chat link. Close it without adding anyone.
     steps:
-      - instruction: Select {{ui:ab-agents}}, then {{ui:ab-new-agent}}, then {{ui:ab-view-all}}. Select {{ui:ab-edit}} on your Studio handbook agent's row. At the top right, select {{ui:ab-more}}, then {{ui:ab-share}} (1).
+      - instruction: Select {{ui:ab-agents}}, then {{ui:ab-new-agent}}. Scroll down, then select {{ui:ab-view-all}}. Select {{ui:ab-edit}} on your Studio handbook agent's row. At the top right, select {{ui:ab-more}}, then {{ui:ab-share}} (1).
         help: Nothing is shared until you add a person and confirm. We will not. There is no Share button in the header. It is the first item in {{ui:ab-more}}.
         screenshot:
           light: /screenshots/agent-builder-share/r5-share-menu.light.webp
@@ -182,7 +181,7 @@ exercises:
         see:
           kind: page
           says: Two roles. A group can only chat.
-      - instruction: Pick roles for the studio. Write them down.
+      - instruction: Write one role for staff and one for the person who covers for the owner.
         prompt: |-
           Roles: Studio handbook agent
           All staff (a group): Can chat
@@ -193,7 +192,7 @@ exercises:
           kind: page
           says: The staff group chats. One named person co-owns.
       - instruction: Check what each user needs. Your agent reads work files, so each user needs that cover too.
-        help: Learn says a person can add a shared agent only if their licence covers it. Work files need Microsoft 365 Copilot, or pay-as-you-go. On the floor path, Copilot Chat is enough.
+        help: Learn says a person can add a shared agent only if their licence covers it. Work files need Microsoft 365 Copilot, or pay-as-you-go. If your agent uses only pasted facts or public websites, Copilot Chat is enough.
         see:
           kind: page
           says: The users need the same cover as the files the agent reads.
@@ -228,8 +227,8 @@ exercises:
         see:
           kind: page
           says: One row per file. Who can open it, who will ask, and the gap.
-      - instruction: Check who your handbook folder is shared with today. Write it in the review.
-        help: Probably only you. That is the gap. Staff could chat with the agent and get no answers from these files.
+      - instruction: In OneDrive, open the handbook folder's sharing. See who has access. Type no names. Note any gap in the review.
+        help: Select the folder, then choose to share it. The window lists who has access. Close it without sharing. If only you can open the files, staff cannot get answers from them. Using pasted facts or web pages? Practise with the pack on paper. Note that your agent has no linked handbook files.
         see:
           kind: file
           file: 01-leave-policy.txt
@@ -263,7 +262,7 @@ exercises:
     tool: Your share note, then Agent Builder
     outcome: Write a share note. Make one small edit and update the agent. Stop before you add anyone, and keep the checklist for later.
     steps:
-      - instruction: Copy the share note below. Fill it in.
+      - instruction: Fill in the share note below. Name the owner and who should use the agent.
         prompt: |-
           Share note: Studio handbook agent
           What it does: answers new starters' questions from four handbook files.
@@ -280,7 +279,7 @@ exercises:
           file: test-set.csv
           says: Ten questions for the handbook agent. Write the expected answers yourself.
           lines: 5
-      - instruction: In {{ui:ab-configure}}, change one word in {{ui:ab-describe-your-agent}}. Select {{ui:ab-update}} (1).
+      - instruction: In {{ui:ab-configure}}, change one word in the description under the agent's name. Select {{ui:ab-update}} (1).
         help: Learn says edits save as you go, but people see them only after an update. That can take several minutes. With SharePoint files, Learn says to share again with the same people after an update.
         screenshot:
           light: /screenshots/agent-builder-share/r5-update-button.light.webp
@@ -299,7 +298,7 @@ exercises:
       - instruction: Later, when the office manager agrees, share for real with the checklist below. Not today.
         prompt: |-
           Share for real: a checklist for later
-          1. The test sheet is done. The office manager agrees to share.
+          1. Testing is done and the manager agrees. Staff can open each file.
           2. Open your agent and its share dialog.
           3. Type the staff group into the name box. Give it chat access.
           4. Type your one back-up owner. Give them edit access.
@@ -339,7 +338,7 @@ quiz:
           correct: false
           why: No. Only an owner can delete it.
     - type: multiple
-      question: Which things does sharing the agent not do? Pick all that apply.
+      question: Which jobs does sharing leave to you? Pick all that apply.
       options:
         - text: Give people access to every file behind it
           correct: true

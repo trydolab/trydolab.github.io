@@ -46,6 +46,11 @@ const href = (l: string) => (l.startsWith('/') ? base + l : l);
   <noscript><p>Turn on JavaScript to filter paths. You can still read every lab.</p></noscript>
 </form>
 
+<style>
+  /* The theme spaces later siblings; keep the two quick answers on one line. */
+  .bb-access-quick > .bb-btn { margin-top: 0; }
+</style>
+
 <script>
   import { startAccessSwitch } from '../scripts/access';
   for (const f of document.querySelectorAll<HTMLFormElement>('[data-access-switch]')) startAccessSwitch(f);

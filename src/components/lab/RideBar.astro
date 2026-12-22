@@ -19,7 +19,10 @@
       .bb-ridebar {
         display: block;
         position: fixed;
-        inset: var(--sl-nav-height, 3.5rem) 0 auto 0;
+        /* Under the header and the pinned "On this page" bar. The margin reset stops Starlight's block spacing
+           pushing the bar down, which left the bike half hidden behind that bar. */
+        inset: calc(var(--sl-nav-height, 3.5rem) + var(--sl-mobile-toc-height, 0px)) 0 auto 0;
+        margin: 0;
         height: 4px;
         z-index: 5;
         pointer-events: none;
@@ -30,19 +33,27 @@
         background: var(--bb-yellow);
         transform-origin: 0 50%;
         transform: scaleX(0);
-        animation: bb-ride-grow linear both;
-        animation-timeline: scroll(root block);
+        animation-name: bb-ride-grow;
       }
+      /* Kept wholly below the bar: the page column is its own layer, so the pinned bar paints over anything higher. */
       .bb-ridebar-bike {
         position: absolute;
-        top: -9px;
+        top: 0;
         left: 0;
+        margin: 0;
         stroke: var(--bb-ink);
         background: var(--bb-yellow);
         border-radius: 999px;
         padding: 1px 3px;
         box-sizing: content-box;
-        animation: bb-ride-move linear both;
+        animation-name: bb-ride-move;
+      }
+      /* Longhands on purpose: the CSS minifier folds animation-timeline into the animation shorthand,
+         browsers reject that line, and then the bike never moves. */
+      .bb-ridebar-track,
+      .bb-ridebar-bike {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: scroll(root block);
       }
     }

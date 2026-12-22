@@ -6,7 +6,7 @@
 
 <script>
   // Pick the bar, fill the dots from this browser's progress (read only), and keep the path in its own links.
-  import { labState } from '../../lib/journey-progress';
+  import { labState, resumeTarget } from '../../lib/journey-progress';
   import { rememberJourney, rememberedJourney } from '../../lib/journey-key';
 
   const bars = [...document.querySelectorAll<HTMLElement>('[data-journey-place]')];
@@ -41,11 +41,24 @@
       }
       const say = bar.querySelector<HTMLElement>('[data-journey-done]');
       if (say && done) say.textContent = ` ${done} of ${dots.length} steps done in this browser.`;
-      // A step you have started (a tick, a check or a quiz answer here) shows Next instead of "Start this step".
-      const begin = bar.querySelector<HTMLElement>('[data-journey-begin]');
-      if (begin && bar.dataset.stepLab && labState(labs[bar.dataset.stepLab], Number(bar.dataset.stepExercises ?? 0)).state !== 'not-started') {
-        begin.hidden = true;
-        for (const move of bar.querySelectorAll<HTMLElement>('[data-journey-next], [data-journey-end]')) move.hidden = false;
+      // The bright button never leaves a step you have not finished (critic, navigation round): not started, it
+      // starts the step; started, it resumes where you were ("Resume exercise 4"); done, it gives way to Next.
+      // It is only a link, so an address with its own #step is never moved.
+      const begin = bar.querySelector<HTMLAnchorElement>('[data-journey-begin]');
+      if (begin && bar.dataset.stepLab) {
+        const mine = labs[bar.dataset.stepLab];
+        const count = Number(bar.dataset.stepExercises ?? 0);
+        const state = labState(mine, count).state;
+        const resume = resumeTarget(mine, count);
+        if (resume) {
+          begin.href = resume.hash;
+          begin.dataset.journeyResume = String(resume.exercise);
+          const words = begin.querySelector('span');
+          if (words) words.textContent = `Resume exercise ${resume.exercise}`;
+        } else if (state === 'done') {
+          begin.hidden = true;
+          for (const move of bar.querySelectorAll<HTMLElement>('[data-journey-next], [data-journey-end]')) move.hidden = false;
+        }
       }
       if (bar.hasAttribute('data-remember')) {
         for (const a of bar.querySelectorAll('a')) a.addEventListener('click', () => rememberJourney(id));

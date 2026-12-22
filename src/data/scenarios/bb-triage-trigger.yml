@@ -1,5 +1,5 @@
 id: bb-triage-trigger
 title: Let new mail start it
-who: Max wants the helper to start when a tagged email lands. Nobody should paste emails in by hand.
-today: The helper only runs when someone calls it. Max must remember to use it.
-build: An email trigger with a narrow filter, and one test email to yourself. Then the trigger goes off again.
+who: Max wants new Bright Bikes test mail to start a review.
+today: A reply can carry the same tag as a new request. A second copy could put the same job on the desk twice.
+build: A sender check and a way to catch copies. The mail trigger stays off outside the test.

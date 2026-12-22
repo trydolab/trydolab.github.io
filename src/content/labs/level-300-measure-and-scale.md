@@ -8,7 +8,8 @@ persona: Makers and owners who must show a helper is worth it before it reads mo
 products:
   - Copilot Studio
   - Copilot Chat
-  - Power Apps
+  - Copilot Studio Apps
+  - Power Automate
 setup:
   floor:
     summary: Read the helper's health first. Then build a dashboard on the practice log and check its numbers. Write one honest sentence. Use practice data only. We did not test where the app keeps the file.
@@ -72,8 +73,8 @@ first_win_minutes: 3
 starter_pack: bright-bikes
 prev: autonomous-trigger
 next: foundations-managed-unmanaged
-promise: You will read your helper's health, build a dashboard and check it. Then you write one honest time-back sentence.
-scenario: The helper has run on test mail. Before it reads more, Max asks two things. Is it right, and is it worth it?
+promise: Check five dashboard totals. Show Max which rows count and which still cost time.
+scenario: The sample log has 200 rows. Start there, even without live runs. Keep those practice figures out of Max's savings estimate.
 preview: true
 journeys:
   - autonomous-agent
@@ -89,7 +90,7 @@ infrastructure:
   connection_reference: optional
   environment_variable: optional
   credits: needed
-why: A fast helper that people keep correcting is not saving time. Numbers tell you before more mail does. Measure first, then decide whether to widen it.
+why: An unchecked draft can make the chart look better. A rejected draft can still use credits. Check both before recommending more mail.
 model:
   plain: First you check the helper's health. Then you count what it did, and you check the count. Only then do you say what it saves.
   architect: Start with the override rate, the share of drafts a person changed or rejected. Then runs, failed runs and credits per run. We saw no credit number on a run. Billed credits show a day later, in Monitor and the admin center. Evaluations can test answer quality, but each run uses credits, so they are a ceiling. A dashboard on the log turns rows into tiles; tiles count activity, not value.
@@ -103,12 +104,14 @@ traps:
     breaks: Monitor showed no runs on the day of our test. The real number came later.
     fix: Write down our measured numbers, 6.78 metered and 0.78 billed an email. Compare them with Monitor the next day.
   - trap: Widening the trigger before the override rate is low
+    type: mistake
     breaks: More mail means more wrong drafts for people to fix, and more credits.
     fix: Widen only after the override rate is low on a fair sample. Write down your bar first. Then rerun the credit calculator with the real email count, and get that budget signed.
   - trap: Leaving the trigger on after the measured window
+    type: mistake
     breaks: It keeps running on every matching email.
     fix: Turn off Bright Bikes - Triage mail. Reload and check it still says off.
-keep: A health note with the override rate and credits per run. A checked dashboard. One honest time-back sentence.
+keep: A dashboard checked against the key. Give Max your error count and timing limits. Keep any live credit readings separate from the practice log.
 scenario_id: bb-triage-monitor
 exercises:
   - verb: Start
@@ -139,7 +142,7 @@ exercises:
           says: The practice log. The first line names the 11 columns. Each other line is one email.
           file: triage-log-sample-200.csv
           lines: 4
-      - instruction: Find the checked column. Look for Y and N.
+      - instruction: Find one Y and one N in the checked column. Which row could count towards time saved?
         help: Y means a person looked at the result. N means nobody did.
         see:
           kind: file
@@ -182,13 +185,13 @@ exercises:
     tool: Power Automate and Copilot Studio
     outcome: Run a short, measured window. Then write down the override rate and the credits per run.
     steps:
-      - instruction: Read the four health numbers you will track. The override rate comes first.
+      - instruction: Find the four health numbers. Start with the share of decisions a person changed.
         see:
           kind: page
           says: Override rate first, then runs, failed runs and credits per run. No helper yet? Use the sample log.
       - instruction: "Open Bright Bikes - Triage mail. Switch the flow on: open the \"...\" menu at the top, and select the word {{ui:sr-flow-enabled}}. Reload. Check the status says on (2). Our picture shows the older {{ui:sr-turn-off}} button (1). Send yourself two [Bright Bikes TEST] emails. Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight."
         caution: credits
-        help: Two emails, only to yourself, with different words. The same words twice end as a duplicate. Mail arrives about a minute after you send it. Each email should add a row that says Needs review. In the log table, Status hides under +23 more. Open it to show Status. Start Bright Bikes - Review draft with the message ID of each row. Answer each in Approvals. {{ui:sr-approve}} one and {{ui:sr-reject}} the other, so your override rate has something to count.
+        help: Two emails, only to yourself, with different words. The same words twice end as a duplicate. Mail arrives about a minute after you send it. Each email should add a row that says Needs review. In the log table, Status hides under +23 more. Open it to show Status.
         screenshot:
           light: /screenshots/level-300-measure-and-scale/l300-mail-on-turn-off.light.webp
           dark: /screenshots/level-300-measure-and-scale/l300-mail-on-turn-off.dark.webp
@@ -210,8 +213,8 @@ exercises:
                   y: 254
                   width: 163
                   height: 90
-      - instruction: "As soon as both runs end, switch the flow off: open the \"...\" menu, and select the word {{ui:sr-flow-enabled}}. Reload. Check the status (2) now says off. Our picture shows the older {{ui:sr-turn-off}} button (1)."
-        help: "The window is over. Runs already going keep going until they end. Mail that arrives while the flow is off is never processed later. Our picture shows the flow still on, just before {{ui:sr-turn-off}}. Until 14 December 2026, this was a {{ui:sr-turn-off}} button in the bar, as our picture shows. Now open the \"...\" menu and select the word {{ui:sr-flow-enabled}}, not just its switch. Status changes only after a reload."
+      - instruction: "As soon as both runs end, switch the flow off: open the \"...\" menu, and select the word {{ui:sr-flow-enabled}}. Reload. Check the status (2) now says off. Our picture shows the older {{ui:sr-turn-off}} button (1). Then approve one draft and reject the other."
+        help: "To review, start Bright Bikes - Review draft with each row's message ID. Answer each in Approvals. {{ui:sr-approve}} one and {{ui:sr-reject}} the other, so your override rate has something to count. The window is over. Runs already going keep going until they end. Mail that arrives while the flow is off is never processed later. Our picture shows the flow still on, just before {{ui:sr-turn-off}}. Until 14 December 2026, this was a {{ui:sr-turn-off}} button in the bar, as our picture shows. Now open the \"...\" menu and select the word {{ui:sr-flow-enabled}}, not just its switch. Status changes only after a reload."
         screenshot:
           light: /screenshots/level-300-measure-and-scale/l300-mail-on-turn-off.light.webp
           dark: /screenshots/level-300-measure-and-scale/l300-mail-on-turn-off.dark.webp
@@ -240,7 +243,7 @@ exercises:
           dark: /screenshots/level-300-measure-and-scale/l300-core-all-runs.dark.webp
           alt: Triage core Run history. The two runs from the window, 04:08 and 04:03, are outlined.
           captured: 2026-12-14
-          caption: Two runs. About 6.78 credits metered for each.
+          caption: The 04:08 run was a copy. It skipped the agent.
           highlight:
             mode: burned
             marks:
@@ -257,7 +260,7 @@ exercises:
           dark: /screenshots/level-300-measure-and-scale/asr-monitor-credits.dark.webp
           alt: The agent {{ui:monitor-page}} page. 1, Billing, Copilot credits 0. 2, Last 7 days.
           captured: 2026-12-14
-          caption: Billed credits show here, a day later.
+          caption: Same day, so it shows 0. Look again tomorrow.
           highlight:
             mode: burned
             marks:
@@ -273,7 +276,7 @@ exercises:
                   y: 66
                   width: 339
                   height: 65
-    result_check: You have two runs, at about 6.78 credits metered each. You have the billed number from the next day, and an override rate. The trigger is off.
+    result_check: For a live test, the trigger is off. You noted two runs and the override rate. Compare metered use with the next day's billed figure.
     reveal: Measure before you widen. A helper people keep correcting is not ready for more mail, however fast it is. Widening also needs a signed budget for the real email count.
     check:
       question: A person changed or rejected 3 of 10 drafts. What is the override rate?
@@ -299,7 +302,7 @@ exercises:
     outcome: Make a one-page app that reads the log and shows five tiles. A tile is a box with one big number.
     steps:
       - instruction: Open {{ui:copilot-studio}}. On Home, select the {{ui:apps-home-tile}} tile. Or select {{ui:apps-menu}} in the left menu, then {{ui:apps-new-app}} (1).
-        help: Apps is a preview. The page says, "New apps are created in your personal environment". That is fine for a personal app. Before you share it with a team, move it into a proper environment and solution. The Environments step explains why.
+        help: Apps is a preview. The page says, "New apps are created in your personal environment". That is fine for a personal app. Before a team uses it, ask your admin where it should live. The Environments step explains why.
         link:
           href: /labs/foundations-environments/
           text: "Environments: where to build, and why not Default"
@@ -378,7 +381,7 @@ exercises:
             - n: 1
               box: { x: 560, y: 492, width: 862, height: 286 }
       - instruction: Look at the five tiles (1). In the preview, select the upload button. Pick triage-log-sample-200.csv.
-        help: The app makes its own button. Ours said Upload CSV and Choose CSV file. We asked it to read the file in your browser. Our tenant test did not run the upload. TO VERIFY.
+        help: The app makes its own button. Ours said Upload CSV and Choose CSV file. We asked it to read the file in your browser. We did not test the upload ourselves. TO VERIFY.
         screenshot:
           light: /screenshots/level-300-measure-and-scale/l300-app-built.light.webp
           dark: /screenshots/level-300-measure-and-scale/l300-app-built.dark.webp
@@ -418,14 +421,14 @@ exercises:
     outcome: Prove each tile is right before anyone trusts it.
     steps:
       - instruction: Open l300-answer-key.md. Compare each tile with the key.
-        help: Rows 200. Override 8.5%. Needs a person 5.0%. Checked 83.5%. Checked minutes saved 690.
+        help: Rows 200. Override 8.5%. Needs a person 5.0%. Checked 83.5%. Checked minutes saved 690. The override tile is a rough count. It counts only Rejected rows, over all rows.
         see:
           kind: file
           says: The five tiles and their right answers.
           file: l300-answer-key.md
           start: 7
           lines: 9
-      - instruction: Does Checked minutes saved say 899? Then the app counted every row. That is the trap.
+      - instruction: Check the minutes tile. If it says 899, it counted every row. Which rows should drop out?
         help: 899 counts rows nobody checked, and rows a person rejected. Those may be wrong.
         see:
           kind: file
@@ -437,7 +440,7 @@ exercises:
         prompt: |
           Tile 5 looks wrong. Use only rows where checked is Y and draft_status is not Rejected.
           Show the rows you used in a table under the tile.
-        help: Change the tile number to match yours. Then upload the CSV again.
+        help: Change the tile number to match yours. Then upload the CSV again. Blank minutes in your file? Add, "and both minute fields have numbers."
         screenshot:
           light: /screenshots/level-300-measure-and-scale/l300-follow-up-box.light.webp
           dark: /screenshots/level-300-measure-and-scale/l300-follow-up-box.dark.webp
@@ -453,8 +456,8 @@ exercises:
                   y: 752
                   width: 498
                   height: 219
-      - instruction: Make a tiny test file. Keep the header and five rows. Count them by hand. Upload it too.
-        help: Small files are easy to check. Right on five rows? Your trust can grow.
+      - instruction: Make a tiny test file. Keep the header and the first five rows. Count them by hand. Upload it too.
+        help: You should see 5, 0.0%, 0.0%, 80.0% and 13. Small files are easy to check.
         see:
           kind: file
           says: A tiny test file. The header and five rows, like these.
@@ -492,8 +495,8 @@ exercises:
     tool: The stopwatch sheet
     outcome: Turn your own stopwatch numbers into one sentence Max can trust. Say what it leaves out.
     steps:
-      - instruction: Open your stopwatch sheet. Take the hand total minus the helper total. Divide by the emails you timed.
-        help: Keep every row, even the N rows. The answer can be below zero. That is a real result too.
+      - instruction: Open l300-stopwatch-sheet.md. Do parts 1 and 2 first. Then work out the sum in part 3.
+        help: Time three emails by hand, then with your helper. No helper? Use Copilot Chat instead. Include time spent fixing errors. Keep every row, even the N rows. The answer can be below zero.
         see:
           kind: file
           says: Part 3 shows the sum. Every row stays in.
@@ -524,7 +527,7 @@ exercises:
           file: l300-stopwatch-sheet.md
           start: 45
           lines: 7
-      - instruction: Read your sentence out loud to a friend. Ask if they believe it.
+      - instruction: Read your line to a friend. Can they tell how many emails you timed and what you left out?
         help: Fix any word that sounds too big. Want a number for a week? Only if you know your real count. Call it a guess.
         see:
           kind: file
@@ -563,20 +566,20 @@ quiz:
           correct: false
           why: Nice try! Only 690 follows the tile's rule.
     - type: multiple
-      question: Which belong on a helper's safety checklist? Pick all that apply.
+      question: What do you need before you widen the mail trigger? Pick all that apply.
       options:
-        - text: A named owner
+        - text: A low override rate on a fair sample
           correct: true
-          why: Someone must be in charge.
-        - text: A kill switch
+          why: A helper people keep correcting is not ready for more mail.
+        - text: A bar for that rate, written down first
           correct: true
-          why: You must be able to stop it fast.
-        - text: How long data is kept
+          why: Decide what good looks like before you look.
+        - text: A signed budget for the real email count
           correct: true
-          why: Data should not stay forever.
-        - text: The helper's favourite colour
+          why: More mail means more credits.
+        - text: One test run that worked
           correct: false
-          why: Ha! Helpers do not have a favourite colour. Yet.
+          why: One lucky run is a story, not a rate.
     - type: single
       question: Which sum makes an honest time-back estimate?
       options:
@@ -623,6 +626,8 @@ sources:
     url: https://learn.microsoft.com/microsoft-copilot-studio/apps-experience/create-app
   - title: Apps in Copilot Studio overview (Microsoft Learn)
     url: https://learn.microsoft.com/microsoft-copilot-studio/apps-experience/apps-overview
+  - title: Get started with apps, including billing (Microsoft Learn)
+    url: https://learn.microsoft.com/microsoft-copilot-studio/apps-experience/get-started
   - title: Manage data in your app (Microsoft Learn)
     url: https://learn.microsoft.com/microsoft-copilot-studio/apps-experience/data-and-connections
   - title: Publish and share an app (Microsoft Learn)
@@ -633,7 +638,7 @@ sources:
     url: https://learn.microsoft.com/microsoft-copilot-studio/analytics-transcripts-powerapps
   - title: Audit logs for Copilot and AI apps (Microsoft Learn)
     url: https://learn.microsoft.com/purview/audit-copilot
-  - title: Billing rates and management, the source of the 8-credit estimate (Microsoft Learn)
+  - title: Billing rates and management (Microsoft Learn)
     url: https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management
   - title: View an agent's billing consumption, on the Monitor page (Microsoft Learn)
     url: https://learn.microsoft.com/microsoft-copilot-studio/analytics-consumption

@@ -16,13 +16,15 @@ const labSlug = /\/labs\/([^/]+)\/?$/.exec(Astro.url.pathname)?.[1];
 const guideId = /\/facilitators\/([^/]+)\/?$/.exec(Astro.url.pathname)?.[1];
 const guideSlug = guideId ? allGuides().find((g: { id: string }) => g.id === guideId)?.slug : undefined;
 const pageSlug = labSlug ?? guideSlug;
-const labLevel = pageSlug ? (await getCollection('labs')).find((l) => l.data.slug === pageSlug)?.data.level : undefined;
+const lab = pageSlug ? (await getCollection('labs')).find((l) => l.data.slug === pageSlug)?.data : undefined;
+const labLevel = lab?.level;
 const level = byPath?.[2] ?? (labLevel && labLevel >= 200 ? String(labLevel) : undefined);
-const deep = Boolean(level);
+const moduleLesson = /\/modules\/[^/]+\/?$/.test(Astro.url.pathname);
+const deep = Boolean(level) || moduleLesson;
 const title: string = Astro.locals.starlightRoute.entry.data.title;
 // \s also matches the non-breaking space some titles use to keep " - " off the start of a line on a phone.
 const short = title.replace(/\s-\s[^:]*/, '').replace(/,/g, '');
-const searchTitle = deep && !short.startsWith('Level') ? `Level ${level}: ${short}` : short;
+const searchTitle = level && !short.startsWith('Level') ? `Level ${level}: ${short}` : short;
 // Owner requirement: the autonomous path page opens with its credits warning, right under the title, so the whole box
 // fits the first screen of a phone too (tests/path-credits-warning.spec.ts).
 const creditsFirst = /\/journeys\/autonomous-agent\/?$/.test(Astro.url.pathname);
@@ -30,7 +32,8 @@ const creditsFirst = /\/journeys\/autonomous-agent\/?$/.test(Astro.url.pathname)
 
 {/* The one path bar comes first on every step, above the title (critic-front-door.md, fix 2). */}
 <JourneyBar position="top" />
-{deep ? <div class="bb-title-weight" data-pagefind-weight="0.1" data-pagefind-meta={`title:${searchTitle}`}><Default /></div> : <Default />}
+{labSlug && lab?.products[0] && <p class="bb-lesson-product" data-pagefind-ignore>{lab.products[0]}</p>}
+{deep ? <div class="bb-title-weight" data-pagefind-weight="0.1" data-pagefind-meta={moduleLesson ? undefined : `title:${searchTitle}`}><Default /></div> : <Default />}
 {creditsFirst && <CreditsFirst />}
 <ReadingTools />
 

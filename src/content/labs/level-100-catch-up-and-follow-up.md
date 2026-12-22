@@ -23,11 +23,11 @@ setup:
       - Your own inbox. Every email goes only to you.
   own_account:
     - Copilot Chat works with eligible Microsoft 365 work or school accounts.
-    - Without a Copilot licence, Chat in the browser reads only what you paste in. With a Microsoft 365 Copilot licence, Work IQ can also use your work email and files. It is on by default, and you can turn it off. In this lab you paste the facts either way.
+    - Without a Copilot licence, Chat cannot search your mail or files. You paste or upload them. With a Microsoft 365 Copilot licence, Work IQ can also use your work email and files. It is on by default, and you can turn it off. In this lab you paste the facts either way.
     - Cowork needs a Microsoft 365 Copilot licence. Your admin must also allow Cowork and its billing.
     - Meeting recaps in Teams need a Teams Premium or Microsoft 365 Copilot licence. Your admin's meeting settings decide if you get one.
 credits_estimate:
-  floor: None. Copilot Chat comes with eligible accounts. In our Phase 0 test it showed Credits not in use. On 2026-12-14, Chat showed no credit count.
+  floor: None. Copilot Chat comes with eligible accounts. In our test on 14 December 2026, Chat showed no credit count.
   ceiling: Measured once, on 2026-12-14. The Cowork draft and the email to yourself used 10 credits, as /cost showed. Your number may differ.
 last_verified: 2026-12-14
 verified_on:
@@ -47,8 +47,8 @@ first_win_minutes: 5
 starter_pack: bright-bikes
 prev: level-100-ask-and-delegate
 next: level-200-build-a-helper
-promise: Catch up on three days and one meeting. Then list who needs what and draft a safe follow-up.
-scenario: It is Monday, and Max is back after three days away. Twelve messages and the notes from a missed meeting wait. Nothing here is sent to anyone else.
+promise: Give Max a list of real tasks and a draft for Priya. Check the date before she plans a trip.
+scenario: Use the twelve messages and Bea's notes. Which date is for the part, and which can Max promise?
 preview: true
 journeys:
   - use-copilot
@@ -64,7 +64,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: optional
-why: Coming back to a pile of messages can cost a morning. Copilot gives the short version fast, but it can miss a person. You practise the catch-up and the check that keeps it honest.
+why: A part can arrive long before a bike is ready. The notes also mix jobs with ideas. Check the source before you promise either.
 model:
   plain: Copilot reads what you paste and gives you the short version. You check every date and owner against the source.
   architect: In this lab Copilot Chat works on the messages you paste. One chat keeps them, so the next prompts reuse them. A fresh chat starts empty. With a Microsoft 365 Copilot licence, Work IQ can use your own work email and files instead. Cowork can act for you. A clear prompt and your own check keep you in charge. In our demo, Cowork emailed our own address at once. There was no card to approve.
@@ -85,7 +85,7 @@ traps:
     type: mistake
     breaks: Cowork may send at once, with no card to approve.
     fix: Ask for a draft first. Before you press Enter on a send prompt, check it says me only.
-keep: Five catch-up prompts for any pile. And the habit of checking every date and owner.
+keep: Five prompts and a checked handover for Max. The part is due on 18 December. That is not a collection date.
 scenario_id: bright-bikes-catch-up
 exercises:
   - verb: Summarise
@@ -94,7 +94,7 @@ exercises:
     tool: Copilot Chat
     outcome: Get five short points about the three days, most important first.
     steps:
-      - instruction: Look at the card below first. It is your finish line for this exercise.
+      - instruction: Find Priya's part on the example card. Note the date to check against the messages.
         help: The card is an example. Your words will be different. The facts should match.
         screenshot:
           light: /screenshots/l100-catch-up/summary-light.svg
@@ -134,7 +134,7 @@ exercises:
           Which: Use only the messages I paste below.
           Don't: Do not guess. Do not add anything that is not in the messages.
           Show me: Five short points, most important first. Then list what is safe to skip.
-        help: Enter sends the message. On 2026-12-14, all 12 messages pasted in one go. If yours gets cut off, paste them in two halves.
+        help: Paste the prompt first, then the messages. Do not press Enter between them. Enter sends. On 14 December 2026, all 12 messages pasted in one go. If yours gets cut off, paste them in two halves.
         screenshot:
           light: /screenshots/level-100-catch-up-and-follow-up/u3-catchup-prompt.light.webp
           dark: /screenshots/level-100-catch-up-and-follow-up/u3-catchup-prompt.dark.webp
@@ -188,7 +188,7 @@ exercises:
     tool: Copilot Chat
     outcome: Get a table of who needs something from Max, and by when.
     steps:
-      - instruction: Look at the card below first. It is your finish line for this exercise.
+      - instruction: Compare Sam's date with Priya's row on the card. Which person gave no deadline?
         help: Six people need something. Priya gave no date, so her row may say no date.
         screenshot:
           light: /screenshots/l100-catch-up/who-needs-what-light.svg
@@ -219,14 +219,14 @@ exercises:
                   y: 774
                   width: 904
                   height: 153
-      - instruction: Check the table (1). Are Sam, Priya, Dana, Lena and Jo all in it?
-        help: Sam wants a booking confirmed. Priya wants news. Dana wants a receipt. Lena wants a price check. Jo wants help with returns. Bea wants Max at till training. Our picture is after one follow-up. Our first table missed Priya and Dana.
+      - instruction: "Check the table (1) for all six people: Sam, Bea, Dana, Lena, Jo and Priya."
+        help: Sam wants a booking confirmed. Priya wants news. Dana wants a receipt. Lena wants a price check. Jo wants help with returns. Bea wants Max at till training. Our picture is after one follow-up. Our first table missed Priya and Dana. Missing someone? Ask Copilot to check messages 7 and 9 and add them. Ours showed 11 December for Priya. That is the old promise, not a deadline.
         screenshot:
           light: /screenshots/level-100-catch-up-and-follow-up/u3-who-needs-table.light.webp
           dark: /screenshots/level-100-catch-up-and-follow-up/u3-who-needs-table.dark.webp
           alt: The table after one follow-up. Bea, Sam, Dana, Lena, Jo, Priya and Bea again, soonest first. The table is outlined.
           captured: 2026-12-14
-          caption: Seven rows. Sam, Priya, Dana, Lena, Jo and Bea.
+          caption: Seven rows, six people. Bea is there twice.
           highlight:
             mode: burned
             marks:
@@ -278,7 +278,7 @@ exercises:
     tool: Copilot Chat
     outcome: Turn the meeting notes into a table of owners, actions and due dates.
     steps:
-      - instruction: Look at the card below first. It is your finish line for this exercise.
+      - instruction: Find the swap day on the card. Look for the two blanks that keep it off Max's list.
         help: Five real actions. The last line has no owner, and that is right.
         screenshot:
           light: /screenshots/l100-catch-up/actions-light.svg
@@ -300,7 +300,7 @@ exercises:
           Which: Use only the notes I paste below.
           Don't: Do not make up an owner or a date. If no one took it on, write No owner.
           Show me: A table with owner, action and due date.
-        help: The Don't line matters most here. Meetings are full of ideas that nobody owns yet.
+        help: The Don't line matters most here. Meetings are full of ideas that nobody owns yet. Paste the prompt and notes before you press Enter.
         screenshot:
           light: /screenshots/level-100-catch-up-and-follow-up/u3-actions-prompt.light.webp
           dark: /screenshots/level-100-catch-up-and-follow-up/u3-actions-prompt.dark.webp
@@ -333,7 +333,7 @@ exercises:
                   y: 719
                   width: 983
                   height: 95
-    result_check: Your table has five actions with owners and dates. The swap day has no owner.
+    result_check: Each agreed job has an owner and a date. Copilot may split one. The swap day has no owner, or is left out.
     reveal: An idea is not a job. Only write an owner when someone said yes.
     check:
       question: Everyone liked the swap day idea. Is it an action item?
@@ -354,7 +354,7 @@ exercises:
     tool: Copilot Chat
     outcome: Get a short, kind follow-up to Priya that promises no date.
     steps:
-      - instruction: Look at the card below first. It is your finish line for this exercise.
+      - instruction: Read the example draft. Find the apology and check that it gives no date.
         help: The draft says sorry and gives no date. It is not sent. You decide what happens to it.
         screenshot:
           light: /screenshots/l100-catch-up/follow-up-light.svg
@@ -376,7 +376,7 @@ exercises:
           Which: Use message 7, the meeting notes and the house style below.
           Don't: Do not promise any date. Do not send anything.
           Show me: The draft only, ready for me to check.
-        help: The chat already has message 7 and the notes. You only add the house style.
+        help: The chat already has message 7 and the notes. You only add the house style. Paste both before you press Enter.
         screenshot:
           light: /screenshots/level-100-catch-up-and-follow-up/u3-followup-prompt.light.webp
           dark: /screenshots/level-100-catch-up-and-follow-up/u3-followup-prompt.dark.webp
@@ -447,7 +447,7 @@ exercises:
     tool: The practice summary and the answer key
     outcome: Find the wrong date and the made-up action item in a practice AI summary.
     steps:
-      - instruction: Look at the card below first. It is your finish line for this exercise.
+      - instruction: "Use the two clues on the card: a date and a job. Find the proof for each in the pack."
         help: Two mistakes are planted. One is a date. One is a job nobody agreed to.
         screenshot:
           light: /screenshots/l100-catch-up/mistakes-light.svg
@@ -501,7 +501,7 @@ exercises:
     tool: The triage log
     outcome: Fill in one honest row in the triage log for the Priya follow-up.
     steps:
-      - instruction: Open triage-log.csv from the pack. Save a copy called my-triage-log.csv.
+      - instruction: Use your copy of my-triage-log.csv. Starting here? Save triage-log.csv from the pack under that name.
         help: If you already have my-triage-log.csv from Level 100, use that one. Add a new row at the end.
         see:
           kind: file
@@ -516,8 +516,8 @@ exercises:
           file: catch-up/digest-3-days.md
           start: 67
           lines: 7
-      - instruction: Start again. Start a fresh chat and run the follow-up prompt. Check the draft (1). Stop.
-        help: Paste the prompt from exercise 4. Then paste message 7, the notes and the house style. Count the checking time too. Ours also added a subject line. That is fine.
+      - instruction: Start a new chat. Paste the exercise 4 prompt, message 7, notes and house style. Check the draft (1). Stop.
+        help: Do not press Enter until all four are in. Count the checking time too. Ours also added a subject line. That is fine.
         screenshot:
           light: /screenshots/level-100-catch-up-and-follow-up/u3-fresh-chat-draft.light.webp
           dark: /screenshots/level-100-catch-up-and-follow-up/u3-fresh-chat-draft.dark.webp
@@ -534,7 +534,7 @@ exercises:
                   width: 1250
                   height: 305
       - instruction: Fill in one row. Put both times in, and Y or N in the checked column.
-        help: 'Use T-0001, or your next number. received: 2026-12-03T15:45Z. from_role: Customer. subject: [Bright Bikes] Any news on my bike? category: Status. urgency: Normal. draft_status: Draft. notes: catch-up lab practice.'
+        help: 'Use T-0001, or your next number. received: 2026-12-03T15:45Z. from_role: Customer. subject: [Bright Bikes] Any news on my bike? category: Status. urgency: Normal. draft_status: Draft. notes: catch-up lab practice. minutes_old_way is by hand. minutes_new_way is with Copilot.'
         see:
           kind: file
           says: One value under each column name, with a comma between them.
@@ -560,7 +560,7 @@ exercises:
     minutes: 7
     tool: '{{ui:cowork}} (optional, needs a licence)'
     optional: true
-    outcome: Cowork drafts the Priya follow-up and sends it only to you. Then you try one of your own meetings.
+    outcome: Review Cowork's draft for Priya before it goes only to you. A meeting of your own is optional.
     steps:
       - instruction: Check the access list in Before you start, inside Details. Then pick {{ui:cowork}} (1) in the switch next to {{ui:chat-mode}}.
         help: Cowork is Copilot that can do tasks for you, like send email. If you do not have it, read along instead.

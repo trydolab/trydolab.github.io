@@ -33,7 +33,7 @@ const archMore = archRest.join(' ');
     <h2 id="model-title">In plain words</h2>
     <p class="bb-model-plain">{x(model.plain)}</p>
     {model.architect && (
-      <details class="bb-details-box" data-architect>
+      <details class="bb-details-box" id="architect-view" data-architect>
         <summary>The architect's view</summary>
         <p>{x(archLead)}</p>
         {archMore && (

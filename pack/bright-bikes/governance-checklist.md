@@ -48,7 +48,7 @@ This list is a plan. It does not prove the helper is safe.
 
 ## Cost planning sheet
 
-Fill this in before a pilot. It is blank on purpose. We have not measured a full run. Leave a box as TO VERIFY until you measure it.
+Fill this in before a pilot. It is blank on purpose. We have not measured a full run. Write "Not measured yet" until you measure something.
 
 | Question | Your answer |
 |---|---|
@@ -60,9 +60,9 @@ Fill this in before a pilot. It is blank on purpose. We have not measured a full
 | What licences do you need already, or need to buy? | |
 | How many hours does setup take, one time? | |
 | How many hours a week does checking take? | |
-| Credits used in one measured test run | TO VERIFY |
+| Credits used in one measured test run | Not measured yet |
 | The most you may spend | |
 | Who watches spending, and who says stop | |
-| How spending is stopped. Is it a real limit or only an alert? | TO VERIFY |
+| How spending is stopped. Is it a real limit or only an alert? | Not checked yet |
 
 Microsoft Learn says each workflow step costs 0.13 credits, plus AI use. Tests cost credits. Failed runs still cost for the steps they finished.

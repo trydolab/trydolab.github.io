@@ -40,6 +40,12 @@ A lab is **Fresh** up to 45 days after `last_verified`. It is **Check soon** up 
 
 Steps write `{{ui:label-id}}`. They never retype the text.
 
+## Platform modules
+
+`/modules/` leads to the platform picker at `/labs/#modules`. Edit the local simulations in `src/data/modules/`. Use the product name from `src/lib/module-catalogue.ts` for `platform`. Mention a second product in `topics` only when the exercise teaches it too. It then appears as a related match.
+
+Use made-up evidence and three to five steps per exercise. Include a repair clue, a worked answer and a source. Link to the next lab with a site-root path. Simulations never write full-lab progress. Run `node --test scripts/audit/tests/modules.test.mjs` and, after building, `npm test -- modules.spec.ts`.
+
 ## Retire, never delete
 
 See `DEPRECATION.md`. Published URLs are listed in `published-urls.txt`. CI fails if one stops working.

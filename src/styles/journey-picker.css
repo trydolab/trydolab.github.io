@@ -1,0 +1,47 @@
+/* ---------- Path picker: one question at a time with JavaScript, a plain table without it ---------- */
+.jr-pick { padding: 1rem 1.1rem 1.1rem; border: 2px solid var(--bb-line); border-radius: var(--bb-radius); background: var(--bb-card); }
+.jr-pick[hidden], .jr-pick-q[hidden], .jr-pick-result[hidden], .jr-pick-static[hidden], .jr-pick-ask[hidden] { display: none; }
+/* With JavaScript the questions show from the first paint and the table never does (pick.astro marks the page). */
+html[data-pick-js] .jr-pick[data-picker][hidden] { display: block; }
+html[data-pick-js] .jr-pick-static { display: none; }
+.jr-pick > * { margin: 0; }
+.jr-pick > * + * { margin-top: 0.8rem; }
+.jr-pick-count { font-size: 0.88rem; font-weight: 800; letter-spacing: 0.02em; color: var(--sl-color-gray-2); }
+.jr-pick fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.jr-pick legend { padding: 0; font-family: var(--bb-font-display); font-size: clamp(1.25rem, 3vw, 1.55rem); font-weight: 800; line-height: 1.25; }
+.jr-pick-hint { margin: 0.3rem 0 0; color: var(--sl-color-gray-2); }
+.jr-pick-options { display: grid; gap: 0.5rem; margin: 0.8rem 0 0; padding: 0; list-style: none; }
+.jr-pick-options li { margin: 0; }
+.jr-pick-options label { display: flex; align-items: center; gap: 0.7rem; min-height: 2.9rem; padding: 0.35rem 0.8rem; border: 1.5px solid var(--bb-line); border-radius: var(--bb-radius-sm); cursor: pointer; overflow-wrap: anywhere; }
+.jr-pick-options input { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--bb-teal); }
+.jr-pick-options label:has(input:checked) { border-color: var(--bb-ink); background: var(--bb-chip-bg); font-weight: 700; }
+:root[data-theme='dark'] .jr-pick-options label:has(input:checked) { border-color: var(--bb-yellow); }
+.jr-pick-say { font-weight: 700; }
+.jr-pick-all { font-size: 0.95rem; }
+.jr-pick-result { padding: 1rem 1.1rem; border: 2px solid var(--bb-ink); border-radius: var(--bb-radius); background: var(--bb-card); box-shadow: 4px 4px 0 var(--bb-yellow-deep); }
+.jr-pick-result > * { margin: 0; }
+.jr-pick-result > * + * { margin-top: 0.75rem; }
+.jr-pick-kicker { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sl-color-gray-2); }
+.jr-pick-result h2 { margin-top: 0.15rem; font-size: clamp(1.35rem, 3.2vw, 1.7rem); }
+.jr-pick-result h2::after, .jr-pick-static h2::after { display: none; }
+.jr-pick-result h3 { font-size: 1.05rem; }
+.jr-pick-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.jr-pick-facts div { min-width: 0; }
+.jr-pick-facts dt { font-size: 0.85rem; font-weight: 800; color: var(--sl-color-gray-2); }
+.jr-pick-facts dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.jr-pick-notes { margin: 0; padding-inline-start: 1.2rem; }
+.jr-pick-notes[hidden] { display: none; }
+.jr-pick-ask { padding: 0.7rem 0.9rem; border-inline-start: 5px solid var(--bb-yellow-deep); background: var(--sl-color-bg); }
+.jr-pick-ask ul { margin: 0.4rem 0 0; padding-inline-start: 1.2rem; }
+.jr-pick-actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
+/* The verdict button names a page, so it can be long: on a zoomed narrow phone it may break a long word rather than scroll sideways. */
+.jr-pick-actions .bb-button { max-width: 100%; overflow-wrap: anywhere; }
+.jr-pick-static > * { margin: 0; }
+.jr-pick-static > * + * { margin-top: 0.75rem; }
+.jr-pick-table { width: 100%; border-collapse: collapse; }
+.jr-pick-table th, .jr-pick-table td { padding: 0.6rem 0.7rem; vertical-align: top; text-align: start; border-bottom: 1px solid var(--bb-line); overflow-wrap: anywhere; }
+.jr-pick-table th[scope='row'] { width: 45%; font-weight: 700; }
+.jr-pick-table td > a { font-weight: 800; }
+.jr-pick-cell { display: block; margin-top: 0.25rem; font-size: 0.93rem; }
+.jr-pick-table-notes { margin: 0; padding-inline-start: 1.2rem; }
+.jr-pick-table-notes li + li { margin-top: 0.35rem; }

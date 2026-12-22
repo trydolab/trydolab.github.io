@@ -1,5 +1,6 @@
 /* Trophy shelf extras. Page-scoped. Loads before theme.css, so rules use .sl-markdown-content for weight. */
 .sl-markdown-content :is(.tr-points, .tr-points-row, .tr-rank-box, .tr-skills, .tr-skill, .tr-skill > div, .tr-weeks, .tr-weeks li, .tr-remind, .tr-calm, .tr-share-out) > * { margin-top: 0; }
+.sl-markdown-content .bb-shelf-slot[hidden] { display: none; }
 
 .sl-markdown-content .tr-points {
   margin-block: 1.5rem; padding: 1.2rem 1.4rem; border: 3px solid var(--bb-ink); border-radius: var(--bb-radius);
@@ -39,6 +40,7 @@
   flex-wrap: wrap;
 }
 .tr-skill > div { min-width: 0; flex: 1 1 8rem; overflow-wrap: anywhere; }
+.sl-markdown-content .tr-skills > li > :last-child { margin-bottom: 0; }
 .tr-stamp {
   flex: none; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 1.1rem;
   border: 3px solid currentColor; color: var(--sl-color-gray-3); transform: rotate(-6deg);
@@ -104,4 +106,4 @@
   border: 2px solid var(--bb-line); border-radius: var(--bb-radius-sm); background: var(--bb-card-strong); color: var(--sl-color-white);
 }
 .tr-cert textarea:focus-visible { outline: 3px solid var(--bb-orange); outline-offset: 2px; }
-@media print { .tr-cert { display: none !important; } }
+@media print { .tr-cert, .bb-reading { display: none !important; } }

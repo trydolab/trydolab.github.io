@@ -154,7 +154,7 @@ export const PATH_BUDGET = {
 export const CONTROLS = {
   short: 'A cap acts late and covers only part. An agent limit turns the agent off, not the flow that calls it. Your switch stops new runs now.',
   fence: 'Ask your admin for a fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan. That is your fence if you forget the switch.',
-  fenceNote: `When that allocation runs out, building and testing stop too. Our test fence showed ${STANDARD.fence.used} used of ${commas(STANDARD.fence.of)} after ${STANDARD.fence.runs} test runs: it counts billed credits only.`,
+  fenceNote: `When that allocation runs out, building and testing can stop too. Our test fence showed ${STANDARD.fence.used} used of ${commas(STANDARD.fence.of)} after ${STANDARD.fence.runs} test runs: it counts billed credits only.`,
   licence: 'A Microsoft 365 Copilot licence can cover an agent that runs as a licensed, signed-in user. Learn says the agent flows an autonomous run starts are billed at the standard rate.',
   flows: 'On our standard design the cloud flows use no Copilot Credits. In our demo, runs stopped at a check, wrong-sender, duplicate, RE: and stopped runs, and the review and approval flows, all used 0.',
   learn: {
@@ -168,7 +168,7 @@ const HUNDRED = `One email is ${PER_EMAIL}. 100 emails a day could be ${round(ST
 
 export const CREDITS_WARNING = {
   title: 'Careful: an autonomous agent can use many credits',
-  oneThing: 'Test only in a test environment, send yourself one or two emails, then switch the trigger off.',
+  oneThing: 'Test only in a test environment. If your lab says keep it off, do that. Otherwise, send yourself one or two emails, then switch the trigger off.',
   // The two lines in the finish-line card on every page of the path (critic fix 1).
   hundred: HUNDRED,
   points: [
@@ -185,7 +185,7 @@ export const CREDITS_WARNING = {
     CONTROLS.fence,
     'Check credits in Monitor the next day. The numbers arrive late.',
   ],
-  path: `The whole path: ${PATH_BUDGET.words} of test runs if you do every ceiling. Building with AI is not measured. Agree that much before you start.`,
+  path: `Test runs for the whole path: ${PATH_BUDGET.words}. That counts every optional step. Building with AI is not measured. Agree that much before you start.`,
   step: 'This step lets real email start runs, and every run that reaches the agent uses credits. Send yourself one or two test emails, then switch it off.',
   // The one-line banner above the finish card on every stage: autonomous page (owner decision, 14 December 2026).
   // The link goes to the calculator. The full line needs about 520 px, so a phone (under 36rem) shows the short
@@ -239,7 +239,7 @@ export const triggerFires = (e) =>
   e.subject.includes(TRIGGER.tag) && e.folder === TRIGGER.folder && e.from === TRIGGER.sender
   && !TRIGGER.skips.some((p) => e.subject.toUpperCase().startsWith(p.toUpperCase()));
 export const OUTCOMES = {
-  runs: 'It starts a run',
+  runs: 'It reaches the agent',
   ignored: 'The trigger ignores it',
   stopped: 'The trigger fires, then a check stops it',
 };
@@ -261,7 +261,7 @@ export const SORTER_EMAILS = [
     why: 'It passes every filter. A filter is not a safety check. The agent must refuse, and it has no send tool.',
   },
   {
-    id: 'S5', from: 'you@example.com', subject: '[Bright Bikes TEST] Quote for a new chain (you sent the same words again)', folder: 'Inbox', outcome: 'stopped',
+    id: 'S5', from: 'you@example.com', subject: '[Bright Bikes TEST] Quote for a new chain', note: 'You sent S1 again, word for word.', folder: 'Inbox', outcome: 'stopped',
     why: 'A resend is a new email with a new message id. Its content key matches S1, so the claim table rejects it before the agent. Two runs of the same words wrote two rows in Excel, in one test on 13 December 2026.',
   },
   {

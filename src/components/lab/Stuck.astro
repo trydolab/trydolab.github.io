@@ -8,7 +8,7 @@ interface Props {
   exerciseNumber: number;
   exerciseTitle: string;
   /** A path page's own no-account practice. Without it, the stuck box offers the first email practice. */
-  noAccess?: { href: string; text: string };
+  noAccess?: { ask?: string; href?: string; text?: string };
 }
 const { items, labTitle, exerciseNumber, exerciseTitle, noAccess } = Astro.props;
 const labels = loadLabels();
@@ -20,8 +20,8 @@ const note = `Hi! I am stuck on the lab "${labTitle}", exercise ${exerciseNumber
 <details class="bb-stuck">
   <summary>Stuck? Try these</summary>
   <dl>
-    <dt>Can't open Copilot?</dt>
-    <dd data-stuck-practice>{noAccess ? <a href={noAccess.href}>{noAccess.text}</a> : <a href={`${base}/try-one/`}>Do this practice example instead</a>}. Nobody signs in.</dd>
+    <dt>{noAccess?.ask ?? "Can't open Copilot?"}</dt>
+    <dd data-stuck-practice>{noAccess?.href ? <a href={noAccess.href}>{noAccess.text}</a> : <a href={`${base}/try-one/`}>Do this practice example instead</a>}. Nobody signs in.</dd>
     {items.map((i) => (
       <>
         <dt>{x(i.problem)}</dt>

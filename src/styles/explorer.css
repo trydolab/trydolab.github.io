@@ -1,5 +1,9 @@
 /* Solution Explorer. Readable tables, plain choices, no motion needed. Works without JavaScript. */
 .sx-page > * + * { margin-top: 1rem; }
+/* Gap spaces these rows; Starlight's sibling margin would push later items and values down. */
+.sl-markdown-content :is(.sx-facts, .sx-samples, .sx-samples ul, .sx-meta, .sx-two, .sx-choices, .sx-stack, .sx-field) > *,
+.sl-markdown-content .sx-meta dd { margin-top: 0; }
+.sl-markdown-content :is(.sx-who, .sx-card, .sx-try, .sx-result, .sx-mistake, .sx-guard) > :first-child { margin-top: 0; }
 .sx-badge {
   display: inline-block; padding: 0.1rem 0.55rem; border-radius: 6px;
   border: 2px solid var(--bb-warn-line); background: var(--bb-warn-bg); color: var(--sl-color-white);

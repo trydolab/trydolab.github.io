@@ -26,7 +26,7 @@ test.describe('Where you are: Use Copilot every day, step n of 4', () => {
     await expect(bar.locator('[data-path-n]')).toHaveText('Step 1 of 4');
     await expect(bar.locator('[data-path-practice]')).toHaveText('Practice');
     await expect(bar.locator('[data-path-prev]')).toHaveCount(0);
-    await expect(bar.locator('[data-path-next]')).toHaveAttribute('href', U1);
+    await expect(bar.locator('[data-path-next]')).toHaveAttribute('href', `${U1}?journey=use-copilot`);
     await expect(page.locator('[data-path-end-next]')).toHaveAttribute('href', U1);
     await expect(bar).toBeInViewport();
   });
@@ -35,8 +35,9 @@ test.describe('Where you are: Use Copilot every day, step n of 4', () => {
     await page.goto(U1);
     const bar = page.locator('[data-path-step]');
     await expect(bar.locator('[data-path-n]')).toHaveText('Step 2 of 4');
-    await expect(bar.locator('[data-path-prev]')).toHaveAttribute('href', U0);
-    await expect(bar.locator('[data-path-next]')).toHaveAttribute('href', `${BASE}/labs/level-100-ask-and-delegate/`);
+    // Every step link in All steps keeps the path (navigation round, 21 Dec 2026).
+    await expect(bar.locator('[data-path-prev]')).toHaveAttribute('href', `${U0}?journey=use-copilot`);
+    await expect(bar.locator('[data-path-next]')).toHaveAttribute('href', `${BASE}/labs/level-100-ask-and-delegate/?journey=use-copilot`);
     await bar.locator('[data-path-all] > summary').click();
     const items = bar.locator('[data-path-all] li');
     await expect(items).toHaveCount(4);
@@ -85,7 +86,9 @@ test.describe('Finish line first', () => {
     await saves.locator('[data-saves-jump]').click();
     await expect(page.locator('#before-after-title')).toBeInViewport();
     await page.evaluate(() => window.scrollTo(0, 0));
-    await need.locator('[data-start-step]').click();
+    // The path bar's bright button starts the step; the need line no longer repeats it (navigation round).
+    await expect(need.locator('[data-start-step]')).toHaveCount(0);
+    await page.locator('[data-journey-bar="top"] [data-journey-begin]').click();
     await expect(page.locator('#exercise-1-title')).toBeInViewport();
   });
 

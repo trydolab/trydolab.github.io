@@ -23,8 +23,9 @@
 }
 
 /* Download and action rows */
-.fk-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 1rem; }
+.fk-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-start; margin-top: 1rem; }
 .fk-actions > * { margin: 0 !important; max-width: 100%; overflow-wrap: anywhere; }
+.fk-actions > p { align-self: center; }
 .fk-actions a.bb-btn { text-decoration: none; }
 
 /* Checklists saved in this browser */
@@ -93,6 +94,13 @@
 .fk-answers dt { font-weight: 700; }
 .fk-answers dd { margin: 0 0 0 1rem; }
 .fk-answers dd + dt { margin-top: 0.4rem; }
+/* Gap spaces these lists; Starlight's sibling margin would pull answers away and stagger boxes. */
+.sl-markdown-content :is(.fk-list, .fk-stuck, .fk-files) > li,
+.sl-markdown-content .fk-pair > *,
+.sl-markdown-content .fk-answers dl > dd { margin-top: 0; }
+.sl-markdown-content .fk-answers dl > dd + dt { margin-top: 0.4rem; }
+/* Starlight also pads under the last block in a list item, which leaves a hole in these custom lists. */
+.sl-markdown-content :is(.fk-list, .fk-stuck, .fk-files, .fk-cards, .fk-run) > li > :last-child { margin-bottom: 0; }
 
 /* Agenda and evidence (Manager 15) */
 .fk-quote { border-left: 0.3rem solid var(--bb-teal); padding: 0.4rem 0 0.4rem 0.9rem; }
@@ -108,16 +116,19 @@
 .fk-files label { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.25rem 0; cursor: pointer; }
 .fk-files input { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; flex: none; accent-color: var(--bb-teal); }
 .fk-files input:focus-visible { outline: 3px solid var(--bb-yellow-deep); outline-offset: 2px; }
-.fk-files .fk-meta { margin-left: 0.3rem; }
 .fk-files-group { border: 1px solid var(--bb-line); border-radius: var(--bb-radius-sm); padding: 0.4rem 1rem 0.7rem; margin-top: 0.8rem; }
 .fk-files-group legend { font-weight: 800; padding: 0 0.3rem; }
+.sl-markdown-content .fk-files-group > ul { margin-top: 0.2rem; }
 
 /* Print: the whole page, or one sheet when a print button asks for it */
 @media print {
   @page { margin: 14mm; }
-  #_top, .pagination-links, .sl-container > footer, .fk-actions, .fk-picker, .fk-js-only, .fk-noprint, .bb-nojs-note { display: none !important; }
+  .bb-reading, .pagination-links, .sl-container > footer, .fk-actions, .fk-picker, .fk-js-only, .fk-noprint, .bb-nojs-note { display: none !important; }
   .fk-block, .fk-stuck > li, .fk-box, .fk-card { break-inside: avoid; background: #fff !important; }
-  html.fk-print-one .sl-markdown-content > :not(.fk-print-target) { display: none !important; }
+  .sl-markdown-content :is(.sl-heading-wrapper, h2, h3) { break-after: avoid; }
+  /* One sheet: keep it and the boxes around it (a sheet may sit inside a wrapper), hide the rest. */
+  html.fk-print-one .sl-markdown-content :not(:has(.fk-print-target), .fk-print-target, .fk-print-target *) { display: none !important; }
+  html.fk-print-one main .content-panel:has(#_top) { display: none !important; }
   html.fk-print-one .fk-print-target { border: 0; padding: 0; }
   .fk-sheet { break-inside: avoid-page; }
 }

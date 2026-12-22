@@ -121,7 +121,7 @@ const ownPack = OWN_PACKS[pack];
   <details class="bb-details-box">
     <summary>Using your own account? View setup requirements</summary>
     <ul>{setup.own_account.map((n) => <li>{n}</li>)}</ul>
-    {pack === 'bright-bikes' && <p>Use one account for every connection. Do not use a production environment.</p>}
+    {pack === 'bright-bikes' && <p>{level && level <= 100 ? 'Use one account for the whole lab.' : 'Use one account for every connection. Do not use a production environment.'}</p>}
   </details>
 </section>
 

@@ -12,7 +12,7 @@ setup:
     summary: You list your helper's connectors and sort them into your admin's groups. Then you learn what a block looks like.
     needs:
       - Your build card, with the data policy answer from the setup mission.
-      - The Request Desk Helper and its tools, from the last steps.
+      - Request Desk Helper with its preview and log flows. Use your build, or the setup mission's finished starter.
   ceiling:
     summary: Only an admin makes a data policy. They do it in a separate test room.
     needs:
@@ -35,8 +35,8 @@ successor: null
 first_win_minutes: 5
 prev: foundations-publish-share-secure
 next: null
-promise: You can name each connector your helper uses and its policy group. You know what to ask IT for.
-scenario: The helper works in dev. The desk wants to know it will not be blocked on launch day.
+promise: Check three connectors against the data rules. Draft a note for IT if one blocks the helper.
+scenario: A request works in dev. Will the same tools be allowed together in test and in production?
 preview: true
 placeholder: true
 journeys:
@@ -78,7 +78,7 @@ traps:
     type: mistake
     breaks: You watch for a message that never shows, while a run quietly stops.
     fix: Look for blocked tools, failed publishing and stopped runs.
-keep: A one-line note of your connectors and their groups, in dev, test and production.
+keep: A note for IT listing each connector and its group in each room. Include the exact message for any block.
 scenario_id: request-desk
 starter_pack: request-desk
 exercises:
@@ -96,14 +96,14 @@ exercises:
         see:
           kind: page
           says: Knowledge has its own policy connectors. Blocking one does not block the others.
-      - instruction: Write the three names on your build card, under What you may use.
+      - instruction: Find the three rows for these under What you may use, on your build card.
         see:
           kind: file
           file: build-card.md
           says: The card already asks about these three. Now you know why.
           lines: 10
           start: 16
-    result_check: Your card lists three connectors. OneDrive, Approvals and uploaded files.
+    result_check: Your card has a row for each connector. OneDrive, Approvals and uploaded files.
     reveal: Most people forget the knowledge connector. It is governed like any other.
     check:
       question: You block SharePoint knowledge. Are uploaded files blocked too?
@@ -117,12 +117,12 @@ exercises:
       - problem: I do not know which connectors my flows use.
         fix: Open each flow and read the steps. Each connector step names its connector.
   - verb: Sort
-    title: Into the three groups
+    title: Three connectors by policy group
     minutes: 8
     tool: The build card
     outcome: Put each connector in its group, and say if the helper can run.
     steps:
-      - instruction: Read the three groups and the one rule.
+      - instruction: Read the three groups and the one rule. You do not paste them anywhere.
         prompt: |-
           Business: connectors for work data.
           Non-business: everything else that is allowed.
@@ -131,11 +131,11 @@ exercises:
         see:
           kind: page
           says: The groups are labels. Sharing a group is what lets connectors work together.
-      - instruction: Use your admin's answer from the setup mission. Write each connector's group next to it.
+      - instruction: Use the admin's answers on your build card. Missing one? Mark it for IT instead of guessing the group.
         see:
           kind: page
           says: No answer yet? Write ask IT. Do not guess a group.
-      - instruction: Check two things. All three share one group. None is blocked.
+      - instruction: Check that none is blocked and all three share one group. Stop if you cannot confirm both.
         see:
           kind: page
           says: If either check fails, the helper cannot run in that environment. Ask IT before you build more.
@@ -153,13 +153,13 @@ exercises:
       - problem: My admin gave different answers for dev and production.
         fix: That is useful. Write both. Plan for the stricter one.
   - verb: Read
-    title: A blocked tool
+    title: The message when a tool is blocked
     minutes: 6
     tool: Copilot Studio
     outcome: Know what a block can look like, and what to send IT.
     steps:
       - instruction: Open the agent's tools page. Read the Blocked column (1).
-        help: Seen on 2026-12-14. Nothing was blocked in our room, so the column was empty. Learn says a blocked connector appears disabled when you add tools. The exact marking is TO VERIFY.
+        help: Nothing was blocked for us, so the column was empty. Learn says a blocked connector appears disabled when you add tools. The exact marking is TO VERIFY.
         screenshot:
           light: /screenshots/foundations-data-policies/f4-tools-blocked-column.light.webp
           dark: /screenshots/foundations-data-policies/f4-tools-blocked-column.dark.webp
@@ -179,11 +179,11 @@ exercises:
         see:
           kind: page
           says: IT needs the connector name and the exact words. A screenshot of your own screen helps too.
-      - instruction: Write one line on your card. Our policy groups, for dev, test and production.
+      - instruction: "Add three lines to your card: dev, test and production. Flag any room with no answer."
         see:
           kind: page
           says: For example, OneDrive, Approvals and uploaded files are Business in all three.
-    result_check: You know if any tool is blocked, and your card has one line about the groups.
+    result_check: You know if any tool is blocked. Your card has a group line for each room.
     reveal: Learn documents three ways a policy can stop you. A blocked tool, a failed publish or a stopped run. Expect any of them.
     check:
       question: No tool is marked blocked in dev. Is the helper safe in production?
@@ -254,7 +254,7 @@ sources:
 - Ask whether advanced connector policies apply too. They can restrict connectors a data policy cannot block.
 - Keep every connector the helper needs in one group, in all three.
 - No HTTP or custom connectors in a first version.
-- A release gate we use fails any connector that is not on the allowed list.
+- Before release, check every connector is on your allowed list.
 
 ## Practise it without a tenant
 

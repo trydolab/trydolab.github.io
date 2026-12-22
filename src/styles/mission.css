@@ -193,69 +193,12 @@
   margin-bottom: 0.25rem;
 }
 
-/* The path bar: "Use Copilot every day, step 2 of 4". Two short lines on a desktop and a phone.
-   It is not-content, so the prose spacing of the page does not stretch it. */
-.bb-pathstep {
-  margin: 0 0 1rem;
-  padding: 0.45rem 0.85rem;
-  border: 2px solid var(--bb-line);
-  border-inline-start: 6px solid var(--bb-teal);
-  border-radius: var(--bb-radius-sm);
-  background: var(--bb-card);
-  font-size: 0.95rem;
-  line-height: 1.45;
-}
-
-.bb-pathstep p,
-.bb-pathstep ul,
-.bb-pathstep ol,
-.bb-pathstep li {
-  margin: 0;
-}
-
-.bb-pathstep a,
-.bb-pathstep summary {
-  color: var(--sl-color-text-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
-.bb-pathstep-where {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.6rem;
-}
-
-.bb-pathstep-path,
-.bb-pathstep-n {
-  font-weight: 700;
-}
-
-.bb-pathstep-n {
-  color: var(--bb-accent-text);
-}
-
 .bb-pathstep-tag {
   padding: 0 0.45rem;
   border: 1px solid currentColor;
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 700;
-}
-
-.bb-pathstep-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.1rem 1.2rem;
-  list-style: none;
-  margin-top: 0.15rem !important;
-  padding: 0;
-}
-
-.bb-pathstep-links > li:has(> details[open]) {
-  flex-basis: 100%;
 }
 
 .bb-pathstep-all > summary {
@@ -271,21 +214,6 @@
   color: var(--sl-color-gray-3);
 }
 
-.bb-pathstep-end {
-  margin: 1.5rem 0 0;
-}
-
-/* On a phone the previous and next titles are read aloud but not shown, so the bar stays two lines. */
-@media (max-width: 40rem) {
-  .bb-pathstep-ttl {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
 /* A tall, narrow picture (a phone-width capture) stays phone-sized, so it does not fill three screens. */
 .bb-shot-portrait .bb-shot-link {
   max-width: 20rem;

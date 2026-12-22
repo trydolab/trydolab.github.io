@@ -1,5 +1,6 @@
 // Prompt Coach page. Local rules only: nothing is sent anywhere.
 import { analysePrompt, improvePrompt, segments, SAMPLES, PART_INFO, PART_KEYS, CHECK_INFO, safetySummary } from '../lib/prompt-coach.mjs';
+import { displayDay } from '../lib/dates';
 import { load, update } from './progress';
 
 type Analysis = ReturnType<typeof analysePrompt>;
@@ -221,7 +222,7 @@ export function startCoach() {
       const head = el('p', 'cc-saved-head');
       const strong = analysePrompt(s.text).strong;
       head.append(el('span', `cc-pill cc-pill-${strong ? 'strong' : s.score >= 2 ? 'okay' : 'weak'}`, `${s.score} of 4`),
-        el('span', 'cc-mini', `Saved ${new Date(s.at).toLocaleDateString('en', { day: 'numeric', month: 'short' })}`));
+        el('span', 'cc-mini', `Saved ${displayDay(new Date(s.at))}`));
       const pre = el('pre', 'cc-before', s.text);
       pre.tabIndex = 0;
       pre.setAttribute('role', 'region');
@@ -269,7 +270,8 @@ export function startCoach() {
       badge.dataset.fresh = 'true';
       say('Saved. You won the Prompt writer badge.');
     } else {
-      say(a.strong ? 'Saved to my prompts.' : 'Saved. Make it strong and safe to win the badge.');
+      const todo = a.score < 4 ? 'add the missing parts' : a.checks.some((c) => c.status !== 'ok') ? 'fix each line under Make it safer' : 'add a little more detail';
+      say(a.strong ? 'Saved to my prompts.' : `Saved. To win the badge, ${todo}.`);
     }
   }
   $('[data-save]').addEventListener('click', () => save(text.value));

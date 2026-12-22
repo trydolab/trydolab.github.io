@@ -1,0 +1,88 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import PracticeDesk from '../../components/mini-labs/PracticeDesk.astro';
+import '../../styles/field-guide.css';
+import CatalogueBack from '../../components/modules/CatalogueBack.astro';
+import { JOURNEYS, STAGE_PRODUCT } from '../../data/journeys';
+import { MINI_LABS } from '../../data/mini-labs';
+import { withJourney } from '../../lib/journeys';
+import { isDraft } from '../../lib/lab-schema.mjs';
+
+export function getStaticPaths() {
+  return MINI_LABS.map((mini, index) => ({ params: { slug: mini.slug }, props: { index } }));
+}
+
+const { index } = Astro.props;
+const mini = MINI_LABS[index];
+// The last mini lab ends the list: no silent loop back to the first one, and no claim that all of them were done.
+const next = index < MINI_LABS.length - 1 ? MINI_LABS[index + 1] : null;
+const journey = JOURNEYS.find((j) => j.id === mini.journey);
+const step = journey?.steps.find((s) => s.id === mini.step);
+const lab = (await getCollection('labs')).find((l) => l.data.slug === step?.lab)?.data;
+if (!journey || !lab?.exercises[mini.exercise - 1]) {
+  throw new Error(`Missing full lab or exercise for mini lab ${mini.slug}`);
+}
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const back = `${base}/labs/#mini-labs`;
+const full = withJourney(`${base}/labs/${lab.slug}/#exercise-${mini.exercise}`, journey.id);
+---
+
+<StarlightPage frontmatter={{ title: mini.title, description: mini.outcome, template: 'splash', tableOfContents: false }}>
+  <div class="mini not-content" data-mini-lab={mini.slug} data-platform={journey.group === 'microsoft-365' ? 'm365' : 'studio'}>
+    <CatalogueBack />
+    <div class="meta" data-pagefind-ignore>
+      <a href={back} data-back-to-catalogue>Back to mini labs</a>
+      <span><b>{STAGE_PRODUCT[journey.stage]}</b> · {journey.title}</span>
+      <span>Mini lab {index + 1} of {MINI_LABS.length}</span>
+      <strong>{mini.minutes} min · Level {mini.level}</strong>
+    </div>
+    <p class="goal">{mini.outcome}</p>
+    <p class="note">Simulation with made-up data. No sign-in, charges or messages sent.</p>
+
+    <PracticeDesk mini={mini} slug={mini.slug} />
+
+    <p class="takeaway">{mini.takeaway}</p>
+    <nav aria-label="Continue learning" data-pagefind-ignore>
+      {next ? (
+        <>
+          <a class="bb-btn" href={`${base}/mini-labs/${next.slug}/`} rel="next">
+            Next mini lab: {next.title} <span aria-hidden="true">→</span>
+          </a>
+          <a href={back} data-back-to-catalogue>Back to mini labs</a>
+        </>
+      ) : (
+        <>
+          <p class="end" data-mini-end>This is the last mini lab in the list. Pick another one, or try a full lab.</p>
+          <a class="bb-btn" href={back} data-mini-finish data-back-to-catalogue>Back to all labs</a>
+          <a href={`${base}/labs/#full-labs`}>Browse full labs by path</a>
+        </>
+      )}
+      <div class="handoff">
+        <a href={full}>Full lab{isDraft(lab) && ' (draft)'}: {lab.title}, exercise {mini.exercise}</a>
+        <p class="note">This simulation does not tick the full lab. Check its setup and costs before you start.</p>
+      </div>
+    </nav>
+  </div>
+</StarlightPage>
+
+<style>
+  .meta, nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; }
+  .meta { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); border-bottom: 1px solid var(--bb-line); padding-bottom: 0.25rem; margin-bottom: 0.65rem; }
+  .meta b { color: var(--bb-route-ink); }
+  .mini a:not(.bb-btn) { display: inline-block; padding-block: 0.55rem; min-height: 2.5rem; font-weight: 700; color: var(--bb-accent-text); }
+  nav { margin-top: 1rem; gap: 0.75rem 1rem; }
+  nav .bb-btn { gap: 0.5rem; border-radius: var(--bb-radius-sm); }
+  .handoff { flex-basis: 100%; border-top: 1px solid var(--bb-line); }
+  .end { flex-basis: 100%; margin: 0; font-weight: 700; }
+  @media (min-width: 52rem) {
+    .desk { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 1.5rem; }
+    .meta strong { margin-inline-start: auto; }
+  }
+  @media (max-width: 32rem) {
+    .meta { justify-content: space-between; gap: 0 0.45rem; padding-bottom: 0.5rem; }
+    .meta span:first-of-type { order: 1; flex-basis: 100%; margin-bottom: 0.2rem; }
+    .meta span:last-of-type, .meta strong { order: 2; }
+    nav .bb-btn { padding-inline: 0.7rem; }
+  }
+</style>

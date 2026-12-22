@@ -25,7 +25,7 @@ export function pathInProgress(box: HTMLElement, p: Progress): OpenPath | undefi
     .filter(({ r }) => r.started && !r.done && r.next);
   const last = rememberedJourney();
   const pick = open.find(({ j }) => j.id === last) ?? open[0];
-  return pick && pick.r.next ? { title: pick.j.title, total: pick.j.total, next: { n: pick.r.next.n, href: pick.r.next.href } } : undefined;
+  return pick && pick.r.next ? { title: pick.j.title, total: pick.j.total, next: { n: pick.r.next.n, href: pick.r.nextHref ?? pick.r.next.href } } : undefined;
 }
 
 const STATE_TEXT: Record<string, string> = {

@@ -181,16 +181,24 @@
 
 .bb-promise {
   position: relative;
-  background: var(--bb-yellow);
+  background: linear-gradient(110deg, var(--bb-yellow), #ffe69e);
   color: var(--bb-ink);
-  border: 3px solid var(--bb-ink);
+  border: 1px solid var(--bb-yellow-deep);
   border-radius: var(--bb-radius);
   padding: 1.4rem 1.6rem 1.5rem;
-  box-shadow: 6px 6px 0 var(--bb-ink);
+  box-shadow: var(--bb-shadow);
 }
 
 .bb-promise .bb-eyebrow {
   color: var(--bb-ink);
+}
+.bb-promise .bb-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 1.5rem;
+  height: 0.8rem;
+  margin-right: 0.45rem;
+  background: conic-gradient(var(--bb-ink) 25%, transparent 0 50%, var(--bb-ink) 0 75%, transparent 0) 0 0 / 0.8rem 0.8rem;
 }
 
 /* On a phone the card is tighter, so the finish line, and the autonomous path's two credits lines inside it, come
@@ -233,6 +241,10 @@
 }
 
 .bb-lane > * { margin-block: 0.5rem 0; }
+
+/* These sit side by side and space themselves with gap. Without this, the theme's stacked-block margin
+   pushed every item after the first one down, so pairs looked crooked. */
+.sl-markdown-content :is(.bb-lanes, .bb-compare-pair, .bb-first-run-shots, .bb-fd-picks, .bb-quizbox-head, .bb-step-tools, .bb-helpful-btns) > * { margin-top: 0; }
 .bb-lane ul { padding-inline-start: 1.2rem; }
 .bb-lane-floor { border-top-color: var(--bb-teal); }
 .bb-lane-ceiling { border-top-color: var(--bb-orange); border-style: dashed; border-top-style: solid; }
@@ -297,7 +309,12 @@ details.bb-quiz-option > summary::before {
   margin: 0;
 }
 
-details[open] > summary::before { transform: rotate(45deg); }
+/* Only the site's own chevrons. Every other fold keeps Starlight's marker, which turns 90deg to point down. */
+details.bb-details-box[open] > summary::before,
+details.bb-help[open] > summary::before,
+details.bb-reveal[open] > summary::before,
+details.bb-stuck[open] > summary::before,
+details.bb-quiz-option[open] > summary::before { transform: rotate(45deg); }
 
 details.bb-details-box > :not(summary),
 details.bb-help > :not(summary),
@@ -310,8 +327,34 @@ details.bb-quiz-option > :not(summary) {
 
 details.bb-reveal { border-style: dashed; }
 
+/* A long file name in a quiz question wraps instead of pushing a phone page sideways. */
+.bb-q legend,
+.bb-q-options label,
+.bb-q-why { overflow-wrap: anywhere; }
+
+/* A file the learner has to find in the download is never cut off (play.css gives it an ellipsis). It breaks onto a
+   second line, and the tight line height keeps the header its usual height. */
+.sl-markdown-content .bb-see-compact summary.bb-see-head code.bb-see-file-name {
+  min-width: 8rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
 @media (prefers-reduced-motion: reduce) {
   details > summary::before { transition: none; }
+}
+
+/* On a phone the picture is small, so the zoom hint stays small and leaves the picture readable. */
+@media (max-width: 36rem) {
+  .bb-lab .bb-shot-zoom { inset-inline-end: 0.25rem; bottom: 0.25rem; padding: 0.05rem 0.45rem; font-size: 0.65rem; }
+}
+
+/* Paper cannot scroll or be clicked: file lines wrap, and controls that do nothing on paper are left off. */
+@media print {
+  .bb-see .bb-see-file-box pre,
+  .bb-file-here .bb-prompt-body-file { white-space: pre-wrap; overflow-wrap: anywhere; max-height: none; overflow: visible; }
+  .bb-copy, .bb-shot-zoom, .bb-step-fold:not([open]) { display: none !important; }
 }
 
 /* Exercises */
@@ -330,6 +373,8 @@ details.bb-reveal { border-style: dashed; }
   display: flex;
   gap: 1rem;
   align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--bb-line);
 }
 
 .bb-exercise-head > * {

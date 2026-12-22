@@ -75,7 +75,7 @@ export const PATH_PRACTICES = [
     finish: 'You check four answers against their sources. You catch the one that was made up.',
     receipt: 'Caught a made-up answer',
     corrected: 'caught a made-up answer after reading the source pages',
-    review: { ask: 'Which answer was made up? Type its number.', answer: '3' },
+    review: { ask: 'Which answer was about a topic no page covers? Type its number.', answer: '3' },
   },
 ];
 

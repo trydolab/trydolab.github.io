@@ -25,7 +25,7 @@ Turning the mail flow off stops new runs. Learn says a run already going keeps g
 
 - Open the run history of each flow. Look for runs that are still running or waiting.
 - A run of Bright Bikes - Review draft may wait on its approval. Do not approve an odd draft.
-- Cancel that run. Then cancel its approval too: in E5 the approval stayed open after its run was cancelled.
+- Cancel that run. Then cancel its approval too: in our test run the approval stayed open after its run was cancelled.
 - A Reject records Rejected and sends nothing. No answer in 10 minutes records No answer.
 
 | Run time | Waiting on | What you did |
@@ -60,7 +60,7 @@ Ask an admin. Microsoft Learn describes these. Nobody has tried them on screen f
 
 1. In dev, put the last good build back from its source.
 2. Export it as managed, with the new, higher version.
-3. Import it into test as an upgrade. In E5 the trigger stayed off and the values stayed.
+3. Import it into test as an upgrade. In our test run the trigger stayed off and the values stayed.
 4. Check the mail flow is still off. Run Bright Bikes - Triage core by hand once, with the trigger off.
 5. Switch it on for one [Bright Bikes TEST] email to yourself. Then switch it off.
 
@@ -84,7 +84,7 @@ Learn: [what an agent limit stops](https://learn.microsoft.com/power-platform/ad
 [overage options](https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity#overage-management).
 A Microsoft 365 Copilot licence does not cover runs that start by themselves
 ([billing rates](https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management)).
-At the pay-as-you-go list price of $0.01 a credit, one email is about $0.08 to $0.60. Your agreement may differ.
+At the pay-as-you-go list price of $0.01 a credit, one email is about $0.07 to $0.62. Your agreement may differ.
 
 Our numbers: 6.78 credits an email metered on our standard design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. The cloud flows use none. On the newer designer route we measured 61.7, all billed. Yours will vary.
 

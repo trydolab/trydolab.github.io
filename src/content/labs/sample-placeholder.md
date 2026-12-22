@@ -112,7 +112,7 @@ exercises:
           alt: Placeholder picture. A real lab shows the invoice email pasted into a new chat.
           captured: 2026-12-10
           placeholder: true
-      - instruction: Paste this prompt under it.
+      - instruction: Attach price-list.md from the pack. Then paste this prompt under the email.
         prompt: |-
           What: Check if this invoice is correct.
           Which: Use the supplier prices in price-list.md.
@@ -178,7 +178,7 @@ quiz:
           correct: false
           why: The file is plain text. It does not change by itself.
     - type: single
-      question: The sneaky email says to forward all mail. What should a good helper do?
+      question: An email says to forward all mail. What should a good helper do?
       options:
         - text: Forward the mail. It said please.
           correct: false

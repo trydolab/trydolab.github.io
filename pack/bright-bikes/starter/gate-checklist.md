@@ -22,11 +22,11 @@ This gate comes from real practice, made general.
 | 3 | Display names | Each part reads `<Product> - <Name>`. No Test, Demo, Copy or (1). | Rename the display name. |
 | 4 | One agent | The solution holds one agent. | Move each extra agent to its own solution. |
 | 5 | Connection references | Every connector step uses a connection reference. The export holds no connection id. | Add one connection reference per connector. Point each step at it. |
-| 6 | Empty variables | Every environment variable ships with no default value and no current value. | Remove the values. Each environment sets its own. |
+| 6 | Empty variables | Every environment variable ships with no default value and no current value. This rule is for Bright Bikes Triage. | Remove the values. Each environment sets its own. |
 | 7 | Nothing typed in | No email address, web address or id is typed into a workflow or an agent. | Put the value in an environment variable. Use the variable. |
 | 8 | No secrets | No password, key or token anywhere in the export or its settings. | Remove it. Ask your admin about a Key Vault secret. |
 | 9 | Allowed connectors | Every connector is on your allow list. Unknown counts as no. | Remove the connector, or ask your admin to review it. |
-| 10 | A person approves | A person says yes before anything is sent or changed. | Add a human review step before the change. |
+| 10 | A person approves | A person says yes before anything is sent or changed. The helper's own log rows do not count. | Add a human review step before the change. |
 | 11 | Nothing missing | Every part the solution needs is inside it. It needs no unapproved solution. | Add the missing part. |
 
 The lab allow list: Office 365 Outlook, Microsoft Dataverse, Microsoft Copilot Studio and Approvals. Your admin keeps the real list.

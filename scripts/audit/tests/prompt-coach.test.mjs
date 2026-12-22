@@ -11,6 +11,7 @@ test('coach: empty and junk input score zero without crashing', () => {
   for (const v of ['', '   \n\t', undefined, null, 42]) {
     const a = analysePrompt(v);
     assert.equal(a.empty, true);
+    assert.equal(a.level.name, 'Empty so far');
     assert.equal(a.score, 0);
     assert.equal(a.strong, false);
     assert.ok(segments(v).every((s) => s.part === null));
@@ -32,7 +33,7 @@ test('coach: finds parts in plain sentences without labels', () => {
 test('coach: one word is weak', () => {
   const a = analysePrompt('emails');
   assert.equal(a.score, 0);
-  assert.equal(a.level.name, 'Empty so far');
+  assert.equal(a.level.name, 'Not there yet');
 });
 
 test('coach: curly apostrophes count as Don\u2019t', () => {

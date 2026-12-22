@@ -1,5 +1,5 @@
 id: bb-triage-health
 title: The health check
-who: Before the helper goes near real mail, an architect reviews the whole solution once.
-today: It passed a static check, so people think it is safe. Nobody has tested how it behaves.
-build: A filled 20-line health check, with positive and negative tests for the safety lines.
+who: You review the Bright Bikes helper before Max trusts it with more mail.
+today: The parts look right on paper. That tells Max nothing about what happens after a rejected draft.
+build: A 20-line review with two tests for each safety rule and a decision on readiness.

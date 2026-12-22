@@ -32,7 +32,7 @@ setup:
       - The gate check never starts a run. The resend never calls the agent. Neither uses agent credits.
       - Whether a trigger uses anything while it waits for mail is not measured. TO VERIFY.
     limit:
-      - Send yourself one or two test emails. No more.
+      - Send only the test emails this lab names. Send each one once.
       - Switch it off as soon as you have seen the run.
       - An agent limit turns the agent off, not the flow that calls it. Your switch stops new runs now. Check credits in Monitor the next day.
       - Ask your admin for a fixed credit allocation for the test environment, with no tenant draw and no pay-as-you-go plan.
@@ -47,6 +47,8 @@ verified_on:
 ui_labels:
   - monitor-page
   - pa-trigger-conditions
+  - pp-ev-current-value
+  - pp-objects-environment-variables
   - sr-all-runs
   - sr-approvals-received
   - sr-approve
@@ -66,15 +68,15 @@ first_win_minutes: 5
 starter_pack: bright-bikes
 prev: autonomous-guardrails
 next: level-300-measure-and-scale
-promise: You will let one tagged email to yourself start the helper, then switch it off again.
-scenario: Nobody should paste emails in by hand. A new tagged email should start the work.
+promise: Sort eight emails. Live test? Send only to yourself. Switch the trigger off straight after.
+scenario: Which messages should reach Max's queue? Use the guardrail card first. A paper check alone cannot clear a live test.
 preview: true
 journeys:
   - autonomous-agent
 stage: autonomous
 harness: standard
 access: Copilot Studio, credits and your own mailbox
-licence_name: Copilot Studio access, with Copilot Credits in dev. Ask your admin.
+licence_name: Copilot Studio access, with Copilot Credits where you test. Ask your admin.
 infrastructure:
   licence: needed
   environment: needed
@@ -83,7 +85,7 @@ infrastructure:
   connection_reference: needed
   environment_variable: needed
   credits: needed
-why: A helper that waits to be asked saves little time. A trigger lets it start by itself. But a trigger also runs, and bills, on every email it matches.
+why: A copied message should not cost Max a second review. Check the sender before the agent runs and catch repeats before they reach it.
 model:
   plain: A trigger is a doorbell. A new email rings it. The filter decides which rings count. You test the bell once, then switch it off.
   architect: A solution cloud flow starts on new mail in the Inbox. Its trigger filters on your address and the tag. Trigger conditions skip replies, forwards and auto-replies. A child flow checks the same rules again. It claims the email in a Dataverse table. The table's keys refuse a copy. Then its Ask the agent step calls the agent and waits, about 10 seconds. A person reviews drafts in a separate flow. It runs with its connections' identity. Native agent event triggers are in preview, so this path uses a cloud flow.
@@ -109,6 +111,7 @@ traps:
     breaks: Two runs can both look, find nothing and both go on. A resend also has a new message id.
     fix: Claim the message id and a content key in a table whose key rejects a copy. End the run if the write fails.
   - trap: Going live on paper
+    type: mistake
     breaks: A paper replay shows what should happen. Nobody saw the gates stop real mail.
     fix: Prove the sender gate and the loop guard live, with no run reaching the agent. Then switch on for one email.
   - trap: Forgetting whose access it uses
@@ -116,12 +119,14 @@ traps:
     breaks: The flows act with their connections' account. A shared or admin account can see too much.
     fix: Use your own account in the lab. In real use, agree the account with your admin.
   - trap: Leaving it on after the test
+    type: mistake
     breaks: It keeps running on new matching mail. Credits keep going.
     fix: Turn the mail flow off. Reload and check it says off.
   - trap: Changing a value with the trigger on
+    type: mistake
     breaks: The trigger filter keeps the old value until it is turned off and on. Your gate test then proves nothing.
     fix: Turn the flow off, change the value, then turn it on again.
-keep: A narrow mail trigger with sender, loop and copy guards. Proven live, tested once and switched off.
+keep: Your sender and copy checks. A live test should add one review row. A repeat adds none. Record the off status after reload.
 scenario_id: bb-triage-trigger
 exercises:
   - verb: Set
@@ -131,7 +136,7 @@ exercises:
     outcome: Check the mail flow starts only on your own tagged mail, and keep it off.
     steps:
       - instruction: Open Bright Bikes - Triage mail. Check its trigger is {{ui:sr-new-email-v3}} (1).
-        help: Imported the starter? It is set already, so check each box. Built it by hand? Make a new cloud flow in your solution with this trigger, and give it this name.
+        help: Imported the starter? Work in test. It is set already, so check each box. Built it by hand? Work in dev. Make a new cloud flow in your solution with this trigger. Give it this name.
         screenshot:
           light: /screenshots/autonomous-trigger/at-mail-trigger-card.light.webp
           dark: /screenshots/autonomous-trigger/at-mail-trigger-card.dark.webp
@@ -210,12 +215,12 @@ exercises:
                   y: 241
                   width: 263
                   height: 65
-      - instruction: Save your changes. A new flow is on at its first save (1). Turn it off straight after. Then check {{ui:sr-all-runs}} is empty.
-        help: The designer warns you after the first save. It says the flow is turned on, and will run when triggered. So add the trigger conditions before that save. Our picture is a throwaway test flow, deleted after. Imported the starter? Check its mail flow still says off.
+      - instruction: Built it by hand? Save it. A new flow is on at first save (1). Turn it off straight after. Imported? Check it still says Off. Then check {{ui:sr-all-runs}} shows no new run.
+        help: The designer warns you after the first save. It says the flow is turned on, and will run when triggered. So add the trigger conditions before that save. Our picture shows a new test flow.
         screenshot:
           light: /screenshots/autonomous-trigger/at-new-flow-turned-on.light.webp
           dark: /screenshots/autonomous-trigger/at-new-flow-turned-on.dark.webp
-          alt: A throwaway test flow in dev, after its first save. The line It's turned on and will run when it's triggered is outlined. The flow was then deleted.
+          alt: A new flow in dev, after its first save. The line It's turned on and will run when it's triggered is outlined.
           captured: 2026-12-14
           caption: A new flow is on at its first save.
           highlight:
@@ -248,7 +253,7 @@ exercises:
     tool: Power Automate
     outcome: Make sure only your own new emails reach the agent, once each.
     steps:
-      - instruction: Play the sorting game, Which emails would start it? Sort all eight emails.
+      - instruction: Sort all eight emails in Which emails would start it? Compare a fresh request with a reply.
         help: It needs no sign-in. It is linked under Risky design vs good design on this page.
         see:
           kind: page
@@ -329,11 +334,11 @@ exercises:
     title: The sender gate, live, before the real test (ceiling)
     minutes: 5
     tool: Power Automate and Outlook
-    outcome: See the sender gate stop real mail. No run starts.
+    outcome: Check that the wrong sender starts no run. Switch the flow off straight after the test.
     steps:
       - instruction: "Set the current value of Bright Bikes - Approver address to nobody@example.invalid (1). Then switch the mail flow on: open the \"...\" menu at the top, and select the word {{ui:sr-flow-enabled}}. Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight."
         caution: credits
-        help: "In the managed test solution, this value is read-only. Learn says the value is an unmanaged part. So set it from the Default Solution, or at import with a deployment settings file. Change the value while the flow is off. The trigger only reads a new value when it is turned on again. This proves the gate on real mail. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-on}} button in the bar."
+        help: "In the managed test solution, this value is read-only. Learn says the value is an unmanaged part. So open Solutions, then Default Solution. Open {{ui:pp-objects-environment-variables}}, then Bright Bikes - Approver address. Change {{ui:pp-ev-current-value}}, then save. Or set it at import with a deployment settings file. Change the value while the flow is off. The trigger only reads a new value when it is turned on again. This proves the gate on real mail. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-on}} button in the bar."
         screenshot:
           light: /screenshots/autonomous-trigger/at-approver-nobody.light.webp
           dark: /screenshots/autonomous-trigger/at-approver-nobody.dark.webp
@@ -346,7 +351,7 @@ exercises:
               - n: 1
                 box: { x: 1497, y: 632, width: 411, height: 188 }
       - instruction: "Send yourself one email with the subject [Bright Bikes TEST] Gate check. Wait two minutes. Check no run started (1)."
-        help: In E5 the trigger checked the mail and skipped it. It fired 0 runs. Write what you saw on your guardrail card.
+        help: In our test run, the trigger checked the mail and skipped it. It fired 0 runs. Older rows in the picture are earlier tests. Write what you saw on your guardrail card.
         screenshot:
           light: /screenshots/autonomous-trigger/at-gate-no-run.light.webp
           dark: /screenshots/autonomous-trigger/at-gate-no-run.dark.webp
@@ -385,14 +390,14 @@ exercises:
       - problem: The gate email started a run.
         fix: Turn the flow off now. Check you changed the value while it was off, then turned it on. Try again.
   - verb: Switch
-    title: It on for one test email (ceiling)
+    title: One test email, then switch off (ceiling)
     minutes: 8
     tool: Power Automate and Outlook
     outcome: Let one tagged email to yourself start one run. See a reply skipped and a resend refused.
     steps:
       - instruction: "Switch the mail flow on: open the \"...\" menu at the top. Select the word {{ui:sr-flow-enabled}} (1). Switch it off again straight after the test. A flow left on keeps watching your inbox, even overnight."
         caution: credits
-        help: "The live gate row on your guardrail card must be ticked first. A paper row cannot unlock this step. From now on, every new [Bright Bikes TEST] email from you starts a run. Send only one. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-on}} button in the bar."
+        help: "The live gate row on your guardrail card must be ticked first. A paper row cannot unlock this step. From now on, every new [Bright Bikes TEST] email from you starts a run. Send only the emails this exercise names. Select the word, not just the switch beside it. The switch alone often does nothing. Status changes only after a reload. Until 14 December 2026, this was a {{ui:sr-turn-on}} button in the bar."
         screenshot:
           light: /screenshots/autonomous-trigger/at-mail-turn-off.light.webp
           dark: /screenshots/autonomous-trigger/at-mail-turn-off.dark.webp
@@ -404,19 +409,19 @@ exercises:
             marks:
               - n: 1
                 box: { x: 1598, y: 94, width: 243, height: 62 }
-      - instruction: Send yourself one email. Use the subject [Bright Bikes TEST] Status of my bike. Paste in the words of 02-status.eml.
-        help: Send it only to your own address. One email is enough.
+      - instruction: Send yourself one email. Use the subject [Bright Bikes TEST] Status of my bike. Paste the message from emails/02-status.eml.
+        help: Send it only to your own address. Copy from Hello down to Priya, not the top lines.
         see:
           kind: page
           says: One email, to yourself, with the exact tag in the subject.
       - instruction: Wait about two minutes. Check one run started (1). Then check the log has one new row that says Needs review.
-        help: In E5 the mail arrived in about a minute, and the run took about 10 seconds. In the log table, Status hides under +23 more. Open it to show Status.
+        help: In our test run the mail arrived in about a minute. The run took about 10 seconds. To see the log, open the solution, then Tables, then Bright Bikes - Triage log. Status hides under +23 more, so open that.
         screenshot:
           light: /screenshots/autonomous-trigger/at-mail-one-run.light.webp
           dark: /screenshots/autonomous-trigger/at-mail-one-run.dark.webp
           alt: Triage mail 28-day run history. The 04:03 AM run, 9 seconds, Succeeded, is outlined.
           captured: 2026-12-14
-          caption: One email, one run, one row.
+          caption: The outlined run is your email. The row above is a resend.
           highlight:
             mode: burned
             marks:
@@ -427,7 +432,7 @@ exercises:
                   width: 1119
                   height: 66
       - instruction: "Reply to that email, so its subject starts with RE:. Wait two minutes. Check no new run started (1)."
-        help: This is the loop guard. The sender and the tag match now, so only the reply rule can stop it. A reply that started a run could start the next one. In E5 the reply started no run. Write the result on your guardrail card.
+        help: This is the loop guard. The sender and the tag match now, so only the reply rule can stop it. A reply that started a run could start the next one. In our test run the reply started no run. Older rows in the picture are earlier tests. Write the result on your guardrail card.
         screenshot:
           light: /screenshots/autonomous-trigger/at-reply-no-run.light.webp
           dark: /screenshots/autonomous-trigger/at-reply-no-run.dark.webp
@@ -439,8 +444,8 @@ exercises:
             marks:
               - n: 1
                 box: { x: 371, y: 355, width: 964, height: 71 }
-      - instruction: Send the same email again, as a new email. Find its run (2), above the first one (1). Check it ends as a duplicate, before the agent.
-        help: A resend gets a new message id. The content key catches it. In E5 that run took under a second. Open the core run to see Claim the message refuse it. An agent call here means the claim failed. Turn the flow off and fix it.
+      - instruction: Send the same email again, as a new email. Find its run (2), above the first one (1). Open its core run. Check Ask the agent did not run.
+        help: A resend gets a new message id. The content key catches it. In our test run that took under a second. The mail run still says Succeeded. To find the core run, open Bright Bikes - Triage core and pick the newest run. There, Claim the message refuses the copy. An agent call here means the claim failed. Turn the flow off and fix it.
         screenshot:
           light: /screenshots/autonomous-trigger/at-mail-two-runs.light.webp
           dark: /screenshots/autonomous-trigger/at-mail-two-runs.dark.webp
@@ -462,16 +467,16 @@ exercises:
                   y: 345
                   width: 1119
                   height: 66
-    result_check: One email to yourself started one run and one Needs review row. The reply started no run. The resend ended as a duplicate.
+    result_check: One new row says Needs review. The reply started no run. The resend stopped as a duplicate. Switch the mail flow off now.
     reveal: That one run is the helper working by itself. It still waits for you. That is the good design.
     check:
       question: The trigger is on. How many test emails should you send?
       correct:
-        answer: One or two, only to yourself.
-        why: Each matching email starts a run and uses credits.
+        answer: Only the few this lab names, to yourself.
+        why: Each matching email starts a run. Runs that reach the agent use credits.
       incorrect:
         answer: All ten pack emails, to be sure.
-        why: Hold the brakes! That is ten runs, and about 80 to 600 credits.
+        why: Hold the brakes! That is ten runs, and about 70 to 620 credits.
     stuck:
       - problem: No run started.
         fix: The subject must hold the exact tag, in the Inbox, from you. Wait two more minutes. Send one new email.
@@ -503,7 +508,7 @@ exercises:
         screenshot:
           light: /screenshots/autonomous-trigger/at-approve-choice.light.webp
           dark: /screenshots/autonomous-trigger/at-approve-choice.dark.webp
-          alt: The approval panel. {{ui:sr-choose-your-response}}, {{ui:sr-approve}}, is outlined. It was then changed to Reject.
+          alt: The approval panel. {{ui:sr-choose-your-response}} shows {{ui:sr-approve}}, and is outlined.
           captured: 2026-12-14
           caption: Approving records your yes. It sends nothing.
           highlight:
@@ -516,7 +521,7 @@ exercises:
                   width: 379
                   height: 90
       - instruction: Check no run is still running. Then check no review waits in {{ui:sr-approvals-received}} (1).
-        help: Learn says a run already going keeps going until it ends. Cancel a waiting review run, then cancel its approval too. In E5 the approval stayed open after its run was cancelled.
+        help: Learn says a run already going keeps going until it ends. Cancel a waiting review run, then cancel its approval too. In our test run the approval stayed open after its run was cancelled.
         screenshot:
           light: /screenshots/autonomous-trigger/at-approvals-received-empty.light.webp
           dark: /screenshots/autonomous-trigger/at-approvals-received-empty.dark.webp
@@ -536,8 +541,8 @@ exercises:
         see:
           kind: page
           says: Your inbox has no test mail left.
-      - instruction: Tomorrow, open {{ui:monitor-page}} for the agent. Note the billed credits for your test (1). The date range sits at the top (2).
-        help: Credits show the next day. Monitor shows billed credits only. Your admin can also see them under {{ui:sr-manage-agents}}. Our usage report, read the next day, showed 6.78 metered and 0.78 billed an email, measured in our demo tenant, 14 Dec 2026.
+      - instruction: Tomorrow, open Bright Bikes - Inbox helper, then {{ui:monitor-page}}. Note the billed credits for your test (1). The date range sits at the top (2).
+        help: Credits show the next day. Shows 0 today? That is normal. Monitor shows billed credits only. Your admin can also see them under {{ui:sr-manage-agents}}. Our usage report, read the next day, showed 6.78 metered and 0.78 billed an email, measured in our demo tenant, 14 Dec 2026.
         screenshot:
           light: /screenshots/autonomous-trigger/asr-monitor-credits.light.webp
           dark: /screenshots/autonomous-trigger/asr-monitor-credits.dark.webp
@@ -611,7 +616,7 @@ quiz:
         - text: A run for every matching email
           correct: true
           why: That is what a trigger does.
-        - text: AI steps, and their credits, inside each run
+        - text: AI steps and credits, in runs that reach the agent
           correct: true
           why: In our demo one email was 6.78 credits metered on our standard route, and 61.7 on the newer designer route.
         - text: Nothing, once an agent limit is set
@@ -633,9 +638,9 @@ finish:
   takeaways:
     - The mail flow starts only on your own mail with the exact test tag. Replies start nothing.
     - The sender check and the claim keep strangers and copies out.
-    - You proved the gates live before the real test.
-    - One email to yourself started one run, and it waited for your yes.
-    - You switched it off and checked it after a reload.
+    - Paper checks are practice. Prove the sender gate live before the test run.
+    - One test email to yourself should leave one review row. Approval sends nothing.
+    - Switch the trigger off straight after the test. Reload and check it stayed off.
   cleanup:
     - Turn the mail flow off. Reload. Check it says off.
     - Cancel any review still waiting, and its approval too.

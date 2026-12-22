@@ -67,11 +67,20 @@ test.describe('Retrieval path pages', () => {
       await expect(chips.locator('[data-last-verified] time')).toHaveAttribute('datetime', '2026-12-14');
       await expect(page.locator('[data-last-verified]')).toHaveCount(1);
       await expect(page.locator('.bb-details')).not.toContainText('Checked on');
-      // The need line names the licence, says nothing to build, and comes before the scenario card.
+      // The need line names the licence, says what must exist first, and comes before the scenario card.
       const line = page.locator('[data-need-line]');
       await expect(line).toContainText(`You need: ${l.licence_name}`);
-      await expect(line).toContainText('Nothing to build or set up first.');
-      await expect(line.locator('[data-start-step]')).toHaveAttribute('href', '#exercise-1-title');
+      if (slug === R4) {
+        // Integration critic (navigation round): R4 tests an agent you made in R1 or R2, so it says so, with links back.
+        await expect(line.locator('[data-prior-agent]')).toHaveText('An Agent Builder agent you made in Build a web research agent or Ground it in your files. No Power Platform setup.');
+        await expect(line.locator('[data-prior-agent] a').first()).toHaveAttribute('href', `${BASE}/labs/${R1}/?journey=retrieval-agent`);
+        await expect(line).not.toContainText('Nothing to build');
+      } else {
+        await expect(line).toContainText('Nothing to build or set up first.');
+      }
+      // The path bar's bright button starts step 1; the need line no longer repeats it (navigation round).
+      await expect(line.locator('[data-start-step]')).toHaveCount(0);
+      await expect(page.locator('[data-journey-bar="top"] [data-journey-begin]')).toHaveAttribute('href', '#exercise-1-title');
       expect((await line.boundingBox())!.y).toBeLessThan((await page.locator('[data-scenario-card]').boundingBox())!.y);
       // The seven rows wait in a closed fold. The five foundation rows say Not needed.
       const need = page.locator('[data-what-you-need]');
@@ -149,6 +158,7 @@ test.describe('Retrieval path pages', () => {
 
   test('All labs lists the path in order, with its own floor and the date it was walked', async ({ page }) => {
     await page.goto(`${BASE}/labs/`);
+    await page.locator('#by-level > summary').click();
     const cards = page.locator('[data-level-section="100"] [data-lab-card]');
     const titles = await cards.locator('h3').allInnerTexts();
     const at100 = [R0, R1, R4].map((s) => titles.indexOf(lab(s).title));

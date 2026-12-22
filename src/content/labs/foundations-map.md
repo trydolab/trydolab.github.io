@@ -34,8 +34,8 @@ successor: null
 first_win_minutes: 5
 prev: null
 next: foundations-environments
-promise: You can say where each kind of helper lives, and which ones go in a solution.
-scenario: The team looks at its two helper ideas and asks where each one should live.
+promise: "Map two jobs: answering a handbook question and logging a request. Decide which needs a solution."
+scenario: Trace each job from the staff member's question to the result. Which helper must do more than read?
 preview: true
 placeholder: true
 journeys:
@@ -68,16 +68,17 @@ traps:
   - trap: Skipping the map, then building a task agent in Default
     breaks: Moving it later means extra checks on every part and its name.
     fix: Pick a dev room and your own solution before the first click.
-keep: A one-page map with your own answers to one question. Where do we build each kind of helper?
+keep: "A map for the team: handbook answers in Agent Builder, the request flow in Copilot Studio. Mark what travels with the solution."
 scenario_id: foundations-where-it-lives
 exercises:
   - verb: Read
     title: The map and its words
     minutes: 5
     tool: This page
-    outcome: Point at each side of the map and say what lives there.
+    outcome: Match the two desk jobs to the two sides of the map.
     steps:
-      - instruction: Read the map under In plain words, then the words under it.
+      - instruction: Open Details near the top. Follow the map under In plain words.
+        help: Start with a question about leave.
         see:
           kind: page
           says: The map shows two sides. Microsoft 365 is on the left. The Power Platform is on the right.
@@ -113,10 +114,11 @@ exercises:
           kind: page
           says: Two empty piles, side by side.
       - instruction: Sort six things. An Agent Builder agent, a Cowork skill, a Copilot Studio agent. A workflow, a canvas app, a Teams chat.
+        help: A canvas app is a screen you design in Power Apps. A Teams chat is people talking.
         see:
           kind: page
           says: Six things. Each one goes in one pile.
-      - instruction: Check your piles against the answer in the help.
+      - instruction: Check the answer in the help. Count three things in each pile.
         help: Goes in a box, a solution. The Copilot Studio agent, the workflow and the canvas app. Needs no box. The Agent Builder agent, the Cowork skill and the Teams chat.
         see:
           kind: page
@@ -147,12 +149,12 @@ exercises:
       - instruction: Read part 1. Find the prefix at the front of each inside name.
         see:
           kind: page
-          says: Each inside name starts with rqd_ in a coloured mark.
-      - instruction: Read part 2. Say what travels in the box, and what stays.
+          says: Most inside names start with rqd_. Workflows show none.
+      - instruction: Use part 2 to name one thing you would move and one you would leave behind.
         see:
           kind: page
           says: Labels and note names travel. The keys stay in each room.
-    result_check: You can name one thing that travels and one that stays.
+    result_check: Your map shows which part moves with the solution. The key stays in its room.
     reveal: The box carries labels, not keys. That is why a helper can move safely.
     check:
       question: Which travels inside the solution, the connection or the connection reference?

@@ -29,7 +29,7 @@ setup:
     could_cost:
       - The floor is on paper. It starts no runs and uses no credits.
       - A pipeline deployment is not an agent run. We have not measured its credits. TO VERIFY.
-      - A flow arrives in the state it was exported in. Exported on, the mail flow would start runs at once.
+      - On a first deploy, a flow arrives as exported. Exported on, the mail flow would start runs at once.
       - Then each matching email is 6.78 credits metered on our design, and 0.78 billed in our demo, measured in our demo tenant, 14 Dec 2026. On the newer designer route we measured 61.7.
     limit:
       - Export with the mail flow off. Check it is off in test right after the deployment.
@@ -42,7 +42,7 @@ credits_estimate:
 last_verified: 2026-12-13
 verified_on:
   surface: Power Apps solutions and pipelines (not walked yet)
-  tenant: Not walked yet. No pipeline run was captured.
+  tenant: Not walked yet. We have no pictures of a pipeline run.
   locale: en-US
 ui_labels:
   - pp-application-users
@@ -63,8 +63,8 @@ first_win_minutes: 5
 starter_pack: bright-bikes
 prev: foundations-managed-unmanaged
 next: autonomous-stop-and-rollback
-promise: You will have a gate checklist that fails closed, and a sample release that passes it.
-scenario: More shops want the helper. Every release must take the same road, through a gate.
+promise: Reject a faulty sample release. Fix three checks and run all eleven again.
+scenario: Check the release on paper. Who owns each part? If you cannot tell where approvals go, should the release move?
 preview: true
 placeholder: true
 journeys:
@@ -111,7 +111,7 @@ traps:
     type: mistake
     breaks: Checker reads the files. It never runs the helper.
     fix: Run checker. Then replay your test emails in test, with the trigger off.
-keep: A gate checklist you can run on any release. In the ceiling, one pipeline run to test.
+keep: The gate checklist and a release record for the reviewer. A pass lets the reviewer decide. It is not approval to go live.
 scenario_id: bb-triage-pipeline
 exercises:
   - verb: Run
@@ -142,7 +142,7 @@ exercises:
           says: Each row says when it is a yes, and how to fix a no.
           start: 18
           lines: 13
-      - instruction: Count your nos. Write the result in the words of part 4.
+      - instruction: List the numbers of the failed checks. Use part 4 to record the result.
         see:
           kind: file
           file: starter/gate-checklist.md
@@ -193,7 +193,7 @@ exercises:
           says: The default publisher, with the prefix new.
           start: 16
           lines: 2
-      - instruction: Give the fixed export a new version, 1.0.0.2. Run all eleven checks again in your head.
+      - instruction: Mark the fixed sample as version 1.0.0.2. Score all eleven checks again, not just the three you fixed.
         see:
           kind: file
           file: starter/gate-checklist.md
@@ -226,7 +226,7 @@ exercises:
     title: The stages and who owns what
     minutes: 7
     tool: Pen and paper
-    outcome: Draw your belt, and put each owner in the right place.
+    outcome: Draw the stages and mark who owns each move.
     steps:
       - instruction: Draw three rooms in a row. Dev, then test, then production. Put a gate between each pair.
         see:
@@ -239,7 +239,7 @@ exercises:
         help: Learn says the host cannot also be your dev environment. The host should be production.
         see:
           kind: page
-          says: The architect's view above says where the host sits.
+          says: Open Details near the top. The architect view says where it sits.
       - instruction: Put the owners on your drawing. The deployment identity rides the belt. Runtime connections live in each room. You stay in dev.
         see:
           kind: file
@@ -247,7 +247,7 @@ exercises:
           says: Four owners. The deployment identity is not a person and not a connection.
           start: 59
           lines: 6
-      - instruction: Label each gate. Dev to test gets the checklist. Test to production gets the checklist, then a named person.
+      - instruction: Label both gates. Put the checklist at each one and a named reviewer before production.
         see:
           kind: file
           file: starter/gate-checklist.md
@@ -300,7 +300,7 @@ exercises:
             - n: 1
               selector: "text=Security roles"
       - instruction: On the test stage, check {{ui:pp-is-delegated-deployment}} is ticked (1). Check it uses {{ui:pp-service-principal}} (2).
-        help: Stage owner is the other choice. Learn says it cannot deploy connection references for OAuth connections.
+        help: Stage owner is the other choice. Learn says it cannot deploy connection references for OAuth connections. A delegated run waits for approval. Ask your admin for an approval flow.
         screenshot:
           light: /screenshots/sample/placeholder-light.svg
           dark: /screenshots/sample/placeholder-dark.svg
@@ -336,7 +336,7 @@ exercises:
     result_check: The deployment app user is in the host and in test, with its roles. The test stage deploys as a service principal. A gate waits on each stage.
     reveal: The maker asks. The service principal imports. A person decides. Three jobs, three identities.
     check:
-      question: Who imports the solution into test?
+      question: In this delegated setup, who imports into test?
       correct:
         answer: The deployment identity, a service principal.
         why: With a delegated stage, the maker needs no import rights in the target.
@@ -355,7 +355,7 @@ exercises:
     outcome: Check your solution, then send one release to test and read its run.
     steps:
       - instruction: In dev, select Bright Bikes Triage in the solutions list. Open {{ui:pp-solution-checker}} in the command bar and run it (1). When it finishes, open {{ui:pp-checker-view-results}} from the same menu (2).
-        help: A run can take a few minutes. Severities run from Critical to Informational. Checker reads files only. A clean report is not proof of safe behaviour.
+        help: Run sits just above View results in that menu. A run can take a few minutes. Severities run from Critical to Informational. Checker reads files only. A clean report is not proof of safe behaviour.
         screenshot:
           light: /screenshots/foundations-pipelines/fp-solution-checker-menu.light.webp
           dark: /screenshots/foundations-pipelines/fp-solution-checker-menu.dark.webp
@@ -377,8 +377,8 @@ exercises:
                   y: 141
                   width: 238
                   height: 58
-      - instruction: Open the solution's pipelines page. On the test stage, select {{ui:pp-deploy-here}} (1).
-        help: Your admin sets up the pipeline host and its stages first. With no stages, this page says so. In our demo, Create new pipeline said "No environments found". That was even after Managed Environments was turned on for the target (15 December 2026). So the host setup needs an admin. Ask yours before this step. That is why it has no picture yet.
+      - instruction: Open Bright Bikes Triage. Select Pipelines on the left. On the test stage, select {{ui:pp-deploy-here}} (1).
+        help: Your admin sets up the pipeline host and its stages first. With no stages, the page says so. In our demo, setting one up needed an admin.
         screenshot:
           light: /screenshots/sample/placeholder-light.svg
           dark: /screenshots/sample/placeholder-dark.svg
@@ -390,7 +390,7 @@ exercises:
             - n: 1
               selector: "role=button[name='Deploy here']"
       - instruction: Choose to deploy now, not later, and go on. Check each connection (1) and each variable value (2) for test. Then start the deployment.
-        help: Use your own test connections. Set the subject tag to [Bright Bikes TEST] and the approver to your own address. The deploy now choice has no label yet. TO VERIFY.
+        help: Use your own test connections. Set the subject tag to [Bright Bikes TEST] and the approver to your own address. The words for the deploy now choice are TO VERIFY.
         screenshot:
           light: /screenshots/sample/placeholder-light.svg
           dark: /screenshots/sample/placeholder-dark.svg
@@ -404,7 +404,7 @@ exercises:
             - n: 2
               selector: "[aria-label*='environment variable' i]"
       - instruction: Select {{ui:pp-run-history}} (1). Find your run. It waits at the gate, then shows a clear result.
-        help: Waiting a long time? Ask your admin if the gate flow is on. A pipeline deploys a managed solution. A flow arrives in the state it was exported in. The next step checks it. Our picture is from a demo with no host. It shows no stages and no runs.
+        help: Waiting a long time? Ask your admin if the gate flow is on. A pipeline deploys a managed solution. The next step checks the flow. Our picture has no pipeline set up, so no runs.
         screenshot:
           light: /screenshots/foundations-pipelines/fp-pipelines-page.light.webp
           dark: /screenshots/foundations-pipelines/fp-pipelines-page.dark.webp
@@ -421,7 +421,7 @@ exercises:
                   width: 128
                   height: 68
       - instruction: The moment the deploy ends, open the solution in test. Check Bright Bikes - Triage mail says off (1). Reload. Check again.
-        help: A flow arrives in the state it was exported in. A flow exported on can start runs at once. On? Turn it off now. Then export the next version from dev with it off.
+        help: On a first deploy, a flow arrives as exported. Exported on, it can start runs at once. On? Turn it off now. Then export the next version from dev with it off.
         screenshot:
           light: /screenshots/sample/placeholder-light.svg
           dark: /screenshots/sample/placeholder-dark.svg
@@ -446,7 +446,7 @@ exercises:
       - problem: I cannot see the pipelines page.
         fix: Pipelines show only in an unmanaged solution in dev. Not in the default solution, and not in test.
       - problem: The run says it is pending.
-        fix: It waits for the gate. Ask your admin to check the gate flow and the approver.
+        fix: It waits for the gate. Ask your admin to check the gate flow and the approver. Delegated runs also need the approval flow.
       - problem: The deployment failed.
         fix: Read the error in run history. Fix that one thing, bump the version, and ask again.
 quiz:
@@ -511,9 +511,9 @@ finish:
     - No answer, an error or a time-out means Rejected.
     - Solution checker is static. It is not proof of safe behaviour.
   cleanup:
-    - Check that the mail flow in test is off. A flow arrives in the state it was exported in. A pipeline deployment was not tried live yet. TO VERIFY.
+    - Check that the mail flow in test is off. A pipeline deploy is TO VERIFY.
     - Leave the pipeline and the app user to your admin. Do not delete them yourself.
-    - Want test empty again? Ask your admin first. Removing a managed solution also removes its parts. TO VERIFY what else goes.
+    - Want test empty again? Ask your admin first. Removing a managed solution also removes its parts and table data.
     - Keep gate-checklist.md and your release record. The next lab uses them.
 sources:
   - title: Flow state after a solution import (Microsoft Learn)

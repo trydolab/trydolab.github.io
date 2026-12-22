@@ -1,0 +1,123 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import { JOURNEYS, STAGE_PRODUCT } from '../../data/journeys';
+import { isDraft } from '../../lib/lab-schema.mjs';
+import { modules } from '../../data/modules';
+import { platformAnchor, routeFamily } from '../../lib/module-catalogue';
+import PracticeDesk from '../../components/mini-labs/PracticeDesk.astro';
+import '../../styles/field-guide.css';
+import CatalogueBack from '../../components/modules/CatalogueBack.astro';
+
+export function getStaticPaths() {
+  return modules.map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }));
+}
+
+const { lesson } = Astro.props;
+const { platform, title, outcome, minutes, level, exercises, topics, next, sources } = lesson;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const catalogue = `${base}/labs/`;
+const productLink = `${catalogue}#${platformAnchor(platform)}`;
+const destination = next.href.split(/[?#]/)[0];
+const lab = (await getCollection('labs')).find((l) => `/labs/${l.data.slug}/` === destination)?.data;
+const path = JOURNEYS.find((j) => `/journeys/${j.id}/` === destination);
+const related = modules.find((m) => `/modules/${m.slug}/` === destination);
+const product = lab?.products[0] ?? (path && STAGE_PRODUCT[path.stage]) ?? related?.platform;
+---
+
+<StarlightPage frontmatter={{ title, description: `${platform}: ${outcome}`, template: 'splash', tableOfContents: false }}>
+  <div class="lesson not-content" data-lesson={lesson.slug} data-platform={routeFamily(platform)}>
+    <CatalogueBack />
+    <nav aria-label="Module catalogue" class="trail" data-pagefind-meta={`title:${platform}: ${title}`}>
+      <a href={`${catalogue}#modules`} data-back-to-catalogue>Back to modules</a>
+      <span aria-hidden="true">/</span>
+      <a class="bb-platform" href={productLink}>{platform}</a>
+      <strong>{minutes} min · Level {level} · {exercises.length} {exercises.length === 1 ? 'exercise' : 'exercises'}</strong>
+    </nav>
+    <p class="goal" data-pagefind-weight="0.1">{outcome}</p>
+    <p class="note" data-pagefind-ignore>Simulation with made-up data. No sign-in or charges. Nothing is sent or changed outside this page.</p>
+    <p class="topics" data-pagefind-weight="0.4">{topics.join(' · ')}</p>
+
+    <nav class="sequence" aria-label="Exercises" data-pagefind-ignore>
+      {exercises.map((e, i) => <a href={`#exercise-${i + 1}`}><span>{i + 1}</span><span>{e.title}</span></a>)}
+    </nav>
+    {exercises.map((e, i) => (
+      <section id={`exercise-${i + 1}`} aria-labelledby={`exercise-heading-${i + 1}`} tabindex="-1" data-pagefind-ignore>
+        <div class="heading">
+          <strong>Exercise {i + 1} of {exercises.length}</strong>
+          <h2 id={`exercise-heading-${i + 1}`}>{e.title}</h2>
+        </div>
+        <PracticeDesk mini={e} slug={lesson.slug} exercise={i + 1} />
+        <p class="takeaway">{e.takeaway}</p>
+        {i + 1 < exercises.length && (
+          <a class="bb-btn" href={`#exercise-${i + 2}`}>Next: {exercises[i + 1].title} <span aria-hidden="true">→</span></a>
+        )}
+      </section>
+    ))}
+    <aside aria-label="Optional next steps" data-pagefind-ignore>
+      <h2>Go further</h2>
+      <p>This practice does not mark a full lab done. Check access and costs before using a real product.</p>
+      <a class="next" href={`${base}${next.href}`}>
+        {product && <strong>{product} · {lab ? (isDraft(lab) ? 'Full lab (draft)' : 'Full lab') : path ? 'Path' : 'Module'}</strong>}
+        {next.label} <span aria-hidden="true">→</span>
+      </a>
+      <details>
+        <summary>Product guides</summary>
+        <ul>{sources.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}</ul>
+      </details>
+      <a href={`${catalogue}#modules`} data-back-to-catalogue>Back to modules</a>
+    </aside>
+  </div>
+</StarlightPage>
+
+<script>
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-lesson] section')];
+  const sequence = document.querySelector<HTMLElement>('.sequence')!;
+  const links = sequence.querySelectorAll<HTMLAnchorElement>('a');
+  function showExercise(initial = false) {
+    const target = sections.find((s) => s.id === location.hash.slice(1));
+    const active = target ?? sections[0];
+    for (const s of sections) s.hidden = s !== active;
+    for (const a of links) {
+      if (a.hash === `#${active.id}`) a.setAttribute('aria-current', 'step');
+      else a.removeAttribute('aria-current');
+    }
+    if (target || !initial) {
+      // Native fragment navigation can run again on load. Reserve the actual step strip, including wrapped names.
+      active.style.scrollMarginTop = `${sequence.offsetHeight}px`;
+      active.focus({ preventScroll: true });
+      active.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+  showExercise(true);
+  addEventListener('hashchange', () => showExercise());
+</script>
+
+<style>
+  h2 { margin: 0; font-size: 1.5rem; line-height: 1.15; text-wrap: balance; }
+  .heading h2::after { display: none; }
+  a:not(.bb-btn), summary { color: var(--bb-accent-text); font-weight: 700; padding-block: 0.55rem; }
+  a:not(.bb-btn) { display: inline-block; }
+  summary { cursor: pointer; }
+  .next strong { display: block; color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
+  .trail, .sequence { display: flex; align-items: center; flex-wrap: wrap; gap: 0.2rem 0.65rem; }
+  .trail { border-bottom: 1px solid var(--bb-line); padding-bottom: 0.3rem; margin-bottom: 0.65rem; }
+  .trail .bb-platform { color: var(--bb-route-ink); }
+  .trail strong, .topics, .heading strong { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+  .lesson .topics { margin-top: 0.3rem; color: var(--bb-route-ink); font-weight: 700; }
+  .sequence { gap: 0.45rem; align-items: stretch; margin-block: 1.2rem 0.55rem; }
+  .sequence a { flex: 1 1 12rem; display: flex; align-items: center; gap: 0.45rem; padding: 0.5rem; color: var(--sl-color-white); font-size: var(--sl-text-sm); line-height: 1.25; text-decoration: none; border-bottom: 3px solid var(--bb-line); }
+  .sequence a:hover, .sequence a[aria-current] { border-color: var(--bb-route-ink); background: var(--bb-route-soft); }
+  .sequence span:first-child { flex: none; text-align: center; width: 1.65rem; line-height: 1.65rem; border-radius: 50%; background: var(--bb-chip-bg); }
+  .sequence [aria-current] span:first-child { color: var(--bb-ink); background: var(--bb-yellow); }
+  section:focus-visible { outline: none; }
+  aside { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--bb-line); }
+  @media (max-width: 60rem) {
+    .sequence:has([aria-current]) a { flex: 1; justify-content: center; padding: 0.35rem; }
+    .sequence:has([aria-current]) span + span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    h2 { font-size: 1.3rem; }
+  }
+  @media (min-width: 52rem) {
+    .trail strong { margin-inline-start: auto; }
+  }
+</style>

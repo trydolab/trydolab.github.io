@@ -45,8 +45,8 @@ successor: null
 first_win_minutes: 5
 prev: cowork-plugins-share
 next: cowork-safe-delegation
-promise: You will save rules once, in a project, and see a second task follow them.
-scenario: Day one needs a schedule. Then the welcome email. Both must follow the same rules.
+promise: Make a two-day schedule and a welcome draft from one set of rules. Check both against the same facts.
+scenario: The first session starts at 09:30 in Room 2B. Will the second task get that right without a reminder?
 preview: true
 placeholder: false
 sample: false
@@ -64,9 +64,9 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: optional
-why: Rules you repeat in every prompt get forgotten or typed wrong. A project holds them once. Every task in it starts from the same rules.
+why: Rules you repeat in every prompt get forgotten or typed wrong. A project holds them once. New tasks there start with them, but still check each answer.
 model:
-  plain: A project is a folder for tasks that belong together. A rules file in it tells every task how to work. Only you can see it.
+  plain: A project is a folder for tasks that belong together. A rules file in it guides the tasks you start there. Only you can see it.
   architect: Projects exist in Cowork and Chat. Learn describes project instructions that win over your general instructions. On 14 December 2026 our account showed none, and Edit project held only the name and colour. Project context holds files, and a listed file is not always used. Output files cannot be removed yet.
 traps:
   - trap: Putting the rules in one chat, not in the project
@@ -78,9 +78,10 @@ traps:
     breaks: A file name is not a sign-off. A wrong time still goes out.
     fix: Check every fact against the fact table. A person says yes.
   - trap: Using real names or private details in practice
+    type: mistake
     breaks: Learn says project output files cannot be removed yet.
     fix: Use only the made-up facts on this page.
-keep: A practice project with a rules file, and proof that a second task reused it.
+keep: One rules file or paper checklist. Compare the two tasks before the team lead approves a welcome message.
 scenario_id: cowork-welcome-week
 exercises:
   - verb: Create
@@ -89,7 +90,7 @@ exercises:
     tool: Cowork, or paper
     outcome: Make a project named Welcome week practice.
     steps:
-      - instruction: Find {{ui:cw-projects}} (1) in the menu on the left. Select the plus sign next to it.
+      - instruction: Open Copilot on the Home tab. Select the plus sign next to {{ui:cw-projects}} (1).
         help: It sits in the left menu, below Workspaces. No Cowork? Write Welcome week practice at the top of your paper.
         screenshot:
           light: /screenshots/cowork-projects/c2-projects-plus.light.webp
@@ -161,8 +162,8 @@ exercises:
         see:
           kind: page
           says: One small file holds the rules and the facts. Its name says what it is.
-      - instruction: On the project page, open {{ui:cw-project-context}}. Select {{ui:cw-add-to-project-context}} (1). Add your rules file (2).
-        help: You can upload the file, or attach it from OneDrive. Learn also describes a box for project instructions. Our account had none. If yours has one, paste the rules there too.
+      - instruction: On the project page, open {{ui:cw-project-context}}. Select the plus sign (1) to add your file (2).
+        help: The plus sign is called {{ui:cw-add-to-project-context}}. Upload the file, or attach it from OneDrive. Learn also describes project instructions, in the three-dot menu. Our account had none. If yours has them, paste the rules there too.
         screenshot:
           light: /screenshots/cowork-projects/c2-project-context-file.light.webp
           dark: /screenshots/cowork-projects/c2-project-context-file.dark.webp
@@ -176,17 +177,17 @@ exercises:
               box: { x: 1499, y: 393, width: 55, height: 56 }
             - n: 2
               box: { x: 726, y: 466, width: 778, height: 38 }
-      - instruction: Read the note below. Then plan to check every answer.
+      - instruction: Read the note below. Pick one fact to check in both tasks, such as the start time.
         see:
           kind: page
           says: Learn says a task does not always use a listed file. In our test, both tasks followed it. Check yours anyway.
     result_check: The project lists your rules file under Project context. You did not paste the rules into any task.
-    reveal: Write the rules once. Every task in the project starts from them.
+    reveal: Write the rules once, in the project. Then check each task follows them.
     check:
       question: You typed a rule in one chat, not in the project. What happens in the next task?
       correct:
         answer: The next task may not know it. Rules for every task go in the project's rules file.
-        why: Right. A file under Project context is there for every task in the project.
+        why: Right. New tasks start with the project's context. Still check each answer.
       incorrect:
         answer: Every task remembers every chat forever.
         why: Whoa there! A chat is one task. The project holds the standing rules.
@@ -205,7 +206,7 @@ exercises:
           Which: Use the project facts only.
           Don't: Do not book or send anything.
           Show me: A table with day, time, what and where.
-        help: The prompt does not repeat the rules. The project gives them. No Cowork? Write the table yourself from the facts.
+        help: Check the switch in the box shows Cowork. The project gives the rules, so the prompt skips them. No Cowork? Write the table yourself from the facts.
         screenshot:
           light: /screenshots/cowork-projects/c2-task-one-box.light.webp
           dark: /screenshots/cowork-projects/c2-task-one-box.dark.webp
@@ -222,7 +223,7 @@ exercises:
         see:
           kind: page
           says: No booking and no sending. Just a table for you to check.
-      - instruction: Check each row against the fact table at the end of this page.
+      - instruction: Compare each row with the fact table below. Both days start at 09:30 in Room 2B.
         see:
           kind: page
           says: Day, time and room must match. A row that is not in the facts must say TO CHECK.
@@ -246,6 +247,7 @@ exercises:
     outcome: Get a welcome email draft that follows the rules you never repeated.
     steps:
       - instruction: Back on the project page, start a new task. Paste task two (1).
+        help: To get back, pick Welcome week practice in the left menu. Check the switch shows Cowork.
         prompt: |-
           What: Draft a welcome email to the new starters.
           Which: Use the project facts.
@@ -262,16 +264,16 @@ exercises:
           highlight:
             - n: 1
               box: { x: 681, y: 218, width: 853, height: 153 }
-      - instruction: Check the draft for three rules. 24-hour times, the sign-off, and no guesses.
+      - instruction: Check for 24-hour times and The welcome team at the end. Missing facts should say TO CHECK.
         see:
           kind: page
           says: Times like 09:30. Signed The welcome team. Any gap says TO CHECK.
-      - instruction: Find where Cowork saved the draft. It should have no recipients.
+      - instruction: Find the draft in the task, or your Outlook drafts. It should have no recipients.
         help: In our test, Cowork saved the draft in Outlook with no recipients, and said so. Nothing was sent. If a card asks to send, cancel it.
         see:
           kind: page
           says: A draft with no recipients cannot go anywhere. You decide what happens next.
-    result_check: The draft follows all three rules. You never typed the rules into the task.
+    result_check: The draft uses 24-hour times, signs off as The welcome team and makes no guesses. It has no recipients.
     reveal: One set of rules, many tasks. That is what a project is for.
     check:
       question: The email skipped the sign-off rule. What do you try first?
@@ -292,7 +294,7 @@ quiz:
       options:
         - text: In a rules file under the project context
           correct: true
-          why: Yes. Every task in the project can use it. You still check each answer.
+          why: Yes. New tasks start with the project's context. You still check each answer.
         - text: At the top of each prompt, every time
           correct: false
           why: It works, but you will forget one. The project holds them once.
@@ -334,13 +336,13 @@ quiz:
           why: That is all. A project lives in Cowork, with your work account.
         - text: An environment
           correct: false
-          why: Not on this path. Environments start at the task path in Copilot Studio.
+          why: Not on this path. Task agents in Copilot Studio use environments.
         - text: A solution
           correct: false
           why: Not on this path. A Cowork project is not a solution.
         - text: A publisher
           correct: false
-          why: Not on this path. Publishers start at the task path.
+          why: Not on this path. Task agents in Copilot Studio use publishers.
 finish:
   takeaways:
     - A project holds rules once, in a file under Project context.

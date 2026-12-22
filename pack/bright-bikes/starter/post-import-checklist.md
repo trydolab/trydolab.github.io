@@ -27,7 +27,7 @@ Prove that nothing can start a live run. Write your test values first.
 | Approver address | Your own address only |  |
 | Log location | The test environment's address, never dev |  |
 
-Look inside the zip for environmentvariablevalues.json. If it is there, it carries dev values that can overwrite your test values. Send no tagged mail while you import. A flow arrives in the state it was exported in. Check the mail flow the moment the import ends.
+Look inside the zip for environmentvariablevalues.json. If it is there, it carries dev values that can overwrite your test values. Send no tagged mail while you import. On a first import, a flow arrives as exported. Check the mail flow the moment the import ends.
 
 ## 3. After the import (in test)
 

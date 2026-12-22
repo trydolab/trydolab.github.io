@@ -68,6 +68,26 @@ test.describe('facilitator kit', () => {
     await expect(form.getByLabel(/60/).first()).toBeChecked();
   });
 
+  test('the workshop picker shows only the session files until asked', async ({ page }) => {
+    await page.goto(at('/facilitators/workshop-pack/'));
+    const form = page.locator('[data-fk-pack]');
+    const boxes = form.locator('input[name="file"]');
+    const total = await boxes.count();
+    const ticked = await form.locator('input[name="file"]:checked').count();
+    expect(ticked).toBeLessThan(total);
+    await expect(boxes.filter({ visible: true })).toHaveCount(ticked);
+    const row = form.locator('.fk-files li:visible').first();
+    expect(await row.evaluate((li) => (li as HTMLElement).offsetHeight - li.querySelector('label')!.offsetHeight)).toBeLessThan(8);
+    await expect(page.locator('details.fk-every[open]')).toHaveCount(0);
+
+    await form.getByRole('button', { name: `Show all ${total} files` }).click();
+    await expect(boxes.filter({ visible: true })).toHaveCount(total);
+    // A pack file says what it is, then its file name.
+    await expect(form.getByRole('checkbox', { name: 'Level 300 answer key l300-answer-key.md' })).toBeVisible();
+    await form.getByRole('button', { name: 'Show fewer files' }).click();
+    await expect(boxes.filter({ visible: true })).toHaveCount(ticked);
+  });
+
   test('Manager 15 downloads a 15-minute pack without changing the saved workshop length', async ({ page }) => {
     await page.goto(at('/facilitators/workshop-pack/'));
     const form = page.locator('[data-fk-pack]');
@@ -124,6 +144,23 @@ test.describe('facilitator kit', () => {
     await page.keyboard.press('Enter');
     await expect(page.locator('[data-deck-status]')).toHaveText(/^Slide 1 of/);
     await expect(page.locator('.slide.is-current h2')).toBeFocused();
+  });
+
+  test('printing one sheet shows that sheet, not a blank page', async ({ page }) => {
+    await page.addInitScript(() => (window.print = () => {}));
+    await page.goto(at('/facilitators/pilot-kit/'));
+    await page.getByRole('button', { name: 'Print the consent text' }).click();
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('#fk-consent')).toBeVisible();
+    await expect(page.locator('#fk-invite')).toBeHidden();
+    await expect(page.locator('.bb-reading')).toBeHidden();
+  });
+
+  test('printing a whole guide keeps its title', async ({ page }) => {
+    await page.goto(at('/facilitators/level-50/'));
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('.bb-reading')).toBeHidden();
   });
 
   test('the pilot invitation uses only made-up addresses', async ({ page }) => {

@@ -28,6 +28,9 @@
   --bb-radius: 1rem;
   --bb-radius-sm: 0.6rem;
   --bb-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(18 32 42 / 0.35);
+  --bb-route-ink: var(--sl-color-white);
+  --bb-route-line: var(--bb-line);
+  --bb-route-soft: var(--bb-card-strong);
 }
 
 /* Dark is the Starlight default. These are the dark values. */
@@ -139,6 +142,18 @@
   }
 }
 
+/* Path and catalogue cards share a product label. Unassigned products stay neutral. */
+[data-platform='m365'] { --bb-route-ink: var(--bb-m365-ink); --bb-route-line: var(--bb-m365-line); --bb-route-soft: var(--bb-m365-soft); }
+[data-platform='studio'] { --bb-route-ink: var(--bb-pp-ink); --bb-route-line: var(--bb-pp-line); --bb-route-soft: var(--bb-pp-soft); }
+.bb-task-card {
+  border: 1px solid var(--bb-line);
+  border-radius: var(--bb-radius);
+  background: var(--bb-card);
+  box-shadow: var(--bb-shadow);
+}
+.bb-task-card:is(:hover, :focus-within) { border-color: var(--bb-route-ink); }
+.bb-platform { font: 800 1.2rem/1.15 var(--bb-font-display); color: var(--bb-route-ink); overflow-wrap: anywhere; }
+
 /* Large, readable type */
 html {
   font-size: 112.5%;
@@ -209,23 +224,20 @@ h4 {
 /* Header: sunshine stripe, friendly bar */
 header.header {
   border-bottom: 1px solid var(--bb-line);
-  background: color-mix(in srgb, var(--bb-paper) 92%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--bb-card);
 }
 
 header.header::before {
   content: '';
   position: absolute;
   inset: 0 0 auto 0;
-  height: 5px;
-  background: repeating-linear-gradient(90deg, var(--bb-yellow) 0 36px, var(--bb-ink) 36px 44px);
-}
-
-:root[data-theme='dark'] header.header::before {
-  background: repeating-linear-gradient(90deg, var(--bb-yellow) 0 36px, #fff9ec 36px 44px);
+  height: 4px;
+  background: linear-gradient(90deg, var(--bb-yellow) 35%, var(--bb-m365-line) 35% 70%, var(--bb-pp-line) 70%);
 }
 
 .site-title {
+  align-items: center;
+  color: var(--sl-color-white);
   font-family: var(--bb-font-display);
   font-weight: 800;
   font-size: 1.15rem;
@@ -234,6 +246,8 @@ header.header::before {
 }
 
 .site-title img {
+  width: auto;
+  height: 2.35rem;
   border-radius: 8px;
 }
 

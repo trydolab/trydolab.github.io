@@ -18,7 +18,7 @@ const scenario = scenarioRaw ? scenarioSchema.parse(scenarioRaw) : undefined;
 const NEXT = PRACTICES.find((p) => p.id === 'match-a-point')!;
 ---
 
-<StarlightPage frontmatter={{ title: 'Try one practice email', description: 'Check one made-up email in about 5 minutes. No sign-in. No files. Nothing is sent.' }}>
+<StarlightPage frontmatter={{ title: 'Try one email', description: 'Check one made-up email in about 5 minutes. No sign-in. No files. Nothing is sent.' }}>
   <p class="t1-lead" data-t1-lead data-pagefind-weight="5"><strong>Finish line:</strong> you stop one wrong promise before it goes out.</p>
   {/* The card retells the story the page already tells, so search skips it and keeps this page first for "first email". */}
   {scenario && <div data-pagefind-ignore><ScenarioCard card={scenario} getLabel="What you get" /></div>}
@@ -33,8 +33,6 @@ const NEXT = PRACTICES.find((p) => p.id === 'match-a-point')!;
     <li>Your choices are not saved or sent</li>
     <li data-t1-never-done>Practice only. It never ticks a lab or a path.</li>
   </ul>
-  <DeskPicker surface="try-one" current="owner" />
-
   <section class="t1-step" id="step-1" aria-labelledby="t1-step-1">
     <h2 id="t1-step-1" data-pagefind-weight="10">Step 1. Read your first email</h2>
     <article class="t1-mail" aria-label="The email">
@@ -42,11 +40,11 @@ const NEXT = PRACTICES.find((p) => p.id === 'match-a-point')!;
       <p class="t1-subject">{EMAIL.subject}</p>
       <p>{EMAIL.body}</p>
     </article>
-    <p>A draft is a reply you can change before sending.</p>
+    <p data-pagefind-weight="10">A draft is a reply you can change before sending.</p>
     <p class="t1-ask"><strong>What do you do first?</strong> Pick one to see why.</p>
     <div class="t1-choices" data-t1-first>
       {FIRST_MOVE.map((c) => (
-        <details class="t1-choice" data-choice={c.id} data-right={c.right ? 'yes' : 'no'}>
+        <details class="t1-choice" name="t1-first" data-choice={c.id} data-right={c.right ? 'yes' : 'no'}>
           <summary>{c.label}</summary>
           <p class="t1-why">{c.why}</p>
         </details>
@@ -62,17 +60,17 @@ const NEXT = PRACTICES.find((p) => p.id === 'match-a-point')!;
       <p class="t1-draft-tag">Pretend Copilot wrote this draft. We made it up, so you can practise safely.</p>
       <p class="t1-ask"><strong>Which sentence promises too much?</strong> Pick one.</p>
       {DRAFT.map((s) => (
-        <details class="t1-choice t1-sentence" data-sentence={s.id} data-wrong={s.wrong ? 'yes' : 'no'}>
+        <details class="t1-choice t1-sentence" name="t1-sentence" data-sentence={s.id} data-wrong={s.wrong ? 'yes' : 'no'}>
           <summary>{s.text}</summary>
           <p class="t1-why">{s.why}</p>
           {s.wrong && (
             <>
               <p><strong>Pick a replacement that matches the job list.</strong></p>
-              <details class="t1-choice">
+              <details class="t1-choice" name="t1-replace">
                 <summary>We promise your bike will be ready on Tuesday.</summary>
                 <p>The brake check is not done. Give an estimate instead.</p>
               </details>
-              <details class="t1-choice" data-t1-replace>
+              <details class="t1-choice" name="t1-replace" data-t1-replace>
                 <summary class="t1-fix" data-t1-fix>{SAFE_FIX}</summary>
                 <div class="t1-finish" data-t1-finish>
                   <p class="t1-finish-head" data-t1-finish-head>{FINISH.head}</p>
@@ -132,13 +130,13 @@ const NEXT = PRACTICES.find((p) => p.id === 'match-a-point')!;
       <summary>More ways to keep going</summary>
       <ul>
         <li><a href={`${base}/monday/`}>Sort three more emails</a> in the Monday Inbox. No sign-in.</li>
-        <li><a href={`${base}/#monday-ten`}>Keep going for ten minutes</a> with the Monday path.</li>
+        <li><a href={`${base}/journeys/use-copilot/#monday-ten`}>Keep going for ten minutes</a> with the Monday path.</li>
         <li><a href={`${base}/labs/level-100-ask-and-delegate/`}>Start Level 100</a> for the full sorting lesson. It needs Copilot Chat.</li>
       </ul>
       <p>No work account? Each level has a short practice. No sign-in.</p>
       <ul data-t1-practices>
         {PRACTICES.map((p) => <li><a href={`${base}/practice/${p.id}/`}>{p.title}</a>: Level {p.level} practice.</li>)}
-        <li><a href={`${base}/practice/`}>See all four practices</a>.</li>
+        <li><a href={`${base}/practice/`}>See all the practices</a>.</li>
       </ul>
       <p>Or try a free helper. Each one runs only in this browser.</p>
       <ul data-t1-helpers>
@@ -150,6 +148,9 @@ const NEXT = PRACTICES.find((p) => p.id === 'match-a-point')!;
       <p>Want to learn skills? <a href={`${base}/labs/level-100-learn-create-use-skills/`} data-t1-skills-lab>Try the skills lab</a>. No sign-in needed for the practice path.</p>
     </details>
   </section>
+  {/* The desk picker is optional, so it waits until after the email and its next step (critic, navigation round: the
+      email sat 2.6 phone screens down; phase14 keeps the next invitation within one screen of the finish). */}
+  <DeskPicker surface="try-one" current="owner" />
   <PathStep page="/try-one/" variant="end" />
 </StarlightPage>
 

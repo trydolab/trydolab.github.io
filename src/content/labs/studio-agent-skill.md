@@ -51,8 +51,8 @@ successor: null
 first_win_minutes: 5
 prev: foundations-data-policies
 next: studio-connect-more
-promise: A small agent uses one skill from the pack. A request comes back as a fixed card, and the trace shows the skill ran.
-scenario: Staff keep asking the desk to check a request before they order. You pack that check into one skill file, and prove the agent uses it.
+promise: Check a request for two screens. You get a card for 320, and the trace shows the skill ran.
+scenario: The desk wants the same checks on every order, not on every hello. Try the skill on a second agent. Keep the standard helper as it is.
 preview: true
 journeys:
   - task-agent
@@ -68,7 +68,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: needed
-why: A skill packs one job into one file. The agent opens it only when a request matches. You can reuse the file in other agents, and the same idea works in Cowork.
+why: A neat card is not proof that a skill ran. Check the trace on a request, then compare it with a greeting.
 model:
   plain: A skill is a recipe card in a drawer. The agent takes the card out only when a request matches its title line.
   architect: >-
@@ -83,7 +83,7 @@ traps:
     breaks: You lose time hunting for a place that is not there. You may start an upgrade you did not plan.
     fix: Use a Microsoft Copilot harness agent for skills. Leave the Request Desk Helper as it is.
   - trap: Saving before you set the solution.
-    type: skip
+    type: mistake
     breaks: The agent lands in the wrong solution. Learn says you cannot change it after the first save.
     fix: Set the solution in Agent details first. Then save.
   - trap: Expecting the skill to travel with the solution.
@@ -102,7 +102,7 @@ traps:
     type: mistake
     breaks: A skill is a set of orders for the agent. One bad line can do harm.
     fix: Read every line first. Only add skills from people you trust.
-keep: A small Microsoft Copilot harness agent in your solution. It has one skill you proved runs.
+keep: The request-check file and two test results. Keep the file for the next import. The skill did not travel with our solution.
 scenario_id: request-desk
 starter_pack: request-desk
 exercises:
@@ -124,7 +124,7 @@ exercises:
           says: The name is request-check. The description says to use it to check, price or order an item.
           lines: 4
           start: 1
-      - instruction: Find the reply card. Its last line is the sign-off. You look for it when you test.
+      - instruction: Copy the last line of the reply card into your notes. Look for this sign-off in the test.
         see:
           kind: file
           file: skills/request-check.md
@@ -175,7 +175,7 @@ exercises:
                   width: 307
                   height: 321
       - instruction: Open {{ui:cs-agent-more-options}}, the three dots, then {{ui:cs-agent-menu-settings}}. In {{ui:cs-agent-details}}, set the solution to Request Desk Helper (1). Do it before you save.
-        help: The dialog is called {{ui:cs-agent-settings}}. Learn says the solution and schema name are fixed after the first save. The same menu holds {{ui:cs-agent-hooks}} on this harness.
+        help: The dialog is called {{ui:cs-agent-settings}}. Then select Done. Learn says the solution and schema name are fixed after the first save. The same menu holds {{ui:cs-agent-hooks}} on this harness.
         screenshot:
           light: /screenshots/studio-agent-skill/t5-agent-details-solution.light.webp
           dark: /screenshots/studio-agent-skill/t5-agent-details-solution.dark.webp
@@ -191,9 +191,9 @@ exercises:
                   y: 656
                   width: 311
                   height: 50
-      - instruction: On the Build tab, find {{ui:instructions}}, the main box (1). Write the instruction below. Save the agent.
+      - instruction: On the Build tab, write the instruction below in {{ui:instructions}} (1). Remove Work IQ and web search. Then save.
         prompt: You help staff check equipment requests for the Request Desk. Use the request-check skill to check, price or order an item. Never log or order anything.
-        help: One short instruction is enough. The skill holds the detail.
+        help: New agents here get Work IQ by default. It can read your work data, and write. In the right panel, select the cross beside Work IQ. Do the same for Search all websites, under Knowledge.
         screenshot:
           light: /screenshots/studio-agent-skill/t5-instructions.light.webp
           dark: /screenshots/studio-agent-skill/t5-instructions.dark.webp
@@ -244,7 +244,7 @@ exercises:
                   width: 167
                   height: 53
     result_check: The agent is in your solution. The request-check skill is listed in its components panel.
-    reveal: You added a job, not a connection. The skill can only change how the agent answers.
+    reveal: The skill adds a job, not a connection. Removing Work IQ keeps the agent away from your work data.
     check:
       question: When must you set the agent's solution?
       correct:
@@ -281,7 +281,7 @@ exercises:
                   y: 101
                   width: 221
                   height: 73
-      - instruction: Ask for two 24-inch screens. Read the reply card (1).
+      - instruction: Ask for two 24-inch screens. Check the total and the sign-off on the reply card (1).
         prompt: Please check a request for two 24-inch screens.
         help: A good result shows MON-24, a quantity of 2 and a total of 320. It ends with Checked by the request-check skill. Ours matched on 2026-12-14.
         screenshot:
@@ -316,7 +316,7 @@ exercises:
                   y: 473
                   width: 963
                   height: 309
-      - instruction: Now say hello, and ask what the agent can do. Check there is no reply card (1).
+      - instruction: Say hello and ask what the agent can do. Check for no request card (1) and no use of the skill.
         prompt: Hello. What can you help me with?
         help: A good result is a short answer, with no card and no sign-off line. There is no {{ui:cs-used-skill}} line either. The skill ran for the screens, not for the hello. That is the proof it is scoped.
         screenshot:
@@ -334,12 +334,12 @@ exercises:
                   y: 393
                   width: 998
                   height: 365
-      - instruction: Open your solution. Find Request Desk Skill Helper in the list (1).
-        help: Missing? Add it with the add existing button, then check again. The list shows the agent, but no skill. The skill does not travel in the solution, so keep its file in source control.
+      - instruction: In Power Apps, open your solution. Find Request Desk Skill Helper in the list (1).
+        help: Select Solutions, then Request Desk Helper. Our picture shows the same list inside Copilot Studio. Missing? Add it with the add existing button. The list shows the agent, but no skill. So keep its file in source control.
         screenshot:
           light: /screenshots/studio-agent-skill/t5-agent-in-solution.light.webp
           dark: /screenshots/studio-agent-skill/t5-agent-in-solution.dark.webp
-          alt: "The Request Desk Helper solution's object list. The Request Desk Skill Helper agent row is outlined. Owner cells are blacked out. Dark is a copy: the solutions page has no dark theme."
+          alt: "The Request Desk Helper solution's object list. The Request Desk Skill Helper agent row is outlined. Owner cells are blacked out."
           captured: 2026-12-14
           caption: The skill agent, inside your solution.
           highlight:
@@ -387,7 +387,7 @@ quiz:
     - type: single
       question: Why does this step build on the Microsoft Copilot harness?
       options:
-        - text: Skills live there. The standard harness has no skills.
+        - text: Skills live there. On the standard harness they are not a focus.
           correct: true
           why: Learn's harness table says skills are not a focus on the standard harness.
         - text: The standard harness is retired.
@@ -445,6 +445,8 @@ sources:
     url: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/settings-overview
   - title: Use the activity trace to debug your agent (Microsoft Learn, page dated 2026-06-23)
     url: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/authoring-activity-trace
+  - title: Work IQ in Copilot Studio, added by default on this harness (Microsoft Learn, preview)
+    url: https://learn.microsoft.com/microsoft-copilot-studio/use-work-iq
 ---
 
 ## Cowork skill or Copilot Studio skill?

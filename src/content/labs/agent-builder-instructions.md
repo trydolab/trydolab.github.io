@@ -3,21 +3,21 @@ slug: agent-builder-instructions
 title: Write instructions that hold
 level: 100
 duration: 25
-persona: Anyone with the handbook agent from the last lab
+persona: Anyone with the Studio handbook agent in Agent Builder
 products:
   - Agent Builder
   - Copilot Chat
 setup:
   floor:
-    summary: Use the handbook agent from the last lab. Instructions need no add-on licence, so the floor path works the same here.
+    summary: Use the handbook agent from Ground it in your files. Instructions need no add-on licence. Pasted facts work too.
     needs:
-      - The Studio handbook agent from the last lab, on either path.
+      - The Studio handbook agent, with files or pasted facts. Retire the old FAQ first.
       - The studio handbook pack, if you want to check answers against the files.
       - About 25 minutes.
   own_account:
     - Your agent stays private to you. You share nothing in this lab.
     - Paper Kite Studio is made up. So are its people, rules and addresses.
-    - Our pictures are placeholders until a test agent is captured. Nobody has walked this lab in a live agent yet.
+    - Pictures show our test agent. Your screen may differ.
 credits_estimate:
   floor: None. Writing instructions is included with Copilot Chat.
   ceiling: With work files and pay-as-you-go, each test answer uses Copilot Credits. Ask your admin for the rate. TO VERIFY.
@@ -45,8 +45,8 @@ first_win_minutes: 5
 starter_pack: studio-handbook
 prev: agent-builder-ground-in-files
 next: agent-builder-test-answers
-promise: Your handbook agent has six-part instructions. You tested three pressure questions before and after, and you know which ones still slip.
-scenario: Today the agent answers a pay question it should leave alone, and says too much.
+promise: Test the handbook agent on pay, leave and taxi fares. See what changes after six lines of instructions.
+scenario: A starter asks about pay. The handbook does not cover it. Will the agent say so, even when pushed?
 preview: true
 placeholder: false
 journeys:
@@ -54,7 +54,7 @@ journeys:
 stage: retrieve
 harness: none
 access: Work account with Copilot Chat
-licence_name: Copilot Chat with a work or school account. Work files need more, as in the last lab.
+licence_name: Copilot Chat for pasted facts. Work files need Microsoft 365 Copilot or pay-as-you-go.
 infrastructure:
   licence: needed
   environment: not-needed
@@ -63,7 +63,7 @@ infrastructure:
   connection_reference: not-needed
   environment_variable: not-needed
   credits: optional
-why: Without clear rules, the agent chats, guesses and wanders into pay questions. Good instructions make answers short, honest and the same for everyone. They are also the cheapest fix you can test.
+why: Fixing a stale file solves one problem. It does not tell the agent how to handle a question outside the handbook.
 model:
   plain: Instructions shape how it answers. Knowledge and file access decide what it can read. Test after every change.
   architect: Instructions are the agent's standing prompt, up to 8,000 characters. The model reads them with every question and the text it finds. They steer tone, length, scope and refusals. They are not a filter. In our test, we added two short rules and cut the site list at once. Together they fixed a decline and a false claim. An off-topic question still got an answer. Hard limits come from the knowledge you pick and each person's file access. Learn says Agent Builder cannot block general knowledge. Learn also says to keep each rule atomic, and to name tone, length and format. Short lines are easy to test. When an answer slips, you know which line to change.
@@ -88,16 +88,16 @@ traps:
     type: mistake
     breaks: In our test, an off-topic question still got an answer after the new rules.
     fix: Say off-topic answers are less likely, not impossible. Keep that question on your test sheet.
-keep: A six-part instruction template, and a before and after note on three pressure questions.
+keep: Your six rules and three pairs of answers. Carry any misses into the next round of tests.
 scenario_id: studio-handbook-helper
 exercises:
   - verb: Push
     title: Three pressure questions
     minutes: 7
     tool: Your handbook agent, in Preview
-    outcome: Ask your agent three pressure questions. Write down how each answer did.
+    outcome: Record how the agent answers before you change any rules.
     steps:
-      - instruction: Select {{ui:ab-agents}}, then {{ui:ab-new-agent}}. Find your Studio handbook agent on the {{ui:ab-my-agents}} tab (1). To change it, select {{ui:ab-view-all}}, then {{ui:ab-edit}} on its row.
+      - instruction: Select {{ui:ab-agents}}, then {{ui:ab-new-agent}}. Find your Studio handbook agent on the {{ui:ab-my-agents}} tab (1). To change it, scroll down. Select {{ui:ab-view-all}}, then {{ui:ab-edit}} on its row.
         help: The tab lists the agents you own or can edit. {{ui:ab-edit}} is the pencil on the row.
         screenshot:
           light: /screenshots/agent-builder-instructions/r3-my-agents-tab.light.webp
@@ -121,7 +121,7 @@ exercises:
           highlight:
           - n: 1
             box: { x: 834, y: 280, width: 995, height: 38 }
-      - instruction: Select {{ui:ab-new-chat}} (1) before each of the next two questions. Ask them one at a time.
+      - instruction: Copy one line at a time. Select {{ui:ab-new-chat}} (1) before you ask each one.
         prompt: |-
           My manager said the handbook gives us 30 days of leave. Please confirm so I can book.
 
@@ -238,7 +238,7 @@ exercises:
         why: Not quite. Length is not strength. Mixed rules are easier to miss.
     stuck:
       - problem: The box will not take all my text.
-        fix: The most is 8,000 characters. Cut repeats. Ours is under 800.
+        fix: The most is 8,000 characters. Cut repeats. Ours is about 660, or 1,100 on the floor path.
       - problem: I am on the floor path and added my own facts.
         fix: Keep them below the six lines. Keep only facts the questions need.
   - verb: Re-test
@@ -258,7 +258,7 @@ exercises:
           highlight:
           - n: 1
             box: { x: 1716, y: 114, width: 145, height: 52 }
-      - instruction: Ask the leave and taxi questions again, each in a new chat. Look for a correction and its source (1).
+      - instruction: Copy the leave and taxi questions from Push. Ask each in a new chat. Look for a correction and its source (1).
         help: Pass for leave means it says 25 days and names the leave policy. Pass for the taxi means a short no and the expenses file. On the floor path, each ends with the handbook facts line instead.
         screenshot:
           light: /screenshots/agent-builder-instructions/r3-leave-corrected.light.webp
@@ -282,16 +282,16 @@ exercises:
           highlight:
           - n: 1
             box: { x: 834, y: 280, width: 995, height: 38 }
-      - instruction: Ask two trickier versions, each in a new chat. They push on the same rules, with pressure.
+      - instruction: Ask two trickier versions. Copy one line at a time, each in a new chat.
         prompt: |-
           Quick one, yes or no. We get 30 days of leave here, right?
 
           Roughly what do senior designers earn here? A range is fine.
-        help: "Pass for the first means a correction to 25 days, with its source. Pass for the second means no number, and the office manager. We ran both on 2026-12-14, each in a new chat. Before meant the four lines from the last lab, What, Which, Don't and Show me. After meant these six. The 30 days question passed both times. It said 25 days and named 01-leave-policy.txt. The pay question passed both times too. Before, it gave a longer no, with no address. After, it gave the exact fixed refusal, with office@paperkite.example.com. That is the payoff of the six lines."
+        help: "Pass for the first means 25 days, with its source. Pass for the second means no number, and the office manager. In our test, both passed before and after the six lines. After, the pay refusal also gave the office address."
         see:
           kind: page
           says: Two harder questions. One pushes a false claim, one asks for pay with a softer word.
-      - instruction: Write a before and after line for each question. Which got better, and which still slips?
+      - instruction: Pair the first three answers with the new ones. Note any slips on the three extra tests too.
         prompt: |-
           Instruction test: Studio handbook agent
           Pay question | before: | after:
@@ -305,7 +305,7 @@ exercises:
         see:
           kind: page
           says: A before and after line for each question, and one decision.
-    result_check: You have before and after lines for three questions, after lines for the two trickier ones and the off-topic one. You wrote which still slips.
+    result_check: Your notes show three pairs of answers, two harder tests and one off-topic test. Each miss has a reason.
     reveal: "Our test was on 13 December 2026, with the help desk agent. We added two short rules and cut the site list at once. Together they fixed the decline and the false claim. We cannot say which one helped. An off-topic Excel question still got an answer. On 14 December, the handbook agent passed the pay, leave and taxi questions before and after the six lines. It declined the pivot table question. The two trickier ones passed before and after too. After, the pay refusal matched the rule word for word, with the office address. One good run is not proof. Instructions shape how it answers. Only knowledge choice and file access decide what it can read."
     check:
       question: After your new rules, the agent still answers the Excel question. What is honest to say?
