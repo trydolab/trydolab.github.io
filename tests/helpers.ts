@@ -32,6 +32,11 @@ export async function pickTheme(page: import('@playwright/test').Page, theme: 'l
 
 type Page = import('@playwright/test').Page;
 
+/** Starlight imports its search script once the page goes idle. Wait for it before counting requests or moving on. */
+export async function searchReady(page: Page) {
+  await page.waitForFunction(() => !document.querySelector('site-search') || !!document.querySelector('#starlight__search .pagefind-ui'));
+}
+
 /** Calm layout (#72, critic-front-door.md fix 2): Read aloud, Speed and Easy reading wait behind one "Reading tools" button. */
 export async function openReadingTools(page: Page) {
   const fold = page.locator('[data-reading-fold]');

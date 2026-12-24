@@ -263,8 +263,7 @@ button.sl-menu-button {
   background: var(--bb-card);
 }
 
-.bb-helpful legend,
-.bb-helpful-q {
+.bb-helpful legend {
   float: left;
   margin: 0;
   padding: 0;
@@ -334,16 +333,6 @@ button.sl-menu-button {
 
 .bb-helpful-more p + p {
   margin-top: 0.35rem;
-}
-
-.bb-helpful-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.9rem;
 }
 
 .bb-step-tools {

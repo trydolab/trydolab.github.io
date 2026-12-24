@@ -90,12 +90,6 @@
   margin-top: 0.6rem;
 }
 
-/* One line under the finish line: what you need, and a jump to the steps. */
-.bb-need-strip {
-  margin-block: 0.75rem 0;
-  font-size: 1.05rem;
-}
-
 .bb-chip-stage,
 .bb-chip-harness,
 .bb-chip-path {

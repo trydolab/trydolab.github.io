@@ -262,8 +262,7 @@
 details.bb-details-box,
 details.bb-help,
 details.bb-reveal,
-details.bb-stuck,
-details.bb-quiz-option {
+details.bb-stuck {
   border: 1px solid var(--bb-line);
   border-radius: var(--bb-radius-sm);
   background: var(--bb-card);
@@ -273,8 +272,7 @@ details.bb-quiz-option {
 details.bb-details-box > summary,
 details.bb-help > summary,
 details.bb-reveal > summary,
-details.bb-stuck > summary,
-details.bb-quiz-option > summary {
+details.bb-stuck > summary {
   cursor: pointer;
   list-style: none;
   padding: 0.75rem 1rem 0.75rem 2.4rem;
@@ -290,8 +288,7 @@ details > summary::-webkit-details-marker { display: none; }
 details.bb-details-box > summary::before,
 details.bb-help > summary::before,
 details.bb-reveal > summary::before,
-details.bb-stuck > summary::before,
-details.bb-quiz-option > summary::before {
+details.bb-stuck > summary::before {
   content: '';
   position: absolute;
   left: 1rem;
@@ -313,14 +310,12 @@ details.bb-quiz-option > summary::before {
 details.bb-details-box[open] > summary::before,
 details.bb-help[open] > summary::before,
 details.bb-reveal[open] > summary::before,
-details.bb-stuck[open] > summary::before,
-details.bb-quiz-option[open] > summary::before { transform: rotate(45deg); }
+details.bb-stuck[open] > summary::before { transform: rotate(45deg); }
 
 details.bb-details-box > :not(summary),
 details.bb-help > :not(summary),
 details.bb-reveal > :not(summary),
-details.bb-stuck > :not(summary),
-details.bb-quiz-option > :not(summary) {
+details.bb-stuck > :not(summary) {
   margin: 0;
   padding: 0 1rem 1rem 2.4rem;
 }
@@ -550,11 +545,6 @@ pre.bb-prompt-body-file {
   border-radius: var(--bb-radius-sm);
   padding: 1rem 1.1rem 1.1rem;
 }
-.bb-quiz-q { font-weight: 700; margin: 0 0 0.8rem; }
-.bb-quiz-options { display: grid; gap: 0.6rem; }
-.bb-right { color: var(--bb-good); }
-.bb-wrong { color: var(--bb-orange); }
-:root[data-theme='dark'] .bb-wrong { color: #ffa36b; }
 
 .bb-stuck dl { margin: 0; padding: 0 1rem 1rem 2.4rem; }
 .bb-stuck dt { font-weight: 700; margin-top: 0.8rem; }

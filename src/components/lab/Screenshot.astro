@@ -63,13 +63,16 @@ const exampleCard = /^Example card/.test(alt);
 ) : (
 <figure class={`bb-shot${light.height > light.width ? ' bb-shot-portrait' : ''}`} data-shot data-highlight={shot.highlight?.marks.map((h) => h.n).join(',')} data-highlight-mode={shot.highlight?.mode}>
   <p class="bb-shot-label">Show me</p>
-  <a class="bb-shot-link" href={url(shot.light)} data-light={url(shot.light)} data-dark={url(shot.dark)} data-alt={alt} data-captured={human} data-placeholder={shot.placeholder ? 'yes' : undefined}>
-    <img class="bb-shot-img bb-shot-light" src={url(shot.light)} alt={alt} loading="lazy" width={light.width} height={light.height} />
-    <img class="bb-shot-img bb-shot-dark" src={url(shot.dark)} alt={alt} loading="lazy" width={dark.width} height={dark.height} />
-    {lightBoxes.length > 0 && <span class="bb-shot-boxes bb-shot-light" aria-hidden="true" data-boxes="light">{lightBoxes.map((b) => <span class={b.edge ? 'bb-hl bb-hl-edge' : 'bb-hl'} style={b.style} data-box={b.n}><span class="bb-hl-num">{b.n}</span></span>)}</span>}
-    {darkBoxes.length > 0 && <span class="bb-shot-boxes bb-shot-dark" aria-hidden="true" data-boxes="dark">{darkBoxes.map((b) => <span class={b.edge ? 'bb-hl bb-hl-edge' : 'bb-hl'} style={b.style} data-box={b.n}><span class="bb-hl-num">{b.n}</span></span>)}</span>}
-    <span class="bb-shot-zoom">Click to zoom</span>
-  </a>
+  {/* The frame holds the loading, slow and failed states (pictures.css, shot-loader.ts). */}
+  <div class="bb-shot-frame">
+    <a class="bb-shot-link" href={url(shot.light)} data-light={url(shot.light)} data-dark={url(shot.dark)} data-alt={alt} data-captured={human} data-placeholder={shot.placeholder ? 'yes' : undefined}>
+      <img class="bb-shot-img bb-shot-light" src={url(shot.light)} alt={alt} loading="lazy" width={light.width} height={light.height} />
+      <img class="bb-shot-img bb-shot-dark" src={url(shot.dark)} alt={alt} loading="lazy" width={dark.width} height={dark.height} />
+      {lightBoxes.length > 0 && <span class="bb-shot-boxes bb-shot-light" aria-hidden="true" data-boxes="light">{lightBoxes.map((b) => <span class={b.edge ? 'bb-hl bb-hl-edge' : 'bb-hl'} style={b.style} data-box={b.n}><span class="bb-hl-num">{b.n}</span></span>)}</span>}
+      {darkBoxes.length > 0 && <span class="bb-shot-boxes bb-shot-dark" aria-hidden="true" data-boxes="dark">{darkBoxes.map((b) => <span class={b.edge ? 'bb-hl bb-hl-edge' : 'bb-hl'} style={b.style} data-box={b.n}><span class="bb-hl-num">{b.n}</span></span>)}</span>}
+      <span class="bb-shot-zoom">Click to zoom</span>
+    </a>
+  </div>
   {
     lines.length > 0 && (
       <div class="bb-shot-text" data-card-text>

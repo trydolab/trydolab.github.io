@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdirSync } from 'node:fs';
 import { BASE } from '../playwright.config';
-import { pickTheme } from './helpers';
+import { pickTheme, searchReady } from './helpers';
 // @ts-expect-error plain JS module shared with the site
 import { SAMPLES } from '../src/lib/prompt-coach.mjs';
 
@@ -245,6 +245,7 @@ test.describe('Phase 8a tools: access, zoom, privacy', () => {
     const seen: string[] = [];
     await coach(page);
     await expect(page.locator('[data-coach]')).toBeVisible();
+    await searchReady(page);
     await page.waitForLoadState('networkidle');
     page.on('request', (r) => seen.push(r.url()));
 
@@ -259,6 +260,7 @@ test.describe('Phase 8a tools: access, zoom, privacy', () => {
 
     await brief(page);
     await expect(page.locator('[data-brief]')).toBeVisible();
+    await searchReady(page);
     await page.waitForLoadState('networkidle');
     seen.length = 0;
     await page.locator('#bf-role').fill('I answer the shop phone');

@@ -1,0 +1,59 @@
+/* Lab pictures: a calm note in the picture's own space while it loads, and clear words if it is slow or fails.
+   Loading and states: shot-loader.ts. Only lab pages import this. */
+.sl-markdown-content .bb-shot-frame { position: relative; margin: 0; }
+.sl-markdown-content .bb-shot > .bb-shot-frame + figcaption { margin-top: 0.4rem; }
+.sl-markdown-content .bb-shot > .bb-shot-frame + .bb-shot-text { margin-top: 0.5rem; }
+.sl-markdown-content .bb-shot-frame > * { margin-block: 0; }
+.bb-shot-portrait .bb-shot-frame { max-width: 20rem; }
+.bb-shot-frame > :is(a, img) { position: relative; z-index: 1; }
+/* A broken picture would grow to fit its alt text and move the page. Keep the space it was given. */
+.bb-shot-frame img.bb-img-err { min-height: 0; overflow: hidden; }
+/* A picture that has arrived covers the note, even where it does not fill its box. */
+.bb-first-run .bb-shot-frame > img.bb-img-ok { background: var(--sl-color-bg); }
+dialog.bb-lightbox img.bb-img-ok { background: var(--bb-paper); }
+
+/* Behind the picture, so the picture covers it. It waits a moment, so a quick picture never flashes it.
+   The second name restarts the wait after a theme switch. Words sit near the top, where a tall picture is met first. */
+.bb-shot-frame::before {
+  content: 'Picture loading';
+  content: 'Picture loading' / '';
+  position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; text-align: center;
+  box-sizing: border-box; padding-top: 1.75rem;
+  border: 2px dashed var(--bb-line); border-radius: var(--bb-radius-sm); background: var(--bb-card);
+  color: var(--sl-color-gray-2); font-size: 0.9rem; font-weight: 700;
+  opacity: 0; animation: bb-wait-light 0s linear 0.7s forwards;
+}
+:root[data-theme='dark'] .bb-shot-frame::before { animation-name: bb-wait-dark; }
+@keyframes bb-wait-light { to { opacity: 1; } }
+@keyframes bb-wait-dark { to { opacity: 1; } }
+
+/* Outlines only on a picture that has arrived. */
+:root.bb-pics .bb-shot-link .bb-shot-boxes { visibility: hidden; }
+:root.bb-pics .bb-shot-link > .bb-shot-light.bb-img-ok ~ .bb-shot-boxes.bb-shot-light,
+:root.bb-pics .bb-shot-link > .bb-shot-dark.bb-img-ok ~ .bb-shot-boxes.bb-shot-dark { visibility: visible; }
+.bb-lightbox-pic img:not(.bb-img-ok) ~ .bb-lightbox-boxes { display: none; }
+
+/* Slow or failed: words and actions over the picture space, so nothing on the page moves. */
+.bb-shot-state { position: absolute; inset: 0; z-index: 2; container-type: size; }
+.bb-shot-state-in {
+  box-sizing: border-box; height: 100%; overflow: auto; overflow-wrap: anywhere; text-wrap: balance;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.25rem;
+  padding: min(2rem, 10cqh) 0.75rem 0.4rem; text-align: center;
+  border: 2px dashed var(--bb-line); border-radius: var(--bb-radius-sm); background: var(--bb-paper); color: var(--sl-color-white);
+}
+:is(.sl-markdown-content, .bb-lightbox) .bb-shot-state-in > p { margin: 0; }
+.bb-shot-state-title { font-weight: 800; }
+.bb-shot-state-acts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem 1rem; }
+.bb-shot-state-acts .bb-btn { margin: 0; min-height: 2.5rem; padding-block: 0.25rem; }
+.bb-shot-state-acts a { display: inline-flex; align-items: center; min-height: 2.5rem; font-weight: 700; line-height: 1.3; color: var(--sl-color-text-accent); }
+.bb-shot-state-alt { font-size: 0.85rem; color: var(--sl-color-gray-2); max-width: 40rem; }
+/* A short picture: the words and both actions still fit, even in a tiny one on a small phone. */
+@container (max-height: 11rem) {
+  .bb-shot-state-in { gap: 0; padding-block: 0; border-width: 1px; font-size: min(0.8rem, 8cqw); line-height: 1.1; }
+  .bb-shot-state-acts { row-gap: 0; }
+  .bb-shot-state-acts .bb-btn, .bb-shot-state-acts a { min-height: 24px; padding-block: 0; font-size: inherit; line-height: inherit; }
+}
+
+@media print {
+  .bb-shot-frame::before, .bb-shot-state { display: none; }
+}

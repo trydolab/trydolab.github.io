@@ -1,5 +1,5 @@
 /* DoLab offline helper. Made at build time by scripts/pwa/pwa.mjs. Do not edit dist/sw.js by hand.
-   What it keeps: the public pages, styles, scripts and fonts of this site. Pictures and search files are kept after you view them.
+   What it keeps: the public pages, styles, scripts and fonts of this site. Pictures and search files are kept once your browser has loaded them.
    What it never keeps: anything from another site, anything that is not a plain GET, and anything you type.
    Your progress and settings live in localStorage, not here. */
 const BASE = __BB_BASE__;
@@ -11,20 +11,60 @@ const PREFIX = 'bb-labs:' + BASE;
 const SHELL = PREFIX + ':shell:' + VERSION;
 const RUNTIME = PREFIX + ':runtime:' + VERSION;
 const RUNTIME_MAX = 150;
+// A few at a time, so a first visit leaves room for the page being read.
+const AT_A_TIME = 6;
+const PATIENCE_MS = 60000;
 
 const isPublic = (res) => res.status === 200 && res.type === 'basic' && !res.redirected && !/no-store|private/i.test(res.headers.get('Cache-Control') || '');
+// Every page except the front page can be fetched later if it is missed.
+const canWait = (url) => url !== BASE && (url.endsWith('/') || url.endsWith('.html'));
+
+const keep = async (cache, url) => {
+  if (await cache.match(url)) return;
+  const signal = AbortSignal.timeout ? AbortSignal.timeout(PATIENCE_MS) : undefined;
+  const res = await fetch(url, { cache: 'reload', credentials: 'omit', priority: 'low', signal });
+  if (!isPublic(res)) throw new Error(`Not a public offline file: ${url}`);
+  await cache.put(url, res);
+};
+
+// Each file is kept as soon as it arrives, so one bad file never throws away the rest.
+const keepAll = async (cache, urls) => {
+  const queue = [...urls];
+  const missed = [];
+  await Promise.all(Array.from({ length: AT_A_TIME }, async () => {
+    for (let url = queue.shift(); url; url = queue.shift()) {
+      await keep(cache, url).catch((error) => missed.push({ url, error }));
+    }
+  }));
+  return missed;
+};
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    const files = await Promise.all(PRECACHE.map(async (url) => {
-      const res = await fetch(url, { cache: 'reload', credentials: 'omit' });
-      if (!isPublic(res)) throw new Error(`Not a public offline file: ${url}`);
-      return [url, res];
-    }));
-    const cache = await caches.open(SHELL);
-    await Promise.all(files.map(([url, res]) => cache.put(url, res)));
+    const missed = await keepAll(await caches.open(SHELL), PRECACHE);
+    if (missed.length) console.warn('Not kept for offline use yet.', missed.map((m) => m.url));
+    // The front page, styles and scripts must all be there. Other pages can come later.
+    const needed = missed.find((m) => !canWait(m.url));
+    if (needed) throw needed.error;
   })());
 });
+
+const notKept = async (cache) => {
+  const have = new Set((await cache.keys()).map((request) => request.url));
+  return PRECACHE.filter((url) => !have.has(new URL(url, self.location.origin).href));
+};
+
+// Fetch pages missed earlier, but only while the server still has this same build.
+// True only when this call fetched the last of them.
+let topUp;
+const keepMissing = async () => {
+  const cache = await caches.open(SHELL);
+  const missing = await notKept(cache);
+  if (!missing.length) return false;
+  const live = await fetch(BASE + 'sw.js', { cache: 'no-store', credentials: 'omit' });
+  if (!live.ok || !(await live.text()).includes(VERSION)) return false;
+  return !(await keepAll(cache, missing)).length;
+};
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
@@ -36,7 +76,15 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
+  const type = event.data && event.data.type;
+  // The page says "works offline" only on this answer, so send it only when every file is kept.
+  const answer = (allKept) => { if (allKept && event.ports[0]) event.ports[0].postMessage('ALL_KEPT'); };
+  if (type === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
+  if (type === 'CHECK') event.waitUntil(caches.open(SHELL).then(notKept).then((missing) => answer(!missing.length)));
+  if (type === 'TOP_UP') {
+    topUp = topUp || keepMissing().catch(() => false).finally(() => { topUp = undefined; });
+    event.waitUntil(topUp.then(answer));
+  }
 });
 
 const cacheRuntime = async (request, res) => {

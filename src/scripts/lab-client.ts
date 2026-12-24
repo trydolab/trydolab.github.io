@@ -1,6 +1,7 @@
 // Lab page behaviour. Every feature here is an extra: the page reads fine without it.
 import { labOf, load, record, recordQuiz, reducedMotion, storageWorks, streak } from './progress';
 import { exerciseTicks } from '../lib/practice-marks.mjs';
+import { watchPicture } from './shot-loader';
 
 const root = document.querySelector<HTMLElement>('[data-lab]');
 const slug = root?.dataset.slug ?? '';
@@ -242,17 +243,25 @@ function openZoom(a: HTMLAnchorElement) {
     dialog = document.createElement('dialog');
     dialog.className = 'bb-lightbox';
     dialog.setAttribute('aria-label', 'Larger picture');
-    dialog.innerHTML = '<form method="dialog"><button class="bb-btn" autofocus>Close picture</button></form><div class="bb-lightbox-pic" data-zoom-pic><img alt="" /></div><p></p>';
+    // The frame shows "Picture loading", or the slow and failed states, as in the page (shot-loader.ts).
+    dialog.innerHTML = '<form method="dialog"><button class="bb-btn" autofocus>Close picture</button></form><div class="bb-lightbox-pic bb-shot-frame" data-zoom-pic></div><p></p>';
     dialog.addEventListener('click', (e) => e.target === dialog && dialog!.close());
-    dialog.querySelector('img')!.addEventListener('load', placeZoomBoxes);
     addEventListener('resize', placeZoomBoxes);
     document.body.append(dialog);
   }
-  const img = dialog.querySelector('img')!;
   const pic = dialog.querySelector<HTMLElement>('[data-zoom-pic]')!;
-  pic.querySelector('[data-zoom-boxes]')?.remove();
+  const src = isDark() ? a.dataset.dark! : a.dataset.light!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('a.bb-shot-link')].filter((x) => x.dataset.light === a.dataset.light);
+  // A new picture each time, so the last one never lingers while this one loads. Its size keeps the space.
+  const img = new Image();
+  const thumb = links.flatMap((x) => [...x.querySelectorAll('img')]).find((x) => x.getAttribute('src') === src);
+  for (const attr of ['width', 'height']) if (thumb?.hasAttribute(attr)) img.setAttribute(attr, thumb.getAttribute(attr)!);
+  img.addEventListener('load', placeZoomBoxes);
+  img.src = src;
+  img.alt = a.dataset.alt ?? '';
+  pic.replaceChildren(img);
   // A step's help link zooms the same picture, so take the outline from the picture that has one.
-  const boxes = [...document.querySelectorAll<HTMLAnchorElement>('a.bb-shot-link')].find((x) => x.dataset.light === a.dataset.light && x.querySelector('[data-boxes]'));
+  const boxes = links.find((x) => x.querySelector('[data-boxes]'));
   if (boxes) {
     const layer = Object.assign(document.createElement('span'), { className: 'bb-lightbox-boxes' });
     layer.dataset.zoomBoxes = '';
@@ -260,14 +269,13 @@ function openZoom(a: HTMLAnchorElement) {
     for (const b of boxes.querySelectorAll('[data-boxes]')) layer.append(b.cloneNode(true));
     pic.append(layer);
   }
-  img.src = isDark() ? a.dataset.dark! : a.dataset.light!;
-  img.alt = a.dataset.alt ?? '';
   // The alt text ends with its own full stop, so do not add a second one.
   const alt = (a.dataset.alt ?? '').replace(/[.\s]+$/, '');
   dialog.querySelector('p')!.textContent = a.dataset.placeholder
     ? `${alt}. Made on ${a.dataset.captured}. It is a drawing, not a real screenshot. The real screen may look different.`
     : `${alt}. Taken on ${a.dataset.captured}. The screen may have changed since then.`;
   dialog.showModal();
+  watchPicture(img);
   placeZoomBoxes();
 }
 

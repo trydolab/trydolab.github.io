@@ -46,12 +46,25 @@
     ]);
   }
 
+  // The offline helper answers only when every file is kept, so the message is never early.
+  function sayWhenAllKept(worker, type) {
+    var channel = new MessageChannel();
+    channel.port1.onmessage = function () {
+      if (document.querySelector('.bb-update')) return; // never cover the update offer
+      var box = toast('These labs now work offline too.');
+      setTimeout(function () { box.remove(); }, 6000);
+    };
+    worker.postMessage({ type: type }, [channel.port2]);
+  }
+
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (window.__bbUpdating) location.reload();
   });
 
   window.addEventListener('load', function () {
     var first = !navigator.serviceWorker.controller;
+    // Ask the offline helper to fetch any page a poor connection made it miss.
+    if (!first) sayWhenAllKept(navigator.serviceWorker.controller, 'TOP_UP');
     navigator.serviceWorker.register(base + 'sw.js', { scope: base }).then(function (reg) {
       if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
       reg.addEventListener('updatefound', function () {
@@ -61,8 +74,7 @@
           if (w.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(w);
           if (w.state === 'activated' && first) {
             first = false;
-            var box = toast('These labs now work offline too.');
-            setTimeout(function () { box.remove(); }, 6000);
+            sayWhenAllKept(w, 'CHECK');
           }
         });
       });

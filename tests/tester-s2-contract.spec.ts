@@ -10,7 +10,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     const page = await context.newPage();
     await page.goto(V2);
     const theme = await page.evaluate(() => document.documentElement.dataset.theme);
-    const link = page.locator('#exercise-1-step-1 [data-shot] > .bb-shot-link');
+    const link = page.locator('#exercise-1-step-1 [data-shot] .bb-shot-link');
     const img = await link.locator(`img.bb-shot-${theme}`).boundingBox();
     const layer = await link.locator(`.bb-shot-boxes.bb-shot-${theme}`).boundingBox();
     expect(img).not.toBeNull();

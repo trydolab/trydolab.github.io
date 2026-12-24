@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
 import { createServer } from 'node:http';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
 import { BASE } from '../playwright.config';
-import { openReadingTools, pickTheme } from './helpers';
+import { openReadingTools, pickTheme, searchReady } from './helpers';
 import { buildServiceWorker } from '../scripts/pwa/pwa.mjs';
 
 // The service worker is blocked in every other test. Here it is allowed on purpose.
@@ -48,6 +48,8 @@ test('after one visit, the labs, the simulator and the prompts open offline', as
     return shell ? (await (await caches.open(shell)).keys()).length : 0;
   }), { timeout: 30_000 }).toBeGreaterThan(10);
   await expect(page.locator('.bb-update')).toContainText('work offline', { timeout: 10_000 });
+  // A script still on its way when we leave a page would count as failed.
+  await searchReady(page);
 
   const failed: string[] = [];
   page.on('requestfailed', (r) => failed.push(r.url()));
@@ -60,11 +62,12 @@ test('after one visit, the labs, the simulator and the prompts open offline', as
   ] as const) {
     await page.goto(`${BASE}${path}`);
     await expect(page.locator('h1')).toHaveText(heading);
+    await searchReady(page);
   }
   // Scripts still run offline: the Monday puzzle starts.
   await expect(page.locator('[data-monday]')).toBeVisible();
 
-  // Every script, style and font came from the offline copy. Pictures are kept only after you view them.
+  // Every script, style and font came from the offline copy. Pictures are kept only once they have loaded.
   expect(failed.filter((u) => /\/_astro\//.test(u))).toEqual([]);
 
   // Nothing private is in the caches.
@@ -145,6 +148,62 @@ test('pasted mail stays in its tab and out of requests, cookies and offline data
   await expect(next.locator('#byo .byo-item')).toHaveCount(0);
   expect(await next.evaluate(() => Object.keys(sessionStorage))).toEqual([]);
   expect(traffic.filter((r) => /^https?:/.test(r.url) && (new URL(r.url).origin !== origin || r.method !== 'GET' || r.body !== null || decodeURIComponent(r.url).includes(mark)))).toEqual([]);
+});
+
+test('one page that fails does not stop offline use, and a later visit fetches it', async ({ page, context }, info) => {
+  test.skip(info.project.name !== 'desktop', 'One browser is enough for the offline check.');
+  const dir = mkdtempSync(join(tmpdir(), 'bb-sw-miss-'));
+  const register = readFileSync('public/sw-register.js', 'utf8');
+  const template = readFileSync('scripts/pwa/sw-template.js', 'utf8');
+  const base = `${BASE}/`;
+  const html = (title: string) => `<!doctype html><main><h1>${title}</h1></main><script src="${base}sw-register.js" defer></script>`;
+  writeFileSync(join(dir, 'index.html'), html('Home'));
+  mkdirSync(join(dir, 'lab'));
+  writeFileSync(join(dir, 'lab', 'index.html'), html('A lab'));
+  const { sw } = buildServiceWorker({ dir, base, template });
+  let broken = true;
+  const server = createServer((req, res) => {
+    const path = new URL(req.url ?? '/', 'http://localhost').pathname;
+    const script = path === `${base}sw.js` || path === `${base}sw-register.js`;
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Content-Type', script ? 'text/javascript' : 'text/html');
+    if (script) res.end(path === `${base}sw.js` ? sw : register);
+    else if (path === base) res.end(html('Home'));
+    else if (path === `${base}lab/` && !broken) res.end(html('A lab'));
+    else { res.statusCode = 500; res.end('Down for now'); }
+  });
+  try {
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('No test server address');
+    const url = `http://127.0.0.1:${address.port}${base}`;
+    const kept = () => page.evaluate(async () => {
+      const keys = await Promise.all((await caches.keys()).map(async (key) => (await caches.open(key)).keys()));
+      return keys.flat().map((entry) => new URL(entry.url).pathname).sort();
+    });
+    await page.goto(url);
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    expect(await kept()).toEqual([base]);
+    // A page is missing, so the site must not say it works offline.
+    await page.waitForTimeout(1000);
+    await expect(page.getByText('work offline')).toHaveCount(0);
+    broken = false;
+    await page.reload();
+    await expect.poll(kept).toEqual([base, `${base}lab/`]);
+    await expect(page.getByText('These labs now work offline too.')).toBeVisible();
+    // Once is enough.
+    await page.reload();
+    await page.waitForTimeout(1000);
+    await expect(page.getByText('work offline')).toHaveCount(0);
+    await context.setOffline(true);
+    await page.goto(`${url}lab/`);
+    await expect(page.getByRole('heading', { name: 'A lab' })).toBeVisible();
+  } finally {
+    server.closeAllConnections();
+    server.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('a new build waits for consent, then replaces its offline shell', async ({ page, context }) => {

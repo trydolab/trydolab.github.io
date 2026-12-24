@@ -40,6 +40,7 @@ import LessonTools from '../../components/lab/LessonTools.astro';
 import { PRIOR_AGENT, PRIOR_AGENT_TAIL } from '../../data/prior-agent.mjs';
 // The lesson bar's few rules load on lab pages only: every page sits near the 30 KB CSS budget.
 import '../../styles/lesson.css';
+import '../../styles/pictures.css';
 import { AUTONOMOUS_LABS, AUTONOMOUS_SETUP, GOOD_DESIGN_LABS, REQUEST_DESK } from '../../data/autonomous.mjs';
 import { expand, loadLabels } from '../../lib/labels.mjs';
 import { journeyIndex, pathPlace } from '../../lib/journey-index.mjs';
@@ -67,6 +68,8 @@ const prev = find(lab.prev);
 const next = find(lab.next);
 const host = HOSTS[lab.level as 50 | 100 | 200 | 300];
 const drawings = lab.exercises.flatMap((e: any) => e.steps).filter((s: any) => s.see?.kind === 'drawing').length;
+// Runs before the pictures are parsed, so none arrives or fails unseen (pictures.css, shot-loader.ts).
+const pictureMarks = `document.documentElement.classList.add('bb-pics');for(const n of['load','error'])document.addEventListener(n,e=>{const t=e.target;if(t instanceof HTMLImageElement){t.classList.toggle('bb-img-ok',n==='load');t.classList.toggle('bb-img-err',n==='error')}},true);`;
 
 // Contract v2: a page with a stage uses the mission template (site-ia.md E6). Older pages are unchanged.
 const mission = !!lab.stage;
@@ -162,7 +165,7 @@ const prompts = lab.exercises.flatMap((e: any) =>
 );
 ---
 
-<StarlightPage frontmatter={{ title: lab.title, description: lab.promise, pagefind: !lab.sample }} headings={headings}>
+<StarlightPage frontmatter={{ title: lab.title, description: lab.promise, pagefind: !lab.sample, head: [{ tag: 'script', content: pictureMarks }] }} headings={headings}>
   {/* Level 200 and 300 body text, a path's decision step (#69), and path labs past the Use stage (retrieval, task,
       foundations) rank below the beginner pages in search (#72 search table). So does a path's setup step (R0, C0, T0, A0:
       "What you need for Cowork" outranked the home page for "what is copilot", navigation round). Cowork's Level 100 pages keep their weight:
@@ -358,5 +361,7 @@ const prompts = lab.exercises.flatMap((e: any) =>
 <script>
   import '../../scripts/lab-client';
   import { placeSiteNotes } from '../../scripts/site-notes';
+  import { startPictures } from '../../scripts/shot-loader';
   placeSiteNotes();
+  startPictures();
 </script>

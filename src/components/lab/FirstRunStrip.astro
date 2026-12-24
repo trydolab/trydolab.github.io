@@ -2,12 +2,16 @@
 // The payoff, shown first (critic fix 9): two real run 4 pictures on the setup mission, and when the first
 // run that starts by itself comes: exercise 5 of the same page, with the starter (route swap, E5).
 // Plain HTML and CSS; it reads the same without JavaScript.
+import { join } from 'node:path';
 import { displayDay } from '../../lib/dates';
+import { sizeOfFile } from '../../lib/image-size.mjs';
 import '../../styles/autonomous-lab.css';
 interface Props { minutesBefore: number; exercise: number; buildSlug: string }
 const { minutesBefore, exercise, buildSlug } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const dir = `${base}/screenshots/level-200-build-a-helper`;
+// Real sizes keep the space while a picture loads.
+const size = (stem: string, theme: string) => sizeOfFile(join(process.cwd(), 'public/screenshots/level-200-build-a-helper', `${stem}.${theme}.webp`), { width: 1280, height: 720 });
 const captured = new Date('2026-12-13T00:00:00Z');
 const day = displayDay(captured, { year: true, utc: true });
 const hours = Math.round(minutesBefore / 30) / 2;
@@ -23,8 +27,10 @@ const shots = [
   <div class="bb-first-run-shots">
     {shots.map((s) => (
       <figure>
-        <img class="bb-shot-light" src={`${dir}/${s.stem}.light.webp`} alt={s.alt} loading="lazy" />
-        <img class="bb-shot-dark" src={`${dir}/${s.stem}.dark.webp`} alt={s.alt} loading="lazy" />
+        <div class="bb-shot-frame">
+          <img class="bb-shot-light" src={`${dir}/${s.stem}.light.webp`} alt={s.alt} loading="lazy" {...size(s.stem, 'light')} />
+          <img class="bb-shot-dark" src={`${dir}/${s.stem}.dark.webp`} alt={s.alt} loading="lazy" {...size(s.stem, 'dark')} />
+        </div>
         <figcaption><strong>{s.caption}</strong> On the newer designer, <time datetime="2026-12-13">{day}</time>. Yours looks different.</figcaption>
       </figure>
     ))}

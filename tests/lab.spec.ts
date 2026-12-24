@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page, type Route } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { BASE } from '../playwright.config';
@@ -125,6 +125,123 @@ test('the light picture shows in light mode and the dark picture in dark mode', 
   await expect(shot.locator('img.bb-shot-dark')).toBeVisible();
   await expect(shot.locator('img.bb-shot-dark')).not.toHaveJSProperty('naturalWidth', 0);
   await expect(shot.locator('img.bb-shot-light')).toBeHidden();
+});
+
+test.describe('pictures on a poor connection', () => {
+  const FIRST = `${BASE}/screenshots/level-50-see-it/sim-inbox.light.webp`;
+  const MANY = `${BASE}/labs/level-200-build-a-helper/`;
+  const isPicture = (url: URL) => url.pathname.startsWith(`${BASE}/screenshots/`);
+  const srcsOf = (page: Page, theme: 'light' | 'dark') =>
+    page.locator(`[data-lab] img.bb-shot-${theme}`).evaluateAll((imgs) => imgs.map((i) => new URL((i as HTMLImageElement).src).pathname));
+
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('starlight-theme', 'light'));
+  });
+
+  test('a slow picture says so in its own space, then takes over', async ({ page }) => {
+    let held: Route | undefined;
+    await page.route((url) => url.pathname === FIRST, (route) => { held = route; });
+    await page.goto(`${BASE}/labs/level-50-see-it/`, { waitUntil: 'domcontentloaded' });
+    const img = page.locator(`img.bb-shot-light[src="${FIRST}"]`);
+    const frame = page.locator('.bb-shot-frame', { has: img });
+    const boxes = frame.locator('.bb-shot-boxes.bb-shot-light');
+    await frame.scrollIntoViewIfNeeded();
+    const height = (await frame.boundingBox())!.height;
+    expect(await frame.evaluate((el) => getComputedStyle(el, '::before').content)).toContain('Picture loading');
+    await expect.poll(() => frame.evaluate((el) => getComputedStyle(el, '::before').opacity)).toBe('1');
+    await expect(boxes).toBeHidden();
+    await expect(frame.getByText('This picture is taking a long time.')).toBeVisible({ timeout: 20_000 });
+    await expect(frame.getByRole('link', { name: 'Open the picture in a new tab' })).toHaveAttribute('href', new RegExp(`${FIRST}$`));
+    expect((await frame.boundingBox())!.height).toBe(height);
+    await held!.continue();
+    await expect(frame.locator('[data-picture-state]')).toHaveCount(0);
+    await expect(img).toHaveClass(/bb-img-ok/);
+    await expect(boxes).toBeVisible();
+  });
+
+  test('a failed picture says so, and Try again brings it back by keyboard', async ({ page }) => {
+    let tries = 0;
+    await page.route((url) => url.pathname === FIRST, (route) => (tries++ ? route.continue() : route.abort('connectionfailed')));
+    await page.goto(`${BASE}/labs/level-50-see-it/`);
+    const img = page.locator(`img.bb-shot-light[src="${FIRST}"]`);
+    const frame = page.locator('.bb-shot-frame', { has: img });
+    await frame.scrollIntoViewIfNeeded();
+    await expect(frame.getByText('This picture did not load.')).toBeVisible();
+    await expect(frame.locator('.bb-shot-boxes.bb-shot-light')).toBeHidden();
+    await frame.getByRole('button', { name: 'Try again' }).focus();
+    await page.keyboard.press('Enter');
+    await expect(frame.locator('[data-picture-state]')).toHaveCount(0);
+    await expect(img).not.toHaveJSProperty('naturalWidth', 0);
+    await expect(frame.locator('.bb-shot-link')).toBeFocused();
+    await expect(page.getByRole('status').filter({ hasText: 'Picture loaded.' })).toHaveCount(1);
+  });
+
+  test('a failed wide picture keeps its space on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    const lab = `${BASE}/labs/agent-builder-ground-in-files/`;
+    const img = page.locator('img.bb-shot-light[src*="/r2-attach-cloud-files."]');
+    const frame = page.locator('.bb-shot-frame', { has: img });
+    await page.goto(lab);
+    await frame.scrollIntoViewIfNeeded();
+    await expect(img).toHaveClass(/bb-img-ok/);
+    const loaded = (await frame.boundingBox())!.height;
+    await page.route(isPicture, (route) => route.abort('connectionfailed'));
+    await page.reload();
+    await frame.scrollIntoViewIfNeeded();
+    await expect(frame.getByText('This picture did not load.')).toBeVisible();
+    // Its long alt text must not stretch the picture and move the steps below.
+    await expect.poll(async () => Math.abs((await frame.boundingBox())!.height - loaded)).toBeLessThan(1);
+    await expect(frame.getByRole('button', { name: 'Try again' })).toBeInViewport({ ratio: 1 });
+    await expect(frame.getByRole('link', { name: 'Open the picture in a new tab' })).toBeInViewport({ ratio: 1 });
+    // No room for the description here, so it is left out, not cut in half. It returns where it fits.
+    await expect(frame.locator('.bb-shot-state-alt:visible')).toHaveCount(0);
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await frame.scrollIntoViewIfNeeded();
+    await expect(frame.locator('.bb-shot-state-alt:visible')).toBeInViewport({ ratio: 1 });
+    // A late page font can make only the description taller.
+    await page.addStyleTag({ content: '.bb-shot-state-alt { font-size: 6rem !important; }' });
+    await expect(frame.locator('.bb-shot-state-alt:visible')).toHaveCount(0);
+  });
+
+  test('the smallest failed pictures still show the title and both actions', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.route(isPicture, (route) => route.abort('connectionfailed'));
+    for (const [lab, picture] of [['autonomous-setup-import', 'mail-run-succeeded'], ['autonomous-setup-import', 'level-200-build-a-helper/activity'], ['agent-builder-check', 'r1-knowledge-settings']]) {
+      await page.goto(`${BASE}/labs/${lab}/`);
+      const frame = page.locator('.bb-shot-frame', { has: page.locator(`img.bb-shot-light[src*="/${picture}."]`) });
+      await frame.scrollIntoViewIfNeeded();
+      const box = frame.locator('[data-picture-state="failed"].bb-shot-light');
+      for (const part of [box.getByText('This picture did not load.'), box.getByRole('button'), box.getByRole('link')]) {
+        await expect(part).toBeInViewport({ ratio: 1 });
+      }
+    }
+  });
+
+  test('pictures far down are asked for before scrolling, for the theme on screen only', async ({ page }) => {
+    const asked = new Set<string>();
+    page.on('request', (r) => { const url = new URL(r.url()); if (isPicture(url)) asked.add(url.pathname); });
+    await page.goto(MANY);
+    const light = await srcsOf(page, 'light');
+    const dark = (await srcsOf(page, 'dark')).filter((s) => !light.includes(s));
+    expect(light.length).toBeGreaterThan(10);
+    await expect.poll(() => light.filter((s) => !asked.has(s)), { timeout: 20_000 }).toEqual([]);
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    expect(dark.filter((s) => asked.has(s))).toEqual([]);
+    await pickTheme(page, 'dark');
+    await expect.poll(() => dark.filter((s) => !asked.has(s)), { timeout: 20_000 }).toEqual([]);
+  });
+
+  test('with data saving on, pictures still wait until the learner gets near', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }));
+    const asked = new Set<string>();
+    page.on('request', (r) => asked.add(new URL(r.url()).pathname));
+    await page.goto(MANY);
+    // Early loading is queued as an idle task at page load, so it would have run before this one.
+    await page.evaluate(() => new Promise((done) => requestIdleCallback(() => done(null), { timeout: 3000 })));
+    const light = await srcsOf(page, 'light');
+    expect(asked.has(light.at(-1)!)).toBe(false);
+    expect(await page.locator('[data-lab] img.bb-shot-light').evaluateAll((imgs) => imgs.every((i) => (i as HTMLImageElement).loading === 'lazy'))).toBe(true);
+  });
 });
 
 test('click to zoom opens a dialog that closes with Escape', async ({ page }) => {

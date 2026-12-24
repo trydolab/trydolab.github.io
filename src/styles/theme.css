@@ -424,7 +424,7 @@ nav.sidebar a[aria-current='page'] {
   main { overflow-wrap: anywhere; }
   .bb-lab .bb-chip { overflow-wrap: anywhere; }
   :is(.bb-wrap, .content-panel, .sl-container) { padding-inline: 0.25rem; }
-  :is(.bb-helpful-btns, .bb-header-actions, .bb-rt-speed, .bb-prompt-head) { flex-wrap: wrap; }
+  :is(.bb-helpful-btns, .bb-rt-speed, .bb-prompt-head) { flex-wrap: wrap; }
   main :is(fieldset, article, section, div, ul, li, span) { min-inline-size: 0; }
   main :is(ul, ol) { padding-inline-start: min(1em, 5%); }
   main :is(button, input, select, textarea) { max-inline-size: 100%; }
