@@ -21,6 +21,7 @@ const timers = new WeakMap<HTMLImageElement, number>();
 const asked = new WeakMap<HTMLImageElement, number>();
 const retried = new WeakSet<HTMLImageElement>();
 let status: HTMLElement | null = null;
+let asks = 0;
 
 function say(text: string) {
   if (!status) {
@@ -48,12 +49,12 @@ function show(img: HTMLImageElement, state: State) {
     frame.append(box);
   }
   box.dataset.pictureState = state;
-  box.innerHTML = `<div class="bb-shot-state-in"><p class="bb-shot-state-title"></p><p class="bb-shot-state-acts">${state === 'failed' ? '<button type="button" class="bb-btn">Try again</button>' : ''}<a target="_blank" rel="noopener">Open the picture in a new tab</a></p><p class="bb-shot-state-alt" aria-hidden="true"></p></div>`;
+  box.innerHTML = '<div class="bb-shot-state-in"><p class="bb-shot-state-title"></p><p class="bb-shot-state-acts"><button type="button" class="bb-btn">Try again</button><a target="_blank" rel="noopener">Open the picture in a new tab</a></p><p class="bb-shot-state-alt" aria-hidden="true"></p></div>';
   box.querySelector('.bb-shot-state-title')!.textContent = state === 'failed' ? 'This picture did not load.' : 'This picture is taking a long time.';
   box.querySelector('a')!.href = img.src;
   // The words stay readable when the picture does not (screen readers already get them from the picture).
   box.querySelector('.bb-shot-state-alt')!.textContent = img.alt ? `It shows: ${img.alt}` : '';
-  box.querySelector('button')?.addEventListener('click', () => retry(img));
+  box.querySelector('button')!.addEventListener('click', () => retry(img));
   fitWords(box.firstElementChild as HTMLElement);
 }
 
@@ -73,7 +74,13 @@ function fitWords(inner: HTMLElement) {
 function clear(img: HTMLImageElement) {
   clearTimeout(timers.get(img));
   timers.delete(img);
-  panelOf(img)?.remove();
+  const box = panelOf(img);
+  // Removing the panel must not lose the keyboard's place: it moves to the picture, or the dialog button.
+  if (box?.contains(document.activeElement)) {
+    const next = box.parentElement!.querySelector<HTMLElement>(':scope > a.bb-shot-link') ?? box.closest('dialog')?.querySelector('button');
+    next?.focus({ preventScroll: true });
+  }
+  box?.remove();
 }
 
 /** Show the slow or failed state for a picture that has been asked for, until it arrives. */
@@ -87,15 +94,13 @@ export function watchPicture(img: HTMLImageElement) {
 }
 
 function retry(img: HTMLImageElement) {
-  const link = img.closest('.bb-shot-frame')?.querySelector<HTMLElement>(':scope > a.bb-shot-link');
-  const dialog = img.closest('dialog');
   clear(img);
   img.classList.remove('bb-img-err');
   retried.add(img);
   asked.delete(img);
-  img.src = img.getAttribute('src')!; // asks again
+  // The same address would only join a request still on its way, so ask with a new one (sw-template.js).
+  img.src = `${img.getAttribute('src')!.split('?')[0]}?again=${++asks}`;
   watchPicture(img);
-  (link ?? dialog?.querySelector<HTMLElement>('button'))?.focus();
 }
 
 function onLoadOrError(e: Event) {

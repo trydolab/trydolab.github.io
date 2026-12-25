@@ -57,12 +57,31 @@
     worker.postMessage({ type: type }, [channel.port2]);
   }
 
+  // Once this page's own pictures are in, ask for each lab's first picture in the theme on screen.
+  var later;
+  function keepOpenings() {
+    clearTimeout(later);
+    var worker = navigator.serviceWorker.controller;
+    if (!worker || (navigator.connection && navigator.connection.saveData)) return;
+    var theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    var hidden = theme === 'dark' ? 'bb-shot-light' : 'bb-shot-dark';
+    var busy = Array.prototype.some.call(document.images, function (img) {
+      if (img.complete || img.classList.contains(hidden)) return false;
+      return img.loading !== 'lazy' || !!img.closest('[data-lab]') || (img.getClientRects().length > 0 && img.getBoundingClientRect().top < innerHeight);
+    });
+    if (busy) later = setTimeout(keepOpenings, 1000);
+    else worker.postMessage({ type: 'OPENING', theme: theme });
+  }
+
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (window.__bbUpdating) location.reload();
+    else keepOpenings();
   });
 
   window.addEventListener('load', function () {
     var first = !navigator.serviceWorker.controller;
+    keepOpenings();
+    new MutationObserver(keepOpenings).observe(document.documentElement, { attributeFilter: ['data-theme'] });
     // Ask the offline helper to fetch any page a poor connection made it miss.
     if (!first) sayWhenAllKept(navigator.serviceWorker.controller, 'TOP_UP');
     navigator.serviceWorker.register(base + 'sw.js', { scope: base }).then(function (reg) {

@@ -11,11 +11,12 @@ const MAX_BYTES = 1_500_000;
 /** Which built files are kept for offline use: the pages, the CSS, JS and fonts, the manifest and the icon. */
 export function shouldPrecache(path, size) {
   if (size > MAX_BYTES) return false;
-  if (path === 'sw.js' || path === 'sw-register.js') return false;
+  if (path === 'sw.js') return false;
   if (path.startsWith('pagefind/') || path.startsWith('pack/')) return false;
   if (path.endsWith('.html')) return true;
   if (path.startsWith('_astro/')) return /\.(css|js|woff2|svg)$/.test(path);
-  return path === 'manifest.webmanifest' || path === 'favicon.svg';
+  // Every page asks for sw-register.js, so it is kept too: a hung request for it must not reach the network.
+  return path === 'manifest.webmanifest' || path === 'favicon.svg' || path === 'sw-register.js';
 }
 
 /** The web address for a built file, under the base. Folder pages end in a slash. */
@@ -31,6 +32,22 @@ const walk = (dir) => readdirSync(dir).flatMap((name) => {
   return statSync(full).isDirectory() ? walk(full) : [full];
 });
 
+/** The first picture on each lab page, per theme: what a learner would otherwise see blank. Template labs
+ *  carry noindex and are left out. */
+export function openingPictures({ dir, pages, kept }) {
+  const found = { light: new Set(), dark: new Set() };
+  for (const page of pages) {
+    const html = readFileSync(join(dir, page), 'utf8');
+    if (/<meta name="robots" content="noindex"/.test(html)) continue;
+    for (const theme of ['light', 'dark']) {
+      const tag = html.match(new RegExp(`<img\\b[^>]*\\sclass="[^"]*\\bbb-shot-${theme}\\b[^>]*>`))?.[0];
+      const src = tag?.match(/\ssrc="([^"]+)"/)?.[1];
+      if (kept.has(src)) found[theme].add(src);
+    }
+  }
+  return { light: [...found.light], dark: [...found.dark] };
+}
+
 export function buildServiceWorker({ dir, base, template }) {
   const files = walk(dir)
     .map((full) => ({ full, path: relative(dir, full).split(sep).join('/'), size: statSync(full).size }))
@@ -41,12 +58,15 @@ export function buildServiceWorker({ dir, base, template }) {
   for (const f of [...shell, ...runtime]) hash.update(f.path).update(readFileSync(f.full));
   const version = hash.digest('hex').slice(0, 12);
   const urls = shell.map((f) => urlFor(base, f.path));
+  const kept = runtime.map((f) => urlFor(base, f.path));
+  const opening = openingPictures({ dir, kept: new Set(kept), pages: files.map((f) => f.path).filter((p) => /^labs\/[^/]+\/index\.html$/.test(p)) });
   const sw = template
     .replace('__BB_BASE__', JSON.stringify(base.endsWith('/') ? base : `${base}/`))
     .replace('__BB_VERSION__', JSON.stringify(version))
     .replace('__BB_PRECACHE__', JSON.stringify(urls))
-    .replace('__BB_RUNTIME__', JSON.stringify(runtime.map((f) => urlFor(base, f.path))));
-  return { sw, version, urls };
+    .replace('__BB_RUNTIME__', JSON.stringify(kept))
+    .replace('__BB_OPENING__', JSON.stringify(opening));
+  return { sw, version, urls, opening };
 }
 
 export default function pwa() {
@@ -60,9 +80,11 @@ export default function pwa() {
       'astro:build:done': ({ dir, logger }) => {
         const out = fileURLToPath(dir);
         const template = readFileSync(new URL('./sw-template.js', import.meta.url), 'utf8');
-        const { sw, version, urls } = buildServiceWorker({ dir: out, base, template });
+        const { sw, version, urls, opening } = buildServiceWorker({ dir: out, base, template });
         writeFileSync(join(out, 'sw.js'), sw);
-        logger.info(`sw.js written. Cache ${version}, ${urls.length} files kept for offline.`);
+        const size = (list) => list.reduce((sum, url) => sum + statSync(join(out, url.slice(base.replace(/\/?$/, '/').length))).size, 0);
+        const sets = Object.entries(opening).map(([theme, list]) => `${list.length} ${theme} (${size(list)} bytes)`);
+        logger.info(`sw.js written. Cache ${version}, ${urls.length} files kept for offline. Opening pictures: ${sets.join(', ')}.`);
       },
     },
   };

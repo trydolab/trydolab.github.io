@@ -254,10 +254,11 @@ function openZoom(a: HTMLAnchorElement) {
   const links = [...document.querySelectorAll<HTMLAnchorElement>('a.bb-shot-link')].filter((x) => x.dataset.light === a.dataset.light);
   // A new picture each time, so the last one never lingers while this one loads. Its size keeps the space.
   const img = new Image();
-  const thumb = links.flatMap((x) => [...x.querySelectorAll('img')]).find((x) => x.getAttribute('src') === src);
+  // After "Try again" the thumbnail has a longer address. It is the one that arrives, so zoom uses it too.
+  const thumb = links.flatMap((x) => [...x.querySelectorAll('img')]).find((x) => x.getAttribute('src')!.split('?')[0] === src);
   for (const attr of ['width', 'height']) if (thumb?.hasAttribute(attr)) img.setAttribute(attr, thumb.getAttribute(attr)!);
   img.addEventListener('load', placeZoomBoxes);
-  img.src = src;
+  img.src = thumb?.getAttribute('src') ?? src;
   img.alt = a.dataset.alt ?? '';
   pic.replaceChildren(img);
   // A step's help link zooms the same picture, so take the outline from the picture that has one.

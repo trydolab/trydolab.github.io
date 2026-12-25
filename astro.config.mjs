@@ -1,5 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
+import { readdirSync, readFileSync } from 'node:fs';
 import { englishBuild } from './scripts/english-build.mjs';
 import { SITE_NAME, DESCRIPTION } from './src/data/brand.mjs';
 import pwa from './scripts/pwa/pwa.mjs';
@@ -10,6 +12,11 @@ import { siteEnv } from './scripts/lib/site-env.mjs';
 // Site URL and base are placeholders until a release is approved (TO CONFIRM).
 // Nothing is published from this repository by default. SITE_URL and BASE_PATH change them.
 const { site, base } = siteEnv();
+
+// The template labs (sample: true) are built for maintainers and tests, but not offered to search engines.
+const samples = readdirSync('src/content/labs')
+  .filter((f) => /^sample:\s*true\s*$/m.test(readFileSync(`src/content/labs/${f}`, 'utf8')))
+  .map((f) => `/labs/${f.replace(/\.md$/, '')}/`);
 
 export default defineConfig({
   site,
@@ -117,6 +124,8 @@ export default defineConfig({
       pagination: false,
     }),
     noDownloads(),
+    // Starlight leaves its own sitemap out when one is listed here.
+    sitemap({ filter: (page) => !samples.some((path) => page.endsWith(path)) }),
     pwa(),
     englishBuild(),
   ],

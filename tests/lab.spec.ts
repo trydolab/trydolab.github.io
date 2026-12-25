@@ -153,17 +153,37 @@ test.describe('pictures on a poor connection', () => {
     await expect(frame.getByText('This picture is taking a long time.')).toBeVisible({ timeout: 20_000 });
     await expect(frame.getByRole('link', { name: 'Open the picture in a new tab' })).toHaveAttribute('href', new RegExp(`${FIRST}$`));
     expect((await frame.boundingBox())!.height).toBe(height);
+    await frame.getByRole('button', { name: 'Try again' }).focus();
     await held!.continue();
     await expect(frame.locator('[data-picture-state]')).toHaveCount(0);
     await expect(img).toHaveClass(/bb-img-ok/);
     await expect(boxes).toBeVisible();
+    // The keyboard's place stays on the picture when the note goes.
+    await expect(frame.locator('.bb-shot-link')).toBeFocused();
+  });
+
+  test('Try again on a slow picture brings it in while the first request is still open', async ({ page }) => {
+    await page.route((url) => url.pathname === FIRST && !url.search, () => {}); // never answered
+    await page.goto(`${BASE}/labs/level-50-see-it/`, { waitUntil: 'domcontentloaded' });
+    const img = page.locator(`img.bb-shot-light[src^="${FIRST}"]`);
+    const frame = page.locator('.bb-shot-frame', { has: img });
+    await frame.scrollIntoViewIfNeeded();
+    await expect(frame.getByText('This picture is taking a long time.')).toBeVisible({ timeout: 20_000 });
+    await frame.getByRole('button', { name: 'Try again' }).click();
+    await expect(img).toHaveClass(/bb-img-ok/);
+    await expect(frame.locator('[data-picture-state]')).toHaveCount(0);
+    await expect(frame.locator('.bb-shot-link')).toBeFocused();
+    await expect(page.getByRole('status').filter({ hasText: 'Picture loaded.' })).toHaveCount(1);
+    // Zoom uses the picture that arrived, not the address that is still waiting.
+    await frame.locator('.bb-shot-link').click();
+    await expect(page.getByRole('dialog').locator('img')).toHaveClass(/bb-img-ok/);
   });
 
   test('a failed picture says so, and Try again brings it back by keyboard', async ({ page }) => {
     let tries = 0;
     await page.route((url) => url.pathname === FIRST, (route) => (tries++ ? route.continue() : route.abort('connectionfailed')));
     await page.goto(`${BASE}/labs/level-50-see-it/`);
-    const img = page.locator(`img.bb-shot-light[src="${FIRST}"]`);
+    const img = page.locator(`img.bb-shot-light[src^="${FIRST}"]`);
     const frame = page.locator('.bb-shot-frame', { has: img });
     await frame.scrollIntoViewIfNeeded();
     await expect(frame.getByText('This picture did not load.')).toBeVisible();

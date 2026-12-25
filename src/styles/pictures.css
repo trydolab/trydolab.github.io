@@ -49,7 +49,7 @@ dialog.bb-lightbox img.bb-img-ok { background: var(--bb-paper); }
 .bb-shot-state-alt { font-size: 0.85rem; color: var(--sl-color-gray-2); max-width: 40rem; }
 /* A short picture: the words and both actions still fit, even in a tiny one on a small phone. */
 @container (max-height: 11rem) {
-  .bb-shot-state-in { gap: 0; padding-block: 0; border-width: 1px; font-size: min(0.8rem, 8cqw); line-height: 1.1; }
+  .bb-shot-state-in { gap: 0; padding-block: 0; border-width: 1px; font-size: min(0.8rem, 8cqw, 16cqh); line-height: 1.1; }
   .bb-shot-state-acts { row-gap: 0; }
   .bb-shot-state-acts .bb-btn, .bb-shot-state-acts a { min-height: 24px; padding-block: 0; font-size: inherit; line-height: inherit; }
 }

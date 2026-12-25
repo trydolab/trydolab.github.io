@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { createServer } from 'node:http';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -150,16 +150,26 @@ test('pasted mail stays in its tab and out of requests, cookies and offline data
   expect(traffic.filter((r) => /^https?:/.test(r.url) && (new URL(r.url).origin !== origin || r.method !== 'GET' || r.body !== null || decodeURIComponent(r.url).includes(mark)))).toEqual([]);
 });
 
+test('a hung offline helper never holds up the page scripts', async ({ page }) => {
+  await page.route('**/sw-register.js', () => {}); // never answered
+  await page.goto(`${BASE}/labs/level-50-see-it/`, { waitUntil: 'domcontentloaded', timeout: 15_000 });
+  // The lab script shows the progress line.
+  await expect(page.locator('[data-summary]')).toBeVisible();
+});
+
 test('one page that fails does not stop offline use, and a later visit fetches it', async ({ page, context }, info) => {
   test.skip(info.project.name !== 'desktop', 'One browser is enough for the offline check.');
   const dir = mkdtempSync(join(tmpdir(), 'bb-sw-miss-'));
   const register = readFileSync('public/sw-register.js', 'utf8');
   const template = readFileSync('scripts/pwa/sw-template.js', 'utf8');
   const base = `${BASE}/`;
-  const html = (title: string) => `<!doctype html><main><h1>${title}</h1></main><script src="${base}sw-register.js" defer></script>`;
+  const html = (title: string) => `<!doctype html><main><h1>${title}</h1></main><script src="${base}sw-register.js" async></script>`;
   writeFileSync(join(dir, 'index.html'), html('Home'));
   mkdirSync(join(dir, 'lab'));
   writeFileSync(join(dir, 'lab', 'index.html'), html('A lab'));
+  writeFileSync(join(dir, 'sw-register.js'), register);
+  mkdirSync(join(dir, 'screenshots'));
+  writeFileSync(join(dir, 'screenshots', 'a.webp'), 'a picture');
   const { sw } = buildServiceWorker({ dir, base, template });
   let broken = true;
   const server = createServer((req, res) => {
@@ -170,6 +180,7 @@ test('one page that fails does not stop offline use, and a later visit fetches i
     if (script) res.end(path === `${base}sw.js` ? sw : register);
     else if (path === base) res.end(html('Home'));
     else if (path === `${base}lab/` && !broken) res.end(html('A lab'));
+    else if (path === `${base}screenshots/a.webp`) res.end('a picture');
     else { res.statusCode = 500; res.end('Down for now'); }
   });
   try {
@@ -180,29 +191,160 @@ test('one page that fails does not stop offline use, and a later visit fetches i
     const url = `http://127.0.0.1:${address.port}${base}`;
     const kept = () => page.evaluate(async () => {
       const keys = await Promise.all((await caches.keys()).map(async (key) => (await caches.open(key)).keys()));
-      return keys.flat().map((entry) => new URL(entry.url).pathname).sort();
+      return keys.flat().map((entry) => new URL(entry.url).pathname + new URL(entry.url).search).sort();
     });
     await page.goto(url);
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
-    expect(await kept()).toEqual([base]);
+    expect(await kept()).toEqual([base, `${base}sw-register.js`]);
     // A page is missing, so the site must not say it works offline.
     await page.waitForTimeout(1000);
     await expect(page.getByText('work offline')).toHaveCount(0);
     broken = false;
     await page.reload();
-    await expect.poll(kept).toEqual([base, `${base}lab/`]);
+    await expect.poll(kept).toEqual([base, `${base}lab/`, `${base}sw-register.js`]);
     await expect(page.getByText('These labs now work offline too.')).toBeVisible();
     // Once is enough.
     await page.reload();
     await page.waitForTimeout(1000);
     await expect(page.getByText('work offline')).toHaveCount(0);
+    // A picture asked for again has a new address. It is kept under its usual one.
+    await page.evaluate(async () => { await (await fetch('screenshots/a.webp?again=1')).text(); });
+    await expect.poll(kept).toContain(`${base}screenshots/a.webp`);
     await context.setOffline(true);
+    const helper = page.waitForResponse((r) => r.url().endsWith('/sw-register.js'));
     await page.goto(`${url}lab/`);
     await expect(page.getByRole('heading', { name: 'A lab' })).toBeVisible();
+    expect((await helper).fromServiceWorker()).toBe(true);
   } finally {
     server.closeAllConnections();
     server.close();
     rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// A small built site with two labs and a template lab. Its server can stop answering picture requests.
+async function pictureSite() {
+  const dir = mkdtempSync(join(tmpdir(), 'bb-sw-open-'));
+  const base = `${BASE}/`;
+  const register = readFileSync('public/sw-register.js', 'utf8');
+  const template = readFileSync('scripts/pwa/sw-template.js', 'utf8');
+  const script = `<script src="${base}sw-register.js" async></script>`;
+  const shot = (theme: string, name: string) => `<img class="bb-shot-${theme}" loading="lazy" src="${base}screenshots/${name}.${theme}.webp" alt="${name} ${theme}">`;
+  const pages: Record<string, string> = {
+    [base]: `<!doctype html><main><h1>Home</h1></main>${script}`,
+    [`${base}labs/one/`]: `<!doctype html><main data-lab><h1>One</h1>${shot('light', 'first')}${shot('dark', 'first')}${shot('light', 'second')}</main>${script}`,
+    [`${base}labs/sample/`]: `<!doctype html><meta name="robots" content="noindex"><main data-lab>${shot('light', 'template')}</main>${script}`,
+  };
+  const others = Array.from({ length: 160 }, (_, i) => `other-${i}.webp`);
+  const pictures = [...['first.light', 'first.dark', 'second.light', 'template.light'].map((n) => `${n}.webp`), ...others];
+  for (const [path, html] of Object.entries(pages)) {
+    const folder = join(dir, path.slice(base.length));
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(join(folder, 'index.html'), html);
+  }
+  writeFileSync(join(dir, 'sw-register.js'), register);
+  mkdirSync(join(dir, 'screenshots'));
+  for (const name of pictures) writeFileSync(join(dir, 'screenshots', name), name);
+  const site = { live: buildServiceWorker({ dir, base, template }), hang: false, asked: [] as string[], others };
+  const server = createServer((req, res) => {
+    const path = new URL(req.url ?? '/', 'http://localhost').pathname;
+    res.setHeader('Cache-Control', 'no-cache');
+    if (path.startsWith(`${base}screenshots/`)) {
+      site.asked.push(path.slice(`${base}screenshots/`.length));
+      if (site.hang) return; // never answered
+      res.setHeader('Content-Type', 'image/svg+xml');
+      res.end('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>');
+    } else if (path === `${base}sw.js` || path === `${base}sw-register.js`) {
+      res.setHeader('Content-Type', 'text/javascript');
+      res.end(path === `${base}sw.js` ? site.live.sw : register);
+    } else {
+      res.setHeader('Content-Type', 'text/html');
+      res.end(pages[path]);
+    }
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const address = server.address();
+  if (!address || typeof address === 'string') throw new Error('No test server address');
+  return {
+    site,
+    url: `http://127.0.0.1:${address.port}${base}`,
+    // A new build of the same site.
+    rebuild() {
+      writeFileSync(join(dir, 'index.html'), pages[base].replace('Home', 'New home'));
+      pages[base] = pages[base].replace('Home', 'New home');
+      site.live = buildServiceWorker({ dir, base, template });
+    },
+    close() {
+      server.closeAllConnections();
+      server.close();
+      rmSync(dir, { recursive: true, force: true });
+    },
+  };
+}
+
+// The pictures kept for offline use as a lab's opening picture.
+const firsts = (page: Page) => page.evaluate(async () => {
+  const name = (await caches.keys()).find((key) => key.includes(':opening:'));
+  if (!name) return [];
+  return (await (await caches.open(name)).keys()).map((entry) => new URL(entry.url).pathname.split('/').pop()).sort();
+});
+const width = (page: Page) => page.locator('img[alt="first light"]').evaluate((img) => (img as HTMLImageElement).naturalWidth);
+
+test('each lab\'s first picture is ready before the lab is opened, and other pictures never push it out', async ({ page }) => {
+  const { site, url, close } = await pictureSite();
+  try {
+    await page.goto(url);
+    await expect.poll(() => firsts(page)).toEqual(['first.light.webp']);
+    // Only the first picture, only the theme on screen, and no template lab.
+    expect(site.asked).toEqual(['first.light.webp']);
+    await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+    await expect.poll(() => firsts(page)).toEqual(['first.dark.webp', 'first.light.webp']);
+    await page.evaluate((names) => Promise.all(names.map(async (name) => (await fetch(`screenshots/${name}`)).text())), site.others);
+    await expect.poll(() => page.evaluate(async () => {
+      const runtime = (await caches.keys()).find((key) => key.includes(':runtime:'))!;
+      return (await (await caches.open(runtime)).keys()).length;
+    })).toBe(150);
+    site.hang = true;
+    await page.goto(`${url}labs/one/`, { waitUntil: 'domcontentloaded' });
+    await expect.poll(() => width(page), { timeout: 5_000 }).toBeGreaterThan(0);
+  } finally {
+    close();
+  }
+});
+
+test('with data saving on, no opening pictures are fetched', async ({ page }) => {
+  const { site, url, close } = await pictureSite();
+  try {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: !localStorage.getItem('saver-off') } }));
+    await page.goto(url);
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await page.reload();
+    await page.waitForTimeout(1500);
+    expect(site.asked).toEqual([]);
+    // The same visit without data saver does fetch them.
+    await page.evaluate(() => localStorage.setItem('saver-off', 'yes'));
+    await page.reload();
+    await expect.poll(() => firsts(page)).toEqual(['first.light.webp']);
+  } finally {
+    close();
+  }
+});
+
+test('an opening picture that hangs never holds back an update', async ({ page }) => {
+  const { site, url, rebuild, close } = await pictureSite();
+  try {
+    site.hang = true;
+    await page.goto(url);
+    await expect.poll(() => site.asked).toEqual(['first.light.webp']);
+    // The "works offline" note does not wait for it.
+    await expect(page.getByText('These labs now work offline too.')).toBeVisible();
+    rebuild();
+    await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); });
+    await page.getByRole('button', { name: 'Update now' }).click();
+    await expect(page.getByRole('heading', { name: 'New home' })).toBeVisible();
+  } finally {
+    close();
   }
 });
 
@@ -211,10 +353,11 @@ test('a new build waits for consent, then replaces its offline shell', async ({ 
   const register = readFileSync('public/sw-register.js', 'utf8');
   const template = readFileSync('scripts/pwa/sw-template.js', 'utf8');
   const base = `${BASE}/`;
-  const html = (version: string) => `<!doctype html><main><h1>${version}</h1></main><script src="${base}sw-register.js" defer></script>`;
+  const html = (version: string) => `<!doctype html><main><h1>${version}</h1></main><script src="${base}sw-register.js" async></script>`;
   const build = (version: string) => {
     const document = html(version);
     writeFileSync(join(dir, 'index.html'), document);
+    writeFileSync(join(dir, 'sw-register.js'), register);
     return { document, ...buildServiceWorker({ dir, base, template }) };
   };
   let live = build('First build');
@@ -248,7 +391,7 @@ test('a new build waits for consent, then replaces its offline shell', async ({ 
     await expect.poll(() => page.evaluate(async () => {
       const keys = await Promise.all((await caches.keys()).map(async (key) => (await caches.open(key)).keys()));
       return keys.flat().map((entry) => entry.url);
-    })).toEqual([url]);
+    })).toEqual([url, `${url}sw-register.js`]);
 
     live = build('Second build');
     expect(live.version).not.toBe(original.version);

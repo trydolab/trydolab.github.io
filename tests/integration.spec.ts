@@ -102,6 +102,16 @@ test('a learner can follow the lab ladder and make a certificate for every earne
   await capture('share-card');
 });
 
+test('the template labs are built but not offered to search engines', async ({ page, request }) => {
+  const sitemap = await (await request.get(`${BASE}/sitemap-0.xml`)).text();
+  expect(sitemap).toContain(`${BASE}/labs/level-50-see-it/</loc>`);
+  for (const slug of ['sample-placeholder', 'sample-mission-v2']) {
+    expect(sitemap).not.toContain(`/labs/${slug}/`);
+    await page.goto(`${BASE}/labs/${slug}/`);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  }
+});
+
 test('lab index and exact lab prompts follow the access choice', async ({ page }) => {
   await page.goto(`${BASE}/labs/`);
   // Navigation round: the level list and its access check are folds; a learner opens both.

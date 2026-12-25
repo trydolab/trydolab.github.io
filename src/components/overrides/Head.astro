@@ -22,4 +22,5 @@ const preloadText = Astro.url.pathname.startsWith(`${base}practice/`) || Astro.u
     if (bbReading && bbReading.easy === true) document.documentElement.dataset.reading = 'easy';
   } catch (e) {}
 </script>
-{pwa && <script is:inline src={`${base}sw-register.js`} defer></script>}
+{/* async, never defer: a hung request for it must not hold back the other scripts or DOMContentLoaded. */}
+{pwa && <script is:inline src={`${base}sw-register.js`} async></script>}

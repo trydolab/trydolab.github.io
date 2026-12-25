@@ -24,6 +24,7 @@
     "check": "npm run audit && npm run test:unit && npm run build && npm run urls && npm test"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
     "@astrojs/starlight": "^0.43.2",
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource/atkinson-hyperlegible": "^5.3.0",

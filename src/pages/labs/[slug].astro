@@ -165,7 +165,7 @@ const prompts = lab.exercises.flatMap((e: any) =>
 );
 ---
 
-<StarlightPage frontmatter={{ title: lab.title, description: lab.promise, pagefind: !lab.sample, head: [{ tag: 'script', content: pictureMarks }] }} headings={headings}>
+<StarlightPage frontmatter={{ title: lab.title, description: lab.promise, pagefind: !lab.sample, head: [{ tag: 'script', content: pictureMarks }, ...(lab.sample ? [{ tag: 'meta' as const, attrs: { name: 'robots', content: 'noindex' } }] : [])] }} headings={headings}>
   {/* Level 200 and 300 body text, a path's decision step (#69), and path labs past the Use stage (retrieval, task,
       foundations) rank below the beginner pages in search (#72 search table). So does a path's setup step (R0, C0, T0, A0:
       "What you need for Cowork" outranked the home page for "what is copilot", navigation round). Cowork's Level 100 pages keep their weight:
